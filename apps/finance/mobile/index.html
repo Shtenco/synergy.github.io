@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#020403">
+  <meta name="description" content="SINERGY Finance One — локальный планировщик бюджета без подключения кошелька.">
+  <title>SINERGY Finance One</title>
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="stylesheet" href="../css/synergy-brand-emerald.css">
+  <style>
+    :root{color-scheme:dark;--ink:#020403;--panel:#08100b;--paper:#f4fff7;--muted:#8da097;--green:#00ef73;--line:rgba(255,255,255,.095)}
+    body{min-height:100svh;background:radial-gradient(ellipse at 10% 0%,#103021 0,transparent 42%),#020403;color:var(--paper);font:15px Inter,Manrope,"Segoe UI",sans-serif;padding:clamp(16px,4vw,40px)}
+    .wrap{width:min(1040px,100%);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:10px 0 20px}.brand{font-weight:900;letter-spacing:.16em;color:#f3d979}.tag{font:11px Consolas,monospace;color:#9cb6a6;letter-spacing:.14em;text-transform:uppercase}
+    h1{font-size:clamp(38px,8vw,74px);line-height:.98;letter-spacing:-.055em;margin:34px 0 14px}.accent{color:var(--green)}.intro{max-width:700px;color:#b2c1b7;line-height:1.7}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0}.card{background:linear-gradient(145deg,rgba(15,35,23,.94),rgba(5,12,8,.96));border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 18px 55px #0005}.card label{display:block;color:#a9b9ad;font-size:12px;margin-bottom:10px}.card input{width:100%;padding:12px;border:1px solid #ffffff20;border-radius:12px;background:#020604;color:white;font-size:19px}.summary{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.amount{font-size:clamp(30px,7vw,54px);font-weight:800;color:var(--green);letter-spacing:-.05em}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;border-radius:12px;background:var(--green);color:#021008;font-weight:800;text-decoration:none}.btn.secondary{background:#102218;color:#c5ead2;border:1px solid #245a3a}.note{font-size:12px;line-height:1.6;color:#91a197;margin:16px 0 0}.cross{margin:24px 0 0}.links{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.links a{color:#a9eac2;text-decoration:none;border:1px solid #ffffff1a;border-radius:999px;padding:9px 12px;font-size:12px}.links a:hover{border-color:var(--green)}
+    .report{width:100%;margin-top:16px;padding:12px;border-radius:12px;border:1px solid #ffffff20;background:#020604;color:#c5ead2;font:12px/1.6 Consolas,monospace;resize:vertical}
+    @media(max-width:700px){.grid{grid-template-columns:1fr}.top{align-items:flex-start}.card{padding:16px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top"><a class="brand" href="./" aria-label="SINERGY Finance One">SINERGY <span class="tag">FINANCE ONE</span></a><span class="tag">EMERALD · PRIVATE BY DEFAULT</span></header>
+    <h1>Бюджет под<br><span class="accent">вашим контролем.</span></h1>
+    <p class="intro">Сценарный планировщик помогает увидеть свободный остаток и оценить цель накоплений. Введённые значения остаются только в памяти этой страницы и не отправляются на сервер.</p>
+    <section class="grid" aria-label="Параметры бюджета">
+      <div class="card"><label for="income">Доход за месяц</label><input id="income" inputmode="decimal" type="number" min="0" step="100" value="350000"></div>
+      <div class="card"><label for="expenses">Плановые расходы</label><input id="expenses" inputmode="decimal" type="number" min="0" step="100" value="240000"></div>
+      <div class="card"><label for="goal">Цель накоплений</label><input id="goal" inputmode="decimal" type="number" min="0" step="100" value="600000"></div>
+    </section>
+    <section class="card summary" aria-live="polite">
+      <div><span class="tag">Свободный остаток / месяц</span><div id="surplus" class="amount">—</div><p id="forecast" class="note">Введите значения бюджета.</p></div>
+      <div class="actions"><button class="btn" id="export" type="button" aria-expanded="false" aria-controls="report">Показать JSON</button><button class="btn secondary" id="reset" type="button">Сбросить пример</button></div>
+    </section>
+    <textarea class="report" id="report" rows="7" readonly hidden aria-label="JSON-расчёт"></textarea>
+    <p class="note">Это демонстрационный расчёт, а не финансовая рекомендация. Finance One не содержит экранов подключения кошелька и не запрашивает seed-фразы или приватные ключи. Кошелёк SINERGY Finance проходит отдельную проверку безопасности.</p>
+    <section class="cross"><span class="tag">Другие инструменты SYNERGY</span><nav class="links" aria-label="Другие приложения">
+      <a href="/synergy.github.io/smm/">Growth OS</a><a href="/synergy.github.io/apps/superapp/">Life OS</a><a href="/synergy.github.io/portal/autopilot/">Chief of Staff</a><a href="/synergy.github.io/apps/cognitive-memory/">Life Search</a><a href="/synergy.github.io/smm/ai-studio.html">Creator OS</a><a href="/synergy.github.io/avito/">Seller OS</a><a href="/synergy.github.io/apps/ai-language/">Career OS</a><a href="/synergy.github.io/ai/">Personal University</a><a href="/synergy.github.io/apps/smallworld/">Offline NEXUS</a>
+    </nav></section>
+  </main>
+  <script>
+    (()=>{
+      const fields=['income','expenses','goal'].map(id=>document.getElementById(id));
+      const money=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0});
+      const values=()=>fields.map(el=>Math.max(0,Number(el.value)||0));
+      const update=()=>{const [income,expenses,goal]=values();const surplus=income-expenses;document.getElementById('surplus').textContent=money.format(surplus)+' ₽';document.getElementById('surplus').style.color=surplus<0?'#ff7a85':'var(--green)';document.getElementById('forecast').textContent=surplus>0&&goal>0?`До цели ${money.format(goal)} ₽ — около ${Math.ceil(goal/surplus)} мес. при таком остатке.`:surplus<0?'Расходы выше дохода: скорректируйте сценарий.':'Добавьте цель накоплений, чтобы увидеть прогноз.';};
+      fields.forEach(el=>el.addEventListener('input',update));
+      document.getElementById('reset').addEventListener('click',()=>{[350000,240000,600000].forEach((v,i)=>fields[i].value=v);update();});
+      document.getElementById('export').addEventListener('click',event=>{const [income,expenses,goal]=values();const output=document.getElementById('report');const report={product:'SINERGY Finance One',createdAt:new Date().toISOString(),currency:'RUB',income,expenses,monthlySurplus:income-expenses,goal,notice:'Local scenario; not financial advice.'};output.value=JSON.stringify(report,null,2);output.hidden=false;event.currentTarget.setAttribute('aria-expanded','true');output.focus();output.select();});
+      update();
+    })();
+  </script>
+</body>
+</html>

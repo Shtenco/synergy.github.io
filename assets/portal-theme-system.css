@@ -1,0 +1,2931 @@
+/* Shared semantic colors; page geometry and product layouts stay page-owned. */
+:root {
+  --sc-canvas: #f6faf7;
+  --sc-surface: #ffffff;
+  --sc-raised: #edf4ef;
+  --sc-text: #15251b;
+  --sc-muted: #536b5b;
+  --sc-border: #d5e2d8;
+  --sc-accent: #087e40;
+  --sc-accent-strong: #066b35;
+  --sc-accent-soft: #e4f5e9;
+  --sc-on-accent: #ffffff;
+  --sc-focus: #066b35;
+  --sc-success: #087e40;
+  --sc-danger: #bd3434;
+  --sc-danger-soft: #fdeaea;
+  --sc-warning: #9a6400;
+  --sc-warning-soft: #fff4d6;
+  --sc-info: #2766a8;
+  --sc-info-soft: #e7f1fc;
+  --sc-purple: #6f4aa3;
+  --sc-purple-soft: #f0eafb;
+  --sc-chart-grid: color-mix(in srgb, var(--sc-border) 78%, transparent);
+  --sc-chart-label: var(--sc-muted);
+  --sc-chart-fan: var(--sc-accent);
+  --sc-chart-path: var(--sc-accent);
+  --sc-chart-median: var(--sc-accent-strong);
+  --sc-chart-1: #087e40;
+  --sc-chart-2: #0a9560;
+  --sc-chart-3: #6ab778;
+  --sc-chart-4: #b39439;
+  --sc-chart-5: #a75b58;
+  --sc-chart-6: #3068a8;
+  --sc-feature: #103422;
+  --sc-feature-raised: #194a32;
+  --sc-on-feature: #f2fff4;
+  --sc-feature-muted: #b5d8c1;
+  --sc-feature-border: #376b4d;
+  --sc-shadow-float: 0 10px 30px rgba(16, 42, 25, .18);
+  --sc-shadow-card: 0 8px 26px rgba(13, 40, 24, .07);
+  --sc-font-body: 'Manrope', 'DM Sans', Arial, sans-serif;
+  --sc-control-font-size: 13px;
+  --sc-field-font-size: 14px;
+  --sc-control-line-height: 1.2;
+  --sc-control-padding-block: 9px;
+  --sc-control-padding-inline: 14px;
+  --sc-field-padding-inline: 12px;
+  --sc-control-height: 40px;
+  --sc-control-radius: 12px;
+  --sc-control-border-width: 1px;
+  --sc-radius-card: 18px;
+  --sc-radius-panel: 24px;
+  --sc-radius-sm: 8px;
+  color-scheme: light;
+
+  /* New-site aliases */
+  --paper: var(--sc-canvas); --bg: var(--sc-canvas); --background: var(--sc-canvas);
+  --white: var(--sc-surface); --surface: var(--sc-surface); --panel: var(--sc-surface);
+  --panel2: var(--sc-raised);
+  --ink: var(--sc-text); --ink2: var(--sc-text); --text: var(--sc-text); --fg: var(--sc-text);
+  --muted: var(--sc-muted); --line: var(--sc-border); --border: var(--sc-border);
+  --green: var(--sc-accent); --purple: var(--sc-accent); --purple-dark: var(--sc-accent-strong);
+  --card: var(--sc-surface); --header: var(--sc-surface); --rail: var(--sc-raised);
+  --dark: var(--sc-canvas); --black: var(--sc-canvas); --dim: var(--sc-muted); --quiet: var(--sc-muted);
+  --accent: var(--sc-accent); --mint: var(--sc-accent-soft);
+  --bg-secondary: var(--sc-surface); --bg-tertiary: var(--sc-raised);
+  --text-primary: var(--sc-text); --text-secondary: var(--sc-muted); --border-green: var(--sc-border);
+  --nav: var(--sc-surface); --nav-hover: var(--sc-raised); --nav-text: var(--sc-text);
+  --ink-soft: var(--sc-muted); --green-deep: var(--sc-accent-strong); --panel-hi: var(--sc-raised);
+  --lineg: var(--sc-border); --shadow: var(--sc-shadow-card); --radius: var(--sc-radius-card);
+  --r1: var(--sc-radius-sm); --r2: var(--sc-control-radius); --r3: var(--sc-radius-card); --r4: var(--sc-radius-panel);
+  --g3: var(--sc-accent-soft); --g4: color-mix(in srgb, var(--sc-accent) 6%, transparent); --g5: color-mix(in srgb, var(--sc-accent) 3%, transparent);
+  --danger: var(--sc-danger); --warning: var(--sc-warning); --warn: var(--sc-warning); --success: var(--sc-success); --ok: var(--sc-success); --ok2: var(--sc-accent-soft);
+  --red: var(--sc-danger); --red2: var(--sc-danger-soft); --gold: var(--sc-warning); --gold2: var(--sc-warning-soft);
+  --blue: var(--sc-info); --blue2: var(--sc-info-soft); --amber: var(--sc-warning);
+  --p: var(--sc-purple); --p2: var(--sc-purple-soft); --cyan: var(--sc-info); --cyan2: var(--sc-info-soft);
+  --a: var(--sc-info); --a2: var(--sc-info-soft); --o: var(--sc-warning); --o2: var(--sc-warning-soft); --y: var(--sc-warning); --y2: var(--sc-warning-soft);
+  --steel: var(--sc-muted); --steel2: var(--sc-border);
+  --bdra: var(--sc-info); --bdro: var(--sc-warning); --bdrG: var(--sc-border); --bdrC: var(--sc-info); --bdrp: var(--sc-purple);
+
+  /* Repeated aliases found by the cross-site token inventory. */
+  --base: var(--sc-surface); --line2: var(--sc-border); --green-dark: var(--sc-accent-strong);
+  --mid: var(--sc-accent-strong); --navy: var(--sc-canvas); --deep: var(--sc-canvas); --forest: var(--sc-raised);
+  --tint: var(--sc-accent-soft); --sub: var(--sc-muted); --sub2: var(--sc-muted);
+  --c: var(--sc-info); --r: var(--sc-danger); --orange: var(--sc-warning);
+  --violet: var(--sc-purple); --violet2: var(--sc-purple-soft); --a3: var(--sc-accent-soft); --p3: var(--sc-accent-soft);
+  --text-muted: var(--sc-muted); --glow: var(--sc-shadow-card); --glow-g: var(--sc-shadow-float);
+
+  /* Stable category/channel cues now use theme-aware semantic contrast colors. */
+  --cat-business: var(--sc-warning); --cat-finance: var(--sc-info); --cat-infra: var(--sc-danger);
+  --cat-tech: var(--sc-purple); --cat-vision: var(--sc-success);
+  --tg: var(--sc-info); --tg2: var(--sc-info-soft); --vk: var(--sc-info); --vk2: var(--sc-info-soft);
+  --meta: var(--sc-info); --meta2: var(--sc-info-soft); --wa: var(--sc-success); --wa2: var(--sc-accent-soft);
+
+  /* Product page palette adapters: names remain local, roles follow the active theme. */
+  --cb-card: var(--sc-surface); --cb-deep: var(--sc-canvas); --cb-deep-2: var(--sc-raised);
+  --cb-emerald: var(--sc-accent); --cb-emerald-2: var(--sc-accent-strong); --cb-forest: var(--sc-raised);
+  --cb-gold: var(--sc-warning); --cb-gold-2: var(--sc-warning); --cb-ink: var(--sc-text);
+  --cb-line: var(--sc-border); --cb-mint: var(--sc-accent-soft); --cb-muted: var(--sc-muted);
+  --cv-border: var(--sc-border); --cv-green: var(--sc-accent); --cv-ink: var(--sc-text);
+  --cv-muted: var(--sc-muted); --cv-soft: var(--sc-accent-soft);
+  --p14-bg: var(--sc-canvas); --p14-edge: var(--sc-border); --p14-fg: var(--sc-text);
+  --p14-gold: var(--sc-warning); --p14-green: var(--sc-accent); --p14-muted: var(--sc-muted); --p14-pane: var(--sc-surface);
+  --sbg: var(--sc-canvas); --sdark: var(--sc-surface); --sgold: var(--sc-warning); --sgreen: var(--sc-accent);
+  --sink: var(--sc-text); --sline: var(--sc-border); --smint: var(--sc-accent-soft); --smuted: var(--sc-muted);
+  --smuted2: var(--sc-muted); --swhite: var(--sc-surface); --sshadow: var(--sc-shadow-card);
+  --sx-deep: var(--sc-canvas); --sx-forest: var(--sc-raised); --sx-gold: var(--sc-warning); --sx-green: var(--sc-accent);
+  --sx-ink: var(--sc-text); --sx-line: var(--sc-border); --sx-mint: var(--sc-accent-soft);
+  --sx-muted: var(--sc-muted); --sx-paper: var(--sc-canvas); --sx-shadow: var(--sc-shadow-card); --sx-white: var(--sc-surface);
+  --syn-border: var(--sc-border); --syn-emerald: var(--sc-accent); --syn-forest: var(--sc-canvas);
+  --syn-gold: var(--sc-warning); --syn-ink: var(--sc-text); --syn-ivory: var(--sc-text);
+  --syn95-bg: var(--sc-raised); --syn95-line: var(--sc-border); --syn95-mint: var(--sc-accent-strong);
+  --syn95-muted: var(--sc-muted); --syn95-text: var(--sc-text);
+
+  /* Legacy dark-site aliases */
+  --b: var(--sc-canvas); --blk: var(--sc-canvas); --b1: var(--sc-surface);
+  --b2: var(--sc-surface); --b3: var(--sc-raised); --b4: var(--sc-raised);
+  --b5: var(--sc-surface); --b6: var(--sc-canvas); --w: var(--sc-text);
+  --w2: var(--sc-text); --w3: var(--sc-muted); --w4: var(--sc-muted);
+  --w5: var(--sc-muted); --w6: var(--sc-text);
+  --bd: color-mix(in srgb, var(--sc-accent) 28%, transparent);
+  --bd2: var(--sc-border); --bdr: var(--sc-border); --bdr2: var(--sc-border); --bdr3: var(--sc-border);
+  --g: var(--sc-accent); --g2: var(--sc-accent-strong);
+}
+
+:root[data-portal-theme="dark"] {
+  --sc-canvas: #080d0a;
+  --sc-surface: #111a14;
+  --sc-raised: #19241d;
+  --sc-text: #f2f8f3;
+  --sc-muted: #a9b9ae;
+  --sc-border: #2b3a30;
+  --sc-accent: #00d65b;
+  --sc-accent-strong: #63e995;
+  --sc-accent-soft: #123522;
+  --sc-on-accent: #06130a;
+  --sc-focus: #63e995;
+  --sc-success: #63e995;
+  --sc-danger: #ff7b7b;
+  --sc-danger-soft: #401f22;
+  --sc-warning: #f2c15b;
+  --sc-warning-soft: #3b3018;
+  --sc-info: #73b8ff;
+  --sc-info-soft: #182b3d;
+  --sc-purple: #c5a0ff;
+  --sc-purple-soft: #30243f;
+  --sc-chart-grid: color-mix(in srgb, var(--sc-border) 85%, transparent);
+  --sc-chart-label: var(--sc-muted);
+  --sc-chart-fan: var(--sc-accent);
+  --sc-chart-path: var(--sc-accent);
+  --sc-chart-median: var(--sc-accent-strong);
+  --sc-chart-1: #00d65b;
+  --sc-chart-2: #63e995;
+  --sc-chart-3: #f2c15b;
+  --sc-chart-4: #ff7b7b;
+  --sc-chart-5: #73b8ff;
+  --sc-chart-6: #c5a0ff;
+  --sc-feature: #101a13;
+  --sc-feature-raised: #17261c;
+  --sc-on-feature: #eff8f1;
+  --sc-feature-muted: #a6b8aa;
+  --sc-feature-border: #2c4233;
+  --sc-shadow-float: 0 12px 34px rgba(0, 0, 0, .46);
+  --sc-shadow-card: 0 10px 30px rgba(0, 0, 0, .25);
+  color-scheme: dark;
+}
+
+:root[data-portal-theme="light"] { color-scheme: light; }
+
+html { background: var(--sc-canvas); }
+body {
+  background-color: var(--sc-canvas) !important;
+  color: var(--sc-text) !important;
+  font-family: var(--sc-font-body) !important;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+body :is(header, nav, footer, aside, .card, .panel, .surface, .modal, .popover, dialog, [class*="-card"], [class*="Card"], [class*="-panel"], [class*="Panel"], [class*="-tile"], [class*="Tile"], [class*="-box"], [class*="Box"], [role="dialog"]) {
+  border-color: var(--sc-border) !important;
+}
+
+:root[data-portal-theme="light"] body :is(header, nav, footer, aside, .card, .panel, .surface, .modal, .popover, dialog, [class*="-card"], [class*="Card"], [class*="-panel"], [class*="Panel"], [class*="-tile"], [class*="Tile"], [class*="-box"], [class*="Box"], [role="dialog"]) {
+  background-color: var(--sc-surface) !important;
+  background-image: none !important;
+}
+
+:root[data-portal-theme="dark"] body :is(header, nav, footer, aside, .card, .panel, .surface, .modal, .popover, dialog, [class*="-card"], [class*="Card"], [class*="-panel"], [class*="Panel"], [class*="-tile"], [class*="Tile"], [class*="-box"], [class*="Box"], [role="dialog"]) {
+  background-color: var(--sc-surface) !important;
+  background-image: none !important;
+}
+
+:root[data-portal-theme] body :is(.sidebar, [class*="-sidebar"], .rail, [class*="-rail"], .drawer) {
+  background-color: var(--sc-raised) !important;
+}
+
+body :where(p, li, small, th, td, label, .muted, [class*="-description"], [class*="-subtitle"]) {
+  color: var(--sc-muted);
+}
+
+html[data-portal-theme] body :is(h1, h2, h3, h4, h5, h6, .title, .heading, .card-title) {
+  color: var(--sc-text) !important;
+}
+
+/* Cashback keeps its authored dark-green hero in both palettes. Use the
+   foreground token for text on that feature surface, not the page canvas. */
+html[data-portal-theme] body.cashback-page .cb-hero h1 {
+  color: var(--sc-on-feature) !important;
+}
+
+html[data-portal-theme] body :is(input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]), textarea, select) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+  border-radius: var(--sc-control-radius);
+  padding: var(--sc-control-padding-block) var(--sc-field-padding-inline);
+  font: 500 var(--sc-field-font-size)/1.45 var(--sc-font-body);
+}
+html[data-portal-theme] body :is(input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]), select) {
+  min-height: var(--sc-control-height);
+}
+html[data-portal-theme] body textarea { min-height: 96px; }
+html[data-portal-theme] body input[type="file"] { color: var(--sc-text); font: 500 14px/1.45 var(--sc-font-body); }
+html[data-portal-theme] body input[type="color"] { min-height: var(--sc-control-height); border: 1px solid var(--sc-border); border-radius: var(--sc-control-radius); background: var(--sc-surface); }
+html[data-portal-theme] body input[type="file"]::file-selector-button {
+  min-height: 36px; margin-right: 10px; padding: 7px 12px; border: 1px solid var(--sc-border);
+  border-radius: 10px; background: var(--sc-raised); color: var(--sc-text); font: 700 13px/1.2 var(--sc-font-body);
+}
+
+html[data-portal-theme] body :is(input, textarea)::placeholder { color: var(--sc-muted) !important; }
+html[data-portal-theme] body :is(input[type="checkbox"], input[type="radio"], input[type="range"], progress) { accent-color: var(--sc-accent); }
+body :where(a) { text-decoration-color: color-mix(in srgb, currentColor 30%, transparent); }
+html[data-portal-theme] body a:not(.btn):not(.button):not(.cta):not([role="button"]):not([class*="btn-"]):not([class*="-btn"]):not([class*="-button"]) {
+  color: var(--sc-text);
+}
+html[data-portal-theme] body a:not(.btn):not(.button):not(.cta):not([role="button"]):not([class*="btn-"]):not([class*="-btn"]):not([class*="-button"]):hover {
+  color: var(--sc-accent-strong);
+}
+html[data-portal-theme] body nav a:not(.btn):not(.button):not(.cta) { color: var(--sc-muted); }
+html[data-portal-theme] body nav a:not(.btn):not(.button):not(.cta):hover { color: var(--sc-accent-strong); }
+html[data-portal-theme] body :is(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 3px solid var(--sc-focus) !important;
+  outline-offset: 2px;
+}
+body ::selection { background: var(--sc-accent-soft); color: var(--sc-text); }
+
+/* One control language across both page generations; keep each action's meaning. */
+html[data-portal-theme] body :where(:is(button, input[type="button"], input[type="submit"], input[type="reset"], .btn, .button, .cta, .sx-btn, .sl-btn, .icon-button, .iconbtn, a[class*="btn-"], a[class*="-btn"], a[class*="-button"], a.primary, a.secondary, a.ghost, a.outline, a.neutral, .syn26 .side-nav a, .nav-right a, .simple-hero-actions a, [role="button"])) {
+  min-height: var(--sc-control-height);
+  border-radius: var(--sc-control-radius);
+  border-width: var(--sc-control-border-width);
+  border-style: solid;
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  background-image: none !important;
+  color: var(--sc-text) !important;
+  font-family: var(--sc-font-body);
+  font-size: var(--sc-control-font-size);
+  line-height: var(--sc-control-line-height);
+  font-weight: 700;
+  cursor: pointer;
+  transition: color .16s ease, background-color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+
+html[data-portal-theme] body :where(:is(button, .btn, .button, .cta, .sx-btn, .sl-btn, .icon-button, .iconbtn, a[class*="btn-"], a[class*="-btn"], a[class*="-button"], a.primary, a.secondary, a.ghost, a.outline, a.neutral, .syn26 .side-nav a, .nav-right a, .simple-hero-actions a, [role="button"])) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  min-width: 40px;
+  padding: var(--sc-control-padding-block) var(--sc-control-padding-inline);
+  text-decoration: none;
+}
+
+/* Static capability labels are compact tags, not oversized controls. */
+html[data-portal-theme] body .portal-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 5px 10px;
+  border: 1px solid var(--sc-border);
+  border-radius: 999px;
+  background-color: var(--sc-raised);
+  color: var(--sc-muted);
+  font: 700 10px/1.2 var(--sc-font-body);
+}
+
+/* Shared control display must never override the HTML hidden state. */
+html[data-portal-theme] body [hidden] { display: none !important; }
+
+html[data-portal-theme] body :is([role="tab"], .tab-btn, .sc-auth-tab, a.filter, a.auth-tab, a.nav-tab) {
+  min-height: var(--sc-control-height);
+  border: 1px solid var(--sc-border);
+  border-radius: var(--sc-control-radius);
+  background: var(--sc-raised);
+  color: var(--sc-text);
+  font: 700 13px/1.2 var(--sc-font-body);
+  text-decoration: none;
+  transition: color .16s ease, background-color .16s ease, border-color .16s ease;
+}
+
+html[data-portal-theme] body :is([role="tab"][aria-selected="true"], .tab-btn[aria-selected="true"], .tab-btn.active, .sc-auth-tab.active, a.filter.active, a.auth-tab.active, a.nav-tab.active) {
+  border-color: var(--sc-accent);
+  background: var(--sc-accent-soft);
+  color: var(--sc-accent-strong);
+}
+
+html[data-portal-theme] body :where(:is(button, input[type="button"], input[type="submit"], input[type="reset"], .btn, .button, .cta, .sx-btn, .sl-btn, .icon-button, .iconbtn, a[class*="btn-"], a[class*="-btn"], a[class*="-button"], a.primary, a.secondary, a.ghost, a.outline, a.neutral, .syn26 .side-nav a, .nav-right a, .simple-hero-actions a, [role="button"])):not(:disabled):not([aria-disabled="true"]):hover {
+  border-color: var(--sc-accent);
+  background-color: var(--sc-accent-soft) !important;
+}
+
+html[data-portal-theme] body :is(button, .btn, .button, .cta, .sx-btn, .sl-btn, .icon-button, .iconbtn, a[class*="btn-"], a[class*="-btn"], a[class*="-button"], .syn26 .side-nav a, .nav-right a, .simple-hero-actions a, [role="button"]):not(:disabled):active {
+  transform: translateY(1px);
+}
+
+html[data-portal-theme] body :is(button, input[type="button"], input[type="submit"], input[type="reset"], .btn, .button, .cta, .sx-btn, .sl-btn, .icon-button, .iconbtn, a[class*="btn-"], a[class*="-btn"], a[class*="-button"], a.primary, a.secondary, a.ghost, a.outline, a.neutral, [role="button"]):disabled,
+html[data-portal-theme] body :is(button, input[type="button"], input[type="submit"], input[type="reset"], .btn, .button, .cta, .sx-btn, .sl-btn, .icon-button, .iconbtn, a[class*="btn-"], a[class*="-btn"], a[class*="-button"], a.primary, a.secondary, a.ghost, a.outline, a.neutral, [role="button"])[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: .56;
+}
+
+html[data-portal-theme] body :is(.btn-primary, .btn-g, .cta-g, .cta.g, .cta-gold, .sy-primary, .sx-navcta, .sc-auth-primary, .cb-btn-gold, .create, .wallet, .syn95-primary, button.primary, a.primary, .btn.primary, .button.primary, .cta.primary, [role="button"].primary, input.primary, [data-variant="primary"]) {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent) !important;
+  background-image: none !important;
+  color: var(--sc-on-accent) !important;
+}
+html[data-portal-theme] body :is(.p14-form button, .p14-cta) {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent) !important;
+  background-image: none !important;
+  color: var(--sc-on-accent) !important;
+}
+html[data-portal-theme] body :is(.p14-form button, .p14-cta):not(:disabled):hover {
+  border-color: var(--sc-accent-strong) !important;
+  background-color: var(--sc-accent-strong) !important;
+  color: var(--sc-on-accent) !important;
+}
+
+html[data-portal-theme] body :is(.btn-primary, .btn-g, .cta-g, .cta.g, .cta-gold, .sy-primary, .sx-navcta, .sc-auth-primary, .cb-btn-gold, .create, .wallet, .syn95-primary, button.primary, a.primary, .btn.primary, .button.primary, .cta.primary, [role="button"].primary, input.primary, [data-variant="primary"]):not(:disabled):hover {
+  border-color: var(--sc-accent-strong) !important;
+  background-color: var(--sc-accent-strong) !important;
+  color: var(--sc-on-accent) !important;
+}
+html[data-portal-theme] body :is(#sendBtn, #send) {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent) !important;
+  background-image: none !important;
+  color: var(--sc-on-accent) !important;
+}
+html[data-portal-theme] body :is(#sendBtn, #send):not(:disabled):hover {
+  border-color: var(--sc-accent-strong) !important;
+  background-color: var(--sc-accent-strong) !important;
+  color: var(--sc-on-accent) !important;
+}
+
+html[data-portal-theme] body :is(.btn-secondary, .btn-ghost, .cb-btn-ghost, .cb-btn-light, .p14-secondary, .secondary, .btn.tertiary, .bus-actions button, .simple-more-menu button, .simple-guide-banner button, .wallet-actions button, .result-actions button, button.secondary, a.secondary, .btn.secondary, .button.secondary, .cta.secondary, [role="button"].secondary, input.secondary, .ghost, .outline, [data-variant="secondary"]) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  background-image: none !important;
+  color: var(--sc-text) !important;
+}
+
+html[data-portal-theme] body :is(.cta-o, .cta.o, .btn-quiet, .quiet, button.neutral, a.neutral, [data-variant="neutral"]) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  background-image: none !important;
+  color: var(--sc-text) !important;
+}
+
+html[data-portal-theme] body :is(.btn-danger, button.danger, a.danger, .btn.danger, .button.danger, [role="button"].danger, [data-variant="danger"]) {
+  border-color: var(--sc-danger) !important;
+  background-color: var(--sc-danger) !important;
+  background-image: none !important;
+  color: var(--sc-on-accent) !important;
+}
+
+/* Legacy SMM V2 encodes destructive actions with inline semantic tokens. Keep
+   their danger meaning when the shared control palette overrides inline CSS. */
+html[data-portal-theme] body button[style*="var(--red2)"][style*="var(--red)"] {
+  border-color: var(--sc-danger) !important;
+  background-color: var(--sc-danger-soft) !important;
+  background-image: none !important;
+  color: var(--sc-danger) !important;
+}
+html[data-portal-theme] body button[style*="var(--red2)"][style*="var(--red)"]:hover {
+  border-color: var(--sc-danger) !important;
+  background-color: color-mix(in srgb, var(--sc-danger-soft) 78%, var(--sc-danger)) !important;
+  color: var(--sc-danger) !important;
+}
+
+html[data-portal-theme] body :is(.danger-outline, [data-variant="danger-outline"]) {
+  border-color: var(--sc-danger) !important;
+  background-color: var(--sc-danger-soft) !important;
+  background-image: none !important;
+  color: var(--sc-danger) !important;
+}
+html[data-portal-theme] body :is(.cta.r, .nav-link.danger) {
+  border-color: var(--sc-danger) !important;
+  background-color: var(--sc-danger-soft) !important;
+  color: var(--sc-danger) !important;
+}
+html[data-portal-theme] body :is(.cta.r, .nav-link.danger):hover {
+  border-color: var(--sc-danger) !important;
+  background-color: var(--sc-danger-soft) !important;
+  color: var(--sc-danger) !important;
+}
+html[data-portal-theme] body :is(.p13-action.danger, .method .danger) {
+  border-color: var(--sc-danger) !important;
+  background-color: var(--sc-danger-soft) !important;
+  color: var(--sc-danger) !important;
+}
+
+html[data-portal-theme] body :is(.btn-ok, button.success, a.success, .btn.success, .button.success, [role="button"].success, [data-variant="success"]) {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+  background-image: none !important;
+}
+
+html[data-portal-theme] body :is(.btn-warning, button.warning, a.warning, .btn.warning, [role="button"].warning, [data-variant="warning"]) {
+  border-color: var(--sc-warning) !important;
+  background-color: var(--sc-warning-soft) !important;
+  color: var(--sc-warning) !important;
+}
+
+html[data-portal-theme] body :is(.btn-info, .cta-c, button.info, a.info, .btn.info, [role="button"].info, [data-variant="info"]) {
+  border-color: var(--sc-info) !important;
+  background-color: var(--sc-info-soft) !important;
+  color: var(--sc-info) !important;
+}
+
+html[data-portal-theme] body :is(.btn-danger, button.danger, a.danger, .btn.danger, .button.danger, [role="button"].danger, [data-variant="danger"]):hover {
+  background-color: color-mix(in srgb, var(--sc-danger) 88%, var(--sc-text)) !important;
+  border-color: var(--sc-danger) !important;
+}
+html[data-portal-theme] body :is(.btn-warning, button.warning, a.warning, .btn.warning, [role="button"].warning, [data-variant="warning"]):hover {
+  background-color: color-mix(in srgb, var(--sc-warning-soft) 80%, var(--sc-warning)) !important;
+}
+html[data-portal-theme] body :is(.btn-info, .cta-c, button.info, a.info, .btn.info, [role="button"].info, [data-variant="info"]):hover {
+  background-color: color-mix(in srgb, var(--sc-info-soft) 80%, var(--sc-info)) !important;
+}
+
+html[data-portal-theme] body :is(.card, [class*="-card"], [class*="Card"], [class*="-panel"], [class*="Panel"], [class*="-tile"], [class*="Tile"]) {
+  border-radius: var(--sc-radius-card);
+  box-shadow: var(--sc-shadow-card);
+}
+
+html[data-portal-theme] body :is(.card.gold, .card.warning, [class*="-card"].warning) {
+  border-color: var(--sc-warning) !important;
+  background-color: var(--sc-warning-soft) !important;
+}
+html[data-portal-theme] body :is(.card.red, .card.danger, [class*="-card"].danger) {
+  border-color: var(--sc-danger) !important;
+  background-color: var(--sc-danger-soft) !important;
+}
+html[data-portal-theme] body :is(.card.blue, .card.info, [class*="-card"].info) {
+  border-color: var(--sc-info) !important;
+  background-color: var(--sc-info-soft) !important;
+}
+html[data-portal-theme] body :is(.card.g, .card.green, [class*="-card"].success) {
+  border-color: var(--sc-success) !important;
+  background-color: var(--sc-accent-soft) !important;
+}
+
+html[data-portal-theme="dark"] body :is(.card, [class*="-card"], [class*="Card"], [class*="-panel"], [class*="Panel"], [class*="-tile"], [class*="Tile"]) {
+  box-shadow: var(--sc-shadow-card);
+}
+
+html[data-portal-theme] body :is(table, thead, tbody, tr, th, td) { border-color: var(--sc-border); }
+html[data-portal-theme] body th {
+  background-color: var(--sc-raised);
+  color: var(--sc-muted);
+}
+html[data-portal-theme] body td { color: var(--sc-text); }
+html[data-portal-theme] body tr:hover > td { background-color: var(--sc-accent-soft); }
+
+/* Native disclosure and reading primitives follow the same surface hierarchy. */
+html[data-portal-theme] body details {
+  border-color: var(--sc-border) !important;
+  border-radius: var(--sc-radius-card);
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body details > summary {
+  min-height: var(--sc-control-height);
+  border-radius: var(--sc-control-radius);
+  color: var(--sc-text) !important;
+  cursor: pointer;
+}
+html[data-portal-theme] body details[open] > summary { color: var(--sc-accent-strong) !important; }
+html[data-portal-theme] body blockquote {
+  border-left-color: var(--sc-accent) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body pre {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body kbd {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-muted) !important;
+}
+html[data-portal-theme] body hr { border-color: var(--sc-border) !important; }
+
+/* Keep the floating theme control's selected state above the shared button base. */
+#synergy-portal-theme-switcher .synergy-theme-choice {
+  border-color: transparent !important;
+  background: transparent !important;
+  color: var(--sc-text) !important;
+}
+#synergy-portal-theme-switcher .synergy-theme-choice.is-active {
+  border-color: var(--sc-accent) !important;
+  background: var(--sc-accent) !important;
+  color: var(--sc-on-accent) !important;
+}
+#synergy-portal-theme-switcher .synergy-theme-choice:not(.is-active):hover {
+  background: var(--sc-accent-soft) !important;
+}
+
+html[data-portal-theme] ::-webkit-scrollbar { width: 10px; height: 10px; }
+html[data-portal-theme] ::-webkit-scrollbar-track { background: var(--sc-canvas); }
+html[data-portal-theme] ::-webkit-scrollbar-thumb { border: 2px solid var(--sc-canvas); border-radius: 999px; background: var(--sc-border); }
+html[data-portal-theme] ::-webkit-scrollbar-thumb:hover { background: var(--sc-muted); }
+
+/* Old pages contain a few non-tokenized white/black text and surface values. */
+:root[data-portal-surface="legacy"][data-portal-theme="light"] body {
+  background-image: none;
+}
+:root[data-portal-surface="legacy"][data-portal-theme="light"] body :where(h1, h2, h3, h4, .title, .mn, .logo span, .nav a, .lead, .text, .small, .serif, th, td) {
+  color: var(--sc-text);
+}
+:root[data-portal-surface="legacy"][data-portal-theme="light"] body :where(.hero, .stats, .stat, .ticker-w, .matrix, .layer, .flowbox, .tablewrap, .mod, .warn, .ok, .quote) {
+  background-color: var(--sc-surface);
+  border-color: var(--sc-border);
+  background-image: none;
+}
+:root[data-portal-surface="legacy"][data-portal-theme="light"] body :where(.h1 em, .h2 em, .label, .tag, .k, .logo, .cta-g) {
+  color: var(--sc-accent);
+}
+:root[data-portal-surface="legacy"][data-portal-theme="light"] body :where(.cta-g) {
+  background-color: var(--sc-accent);
+  color: var(--sc-on-accent);
+}
+:root[data-portal-surface="legacy"][data-portal-theme="light"] body .warn {
+  border-color: var(--sc-warning) !important;
+  background-color: var(--sc-warning-soft) !important;
+}
+:root[data-portal-surface="legacy"][data-portal-theme="light"] body .ok {
+  border-color: var(--sc-success) !important;
+  background-color: var(--sc-accent-soft) !important;
+}
+
+/* The newer light site has intentionally dark feature bands; recolor them too in dark mode. */
+:root[data-portal-surface="modern"][data-portal-theme="dark"] body :where(
+  .home-hero, .home-pain, .home-audiences, .home-cashflow, .home-risk, .home-investment,
+  .home-method, .home-capabilities, .home-footer,
+  .home-pain-card, .home-audience-card, .home-method-step, .product-card,
+  .visual-card, .preview-panel, .metrics-band, .home-section, .section-light,
+  .home-pain-summary
+) {
+  background-color: var(--sc-surface) !important;
+  border-color: var(--sc-border) !important;
+  background-image: none !important;
+}
+
+:root[data-portal-surface="modern"][data-portal-theme="dark"] body :where(
+  .home-hero, .home-pain, .home-audiences, .home-section, .section-light,
+  .home-method, .home-capabilities, .home-footer
+) :where(h1, h2, h3, h4, p, small, .subline, .home-quote, .home-route, .home-trust, .home-intro p) {
+  color: var(--sc-text);
+}
+
+:root[data-portal-surface="modern"][data-portal-theme="dark"] body :where(
+  .home-hero, .home-pain, .home-audiences, .home-section, .section-light,
+  .home-method, .home-capabilities, .home-footer
+) :where(p, small, .subline, .home-quote, .home-route, .home-trust, .home-intro p) {
+  color: var(--sc-muted);
+}
+
+/* Public homepage: preserve the two-column hero, journey map and dark brand
+   bands while routing every surface and text role through both palettes. */
+html[data-portal-theme] body.home-v2 {
+  background-color: var(--sc-canvas) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body.home-v2 :is(.nav, .home-pain, .home-audiences, .home-v2-trust, .home-final, .footer) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-canvas) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body.home-v2 .nav {
+  background-color: color-mix(in srgb, var(--sc-surface) 96%, transparent) !important;
+}
+html[data-portal-theme] body.home-v2 .home-hero {
+  background-color: var(--sc-canvas) !important;
+  background-image: radial-gradient(ellipse 52% 90% at 100% 0%, color-mix(in srgb, var(--sc-accent-soft) 82%, transparent), transparent 72%), linear-gradient(155deg, var(--sc-surface) 3%, var(--sc-canvas) 78%) !important;
+}
+html[data-portal-theme] body.home-v2 :is(.home-map, .home-capabilities, .home-method) {
+  border-color: var(--sc-feature-border) !important;
+  background-color: var(--sc-feature) !important;
+  color: var(--sc-on-feature) !important;
+}
+html[data-portal-theme] body.home-v2 :is(.home-journey a, .home-method-step) {
+  border-color: var(--sc-feature-border) !important;
+  background-color: var(--sc-feature-raised) !important;
+  color: var(--sc-on-feature) !important;
+}
+html[data-portal-theme] body.home-v2 .home-method-saving {
+  background-image: linear-gradient(165deg, var(--sc-feature-raised), var(--sc-feature)) !important;
+}
+html[data-portal-theme] body.home-v2 .product-card-saving {
+  border-color: color-mix(in srgb, var(--sc-accent) 36%, var(--sc-border)) !important;
+  background-image: linear-gradient(155deg, var(--sc-surface), var(--sc-accent-soft)) !important;
+}
+html[data-portal-theme] body.home-v2 :is(.home-pain-card, .home-audience-card, .home-trust-card, .product-card, .home-product) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+  box-shadow: var(--sc-shadow-card) !important;
+}
+html[data-portal-theme] body.home-v2 :is(.home-pain-card p, .home-quote, .home-route, .home-product-proof, .home-foot-note, .home-intro p, .home-trust-card p, .product-card p) {
+  color: var(--sc-muted) !important;
+}
+html[data-portal-theme] body.home-v2 .home-hero .subline strong {
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body.home-v2 :is(.home-section-label, .home-section-label:before, .home-kicker, .home-hero h1 span, .home-persona-id, .home-audience-link, .home-trust-card a, .home-trust-card small, .product-card .card-bottom) {
+  color: var(--sc-accent-strong) !important;
+}
+html[data-portal-theme] body.home-v2 .home-pain-summary { color: var(--sc-text) !important; }
+html[data-portal-theme] body.home-v2 .home-desire {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+html[data-portal-theme] body.home-v2 :is(.home-map-top, .home-map-title, .home-journey b, .home-capability b, .home-method h2, .home-method-step h3) {
+  color: var(--sc-on-feature) !important;
+}
+html[data-portal-theme] body.home-v2 :is(.home-map-top small, .home-map-sub, .home-journey small, .home-map-disclaimer, .home-capability span, .home-method p, .home-method-step p, .home-method-foot p, .home-step-count) {
+  color: var(--sc-feature-muted) !important;
+}
+html[data-portal-theme] body.home-v2 .home-final-panel {
+  border-color: var(--sc-feature-border) !important;
+  background-image: linear-gradient(120deg, var(--sc-feature) 15%, var(--sc-feature-raised) 100%) !important;
+  color: var(--sc-on-feature) !important;
+}
+html[data-portal-theme] body.home-v2 .home-final-panel :is(h2, p) { color: var(--sc-on-feature) !important; }
+html[data-portal-theme] body.home-v2 .home-final-panel p { color: var(--sc-feature-muted) !important; }
+
+/* Product solution pages share editorial components but preserve their own
+   hero, catalog, product-preview and FAQ compositions. */
+html[data-portal-theme] body:has(.sl-hero) {
+  background-color: var(--sc-canvas) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body:has(.sl-hero) :is(.sl-top, .sl-section, .sl-section.alt, .sl-footer) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-canvas) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body:has(.sl-hero) .sl-hero {
+  background-color: var(--sc-canvas) !important;
+  background-image: radial-gradient(ellipse at 85% 0%, color-mix(in srgb, var(--sc-accent-soft) 86%, transparent) 0, transparent 55%), linear-gradient(140deg, var(--sc-surface), var(--sc-canvas)) !important;
+}
+html[data-portal-theme] body:has(.sl-hero) .sl-section.alt { background-color: var(--sc-raised) !important; }
+html[data-portal-theme] body:has(.sl-hero) :is(.sl-card, .sl-before, .sl-faq details, .sl-cross) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+  box-shadow: var(--sc-shadow-card) !important;
+}
+html[data-portal-theme] body:has(.sl-hero) :is(.sl-demo, .sl-strip, .sl-after, .sl-final) {
+  border-color: var(--sc-feature-border) !important;
+  background-color: var(--sc-feature) !important;
+  background-image: none !important;
+  color: var(--sc-on-feature) !important;
+}
+html[data-portal-theme] body:has(.sl-hero) .sl-demo { box-shadow: var(--sc-shadow-float) !important; }
+html[data-portal-theme] body:has(.sl-hero) :is(.sl-demo-head, .sl-demo-row, .sl-tabs span) {
+  border-color: var(--sc-feature-border) !important;
+  background-color: var(--sc-feature-raised) !important;
+  color: var(--sc-on-feature) !important;
+}
+html[data-portal-theme] body:has(.sl-hero) :is(.sl-h2, .sl-card h3, .sl-before h3, .sl-faq summary, .sl-cross b) { color: var(--sc-text) !important; }
+html[data-portal-theme] body:has(.sl-hero) .sl-hero h1 { color: var(--sc-text) !important; }
+html[data-portal-theme] body:has(.sl-hero) .sl-hero h1 em { color: var(--sc-accent-strong) !important; }
+html[data-portal-theme] body:has(.sl-hero) :is(.sl-lead, .sl-proof, .sl-intro, .sl-card p, .sl-before p, .sl-faq details p, .sl-cross p) { color: var(--sc-muted) !important; }
+html[data-portal-theme] body:has(.sl-hero) :is(.sl-demo-head, .sl-demo-head small, .sl-demo-row, .sl-demo-row b, .sl-demo-row span, .sl-demo-note, .sl-strip, .sl-after, .sl-final, .sl-final p, .sl-final .sl-chip) { color: var(--sc-feature-muted) !important; }
+html[data-portal-theme] body:has(.sl-hero) :is(.sl-demo-head b, .sl-demo-row span, .sl-after h3, .sl-final h2) { color: var(--sc-on-feature) !important; }
+html[data-portal-theme] body:has(.sl-hero) :is(.sl-kicker, .sl-num, .sl-chip) { color: var(--sc-accent-strong) !important; }
+html[data-portal-theme] body:has(.sl-hero) .sl-btn:not(.alt) {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent) !important;
+  color: var(--sc-on-accent) !important;
+}
+html[data-portal-theme] body:has(.sl-hero) .sl-btn.alt {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body:has(.sl-hero) .sl-strip-grid div { border-color: var(--sc-feature-border) !important; }
+html[data-portal-theme] body:has(.sl-hero) .sl-chip {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+html[data-portal-theme] body:has(.sl-hero) .sl-final .sl-chip {
+  border-color: var(--sc-feature-border) !important;
+  background-color: var(--sc-feature-raised) !important;
+  color: var(--sc-feature-muted) !important;
+}
+html[data-portal-theme] body:has(.sl-hero) .sl-skip {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+}
+
+/* Product catalog workspace. */
+html[data-portal-theme][data-syn-app="portal"] body .app-main { background-color: var(--sc-canvas) !important; color: var(--sc-text) !important; }
+html[data-portal-theme][data-syn-app="portal"] body :is(.app-top, .app-hero, .app-toolbar, .journey a, .catalog-grid .card) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme][data-syn-app="portal"] body .app-hero {
+  background-image: linear-gradient(130deg, var(--sc-surface) 38%, color-mix(in srgb, var(--sc-accent-soft) 72%, var(--sc-surface)) 100%) !important;
+}
+html[data-portal-theme][data-syn-app="portal"] body .btn-primary {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent) !important;
+  color: var(--sc-on-accent) !important;
+}
+html[data-portal-theme][data-syn-app="portal"] body .app-summary {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme][data-syn-app="portal"] body :is(.app-hero p, .app-summary .caption, .app-toolbar p, .journey a p, .catalog-grid .card p) {
+  color: var(--sc-muted) !important;
+}
+html[data-portal-theme][data-syn-app="portal"] body :is(.app-hero .accent, .app-toolbar .eyebrow, .catalog-grid .card-foot, .catalog-grid .card-head small) {
+  color: var(--sc-accent-strong) !important;
+}
+html[data-portal-theme][data-syn-app="portal"] body .catalog-grid .symbol {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+html[data-portal-theme][data-syn-app="portal"] body .catalog-grid .flag {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+html[data-portal-theme][data-syn-app="portal"] body :is(.filter.active, .filter[aria-pressed="true"]) {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+html[data-portal-theme][data-syn-app="portal"] body .journey a:hover {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent-soft) !important;
+}
+
+/* Pricing and entitlement catalog. */
+html[data-portal-theme] body.pricing-page {
+  background-color: var(--sc-canvas) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body.pricing-page :is(.pricing-nav, .pricing-card, .plan-card, .included-card, .pricing-foot, .pricing-footer) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body.pricing-page .pricing-hero { background-color: var(--sc-canvas) !important; color: var(--sc-text) !important; }
+html[data-portal-theme] body.pricing-page .pricing-state {
+  border-color: var(--sc-warning) !important;
+  background-color: var(--sc-warning-soft) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body.pricing-page :is(.pricing-state b, .pricing-brand, .pricing-amount, .pricing-card h2, .plan-card h3) { color: var(--sc-text) !important; }
+html[data-portal-theme] body.pricing-page :is(.pricing-hero p, .pricing-state p, .pricing-amount span, .pricing-note, .pricing-foot p, .included-section p, .plans-section p, .pricing-nav nav a, .pricing-footer) {
+  color: var(--sc-muted) !important;
+}
+html[data-portal-theme] body.pricing-page :is(.pricing-brand, .pricing-footer a) { color: var(--sc-accent-strong) !important; }
+
+/* Shared account entry retains its two-column story and dark card header. */
+html[data-portal-theme] body.auth-shell {
+  background-color: var(--sc-canvas) !important;
+  background-image: radial-gradient(circle at 8% 18%, color-mix(in srgb, var(--sc-accent) 9%, transparent), transparent 27rem), linear-gradient(180deg, var(--sc-canvas), var(--sc-raised)) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body.auth-shell :is(.portal-nav, .auth-story, .welcome-main, .welcome-section) {
+  border-color: var(--sc-border) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body.auth-shell .auth-story { background-color: var(--sc-canvas) !important; }
+html[data-portal-theme] body.auth-shell :is(.portal-nav, .auth-card, .route-card, .product-section article) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body.auth-shell :is(.auth-card-head, .welcome-control) {
+  border-color: var(--sc-feature-border) !important;
+  background-color: var(--sc-feature) !important;
+  color: var(--sc-on-feature) !important;
+}
+html[data-portal-theme] body.auth-shell .auth-map {
+  border-color: var(--sc-border) !important;
+  border-left-color: var(--sc-accent) !important;
+  background-color: var(--sc-raised) !important;
+}
+html[data-portal-theme] body.auth-shell :is(.auth-benefits, .auth-benefits article, .auth-tabs, .route-card + .route-card) { border-color: var(--sc-border) !important; }
+html[data-portal-theme] body.auth-shell :is(.auth-story h1, .auth-card h2, .auth-card label, .auth-map strong, .route-card h3, .welcome-copy h1, .section-heading h2) { color: var(--sc-text) !important; }
+html[data-portal-theme] body.auth-shell :is(.auth-lead, .auth-benefits small, .auth-map span, .auth-card .form-intro, .auth-card label small, .route-card p, .welcome-copy p) { color: var(--sc-muted) !important; }
+html[data-portal-theme] body.auth-shell :is(.auth-story h1 em, .portal-kicker, .auth-benefits article > span, .auth-map small, .route-card > i, .route-card > b) { color: var(--sc-accent-strong) !important; }
+html[data-portal-theme] body.auth-shell .auth-card-head :is(strong, small, .auth-card-label) { color: var(--sc-feature-muted) !important; }
+html[data-portal-theme] body.auth-shell .auth-tabs button.active {
+  border-bottom-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+html[data-portal-theme] body.auth-shell :is(.primary-action, .auth-card button.primary) {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent) !important;
+  color: var(--sc-on-accent) !important;
+}
+html[data-portal-theme] body.auth-shell .secondary-action {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body.auth-shell .route-card:hover {
+  border-color: var(--sc-feature-border) !important;
+  background-color: var(--sc-feature) !important;
+  color: var(--sc-on-feature) !important;
+}
+html[data-portal-theme] body.auth-shell .route-card:hover :is(h3, p, b, i) { color: var(--sc-on-feature) !important; }
+html[data-portal-theme] body.auth-shell .auth-card input:not([type="checkbox"]) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+
+/* SYNA information/payment workspace and its explicit inactive states. */
+html[data-portal-theme][data-syn-app="pay"] body { background-color: var(--sc-canvas) !important; color: var(--sc-text) !important; }
+html[data-portal-theme][data-syn-app="pay"] body > aside {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme][data-syn-app="pay"] body :is(.page, .card, .method-card, .empty-state) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme][data-syn-app="pay"] body .empty-state { background-color: var(--sc-raised) !important; color: var(--sc-muted) !important; }
+html[data-portal-theme][data-syn-app="pay"] body :is(.title p, .card p, .card small, .card .note, .buy-form label) { color: var(--sc-muted) !important; }
+html[data-portal-theme][data-syn-app="pay"] body .method-tag { border-color: var(--sc-border) !important; background-color: var(--sc-accent-soft) !important; color: var(--sc-accent-strong) !important; }
+html[data-portal-theme][data-syn-app="pay"] body [role="tab"][aria-selected="true"] {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body { transition: none; }
+}
+
+/* Shared interaction states: selected controls must stay visibly selected even
+   when a page's original button rule has a stronger selector. */
+html[data-portal-theme] body :is(
+  button[role="tab"][aria-selected="true"],
+  [role="tab"][aria-selected="true"],
+  .tab-btn[aria-selected="true"], .tab-btn.active, .sc-auth-tab.active,
+  .ap-modes button.active, .mode-switch button.active, .sx .sx-tabs button.active,
+  .network-filter button.active, .tab.active,
+  .auth-tabs button.active, .filters button.on, .filters button.selected, .tabs button.on,
+  .goal-nav button.is-active, .quick-nav button[aria-selected="true"],
+  .plat-btn.active, .sidebar nav button.active, #sidebar nav button.active,
+  .sy-onboard button.selected, .sy-onboard .sy-progress .active,
+  .syn-conv .cv-roles button[aria-selected="true"],
+  .syn26 .side-nav .active, [aria-current="page"],
+  .nav-tab.active, .nav-tab[aria-current="page"], .side-link.active,
+  .auth-tab.active, .filter.active, .filter[aria-pressed="true"],
+  [data-state="active"], [aria-current="step"], button[aria-pressed="true"], button[aria-expanded="true"]
+) {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent-soft) !important;
+  background-image: none !important;
+  color: var(--sc-accent-strong) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sc-accent) 24%, transparent);
+}
+
+/* SMM V3 workspaces: selected navigation and service state share the same
+   semantic theme roles as the rest of the portal. Keep the workspace layout. */
+html[data-portal-theme] body :is(
+  .syn26-studio .nav-link.active,
+  .syn26-pro .rail nav a[aria-current="page"],
+  .syn26-caseflow .sidebar nav a[aria-current="page"]
+) {
+  border-color: var(--sc-accent) !important;
+  background: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sc-accent) 24%, transparent) !important;
+}
+html[data-portal-theme] body .syn26-studio .nav-link.active span {
+  color: var(--sc-accent-strong) !important;
+}
+html[data-portal-theme] body :is(
+  .syn26-studio .nav-link:not(.active),
+  .syn26-pro .rail nav a:not([aria-current="page"]),
+  .syn26-caseflow .sidebar nav a:not([aria-current="page"])
+) {
+  color: var(--sc-muted) !important;
+}
+html[data-portal-theme] body :is(
+  .syn26-studio .nav-link:not(.active):hover,
+  .syn26-pro .rail nav a:not([aria-current="page"]):hover,
+  .syn26-caseflow .sidebar nav a:not([aria-current="page"]):hover
+) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body :is(
+  .syn26-studio .status,
+  .syn26-pro .session,
+  .syn26-caseflow .api-state,
+  .syn26-caseflow .status-chip
+) {
+  border-color: var(--sc-border) !important;
+  background: var(--sc-raised) !important;
+  color: var(--sc-muted) !important;
+}
+html[data-portal-theme] body :is(
+  .syn26-studio .status.status-ok,
+  .syn26-pro .session.ok,
+  .syn26-caseflow .api-state.ok
+) {
+  border-color: var(--sc-success) !important;
+  background: var(--sc-accent-soft) !important;
+  color: var(--sc-success) !important;
+}
+html[data-portal-theme] body .syn26-caseflow .filter.active {
+  border-color: var(--sc-accent) !important;
+  background: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+
+/* SMM overview, content studio and CaseFlow share theme roles while keeping
+   their distinct page layouts and information density. */
+html[data-portal-theme] body :is(
+  .syn26-hub .top, .syn26-hub .tile, .syn26-hub .hub-visual,
+  .syn26-hub .hub-visual-head, .syn26-hub .s93-mission,
+  .syn26-studio .sidebar, .syn26-studio .task-card,
+  .syn26-studio .auth-box, .syn26-studio .quick,
+  .syn26-studio .output, .syn26-studio .notice,
+  .syn26-caseflow .sidebar, .syn26-caseflow .panel,
+  .syn26-caseflow .auth-panel, .syn26-caseflow .case-detail,
+  .syn26-caseflow .audit-log, .syn26-caseflow .case-card
+) {
+  border-color: var(--sc-border) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body :is(
+  .syn26-hub .tile, .syn26-hub .hub-visual, .syn26-hub .s93-mission,
+  .syn26-studio .sidebar, .syn26-studio .task-card,
+  .syn26-studio .auth-box, .syn26-studio .output,
+  .syn26-caseflow .sidebar, .syn26-caseflow .panel,
+  .syn26-caseflow .auth-panel, .syn26-caseflow .case-detail,
+  .syn26-caseflow .audit-log
+) { background-color: var(--sc-surface) !important; }
+html[data-portal-theme] body :is(
+  .syn26-hub .top, .syn26-hub .hub-visual-head, .syn26-hub .s93-metric,
+  .syn26-hub .hub-visual-grid > *, .syn26-studio .quick,
+  .syn26-studio .hero-graphic span, .syn26-studio .status,
+  .syn26-caseflow .case-card, .syn26-caseflow .filter:not(.active),
+  .syn26-caseflow .status-chip
+) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body :is(
+  .syn26-hub .intro, .syn26-hub .tile p, .syn26-hub .hub-visual-note,
+  .syn26-hub .s93-metric p, .syn26-hub .s93-note,
+  .syn26-studio .side-label, .syn26-studio .breadcrumb,
+  .syn26-studio .page-desc, .syn26-studio .section-heading > p,
+  .syn26-studio .quick p, .syn26-studio .notice p,
+  .syn26-caseflow .intro, .syn26-caseflow .description,
+  .syn26-caseflow .sub-label, .syn26-caseflow .small,
+  .syn26-caseflow .side-info p
+) { color: var(--sc-muted) !important; }
+html[data-portal-theme] body :is(
+  .syn26-hub .tile h3, .syn26-hub .hub-visual-head strong,
+  .syn26-hub .s93-metric strong, .syn26-studio .page h1,
+  .syn26-studio .section-heading h2, .syn26-studio .quick b,
+  .syn26-caseflow .panel h2, .syn26-caseflow .case-card h3
+) { color: var(--sc-text) !important; }
+html[data-portal-theme] body :is(
+  .syn26-hub .s93-metric, .syn26-studio .quick,
+  .syn26-caseflow .case-card, .syn26-caseflow .panel,
+  .syn26-studio .task-card, .syn26-hub .tile
+):hover {
+  border-color: color-mix(in srgb, var(--sc-accent) 48%, var(--sc-border)) !important;
+}
+html[data-portal-theme] body :is(
+  .syn26-hub .s93-refresh, .syn26-studio .btn-primary,
+  .syn26-caseflow .primary, .syn26-caseflow .login button
+) {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent) !important;
+  color: var(--sc-on-accent) !important;
+}
+html[data-portal-theme] body :is(
+  .syn26-studio input, .syn26-studio textarea, .syn26-studio select,
+  .syn26-caseflow input, .syn26-caseflow textarea, .syn26-caseflow select
+) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+
+/* SMM V3 agent funnel, execution plan and connection dialogs. */
+html[data-portal-theme] body .shell[data-layout="chatgpt"] :is(
+  .plan-step, .result-row, .progress, .funnel-choice,
+  .connection-row, .live-log, .live-log-track, .parameter-line,
+  .parameter-list, .step-risk, .method-tag, .method-picked
+) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body .shell[data-layout="chatgpt"] :is(
+  .connect-card, .funnel-fields, .funnel-grid, .live-log-head,
+  .live-log-metrics, .result, .plan
+) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body .shell[data-layout="chatgpt"] :is(
+  .funnel-note, .live-log-message, .connection-intro,
+  .connection-state, .plan-meta, .step-sub, .parameter-line
+) { color: var(--sc-muted) !important; }
+html[data-portal-theme] body .shell[data-layout="chatgpt"] :is(
+  .plan-label, .step-title, .result-top, .chat-title,
+  .connection-service, .live-log-count
+) { color: var(--sc-text) !important; }
+html[data-portal-theme] body .shell[data-layout="chatgpt"] :is(
+  .funnel-choice, .connection-row, .plan-step, .result-row
+):hover {
+  border-color: color-mix(in srgb, var(--sc-accent) 48%, var(--sc-border)) !important;
+}
+html[data-portal-theme] body .shell[data-layout="chatgpt"] :is(
+  .funnel-choice[aria-pressed="true"], .funnel-choice.active,
+  .plan-step.active, .plan-step[aria-current="step"]
+) {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+html[data-portal-theme] body .shell[data-layout="chatgpt"] .danger-outline {
+  border-color: var(--sc-danger) !important;
+  background-color: var(--sc-danger-soft) !important;
+  color: var(--sc-danger) !important;
+}
+html[data-portal-theme] body .shell[data-layout="chatgpt"] .connect-card :is(input, textarea, select) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+
+/* The social connection dialogs are siblings of .shell, not its descendants.
+   Give their dynamically-rendered VK/TG forms the same token roles explicitly. */
+html[data-portal-theme] body dialog.social-connect-dialog {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+  box-shadow: var(--sc-shadow-float) !important;
+}
+html[data-portal-theme] body dialog.social-connect-dialog::backdrop {
+  background-color: color-mix(in srgb, var(--sc-canvas) 72%, #000 28%) !important;
+}
+html[data-portal-theme] body .social-connect-dialog .connect-card {
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body .social-connect-dialog :is(.eyebrow, .connection-service label) {
+  color: var(--sc-accent-strong) !important;
+}
+html[data-portal-theme] body .social-connect-dialog .dialog-close {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body .social-connect-dialog :is(.connection-intro, .connection-service) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-muted) !important;
+}
+html[data-portal-theme] body .social-connect-dialog :is(.connection-intro b, .connection-service header b) {
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body .social-connect-dialog .connection-service :is(.connection-state, label) {
+  color: var(--sc-muted) !important;
+}
+html[data-portal-theme] body .social-connect-dialog .connection-service .connection-state {
+  border-color: var(--sc-warning) !important;
+  background-color: var(--sc-warning-soft) !important;
+  color: var(--sc-warning) !important;
+}
+html[data-portal-theme] body .social-connect-dialog .connection-service .connection-state.ready {
+  border-color: var(--sc-success) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-success) !important;
+}
+html[data-portal-theme] body .social-connect-dialog .connection-service input {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body .social-connect-dialog .connection-service input::placeholder {
+  color: var(--sc-muted) !important;
+}
+html[data-portal-theme] body .social-connect-dialog :is(.safety-status, .connection-intro small) {
+  color: var(--sc-muted) !important;
+}
+
+/* The commerce workspace shipped with a complete fixed light palette. Keep
+   its market layout and charts, but let the shared theme own all UI surfaces. */
+html[data-portal-theme][data-syn-app="market"] body {
+  background-color: var(--sc-canvas) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme][data-syn-app="market"] body .workspace {
+  background-color: var(--sc-canvas) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme][data-syn-app="market"] body .workspace > header {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme][data-syn-app="market"] body .market-atlas-link {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme][data-syn-app="market"] body .market-atlas-link:hover {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+html[data-portal-theme][data-syn-app="market"] body :is(
+  .hero, .hero-orbit, .metrics article, .card, .product,
+  .campaign-card, .wallet-card, .modal-box
+) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+  box-shadow: var(--sc-shadow-card) !important;
+}
+html[data-portal-theme][data-syn-app="market"] body .hero {
+  background-image: radial-gradient(circle at 80% 18%, color-mix(in srgb, var(--sc-accent-soft) 78%, transparent), transparent 52%) !important;
+}
+html[data-portal-theme][data-syn-app="market"] body :is(
+  .commerce-steps > div, .chart, .search, .filters, .catalog-toolbar, .tabs,
+  .safe-note, .trial-banner, .market-notice, .currency, .verify > span
+) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme][data-syn-app="market"] body :is(
+  .hero h1, .metrics b, .card-head h3, .page-title h2,
+  .commerce-steps b, .modal-box h2
+) { color: var(--sc-text) !important; }
+html[data-portal-theme][data-syn-app="market"] body :is(
+  .hero .lead, .metrics span, .metrics small, .card p,
+  .commerce-top, .commerce-bottom, .head-actions .balance small,
+  .filters button, .tabs button, .trial-banner span, .safe-note,
+  .market-notice, .currency small, .verify p
+) { color: var(--sc-muted) !important; }
+html[data-portal-theme][data-syn-app="market"] body :is(
+  .eyebrow, .hero h1 em, .commerce-steps small, .market-notice b,
+  .budget b, .risk-event b.high
+) { color: var(--sc-accent-strong) !important; }
+html[data-portal-theme][data-syn-app="market"] body :is(
+  .filters button.on, .tabs button.on
+) {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+html[data-portal-theme][data-syn-app="market"] body .safe-note {
+  border-color: var(--sc-success) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-success) !important;
+}
+html[data-portal-theme][data-syn-app="market"] body .toast {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent) !important;
+  color: var(--sc-on-accent) !important;
+}
+
+html[data-portal-theme] body :is(
+  .btn-primary, .btn-g, .cta-g, .sy-primary, .sx-navcta, .sc-auth-primary, .cb-btn-gold, .create, .wallet, .syn95-primary,
+  .btn-next, .cta-gold,
+  button.primary, a.primary, .btn.primary, .button.primary,
+  .cta.primary, [role="button"].primary, [data-variant="primary"]
+) {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent) !important;
+  background-image: none !important;
+  color: var(--sc-on-accent) !important;
+}
+
+/* Explicit dark brand actions retain the high-contrast feature treatment in
+   both palettes; they are distinct from the green primary-action role. */
+html[data-portal-theme] body :is(a.btn-dark, button.btn-dark, .btn.btn-dark, .btn.dark, .cb-btn-dark) {
+  border-color: var(--sc-feature-border) !important;
+  background-color: var(--sc-feature) !important;
+  background-image: none !important;
+  color: var(--sc-on-feature) !important;
+}
+html[data-portal-theme] body :is(a.btn-dark, button.btn-dark, .btn.btn-dark, .btn.dark, .cb-btn-dark):not(:disabled):hover {
+  border-color: var(--sc-feature-border) !important;
+  background-color: var(--sc-feature-raised) !important;
+  color: var(--sc-on-feature) !important;
+}
+
+html[data-portal-theme] body .home-v2 .mc-actions button:not(.mc-minor) {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent) !important;
+  background-image: none !important;
+  color: var(--sc-on-accent) !important;
+}
+html[data-portal-theme] body .home-v2 .mc-actions button:not(.mc-minor):hover {
+  border-color: var(--sc-accent-strong) !important;
+  background-color: var(--sc-accent-strong) !important;
+  color: var(--sc-on-accent) !important;
+}
+html[data-portal-theme] body .create:not(:disabled):hover {
+  border-color: var(--sc-accent-strong) !important;
+  background-color: var(--sc-accent-strong) !important;
+  color: var(--sc-on-accent) !important;
+}
+html[data-portal-theme] body .home-v2 .mc-actions button.mc-minor {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  background-image: none !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body>aside nav button.on {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+
+html[data-portal-theme] body :is(
+  .btn-tg, .btn-wa, .btn-meta, .btn-o, .btn-ghost, .download-btn,
+  .cb-btn-ghost, .cb-btn-light, .p14-secondary,
+  .btn-secondary, .btn-quiet, .quiet, .ghost, .outline,
+  button.secondary, a.secondary, .btn.secondary, .button.secondary,
+  [data-variant="secondary"], [data-variant="neutral"]
+) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  background-image: none !important;
+  color: var(--sc-text) !important;
+}
+
+html[data-portal-theme] body :is(.btn-ok, .btn.success, .button.success, [data-variant="success"]) {
+  border-color: var(--sc-success) !important;
+  background-color: var(--sc-accent-soft) !important;
+  background-image: none !important;
+  color: var(--sc-accent-strong) !important;
+}
+
+html[data-portal-theme] body :is(button, a[class*="btn"], a[class*="cta"], [role="button"]):not(:disabled):not([aria-disabled="true"]):hover {
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--sc-accent) 15%, transparent);
+}
+
+html[data-portal-theme] body :is(button, a[class*="btn"], a[class*="cta"], [role="button"]):focus-visible {
+  outline-color: var(--sc-focus) !important;
+  outline-offset: 3px;
+}
+
+html[data-portal-theme] body :is(.card, [class*="-card"], [class*="Card"], [class*="-panel"], [class*="Panel"], [class*="-tile"], [class*="Tile"]):hover {
+  border-color: color-mix(in srgb, var(--sc-accent) 42%, var(--sc-border));
+}
+
+html[data-portal-theme] body :is(input, textarea, select):focus {
+  border-color: var(--sc-focus) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sc-focus) 17%, transparent);
+}
+
+@media (max-width: 640px) {
+  :root[data-portal-surface="legacy"][data-portal-theme] body #nav-primary {
+    width: 100%;
+    min-width: 0;
+    padding-inline: 12px;
+  }
+
+  :root[data-portal-surface="legacy"][data-portal-theme] body #nav-primary .np-tabs {
+    min-width: 0;
+  }
+
+  :root[data-portal-surface="legacy"][data-portal-theme] body #nav-primary .np-right {
+    flex: 0 0 auto;
+  }
+
+  html[data-portal-theme] body :is(button, .btn, .button, .cta, .sx-btn, .sl-btn, a[class*="btn-"], a[class*="-btn"], a[class*="-button"], .syn26 .side-nav a, .nav-right a, .simple-hero-actions a) {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+/* Chat workspaces use the same semantic surface ladder in both themes.
+   This keeps the dark legacy composition and light portal composition intact. */
+html[data-portal-theme] body .shell[data-layout="chatgpt"] {
+  background-color: var(--sc-canvas) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body .shell[data-layout="chatgpt"] :is(.sidebar, .main, .thread-wrap) {
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body .shell[data-layout="chatgpt"] .sidebar {
+  background-color: var(--sc-raised) !important;
+  border-color: var(--sc-border) !important;
+}
+html[data-portal-theme] body .shell[data-layout="chatgpt"] .main,
+html[data-portal-theme] body .shell[data-layout="chatgpt"] .thread-wrap {
+  background-color: var(--sc-canvas) !important;
+}
+html[data-portal-theme] body .shell[data-layout="chatgpt"] .topbar {
+  background-color: var(--sc-surface) !important;
+  border-color: var(--sc-border) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body .shell[data-layout="chatgpt"] :is(.brand small, .section-label, .agent-description, .side-muted, .sidebar-bottom p, .welcome-head p, .welcome-process, .plan-meta, .step-sub, .parameter-line, .composer-caption, .bottom-footnote) {
+  color: var(--sc-muted) !important;
+}
+html[data-portal-theme] body .shell[data-layout="chatgpt"] :is(.brand strong, .agent-title, .welcome-head h1, .speaker, .step-title, .parameter-line strong) {
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body .shell[data-layout="chatgpt"] .chat-list button {
+  background-color: transparent !important;
+  color: var(--sc-muted) !important;
+}
+html[data-portal-theme] body .shell[data-layout="chatgpt"] .chat-list button:hover {
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body .shell[data-layout="chatgpt"] .chat-list button.active {
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+html[data-portal-theme] body .shell[data-layout="chatgpt"] .message.user .message-main {
+  background-color: var(--sc-accent) !important;
+  border-color: var(--sc-accent) !important;
+  color: var(--sc-on-accent) !important;
+}
+html[data-portal-theme] body .shell[data-layout="chatgpt"] :is(.msg-text, .msg-note, .plan, .result, .progress, .composer) {
+  border-color: var(--sc-border) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body .shell[data-layout="chatgpt"] :is(.msg-note, .plan, .result, .progress, .composer, .quick-prompts button, .welcome-process b) {
+  background-color: var(--sc-surface) !important;
+}
+html[data-portal-theme] body .shell[data-layout="chatgpt"] .plan-actions {
+  background-color: var(--sc-raised) !important;
+  border-color: var(--sc-border) !important;
+}
+html[data-portal-theme] body .shell[data-layout="chatgpt"] .composer textarea {
+  background-color: transparent !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body .shell[data-layout="chatgpt"] .bottom-zone {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--sc-canvas) 0%, transparent), var(--sc-canvas) 24%, var(--sc-canvas)) !important;
+}
+html[data-portal-theme] body .shell[data-layout="chatgpt"] .top-chip {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-muted) !important;
+}
+html[data-portal-theme] body .shell[data-layout="chatgpt"] :is(.welcome-mark, .assistant-avatar, .msg-avatar) {
+  background-color: var(--sc-accent-soft) !important;
+  border-color: var(--sc-border) !important;
+  color: var(--sc-accent-strong) !important;
+}
+html[data-portal-theme] body .shell[data-layout="chatgpt"] .danger-outline {
+  border-color: var(--sc-danger) !important;
+  background-color: var(--sc-danger-soft) !important;
+  color: var(--sc-danger) !important;
+}
+
+/* Shared scenario/conversion cards appear across the product family. */
+html[data-portal-theme] body .syn-conv {
+  --cv-ink: var(--sc-text) !important;
+  --cv-green: var(--sc-accent-strong) !important;
+  --cv-border: var(--sc-border) !important;
+  --cv-muted: var(--sc-muted) !important;
+  --cv-soft: var(--sc-raised) !important;
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+  box-shadow: var(--sc-shadow-card) !important;
+}
+html[data-portal-theme] body .syn-conv :is(.cv-overview, .cv-persona, .cv-journey-stage, .cv-smallprint, .cv-next-card small) {
+  color: var(--sc-muted) !important;
+}
+html[data-portal-theme] body .syn-conv :is(.cv-roles button, .cv-feature, .cv-contract, .cv-explain, details) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body .syn-conv :is(.cv-next-card, .cv-products-grid article) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body .syn-conv .cv-roles button[aria-selected="true"],
+html[data-portal-theme] body .syn-conv .cv-link-primary {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent) !important;
+  color: var(--sc-on-accent) !important;
+}
+html[data-portal-theme] body .syn-conv .cv-link:not(.cv-link-primary) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body .syn-conv .cv-main-card,
+html[data-portal-theme] body .syn-conv .cv-bundle {
+  border-color: var(--sc-feature-border) !important;
+  background-color: var(--sc-feature) !important;
+  color: var(--sc-on-feature) !important;
+}
+html[data-portal-theme] body .syn-conv :is(.cv-main-card h3, .cv-main-card p, .cv-main-card .cv-situation, .cv-main-card .cv-status, .cv-bundle b, .cv-bundle p, .cv-bundle a) {
+  color: var(--sc-on-feature) !important;
+}
+html[data-portal-theme] body .syn-conv :is(.cv-steps li, .cv-next-card b, .cv-contract b, .cv-feature h3, summary) { color: var(--sc-text) !important; }
+html[data-portal-theme] body .syn-conv .cv-steps li::before {
+  background: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+html[data-portal-theme] body .syn-conv .cv-divider { background-color: var(--sc-border) !important; }
+
+/* The onboarding widget is injected after page load, so theme its full component tree. */
+html[data-portal-theme] body .sy-onboard {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+  box-shadow: var(--sc-shadow-card) !important;
+}
+html[data-portal-theme] body .sy-onboard :is(h2, h3) { color: var(--sc-text) !important; }
+html[data-portal-theme] body .sy-onboard :is(p, .sy-kicker, .sy-exit) { color: var(--sc-muted) !important; }
+html[data-portal-theme] body .sy-onboard .sy-kicker { color: var(--sc-accent-strong) !important; }
+html[data-portal-theme] body .sy-onboard :is(.sy-body, .sy-result) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body .sy-onboard :is(.sy-progress span, .sy-cross a) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body .sy-onboard :is(.sy-progress .active, button.selected) {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+html[data-portal-theme] body .sy-onboard button.sy-primary {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent) !important;
+  color: var(--sc-on-accent) !important;
+}
+html[data-portal-theme] body .sy-onboard .sy-note {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+html[data-portal-theme] body .sy-onboard .sy-error { color: var(--sc-danger) !important; }
+html[data-portal-theme] body .sy-onboard .sy-result-row { border-color: var(--sc-border) !important; }
+
+/* Avito landing surface and assistant share the portal semantic palette. */
+html[data-portal-theme] body[data-product="AVITO"] .hero {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  background-image: radial-gradient(circle at 78% 13%, color-mix(in srgb, var(--sc-accent-soft) 82%, transparent), transparent 50%) !important;
+  color: var(--sc-text) !important;
+  box-shadow: var(--sc-shadow-card) !important;
+}
+html[data-portal-theme] body[data-product="AVITO"] .hero h1 { color: var(--sc-text) !important; }
+html[data-portal-theme] body[data-product="AVITO"] .hero h1 em { color: var(--sc-accent-strong) !important; }
+html[data-portal-theme] body[data-product="AVITO"] .hero > div > p { color: var(--sc-muted) !important; }
+html[data-portal-theme] body[data-product="AVITO"] .hero-aside {
+  border-color: var(--sc-feature-border) !important;
+  background: var(--sc-feature) !important;
+  color: var(--sc-on-feature) !important;
+}
+html[data-portal-theme] body[data-product="AVITO"] .hero-aside strong { color: var(--sc-on-feature) !important; }
+html[data-portal-theme] body[data-product="AVITO"] .hero-aside p { color: var(--sc-feature-muted) !important; }
+html[data-portal-theme] body[data-product="AVITO"] .mini-grid span {
+  border-color: var(--sc-feature-border) !important;
+  background: var(--sc-feature-raised) !important;
+  color: var(--sc-on-feature) !important;
+}
+html[data-portal-theme] body[data-product="AVITO"] :is(.hero > div > .eyebrow, .sectionhead .eyebrow) { color: var(--sc-accent-strong) !important; }
+html[data-portal-theme] body[data-product="AVITO"] .hero-aside .eyebrow { color: var(--sc-feature-muted) !important; }
+
+/* The Avito assistant is a separate composition, but follows the same surface
+   and action roles as the SMM/CFO/Lead Radar chat shell. */
+html[data-portal-theme] body :is(.avito-chat-side, .avito-chat-main, .avito-connection-panel, .avito-memory) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body :is(.avito-thread, .avito-message, .avito-memory li, .avito-connection-panel pre) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body .avito-thread.active {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+html[data-portal-theme] body .avito-message-user {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent) !important;
+  color: var(--sc-on-accent) !important;
+}
+html[data-portal-theme] body :is(.avito-message p, .avito-chat-status, .avito-chat-usage, .avito-chat-note, .avito-connection-panel p) {
+  color: var(--sc-muted) !important;
+}
+html[data-portal-theme] body .avito-chat-status { border-color: var(--sc-border) !important; }
+html[data-portal-theme] body :is(.avito-chat-status a, .avito-message b) { color: var(--sc-accent-strong) !important; }
+html[data-portal-theme] body :is(.avito-prompts button, .avito-connection-actions button:last-child, .avito-memory li button) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body :is(.avito-connection-panel button, .avito-chat-form button) {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent) !important;
+  color: var(--sc-on-accent) !important;
+}
+
+/* Floating business-consultant panel appears across the public portal routes. */
+html[data-portal-theme] body .syn-consultant { color: var(--sc-text) !important; }
+html[data-portal-theme] body :is(.syn-consultant-teaser, .syn-consultant-panel, .syn-consultant-welcome, .syn-consultant-msg.bot, .syn-consultant-composer, .syn-consultant-quick button) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  background-image: none !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body .syn-consultant-panel header {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  background-image: none !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body .syn-consultant-thread {
+  background-color: var(--sc-canvas) !important;
+  background-image: radial-gradient(ellipse at 5% 0%, var(--sc-accent-soft), transparent 48%) !important;
+}
+html[data-portal-theme] body .syn-consultant-msg.user {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent) !important;
+  background-image: none !important;
+  color: var(--sc-on-accent) !important;
+}
+html[data-portal-theme] body :is(.syn-consultant-heading small, .syn-consultant-welcome p, .syn-consultant-input-label, .syn-consultant-note) {
+  color: var(--sc-muted) !important;
+}
+html[data-portal-theme] body .syn-consultant-panel textarea { color: var(--sc-text) !important; }
+html[data-portal-theme] body .syn-consultant-panel textarea::placeholder { color: var(--sc-muted) !important; }
+html[data-portal-theme] body :is(.syn-consultant-teaser-close, .syn-consultant-panel header [data-close]) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body :is(.syn-consultant-teaser-close, .syn-consultant-panel header [data-close]):hover {
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+html[data-portal-theme] body :is(.syn-consultant-launch, .syn-consultant-demo, .syn-consultant-composer button) {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent) !important;
+  background-image: none !important;
+  color: var(--sc-on-accent) !important;
+}
+html[data-portal-theme] body :is(.syn-consultant-launch, .syn-consultant-demo):hover {
+  background-color: var(--sc-accent-strong) !important;
+  color: var(--sc-on-accent) !important;
+}
+html[data-portal-theme] body .syn-consultant-quick button:hover {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+
+/* CFO visuals: adapt surfaces and chart chrome without recoloring the meaning
+   of income, expenses, risk, or grade bands. */
+html[data-portal-theme] body :is(.cfo-viz-section, .cfo-score, .cfo-table-wrap, .cfo-letter, .cfo-kpi) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  background-image: none !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body :is(.cfo-kpi span, .cfo-kpi small, .cfo-score-copy > p, .cfo-legend, .cfo-category span, .cfo-table-note, .cfo-empty, .cfo-technical-data summary) {
+  color: var(--sc-muted) !important;
+}
+html[data-portal-theme] body :is(.cfo-viz-section h4, .cfo-score-copy h4, .cfo-kpi strong, .cfo-category b, .cfo-table td) {
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body .cfo-kpi.positive {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-success) !important;
+}
+html[data-portal-theme] body .cfo-kpi.positive strong { color: var(--sc-success) !important; }
+html[data-portal-theme] body .cfo-kpi.negative {
+  border-color: var(--sc-danger) !important;
+  background-color: var(--sc-danger-soft) !important;
+  color: var(--sc-danger) !important;
+}
+html[data-portal-theme] body .cfo-kpi.negative strong { color: var(--sc-danger) !important; }
+html[data-portal-theme] body .cfo-kpi.warning {
+  border-color: var(--sc-warning) !important;
+  background-color: var(--sc-warning-soft) !important;
+  color: var(--sc-warning) !important;
+}
+html[data-portal-theme] body .cfo-kpi.warning strong { color: var(--sc-warning) !important; }
+html[data-portal-theme] body :is(.cfo-table-wrap, .cfo-technical-data) { border-color: var(--sc-border) !important; }
+html[data-portal-theme] body .cfo-chart svg text { fill: var(--sc-muted) !important; }
+html[data-portal-theme] body .cfo-chart .grid { stroke: var(--sc-border) !important; }
+html[data-portal-theme] body .cfo-chart rect.income { fill: var(--sc-success) !important; }
+html[data-portal-theme] body .cfo-chart rect.expense { fill: var(--sc-danger) !important; }
+html[data-portal-theme] body .cfo-chart.forecast .forecast-line { stroke: var(--sc-accent) !important; }
+html[data-portal-theme] body .cfo-chart.forecast .range { fill: color-mix(in srgb, var(--sc-accent) 12%, transparent) !important; }
+html[data-portal-theme] body .cfo-grade { border-color: var(--sc-border) !important; background-color: var(--sc-accent-soft) !important; color: var(--sc-success) !important; }
+html[data-portal-theme] body .cfo-grade.grade-a { background-color: var(--sc-accent-soft) !important; color: var(--sc-success) !important; }
+html[data-portal-theme] body .cfo-grade.grade-c { background-color: var(--sc-warning-soft) !important; color: var(--sc-warning) !important; }
+html[data-portal-theme] body .cfo-grade.grade-d { background-color: var(--sc-danger-soft) !important; color: var(--sc-danger) !important; }
+html[data-portal-theme] body .cfo-insight-lead { border-color: var(--sc-border) !important; background-color: var(--sc-accent-soft) !important; color: var(--sc-text) !important; }
+html[data-portal-theme] body .cfo-method-note { background-color: var(--sc-raised) !important; color: var(--sc-muted) !important; }
+
+/* Inline alert in the business autopilot remains visibly an error in both themes. */
+html[data-portal-theme] body .ap-error {
+  border-color: var(--sc-danger) !important;
+  background-color: var(--sc-danger-soft) !important;
+  color: var(--sc-danger) !important;
+}
+html[data-portal-theme] body .ap-error button {
+  border-color: var(--sc-danger) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-danger) !important;
+}
+html[data-portal-theme] body .financial-warning {
+  border-left-color: var(--sc-warning) !important;
+  background-color: var(--sc-warning-soft) !important;
+  color: var(--sc-warning) !important;
+}
+html[data-portal-theme] body .document-bar {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body .document-bar .document-icon {
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+html[data-portal-theme] body .document-bar small { color: var(--sc-muted) !important; }
+html[data-portal-theme] body .task-status.success {
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-success) !important;
+}
+
+/* Investor Folio: its imported product stylesheet owns layout, while this
+   adapter owns the palette of light-first cards and labels. */
+html[data-syn-app="investor-folio"][data-portal-theme] body .hero-copy {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  background-image: none !important;
+  color: var(--sc-text) !important;
+}
+html[data-syn-app="investor-folio"][data-portal-theme] body :is(.ticker, .status-strip > div) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+html[data-syn-app="investor-folio"][data-portal-theme] body .box {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  background-image: none !important;
+  color: var(--sc-text) !important;
+}
+html[data-syn-app="investor-folio"][data-portal-theme] body .hero h2 { color: var(--sc-text) !important; }
+html[data-syn-app="investor-folio"][data-portal-theme] body .status-strip strong { color: var(--sc-text) !important; }
+html[data-syn-app="investor-folio"][data-portal-theme] body .hero-tags span {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-muted) !important;
+}
+html[data-portal-theme] body[data-product="WORKSPACE"] :is(.hero, .step) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body[data-product="WORKSPACE"] .hero {
+  background-image: radial-gradient(circle at 78% 13%, color-mix(in srgb, var(--sc-accent) 10%, transparent), transparent 50%) !important;
+}
+html[data-portal-theme] body[data-product="WORKSPACE"] :is(.hero p, .step p) { color: var(--sc-muted) !important; }
+html[data-portal-theme] body .task-status.error {
+  background-color: var(--sc-danger-soft) !important;
+  color: var(--sc-danger) !important;
+}
+html[data-portal-theme] body .task-status.running {
+  background-color: var(--sc-info-soft) !important;
+  color: var(--sc-info) !important;
+}
+html[data-portal-theme] body :is(.task-status.waiting, .task-status.cancelled) {
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-muted) !important;
+}
+
+/* High-frequency controls found in the cross-site literal-color inventory. */
+html[data-portal-theme] body :is(.file-chip button, .document-bar button, .composer-hint button, .quick-prompts button, .suggestions button, .ap-starters button, .avito-prompts button) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  background-image: none !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body :is(.quick-prompts button span, .composer-hint button span) {
+  color: var(--sc-accent-strong) !important;
+}
+html[data-portal-theme] body :is(.file-chip button, .document-bar button, .composer-hint button, .quick-prompts button, .suggestions button, .ap-starters button, .avito-prompts button):not(:disabled):hover {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+html[data-portal-theme] body :is(.warning, .warn, .financial-warning, .msg-note.warning):not(button):not(a):not(input) {
+  border-color: var(--sc-warning) !important;
+  background-color: var(--sc-warning-soft) !important;
+  color: var(--sc-warning) !important;
+}
+html[data-portal-theme] body :is(.msg-note.error, .alert-danger, .error-banner):not(button):not(a):not(input) {
+  border-color: var(--sc-danger) !important;
+  background-color: var(--sc-danger-soft) !important;
+  color: var(--sc-danger) !important;
+}
+html[data-portal-theme] body :is(.gold, .goldl, .amber) { color: var(--sc-warning) !important; }
+html[data-portal-theme] body :is(.red, .error, .negative) { color: var(--sc-danger) !important; }
+html[data-portal-theme] body :is(.green, .ok, .yes, .positive) { color: var(--sc-success) !important; }
+html[data-portal-theme] body :is(.blue, .cyan, .info) { color: var(--sc-info) !important; }
+html[data-portal-theme] body :is(.tag, .chip, .badge, .pill) {
+  border-color: var(--sc-border);
+  border-radius: 999px;
+  background-color: var(--sc-raised);
+  color: var(--sc-muted);
+}
+html[data-portal-theme] body :is(.tag, .chip, .badge, .pill).gold,
+html[data-portal-theme] body :is(.tag, .chip, .badge, .pill).warning {
+  border-color: var(--sc-warning) !important;
+  background-color: var(--sc-warning-soft) !important;
+  color: var(--sc-warning) !important;
+}
+html[data-portal-theme] body :is(.tag, .chip, .badge, .pill).red,
+html[data-portal-theme] body :is(.tag, .chip, .badge, .pill).danger,
+html[data-portal-theme] body :is(.tag, .chip, .badge, .pill).error {
+  border-color: var(--sc-danger) !important;
+  background-color: var(--sc-danger-soft) !important;
+  color: var(--sc-danger) !important;
+}
+html[data-portal-theme] body :is(.tag, .chip, .badge, .pill).green,
+html[data-portal-theme] body :is(.tag, .chip, .badge, .pill).success {
+  border-color: var(--sc-success) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-success) !important;
+}
+html[data-portal-theme] body :is(.tag, .chip, .badge, .pill).blue,
+html[data-portal-theme] body :is(.tag, .chip, .badge, .pill).info {
+  border-color: var(--sc-info) !important;
+  background-color: var(--sc-info-soft) !important;
+  color: var(--sc-info) !important;
+}
+html[data-portal-theme] body :is(.sidebar nav button i, #sidebar nav button i, .quick-nav button .number, .simple-side-goals button span) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+html[data-portal-theme] body .sidebar nav button,
+html[data-portal-theme] body #sidebar nav button,
+html[data-portal-theme] body>aside nav button,
+html[data-portal-theme] body .syn26 .side-nav a {
+  justify-content: flex-start;
+  border-color: transparent !important;
+  background-color: transparent !important;
+  color: var(--sc-muted) !important;
+  text-align: left;
+}
+html[data-portal-theme] body .sidebar nav button:hover,
+html[data-portal-theme] body #sidebar nav button:hover,
+html[data-portal-theme] body>aside nav button:hover,
+html[data-portal-theme] body .syn26 .side-nav a:hover {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body .simple-side-goals button {
+  justify-content: flex-start;
+  border-color: transparent !important;
+  background-color: transparent !important;
+  color: var(--sc-muted) !important;
+  text-align: left;
+}
+html[data-portal-theme] body .simple-side-goals button:hover {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body :is(.sidebar .link-card b, .link-card b) { color: var(--sc-accent-strong) !important; }
+html[data-portal-theme] body :is(.sidebar .link-card span, .link-card span, .sidebar .privacy, .privacy) { color: var(--sc-muted) !important; }
+html[data-portal-theme] body :is(.mode-switch, .quick-nav, .goal-nav) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+}
+html[data-portal-theme] body :is(.agent-pill, .security-note, .compliance) {
+  border-color: var(--sc-info) !important;
+  background-color: var(--sc-info-soft) !important;
+  color: var(--sc-info) !important;
+}
+html[data-portal-theme] body .security-note :is(b, span) { color: var(--sc-info) !important; }
+html[data-portal-theme] body .agent-pill i { background-color: var(--sc-info) !important; }
+html[data-portal-theme] body :is(.flow, .schema) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+}
+html[data-portal-theme] body .flow :is(div, span, p, b, strong) { color: var(--sc-text) !important; }
+html[data-portal-theme] body :is(.orb, .result-head) {
+  border-color: var(--sc-success) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-success) !important;
+}
+html[data-portal-theme] body .mobile-menu {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body .side {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body .side :is(.side-head b, .side-title, .side-footer b) { color: var(--sc-text) !important; }
+html[data-portal-theme] body .side :is(.side-head p, .side-footer, .side-footer small) { color: var(--sc-muted) !important; }
+html[data-portal-theme] body .side-link {
+  border-color: transparent !important;
+  background-color: transparent !important;
+  color: var(--sc-muted) !important;
+}
+html[data-portal-theme] body .side-link :is(small, .label) { color: var(--sc-muted) !important; }
+html[data-portal-theme] body .side-link:hover {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body .side-link.active {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+html[data-portal-theme] body .side-link.active .ico {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent) !important;
+  color: var(--sc-on-accent) !important;
+}
+
+/* AI Autopilot keeps its three-column workspace while every surface and
+   interaction follows the selected portal palette. */
+html[data-portal-theme] body :is(
+  .ap-threads, .ap-main, .ap-inspector, .ap-composer, .ap-command, .ap-modal,
+  .ap-approval, .ap-evidence-list article, .ap-person, .ap-stat, .ap-runtime-tile
+) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  background-image: none !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body :is(
+  .ap-tile, .ap-kcol, .ap-kcard, .ap-policy, .ap-node-row, .ap-thread,
+  .ap-hero-note, .ap-secure, .ap-search input, .ap-modal input, .ap-modal textarea
+) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  background-image: none !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body :is(.ap-thread.active, .ap-thread[aria-current="true"], .ap-thread[aria-selected="true"]) {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sc-accent) 24%, transparent) !important;
+}
+html[data-portal-theme] body :is(.ap-mbody p, .ap-user .ap-mbody p) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body .ap-user .ap-mbody p {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent-soft) !important;
+}
+html[data-portal-theme] body :is(
+  .ap-head p, .ap-threads-head, .ap-threads-foot > span, .ap-hint, .ap-subtle,
+  .ap-panel-head span, .ap-mby, .ap-mby span, .ap-thinking, .ap-hero p,
+  .ap-starters small, .ap-compose-bottom > span, .ap-footnote, .ap-insp-head span,
+  .ap-tile > span, .ap-tile small, .ap-group h4, .ap-worker-row small,
+  .ap-line span, .ap-policy p, .ap-kcard p, .ap-kcard small, .ap-kempty,
+  .ap-person p, .ap-person-foot, .ap-person-foot span, .ap-net-note,
+  .ap-node-row small, .ap-approval small, .ap-evidence-list small,
+  .ap-modal p, .ap-modal label, .ap-cmd-search, .ap-command kbd,
+  .ap-runtime-top, .ap-runtime-tile small, .ap-profile small, .ap-rail-foot p
+) { color: var(--sc-muted) !important; }
+html[data-portal-theme] body .ap-runtime-tile strong { color: var(--sc-text) !important; }
+html[data-portal-theme] body .syn26 .app-sidebar .side-caption { color: var(--sc-muted) !important; }
+html[data-portal-theme] body .syn26 .app-sidebar .brand-word small { color: var(--sc-accent-strong) !important; }
+html[data-portal-theme] body :is(.ap-btn, .ap-send) {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent) !important;
+  background-image: none !important;
+  color: var(--sc-on-accent) !important;
+}
+html[data-portal-theme] body :is(.ap-btn, .ap-send):not(:disabled):hover {
+  border-color: var(--sc-accent-strong) !important;
+  background-color: var(--sc-accent-strong) !important;
+  color: var(--sc-on-accent) !important;
+}
+html[data-portal-theme] body :is(.ap-outline, .ap-icon-btn, .ap-command button, .ap-profile, .ap-cancel, .ap-link, .ap-modes button, .ap-starters button) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  background-image: none !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body :is(.ap-outline, .ap-icon-btn, .ap-command button, .ap-profile, .ap-cancel, .ap-link, .ap-modes button, .ap-starters button):not(:disabled):hover {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+html[data-portal-theme] body .ap-modes button.active {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sc-accent) 24%, transparent) !important;
+}
+html[data-portal-theme] body :is(.ap-agent-mark, .ap-assistant .ap-author-mark, .ap-nicon) {
+  background-color: var(--sc-accent-strong) !important;
+  color: var(--sc-on-accent) !important;
+}
+html[data-portal-theme] body .ap-user {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent) !important;
+  color: var(--sc-on-accent) !important;
+}
+html[data-portal-theme] body .ap-bars i { background: linear-gradient(180deg, var(--sc-accent), var(--sc-accent-soft)) !important; }
+html[data-portal-theme] body .ap-bars i:nth-child(even) { background: linear-gradient(180deg, var(--sc-success), var(--sc-accent-soft)) !important; }
+html[data-portal-theme] body :is(.ap-search input:focus, .ap-modal input:focus, .ap-modal textarea:focus, .ap-composer:focus-within) {
+  border-color: var(--sc-focus) !important;
+  box-shadow: 0 0 0 3px var(--sc-accent-soft) !important;
+}
+
+/* Advert: one page design with a palette-only light/dark switch.
+   Keep both page layouts intact; map their repeated hardcoded colors to roles. */
+html[data-syn-app="advert"][data-portal-theme] body {
+  background-color: var(--sc-canvas) !important;
+  background-image: none !important;
+  color: var(--sc-text) !important;
+}
+html[data-syn-app="advert"][data-portal-theme] { --side: 270px !important; }
+html[data-syn-app="advert"][data-portal-theme] body :is(.sidebar, .workspace, .workspace > header, .panel, .stat-card, .card, .platform-grid article, .campaign-card, .flow, .schema, .result-head, pre#result) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  background-image: none !important;
+  color: var(--sc-text) !important;
+}
+html[data-syn-app="advert"][data-portal-theme] body :is(.link-card, .security-note, .privacy, .mode-switch, .mode-switch button, .platform-select, .dropzone, .compliance) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  background-image: none !important;
+  color: var(--sc-text) !important;
+}
+html[data-syn-app="advert"][data-portal-theme] body .flow > div {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+html[data-syn-app="advert"][data-portal-theme] body :is(.brand, .link-card b, .security-note b, .privacy, .side-label, .workspace header, .panel h1, .panel h2, .panel h3, .stat-card b, .platform-head h3, .schema b, .result-head) {
+  color: var(--sc-text) !important;
+}
+html[data-syn-app="advert"][data-portal-theme] body :is(.brand small, .link-card span, .security-note span, .eyebrow, .lead, .lead-small, .side-label, .stat-card span, .stat-card small, .card p, .platform-head small, .flow span, .panel label, .privacy, .disclaimer, .platform-select > span, .platform-select label) {
+  color: var(--sc-muted) !important;
+}
+html[data-syn-app="advert"][data-portal-theme] body :is(.panel h1 em, .stat-card .pos, .flow b, .flow i, .platform-select b, .schema code, .status) {
+  color: var(--sc-accent) !important;
+}
+html[data-syn-app="advert"][data-portal-theme] body .advert-preview {
+  border-color: var(--sc-feature-border) !important;
+  background-color: var(--sc-feature) !important;
+  color: var(--sc-on-feature) !important;
+}
+html[data-syn-app="advert"][data-portal-theme] body .advert-preview-stages > div {
+  border-color: var(--sc-feature-border) !important;
+  background-color: var(--sc-feature-raised) !important;
+  color: var(--sc-on-feature) !important;
+}
+html[data-syn-app="advert"][data-portal-theme] body :is(.advert-preview-head span, .advert-preview-stages small) { color: var(--sc-feature-muted) !important; }
+html[data-syn-app="advert"][data-portal-theme] body .mode-switch button.active,
+html[data-syn-app="advert"][data-portal-theme] body .primary {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent) !important;
+  color: var(--sc-on-accent) !important;
+}
+html[data-syn-app="advert"][data-portal-theme] body .ghost {
+  border: 1px solid var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+}
+html[data-syn-app="advert"][data-portal-theme] body :is(.mode-switch button, .primary, .ghost):not(:disabled):hover {
+  border-color: var(--sc-accent-strong) !important;
+  background-color: var(--sc-accent-strong) !important;
+  color: var(--sc-on-accent) !important;
+}
+html[data-syn-app="advert"][data-portal-theme] body :is(input, select, textarea, pre#result) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+}
+html[data-syn-app="advert"][data-portal-theme] body :is(input, select, textarea):focus {
+  border-color: var(--sc-focus) !important;
+  box-shadow: 0 0 0 3px var(--sc-accent-soft) !important;
+}
+html[data-syn-app="advert"][data-portal-theme] body .compliance {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+html[data-syn-app="advert"][data-portal-theme] body .orb {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-accent-soft) !important;
+  background-image: none !important;
+  color: var(--sc-accent-strong) !important;
+  box-shadow: none !important;
+}
+
+/* ИИ ОЛЬГА: keep the chat layout and only re-map its palette. */
+html[data-syn-app="ai"][data-portal-theme] body {
+  background-color: var(--sc-canvas) !important;
+  background-image: none !important;
+  color: var(--sc-text) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body .sidebar {
+  border-color: var(--sc-feature-border) !important;
+  background-color: var(--sc-feature) !important;
+  background-image: none !important;
+  color: var(--sc-on-feature) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body .workspace,
+html[data-syn-app="ai"][data-portal-theme] body .messages {
+  background-color: var(--sc-canvas) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body .messages {
+  background-image: radial-gradient(circle at 50% 15%, var(--sc-accent-soft), transparent 55%) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body :is(header, .context-panel, .welcome, .composer, .modal, .trace-drawer, .model-card, .toast, .trace-card) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  background-image: none !important;
+  color: var(--sc-text) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body .composer-area {
+  background: linear-gradient(0deg, var(--sc-canvas) 75%, transparent) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body :is(.mode-switch, .auth-tabs, .mode-info, .file-chip, .suggestions button, .trace-card, .toast) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  background-image: none !important;
+  color: var(--sc-text) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body .sidebar :is(.brand, .brand small, .sidebar-caption, .side-label, .chat-item, .user-button, .user-button small, .settings-open, .trial-mini, .trial-mini small, .ghost) {
+  color: var(--sc-on-feature) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body .sidebar :is(.chat-item, .settings-open, .user-button, .trial-mini) {
+  border-color: var(--sc-feature-border) !important;
+  background-color: var(--sc-feature-raised) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body .sidebar .chat-item:is(.active, :hover) {
+  border-color: var(--sc-accent-strong) !important;
+  background-color: color-mix(in srgb, var(--sc-feature-raised) 76%, var(--sc-accent)) !important;
+  color: var(--sc-on-feature) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body :is(.workspace-crumb, .lead, .composer-hint, .composer-hint button, .suggestions button span, .context-meta, .modal label, .modal > p, .model-summary small, .security-note, .auth-modal > small, .trace-card p, .empty) {
+  color: var(--sc-muted) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body :is(.workspace-crumb b, .eyebrow, .welcome h1 em, .welcome .eyebrow, .context-title b, .modal .eyebrow, .modal-head .eyebrow, .trial-badge) {
+  color: var(--sc-accent-strong) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body :is(.welcome h1, .modal h2, .modal-head h2, .message, .bubble, .composer textarea, .model-summary strong, .model-fields label, .auth-modal label) {
+  color: var(--sc-text) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body :is(.suggestions button, .mode-switch button, .auth-tabs button, .close, .add-model, .test-model, .composer-hint button) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body :is(.suggestions button:hover, .mode-switch button:hover, .auth-tabs button:hover, .close:hover, .add-model:hover, .test-model:hover, .composer-hint button:hover) {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body :is(.mode-switch button.active, .auth-tabs button.active) {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body :is(.bubble, .trace-card) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body .message.user .bubble {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-text) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body :is(.primary, .send, .sidebar .new-chat) {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent) !important;
+  background-image: none !important;
+  color: var(--sc-on-accent) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body :is(.primary, .send, .sidebar .new-chat):not(:disabled):hover {
+  border-color: var(--sc-accent-strong) !important;
+  background-color: var(--sc-accent-strong) !important;
+  color: var(--sc-on-accent) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body :is(.ghost, .close, .add-model, .test-model) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body .sidebar :is(.avatar, .model-number) {
+  border-color: var(--sc-feature-border) !important;
+  background-color: var(--sc-feature-raised) !important;
+  color: var(--sc-on-feature) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body .sidebar .trial-mini :is(span, b, small) { color: var(--sc-feature-muted) !important; }
+html[data-syn-app="ai"][data-portal-theme] body .sidebar .trial-mini :is(b, span:first-child) { color: var(--sc-on-feature) !important; }
+html[data-syn-app="ai"][data-portal-theme] body .sidebar .trial-mini > div:first-child > span:last-child { color: var(--sc-feature-muted) !important; }
+html[data-syn-app="ai"][data-portal-theme] body .sidebar :is(.chat-list .empty, .trial-mini small) { color: var(--sc-feature-muted) !important; }
+html[data-syn-app="ai"][data-portal-theme] body .attach {
+  border: 1px solid var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body .attach:focus-within {
+  border-color: var(--sc-focus) !important;
+  box-shadow: 0 0 0 3px var(--sc-accent-soft) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body :is(.composer:focus-within, .modal input:focus, .modal textarea:focus, .modal select:focus) {
+  border-color: var(--sc-focus) !important;
+  box-shadow: 0 0 0 3px var(--sc-accent-soft) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body .settings-workspace { background-color: var(--sc-canvas) !important; }
+html[data-syn-app="ai"][data-portal-theme] body .settings-side {
+  border-color: var(--sc-feature-border) !important;
+  background-color: var(--sc-feature) !important;
+  color: var(--sc-on-feature) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body .settings-workspace > header {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body :is(.settings-hero, .security-strip, .api-card, .api-card header, .page-actions, .provider-cloud span) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  background-image: none !important;
+  color: var(--sc-text) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body .settings-hero {
+  border-color: var(--sc-border) !important;
+  background: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+  box-shadow: var(--sc-shadow-card) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body .security-strip { background-color: var(--sc-raised) !important; }
+html[data-syn-app="ai"][data-portal-theme] body :is(.api-card header, .provider-cloud span) { background-color: var(--sc-raised) !important; }
+html[data-syn-app="ai"][data-portal-theme] body :is(.settings-side .side-copy, .settings-side .side-step, .settings-hero .lead, .security-strip, .settings-toolbar span, .api-fields label, .provider-cloud span) { color: var(--sc-muted) !important; }
+html[data-syn-app="ai"][data-portal-theme] body .settings-side :is(.side-copy, .side-step) { color: var(--sc-feature-muted) !important; }
+html[data-syn-app="ai"][data-portal-theme] body .settings-side .side-step i {
+  border-color: var(--sc-feature-border) !important;
+  background-color: var(--sc-feature-raised) !important;
+  color: var(--sc-on-feature) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body .settings-hero h2 { color: var(--sc-text) !important; }
+html[data-syn-app="ai"][data-portal-theme] body .settings-hero .eyebrow { color: var(--sc-accent-strong) !important; }
+html[data-syn-app="ai"][data-portal-theme] body .settings-hero h2 em { color: var(--sc-accent-strong) !important; }
+html[data-syn-app="ai"][data-portal-theme] body :is(.security-strip b, .settings-workspace > header h1) { color: var(--sc-text) !important; }
+html[data-syn-app="ai"][data-portal-theme] body .settings-workspace > header h1 span { color: var(--sc-accent-strong) !important; }
+html[data-syn-app="ai"][data-portal-theme] body .settings-toolbar h3 { color: var(--sc-text) !important; }
+html[data-syn-app="ai"][data-portal-theme] body :is(.api-fields input, .api-fields select, .api-fields textarea) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body .api-fields :is(input, select, textarea):focus {
+  border-color: var(--sc-focus) !important;
+  box-shadow: 0 0 0 3px var(--sc-accent-soft) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body .api-card .test {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body .api-card header button {
+  border-color: var(--sc-danger) !important;
+  background-color: var(--sc-danger-soft) !important;
+  color: var(--sc-danger) !important;
+}
+html[data-syn-app="ai"][data-portal-theme] body .settings-hero:after { color: color-mix(in srgb, var(--sc-accent) 8%, transparent) !important; }
+
+/* RiskGuard: keep the narrow rail/layout dimensions product-owned; theme only
+   the risk dashboard's surfaces, controls, and meaning-bearing states. */
+html[data-syn-app="riskguard"][data-portal-theme] body {
+  background-color: var(--sc-canvas) !important;
+  color: var(--sc-text) !important;
+}
+html[data-syn-app="riskguard"][data-portal-theme] body .side {
+  border-color: var(--sc-feature-border) !important;
+  background-color: var(--sc-feature) !important;
+  color: var(--sc-on-feature) !important;
+}
+html[data-syn-app="riskguard"][data-portal-theme] body :is(.topnav, .mast-main, .marquee, .status-strip > div, .navpanel, .metric, .panel, .table-wrap, .connect-card, .architecture-steps > div, .inner-panel, .trade-out > div, .stress-summary > div, .reserve-preview-grid > div) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  background-image: none !important;
+  color: var(--sc-text) !important;
+}
+html[data-syn-app="riskguard"][data-portal-theme] body .mast-main {
+  background-image: radial-gradient(circle at 85% 20%, var(--sc-accent-soft), transparent 58%) !important;
+}
+html[data-syn-app="riskguard"][data-portal-theme] body .hero-art {
+  border-color: var(--sc-feature-border) !important;
+  background-color: var(--sc-feature) !important;
+  background-image: none !important;
+  color: var(--sc-on-feature) !important;
+}
+html[data-syn-app="riskguard"][data-portal-theme] body :is(.side-vertical, .side-foot, .hero-art .art-title small, .hero-art .art-bottom span) { color: var(--sc-feature-muted) !important; }
+html[data-syn-app="riskguard"][data-portal-theme] body :is(.logo, .masthead h1, .screen-head h2, .panel h3, .status-strip strong, .metric strong, .trade-out b, .stress-summary strong, .architecture-steps h3, .connect-card h3) { color: var(--sc-text) !important; }
+html[data-syn-app="riskguard"][data-portal-theme] body .logo small { color: var(--sc-accent-strong) !important; }
+html[data-syn-app="riskguard"][data-portal-theme] body :is(.masthead h1 span, .screen-head h2 em, .head-lead em, .serial, .eyebrow, .simple-link, .navitem i) { color: var(--sc-accent-strong) !important; }
+html[data-syn-app="riskguard"][data-portal-theme] body :is(.head-lead, .head-copy, .top-meta, .top-link, .marquee, .status-strip small, .screen-head p, .metric small, .metric span, .note, .table-wrap th, .trade-out small, .nav-heading, .nav-bottom, .list-empty, .connect-card p, .architecture-steps small, footer) { color: var(--sc-muted) !important; }
+html[data-syn-app="riskguard"][data-portal-theme] body :is(.status-pill, .tag, .evidence, .evidence.amber-border, .status-strip .tag) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+html[data-syn-app="riskguard"][data-portal-theme] body :is(.status-pill.amber, .tag.gold, .gold, .evidence.amber-border) {
+  border-color: var(--sc-warning) !important;
+  background-color: var(--sc-warning-soft) !important;
+  color: var(--sc-warning) !important;
+}
+html[data-syn-app="riskguard"][data-portal-theme] body .navitem {
+  border-color: transparent !important;
+  background-color: transparent !important;
+  color: var(--sc-muted) !important;
+}
+html[data-syn-app="riskguard"][data-portal-theme] body .navitem:hover {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+html[data-syn-app="riskguard"][data-portal-theme] body .navitem.active {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent) !important;
+  color: var(--sc-on-accent) !important;
+}
+html[data-syn-app="riskguard"][data-portal-theme] body .navitem.active :is(i, b) { color: var(--sc-on-accent) !important; }
+html[data-syn-app="riskguard"][data-portal-theme] body :is(.trade-out > div, .inner-panel, .stress-summary > div, .bar-track, .evidence, .tag, .status-pill) { border-color: var(--sc-border) !important; }
+html[data-syn-app="riskguard"][data-portal-theme] body .bar-track { background-color: var(--sc-raised) !important; }
+html[data-syn-app="riskguard"][data-portal-theme] body .bar-fill { background-color: var(--sc-success) !important; }
+html[data-syn-app="riskguard"][data-portal-theme] body :is(input, select, textarea) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+}
+html[data-syn-app="riskguard"][data-portal-theme] body :is(input, select, textarea):focus {
+  border-color: var(--sc-focus) !important;
+  box-shadow: 0 0 0 3px var(--sc-accent-soft) !important;
+}
+html[data-syn-app="riskguard"][data-portal-theme] body :is(.primary, .wallet, .buy, .sell) {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent) !important;
+  color: var(--sc-on-accent) !important;
+}
+html[data-syn-app="riskguard"][data-portal-theme] body :is(.ghost, .subtle-btn) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+}
+html[data-syn-app="riskguard"][data-portal-theme] body :is(.button-row button, .scenario-controls button, .import-row button) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+html[data-syn-app="riskguard"][data-portal-theme] body :is(.primary, .wallet, .buy, .sell, .ghost, .subtle-btn, .button-row button, .scenario-controls button, .import-row button):not(:disabled):hover {
+  border-color: var(--sc-accent-strong) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+html[data-syn-app="riskguard"][data-portal-theme] body .primary:not(:disabled):hover { background-color: var(--sc-accent-strong) !important; color: var(--sc-on-accent) !important; }
+html[data-syn-app="riskguard"][data-portal-theme] body :is(.wallet-empty, .list-empty, .empty-row) { color: var(--sc-muted) !important; }
+
+/* Original-site calls to action: preserve the dark-site typography and geometry,
+   while replacing theme-hardcoded hover colors with shared intent roles. */
+html[data-portal-surface="legacy"][data-portal-theme] body :is(.cta, .cta-o, .cta.o) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  background-image: none !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-surface="legacy"][data-portal-theme] body :is(.cta-g, .cta.g) {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent) !important;
+  background-image: none !important;
+  color: var(--sc-on-accent) !important;
+}
+html[data-portal-surface="legacy"][data-portal-theme] body .cta-o:not(:disabled):hover,
+html[data-portal-surface="legacy"][data-portal-theme] body .cta.o:not(:disabled):hover {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+html[data-portal-surface="legacy"][data-portal-theme] body :is(.cta-g, .cta.g):not(:disabled):hover {
+  border-color: var(--sc-accent-strong) !important;
+  background-color: var(--sc-accent-strong) !important;
+  color: var(--sc-on-accent) !important;
+}
+
+/* SMM quick actions intentionally contain one quiet final link beside primary actions. */
+html[data-syn-app="smm"][data-portal-theme] body .hero-quick-actions :is(button, a:not(:last-child)) {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent) !important;
+  color: var(--sc-on-accent) !important;
+}
+html[data-syn-app="smm"][data-portal-theme] body .hero-quick-actions a:last-child {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+}
+
+/* The archived SMM V2 market theme marks its local palette !important.
+   Override that palette only on V2 routes so active theme tokens remain authoritative. */
+html[data-syn-path^="smm/SMMV2/"][data-portal-theme] {
+  --g: var(--sc-accent) !important;
+  --g2: var(--sc-accent-strong) !important;
+  --g3: var(--sc-accent-soft) !important;
+  --g4: color-mix(in srgb, var(--sc-accent) 6%, transparent) !important;
+  --g5: color-mix(in srgb, var(--sc-accent) 22%, transparent) !important;
+  --blk: var(--sc-canvas) !important;
+  --bg: var(--sc-canvas) !important;
+  --b1: var(--sc-canvas) !important;
+  --b2: var(--sc-surface) !important;
+  --b3: var(--sc-raised) !important;
+  --b4: var(--sc-raised) !important;
+  --b5: var(--sc-surface) !important;
+  --b6: var(--sc-canvas) !important;
+  --w: var(--sc-text) !important;
+  --w2: var(--sc-muted) !important;
+  --w3: var(--sc-muted) !important;
+  --w4: var(--sc-muted) !important;
+  --bdr: var(--sc-border) !important;
+  --bdr2: var(--sc-border) !important;
+  --panel: var(--sc-surface) !important;
+  --panel2: var(--sc-raised) !important;
+  --text: var(--sc-text) !important;
+  --muted: var(--sc-muted) !important;
+}
+html[data-syn-path^="smm/SMMV2/"][data-portal-theme] body :is(.card, .tool):hover {
+  border-color: var(--sc-accent) !important;
+}
+html[data-syn-path^="smm/SMMV2/"][data-portal-theme] body :is(.progress-fill, .progress i) {
+  background-color: var(--sc-accent) !important;
+}
+html[data-syn-path^="smm/SMMV2/"][data-portal-theme] body :is(.btn-g, .cta-g, .primary):not(:disabled):hover {
+  border-color: var(--sc-accent-strong) !important;
+  background-color: var(--sc-accent-strong) !important;
+  color: var(--sc-on-accent) !important;
+}
+
+/* SMM platform desks: retain the page structure while following the portal palette. */
+html[data-portal-theme] body[data-smm-workspace="platform"] {
+  --bg: var(--sc-canvas); --paper: var(--sc-surface); --ink: var(--sc-text);
+  --sub: var(--sc-muted); --sub2: var(--sc-muted); --line: var(--sc-border);
+  --line2: var(--sc-border); --green: var(--sc-accent); --green-dark: var(--sc-accent-strong);
+  --mint: var(--sc-accent-soft); --deep: var(--sc-feature); --gold: var(--sc-warning);
+  color: var(--sc-text); background: var(--sc-canvas) !important;
+}
+html[data-portal-theme] body[data-smm-workspace="platform"] :is(.layout, .main) {
+  color: var(--sc-text); background-color: var(--sc-canvas) !important;
+}
+html[data-portal-theme] body[data-smm-workspace="platform"] :is(.nav, .nav-links a, .nav-links .nav-link, .hero, .sec, .sec.quickstart, .sec.quickstart .tool, input:not([type="checkbox"]):not([type="radio"]), select, textarea, .section-jump a) {
+  color: var(--sc-text); background: var(--sc-surface); border-color: var(--sc-border);
+}
+html[data-portal-theme] body[data-smm-workspace="platform"] :is(.hero h1, .sec h2, .tool h3, .desc strong, .nav-logo strong) { color: var(--sc-text); }
+html[data-portal-theme] body[data-smm-workspace="platform"] :is(.hero p, .sec-head p, .desc, .helper, .platform-footer, .nav-logo small) { color: var(--sc-muted); }
+html[data-portal-theme] body[data-smm-workspace="platform"] :is(.hero .hero-tags span, .tool, .method, .info-box, .status-box, .section-jump a:hover) {
+  color: var(--sc-text); background: var(--sc-raised); border-color: var(--sc-border);
+}
+html[data-portal-theme] body[data-smm-workspace="platform"] :is(details, details > summary) {
+  color: var(--sc-text); background: var(--sc-raised); border-color: var(--sc-border);
+}
+html[data-portal-theme] body[data-smm-workspace="platform"] :is(.side, .side-link.active, .side-link[aria-current="true"], .side-link[aria-current="location"]) {
+  background: var(--sc-feature); color: var(--sc-on-feature);
+}
+html[data-portal-theme] body[data-smm-workspace="platform"] :is(.side-title, .side-link) { color: var(--sc-feature-muted); }
+html[data-portal-theme] body[data-smm-workspace="platform"] :is(.btn-g, .nav-links .primary) {
+  color: var(--sc-on-accent); background: var(--sc-accent); border-color: var(--sc-accent);
+}
+html[data-portal-theme] body[data-smm-workspace="platform"] :is(.btn-danger, .warning, .platform-notice) {
+  color: var(--sc-warning); background: var(--sc-warning-soft); border-color: var(--sc-border);
+}
+html[data-portal-theme] body[data-smm-workspace="platform"] :is(.status-box.error, .btn-danger) {
+  color: var(--sc-danger); background: var(--sc-danger-soft); border-color: var(--sc-border);
+}
+html[data-portal-theme] body[data-smm-workspace="platform"] :is(input, select, textarea):focus {
+  border-color: var(--sc-focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sc-focus) 18%, transparent);
+}
+html[data-portal-theme] body[data-smm-workspace="platform"] :is(.side-link:hover, .side-link:focus-visible) {
+  color: var(--sc-on-feature); background: var(--sc-feature-raised);
+}
+html[data-portal-theme] body[data-smm-workspace="platform"] :is(.result-box, .code, .codebox) {
+  color: var(--sc-on-feature); background: var(--sc-feature); border-color: var(--sc-feature-border);
+}
+html[data-portal-theme] body[data-smm-workspace="platform"] :is(.result-box .empty, .code .cm) { color: var(--sc-feature-muted); }
+
+/* Finance-chat upload and warning controls follow the same theme roles. */
+html[data-portal-theme] body .shell[data-layout="chatgpt"] .statement-drop {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body .shell[data-layout="chatgpt"] .statement-drop.dragover {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent-soft) !important;
+}
+html[data-portal-theme] body .shell[data-layout="chatgpt"] .statement-drop > span { color: var(--sc-muted) !important; }
+html[data-portal-theme] body .shell[data-layout="chatgpt"] .attach-button {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+html[data-portal-theme] body .shell[data-layout="chatgpt"] .financial-warning {
+  border-left-color: var(--sc-warning) !important;
+  background-color: var(--sc-warning-soft) !important;
+  color: var(--sc-warning) !important;
+}
+
+/* Legacy hero eyebrow paragraphs are long-form copy, so keep them readable in both palettes. */
+html[data-portal-surface="legacy"][data-portal-theme] body .hero .eyebrow {
+  color: var(--sc-muted) !important;
+  opacity: 1;
+}
+
+/* SMM data labs share one surface system across Parsing, Audience, CaseFlow and Engagement. */
+html[data-portal-theme] body.syn26-data :is(.toolbar, .hero, .panel, .p13-metric, .stat, .detail-panel, .retention-box, .p13-item, .mini-card, .p13-empty, .empty) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body.syn26-data .hero {
+  background-image: radial-gradient(circle at 84% 20%, color-mix(in srgb, var(--sc-accent-soft) 82%, transparent), transparent 53%) !important;
+}
+html[data-portal-theme] body.syn26-data :is(.toolbar, .toolbar .breadcrumbs, .toolbar .breadcrumbs b) { color: var(--sc-text) !important; }
+html[data-portal-theme] body.syn26-data .toolbar .pill {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-muted) !important;
+}
+html[data-portal-theme] body.syn26-data .hero h1 { color: var(--sc-text) !important; }
+html[data-portal-theme] body.syn26-data .hero h1 em { color: var(--sc-accent-strong) !important; }
+html[data-portal-theme] body.syn26-data .hero .eyebrow { color: var(--sc-accent-strong) !important; }
+html[data-portal-theme] body.syn26-data :is(.hero .lead, .p13-muted, .small-muted, .p13-sub, .footer, .p13-metric small, .p13-metric span, .p13-item small) {
+  color: var(--sc-muted) !important;
+}
+html[data-portal-theme] body.syn26-data .hero .tags span {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-accent-strong) !important;
+}
+html[data-portal-theme] body.syn26-data :is(.p13-metric strong, .p13-item strong) { color: var(--sc-text) !important; }
+html[data-portal-theme] body.syn26-data :is(.feedback, .p13-feedback):not(.error) {
+  border-color: var(--sc-info) !important;
+  background-color: var(--sc-info-soft) !important;
+  color: var(--sc-info) !important;
+}
+html[data-portal-theme] body.syn26-data :is(.feedback.error, .p13-feedback.error) {
+  border-color: var(--sc-danger) !important;
+  background-color: var(--sc-danger-soft) !important;
+  color: var(--sc-danger) !important;
+}
+html[data-portal-theme] body.syn26-data .p13-note {
+  border-color: var(--sc-info) !important;
+  background-color: var(--sc-info-soft) !important;
+  color: var(--sc-info) !important;
+}
+html[data-portal-theme] body.syn26-data .p13-form label { color: var(--sc-muted) !important; }
+html[data-portal-theme] body.syn26-data button.p13-action:not(.secondary):not(.danger) {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent) !important;
+  color: var(--sc-on-accent) !important;
+}
+html[data-portal-theme] body.syn26-data button.p13-action:not(.secondary):not(.danger):not(:disabled):hover {
+  border-color: var(--sc-accent-strong) !important;
+  background-color: var(--sc-accent-strong) !important;
+  color: var(--sc-on-accent) !important;
+}
+html[data-portal-theme] body.syn26-data button.p13-action.secondary {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body.syn26-data button.p13-action.danger {
+  border-color: var(--sc-danger) !important;
+  background-color: var(--sc-danger-soft) !important;
+  color: var(--sc-danger) !important;
+}
+html[data-portal-theme] body.syn26-data :is(.p13-empty, .empty) { color: var(--sc-muted) !important; }
+html[data-portal-theme] body.syn26-data :is(.p13-linklist a, .sidenav a[aria-current="page"]) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+
+/* P1.4 capability registry uses a newer fixed-light redesign. */
+html[data-portal-theme] body:has(.p14-main) :is(.p14-nav, .p14-footer) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body:has(.p14-main) .p14-nav nav a { color: var(--sc-muted) !important; }
+html[data-portal-theme] body:has(.p14-main) .p14-nav nav a:hover { color: var(--sc-accent-strong) !important; }
+html[data-portal-theme] body:has(.p14-main) .p14-hero {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  background-image: radial-gradient(ellipse at 86% 16%, color-mix(in srgb, var(--sc-accent-soft) 86%, transparent), transparent 49%), linear-gradient(135deg, var(--sc-surface), var(--sc-canvas)) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body:has(.p14-main) .p14-hero h1 { color: var(--sc-text) !important; }
+html[data-portal-theme] body:has(.p14-main) .p14-hero h1 em { color: var(--sc-accent-strong) !important; }
+html[data-portal-theme] body:has(.p14-main) .p14-hero > p:not(.p14-eye) { color: var(--sc-muted) !important; }
+html[data-portal-theme] body:has(.p14-main) .p14-tags span {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-accent-strong) !important;
+}
+html[data-portal-theme] body:has(.p14-main) .p14-note {
+  border-color: var(--sc-info) !important;
+  background-color: var(--sc-info-soft) !important;
+  color: var(--sc-info) !important;
+}
+html[data-portal-theme] body:has(.p14-main) .p14-note.error {
+  border-color: var(--sc-danger) !important;
+  background-color: var(--sc-danger-soft) !important;
+  color: var(--sc-danger) !important;
+}
+html[data-portal-theme] body:has(.p14-main) :is(.p14-stats article, .p14-panel, .p14-detail) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-surface) !important;
+  background-image: none !important;
+  color: var(--sc-text) !important;
+  box-shadow: var(--sc-shadow-card) !important;
+}
+html[data-portal-theme] body:has(.p14-main) .p14-detail {
+  background-color: var(--sc-raised) !important;
+  box-shadow: none !important;
+}
+html[data-portal-theme] body:has(.p14-main) :is(.p14-stats small, .p14-stats span, .p14-panel p, .p14-panel small, .p14-muted, .p14-detail dt) { color: var(--sc-muted) !important; }
+html[data-portal-theme] body:has(.p14-main) :is(.p14-stats strong, .p14-panel h2, .p14-panel h3) { color: var(--sc-text) !important; }
+html[data-portal-theme] body:has(.p14-main) :is(.p14-eye, .p14-panel > small, .p14-panel-head small, .p14-detail a, .p14-muted a) { color: var(--sc-accent-strong) !important; }
+html[data-portal-theme] body:has(.p14-main) :is(.p14-form input, .p14-form textarea, .p14-form select, .p14-search input, .p14-search select) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body:has(.p14-main) :is(.p14-form label, .p14-search label) { color: var(--sc-muted) !important; }
+html[data-portal-theme] body:has(.p14-main) :is(.p14-form input, .p14-form textarea, .p14-form select, .p14-search input, .p14-search select):focus-visible {
+  border-color: var(--sc-focus) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sc-focus) 20%, transparent) !important;
+}
+html[data-portal-theme] body:has(.p14-main) :is(.p14-list button, .p14-links a) {
+  border-color: var(--sc-border) !important;
+  background-color: var(--sc-raised) !important;
+  color: var(--sc-text) !important;
+}
+html[data-portal-theme] body:has(.p14-main) :is(.p14-list button:hover, .p14-links a:hover, .p14-list button:focus-visible) {
+  border-color: var(--sc-accent) !important;
+  background-color: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+html[data-portal-theme] body:has(.p14-main) .p14-result {
+  border-color: var(--sc-feature-border) !important;
+  background-color: var(--sc-feature) !important;
+  color: var(--sc-on-feature) !important;
+}
+/* Archiver feature surfaces use the same semantic palette in both site themes. */
+:root[data-portal-surface="modern"][data-portal-theme] body.sx-archiver .sx-hero {
+  background: radial-gradient(circle at 89% 11%, var(--sc-accent-soft), transparent 46%), var(--sc-surface) !important;
+  border-color: var(--sc-border) !important;
+}
+
+:root[data-portal-surface="modern"][data-portal-theme] body.sx-archiver .sx-hero :where(h1, p) {
+  color: var(--sc-text) !important;
+}
+
+:root[data-portal-surface="modern"][data-portal-theme] body.sx-archiver .sx-hero h1 em {
+  color: var(--sc-accent-strong) !important;
+}
+
+:root[data-portal-surface="modern"][data-portal-theme] body.sx-archiver :is(.sx-hero-panel, .sx-cta) {
+  background: var(--sc-feature) !important;
+  border-color: var(--sc-feature-border) !important;
+  color: var(--sc-on-feature) !important;
+}
+
+:root[data-portal-surface="modern"][data-portal-theme] body.sx-archiver :is(.sx-hero-panel, .sx-cta) :where(h2, p, strong, small, span, b) {
+  color: var(--sc-on-feature) !important;
+}
+
+:root[data-portal-surface="modern"][data-portal-theme] body.sx-archiver :is(.sx-hero-panel, .sx-cta) :where(p, small, span) {
+  color: var(--sc-feature-muted) !important;
+}
+
+/* Shared account and sign-in surfaces are part of every page's design system. */
+html[data-portal-theme] body #syn-auth-panel {
+  border-color: var(--sc-border) !important;
+  background: var(--sc-surface) !important;
+  color: var(--sc-text) !important;
+}
+
+html[data-portal-theme] body #syn-account form label {
+  color: var(--sc-text) !important;
+}
+
+html[data-portal-theme] body #syn-account form label small,
+html[data-portal-theme] body #syn-account .syn-auth-tabs button {
+  color: var(--sc-muted) !important;
+}
+
+html[data-portal-theme] body #syn-account .syn-auth-tabs {
+  border-color: var(--sc-border) !important;
+}
+
+html[data-portal-theme] body #syn-account .syn-auth-tabs button[aria-selected="true"] {
+  border-color: var(--sc-accent) !important;
+  color: var(--sc-accent-strong) !important;
+}
+
+html[data-portal-theme] body #syn-account .syn-auth-notice {
+  border-color: var(--sc-success) !important;
+  background: var(--sc-accent-soft) !important;
+  color: var(--sc-success) !important;
+}
+
+html[data-portal-theme] body #syn-account .syn-auth-notice.is-error {
+  border-color: var(--sc-danger) !important;
+  background: var(--sc-danger-soft) !important;
+  color: var(--sc-danger) !important;
+}
+
+html[data-portal-theme] body #syn-account .syn-auth-check {
+  border: 1px solid var(--sc-border) !important;
+  background: var(--sc-raised) !important;
+  color: var(--sc-muted) !important;
+}
+
+html[data-portal-theme] body #syn-account .syn-auth-retry {
+  border-color: var(--sc-border) !important;
+  background: var(--sc-raised) !important;
+  color: var(--sc-accent-strong) !important;
+}
+
+html[data-portal-theme] body #synergy-v8-bridge {
+  border-color: var(--sc-feature-border) !important;
+  background: var(--sc-feature) !important;
+  color: var(--sc-on-feature) !important;
+}
+
+html[data-portal-theme] body #synergy-v8-bridge a {
+  color: var(--sc-feature-muted) !important;
+}
+
+html[data-portal-theme] body #synergy-v8-bridge a:hover,
+html[data-portal-theme] body #synergy-v8-bridge button:hover {
+  background: var(--sc-feature-raised) !important;
+  color: var(--sc-on-feature) !important;
+}
+
+html[data-portal-theme] body #synergy-v8-bridge button {
+  border-color: var(--sc-feature-border) !important;
+  background: var(--sc-feature-raised) !important;
+  color: var(--sc-on-feature) !important;
+}
+
+/* Original surfaces share responsive layout rules while keeping their page-specific art. */
+:root[data-portal-surface="legacy"][data-portal-theme] body :is(.wrap, .wide, .split, .main, .work, .content, .container) {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+}
+
+:root[data-portal-surface="legacy"][data-portal-theme] body :is(.tablewrap, .tw, .tbl) {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+:root[data-portal-surface="legacy"][data-portal-theme] body table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+:root[data-portal-surface="legacy"][data-portal-theme] body :is(.diagram, .flow-diagram) {
+  min-width: 0;
+  max-width: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+}
+
+:root[data-portal-surface="legacy"][data-portal-theme] body :is(.grid2, .g2) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+:root[data-portal-surface="legacy"][data-portal-theme] body :is(.grid3, .g3) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+:root[data-portal-surface="legacy"][data-portal-theme] body :is(.grid4, .g4) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+:root[data-portal-surface="legacy"][data-portal-theme] body #nav-primary .np-tabs {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+:root[data-portal-surface="legacy"][data-portal-theme] body #nav-primary .np-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+:root[data-portal-surface="legacy"][data-portal-theme] body :is(.mq-w, .ticker-w, .ticker-wrap) {
+  max-width: 100vw;
+  overflow-x: clip !important;
+}
+
+:root[data-portal-surface="legacy"][data-portal-theme] body:has(.metric-strip) .metric-strip {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+:root[data-portal-surface="legacy"][data-portal-theme] body:has(#side) :is(.layout, #side, .main) {
+  box-sizing: border-box;
+  max-width: 100vw;
+  min-width: 0;
+}
+
+:root[data-portal-surface="modern"][data-portal-theme] body .logo-watermark {
+  width: 90px !important;
+  max-width: calc(100vw - 32px) !important;
+}
+
+@media (max-width: 640px) {
+  :root[data-portal-surface="legacy"][data-portal-theme] body #nav-primary {
+    width: 100%;
+    min-width: 0;
+    padding-inline: 12px;
+  }
+
+  :root[data-portal-surface="legacy"][data-portal-theme] body .np-right {
+    flex-wrap: wrap;
+    gap: 2px;
+    justify-content: flex-end;
+    max-width: 100%;
+  }
+
+  :root[data-portal-surface="legacy"][data-portal-theme] body .np-right .ctrl-btn {
+    padding-inline: 7px;
+  }
+
+  :root[data-portal-surface="legacy"][data-portal-theme] body .arrow {
+    justify-self: center;
+    margin-inline: auto;
+  }
+
+  :root[data-portal-surface="legacy"][data-portal-theme] body :is(h1, h2, h3) {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  :root[data-portal-surface="legacy"][data-portal-theme] body [style*="display:grid"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  :root[data-portal-surface="legacy"][data-portal-theme] body [style*="display:grid"] > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  :root[data-portal-surface="legacy"][data-portal-theme] body nav {
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+
+  :root[data-portal-surface="legacy"][data-portal-theme] body :is(.grid2, .grid3, .grid4, .g2, .g3, .g4, .bn-grid, .metric-row, .sinergy-vision-grid, .split, .cmp, .flow) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  :root[data-portal-surface="legacy"][data-portal-theme] body :is(.grid2, .grid3, .grid4, .g2, .g3, .g4, .bn-grid, .metric-row, .sinergy-vision-grid, .split, .cmp, .flow) > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  :root[data-portal-surface="legacy"][data-portal-theme] body nav > .nav {
+    display: none !important;
+  }
+
+  :root[data-portal-surface="modern"][data-portal-theme] body:has(> .layout) > .layout {
+    max-width: 100vw;
+    overflow-x: clip;
+  }
+}
+
+/* Legacy-поддержка: скрываем не вписывающиеся тёмные вставки и нейтрализуем тёмные полосы.
+   STATIC fallback — работает даже если JS-контроллер ещё не загрузился. */
+:root[data-portal-surface="legacy"] .sinergy-vision,
+:root[data-portal-surface="legacy"] a.sinergy-vision-jump,
+:root[data-portal-surface="legacy"] .sinergy-vision-chat,
+:root[data-portal-surface="legacy"] .legacy-modern .sinergy-vision { display: none !important; }
+:root[data-portal-surface="legacy"] .sinergy-vision-page,
+html.legacy-modern .sinergy-vision-page { background: transparent !important; }
+:root[data-portal-surface="legacy"] .pg-footer,
+html.legacy-modern .pg-footer {
+  background: transparent !important;
+  border-top: 1px solid var(--sc-border) !important;
+}
+:root[data-portal-surface="legacy"] .pg-ft-label,
+:root[data-portal-surface="legacy"] .pg-footer button,
+html.legacy-modern .pg-ft-label,
+html.legacy-modern .pg-footer button { color: var(--sc-muted) !important; }
+
+/* Legacy: убираем навязчивые чёрные фиксированные меню по всему порталу.
+   Оставляем только общие ленты #legacy-ribbons и контроллы темы/языка. */
+:root[data-portal-surface="legacy"] nav,
+:root[data-portal-surface="legacy"] #nav,
+:root[data-portal-surface="legacy"] #nav-ticker,
+:root[data-portal-surface="legacy"] .nav-tabs,
+:root[data-portal-surface="legacy"] .mobile-nav,
+:root[data-portal-surface="legacy"] .pg-nav,
+html.legacy-modern nav,
+html.legacy-modern #nav,
+html.legacy-modern #nav-ticker,
+html.legacy-modern .nav-tabs,
+html.legacy-modern .mobile-nav,
+html.legacy-modern .pg-nav { display: none !important; }
+:root[data-portal-surface="legacy"] .pg,
+html.legacy-modern .pg { padding-top: 0 !important; }
+
+/*Legacy: чёрная плавающая панель состоит из DIV #nav-wrapper/#nav-primary,
+   а не из <nav>, поэтому скрываем её по id и всем стилевым классам. */
+:root[data-portal-surface="legacy"] #nav-wrapper,
+:root[data-portal-surface="legacy"] #nav-primary,
+:root[data-portal-surface="legacy"] #nav-ticker,
+:root[data-portal-surface="legacy"] #nav-mobile,
+:root[data-portal-surface="legacy"] #menu-btn,
+:root[data-portal-surface="legacy"] #menuBtn,
+:root[data-portal-surface="legacy"] .nav-wrapper,
+:root[data-portal-surface="legacy"] .nav-primary,
+:root[data-portal-surface="legacy"] .nav-tabs,
+:root[data-portal-surface="legacy"] .nav-links,
+:root[data-portal-surface="legacy"] .nav-cta,
+:root[data-portal-surface="legacy"] .nav-top,
+:root[data-portal-surface="legacy"] .nav-meta,
+:root[data-portal-surface="legacy"] .nav-in,
+:root[data-portal-surface="legacy"] .nav-burger,
+:root[data-portal-surface="legacy"] .mob-menu,
+:root[data-portal-surface="legacy"] .phone-nav,
+:root[data-portal-surface="legacy"] .topbar,
+:root[data-portal-surface="legacy"] .dbm-nav,
+html.legacy-modern #nav-wrapper,
+html.legacy-modern #nav-primary,
+html.legacy-modern #nav-ticker,
+html.legacy-modern #nav-mobile,
+html.legacy-modern .nav-wrapper,
+html.legacy-modern .nav-primary,
+html.legacy-modern .nav-tabs,
+html.legacy-modern .nav-links,
+html.legacy-modern .nav-cta,
+html.legacy-modern .nav-top,
+html.legacy-modern .nav-meta,
+html.legacy-modern .nav-in,
+html.legacy-modern .nav-burger,
+html.legacy-modern .mob-menu,
+html.legacy-modern .phone-nav,
+html.legacy-modern .topbar,
+html.legacy-modern .dbm-nav { display: none !important; }

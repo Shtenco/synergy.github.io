@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ru" data-portal-surface="modern" data-top10-shell="true">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Ограниченная исследовательская лаборатория SMALLWORLD / NEXUS reasoning">
+  <meta name="robots" content="noindex,follow">
+  <title>SMALLWORLD · Лаборатория reasoning</title>
+  <script>(function(){var r=document.documentElement,t='';try{t=localStorage.getItem('synergy.portal.theme')||''}catch(e){}r.dataset.portalTheme=(t==='dark'||t==='light')?t:'light';r.style.colorScheme=r.dataset.portalTheme})();</script>
+  <link rel="stylesheet" href="../../assets/portal-theme-system.css">
+  <link rel="stylesheet" href="../../assets/top10-product-brand.css">
+  <link rel="stylesheet" href="../../assets/portal-theme-switch.css">
+  <style>
+    :root{--sw-width:1120px;--sw-radius:18px}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--sc-canvas);color:var(--sc-text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:var(--sc-accent-strong)}
+    .sw-shell{width:min(var(--sw-width),calc(100% - 36px));margin:0 auto}
+    .sw-header{position:sticky;top:0;z-index:3;background:color-mix(in srgb,var(--sc-surface) 93%,transparent);border-bottom:1px solid var(--sc-border);backdrop-filter:blur(14px)}
+    .sw-nav{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .sw-brand{font-weight:900;letter-spacing:.06em;text-decoration:none;color:var(--sc-text)}
+    .sw-brand span{color:var(--sc-accent)}
+    .sw-nav-links{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}
+    .sw-hero{padding:48px 0 28px}
+    .sw-kicker{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--sc-accent);text-transform:uppercase}
+    h1{font-size:clamp(32px,5vw,58px);line-height:1.04;letter-spacing:-.045em;margin:12px 0}
+    h2{font-size:22px;margin:0 0 8px}
+    .sw-lead{max-width:800px;color:var(--sc-muted);font-size:17px}
+    .sw-service-health{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 0;padding:8px 12px;border:1px solid var(--sc-border);border-radius:999px;background:var(--sc-surface);color:var(--sc-muted);font-size:12px;font-weight:700}
+    .sw-service-health-text[data-kind="ready"]{color:var(--sc-accent-strong)}
+    .sw-service-health-text[data-kind="error"]{color:var(--sc-warning)}
+    .sw-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:18px;align-items:start;padding:16px 0 42px}
+    .sw-card{background:var(--sc-surface);border:1px solid var(--sc-border);border-radius:var(--sw-radius);padding:22px;box-shadow:var(--sc-shadow-card)}
+    .sw-card+.sw-card{margin-top:16px}
+    .sw-caption{color:var(--sc-muted);margin:0 0 16px}
+    .sw-textarea{width:100%;min-height:340px;resize:vertical;border:1px solid var(--sc-border);border-radius:12px;background:var(--sc-raised);color:var(--sc-text);padding:14px;font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+    .sw-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+    .sw-button{border:0;border-radius:12px;background:var(--sc-accent);color:var(--sc-on-accent);font:700 14px system-ui,sans-serif;padding:11px 16px;cursor:pointer}
+    .sw-button.secondary{border:1px solid var(--sc-border);background:var(--sc-raised);color:var(--sc-text)}
+    .sw-button:disabled{opacity:.55;cursor:wait}
+    .sw-status{min-height:26px;color:var(--sc-muted);font-size:13px}
+    .sw-status[data-kind="error"]{color:var(--sc-danger)}
+    .sw-status[data-kind="success"]{color:var(--sc-success)}
+    .sw-list{display:grid;gap:12px}
+    .sw-result{border:1px solid var(--sc-border);border-radius:12px;padding:14px;background:var(--sc-raised)}
+    .sw-result h3{font-size:15px;margin:0 0 8px}
+    .sw-result pre{overflow:auto;background:var(--sc-surface);border-radius:8px;padding:10px;font:12px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace}
+    .sw-meta{font-size:12px;color:var(--sc-muted);overflow-wrap:anywhere}
+    .sw-boundary{border-left:4px solid var(--sc-warning);background:var(--sc-warning-soft);padding:13px 15px;border-radius:8px;color:var(--sc-text)}
+    .sw-related{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 0}
+    .sw-related a{font-weight:700}
+    @media(max-width:780px){.sw-grid{grid-template-columns:1fr}.sw-nav{align-items:flex-start;padding:14px 0;flex-direction:column}.sw-hero{padding-top:32px}.sw-textarea{min-height:270px}}
+  </style>
+</head>
+<body>
+  <header class="sw-header"><div class="sw-shell sw-nav">
+    <a class="sw-brand" href="../../ecosystem/"><span>SYNERGY</span> · PRODUCT LAB</a>
+    <nav class="sw-nav-links" aria-label="Навигация">
+      <a href="../../ecosystem/">Каталог</a><a href="../../nexus/">NEXUS</a><a href="../superapp/">Super App</a>
+    </nav>
+  </div></header>
+  <main class="sw-shell">
+    <section class="sw-hero">
+      <div class="sw-kicker">SmallWorld · ARC program synthesis · V11 source</div>
+      <h1>Лаборатория<br>SMALLWORLD / NEXUS</h1>
+      <p class="sw-lead">Отправьте небольшой ARC task в ограниченный детерминированный solver. Возвращаются кандидаты, training-fit, fingerprint конфигурации и provenance исходного кода.</p>
+      <div class="sw-service-health"><span id="service-health" class="sw-service-health-text" data-kind="checking" role="status" aria-live="polite">Проверяем наличие API и настроенной авторизации…</span><button id="retry-health" class="sw-button secondary" type="button">Проверить снова</button></div>
+    </section>
+
+    <div class="sw-boundary" role="note"><strong>Исследовательский режим.</strong> Результат — гипотеза, а не подтверждённое решение. Проверка по test ground truth не выполняется; совпадение training-примеров не доказывает точность. Запрос не сохраняется намеренно, но его краткий hash и факт операции записываются в audit log.</div>
+
+    <div class="sw-grid">
+      <section class="sw-card" aria-labelledby="task-title">
+        <h2 id="task-title">ARC task JSON</h2>
+        <p class="sw-caption">До 3 train-пар, до 2 test-входов, сетка максимум 12×12, цвета 0–9. Введите только данные, которые вправе обрабатывать.</p>
+        <label for="task-json"><strong>Training examples и test inputs</strong></label>
+        <textarea id="task-json" class="sw-textarea" maxlength="22000" spellcheck="false" autocomplete="off" aria-describedby="input-help" placeholder='{"train":[{"input":[[1,1],[0,0]],"output":[[1,1],[0,0]]}],"test":[{"input":[[2,2],[0,0]]}],"attempts":2}'></textarea>
+        <p id="input-help" class="sw-caption">Данные остаются в памяти этой страницы до закрытия; страница не пишет их в localStorage.</p>
+        <div class="sw-actions">
+          <button id="run" class="sw-button" type="button">Запустить solver</button>
+          <button id="sample" class="sw-button secondary" type="button">Подставить пример</button>
+          <span id="status" class="sw-status" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <aside>
+        <section class="sw-card" aria-labelledby="result-title">
+          <h2 id="result-title">Результаты и provenance</h2>
+          <p id="empty-result" class="sw-caption">Результаты появятся после запроса к настроенному API; без действующей исследовательской сессии расчёт не выполняется.</p>
+          <div id="results" class="sw-list"></div>
+          <div id="provenance" class="sw-meta"></div>
+        </section>
+        <section class="sw-card" id="smallworld-related-fallback">
+          <h2>Связанные продукты</h2>
+          <p class="sw-caption">Ручной переход. Данные задачи не передаются смежным продуктам.</p>
+          <div class="sw-related"><a href="../../portal/">SYNERGY registry</a><a href="../ai-coder/">AI CODER</a><a href="../ai-language/">AI LANGUAGE PRO</a><a href="../superapp/">Super App</a></div>
+        </section>
+      </aside>
+    </div>
+    <footer class="sw-meta" style="padding:12px 0 36px">Переходы из каталога продуктов открываются вручную и не передают задачу, данные или полномочия.</footer>
+  </main>
+  <script>
+    (() => {
+      'use strict';
+      const taskInput = document.getElementById('task-json');
+      const runButton = document.getElementById('run');
+      const status = document.getElementById('status');
+      const resultList = document.getElementById('results');
+      const provenance = document.getElementById('provenance');
+      const emptyResult = document.getElementById('empty-result');
+      const serviceHealth = document.getElementById('service-health');
+      const retryHealthButton = document.getElementById('retry-health');
+      const example = { train: [{ input: [[1, 1], [0, 0]], output: [[1, 1], [0, 0]] }], test: [{ input: [[2, 2], [0, 0]] }], attempts: 2 };
+
+      async function checkService() {
+        retryHealthButton.disabled = true;
+        serviceHealth.dataset.kind = 'checking';
+        serviceHealth.textContent = 'Проверяем наличие API и настроенной авторизации…';
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 4000);
+        try {
+          const response = await fetch('/api/v1/nexus/reason/smallworld/health', {
+            credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' }, signal: controller.signal
+          });
+          const type = response.headers.get('content-type') || '';
+          if (!response.ok || !type.includes('application/json')) throw new Error('API unavailable');
+          const data = await response.json();
+          if (data.service !== 'smallworld-nexus') throw new Error('Unexpected service response');
+          if (data.status === 'ready') {
+            serviceHealth.dataset.kind = 'ready';
+            serviceHealth.textContent = 'API и вход настроены. Solver доступен; права проверяются при запросе.';
+          } else {
+            serviceHealth.dataset.kind = 'error';
+            serviceHealth.textContent = 'API отвечает, но identity не настроена. Запросы расчёта закрыты.';
+          }
+        } catch (_) {
+          serviceHealth.dataset.kind = 'error';
+          serviceHealth.textContent = 'На этом хосте SmallWorld API или настроенная исследовательская сессия недоступны.';
+        } finally {
+          clearTimeout(timeout);
+          retryHealthButton.disabled = false;
+        }
+      }
+      retryHealthButton.addEventListener('click', checkService);
+      checkService();
+
+      function validateGrid(grid, label) {
+        if (!Array.isArray(grid) || grid.length < 1 || grid.length > 12) throw new Error(`${label}: требуется 1–12 строк.`);
+        const width = Array.isArray(grid[0]) ? grid[0].length : 0;
+        if (width < 1 || width > 12) throw new Error(`${label}: требуется 1–12 столбцов.`);
+        for (const row of grid) {
+          if (!Array.isArray(row) || row.length !== width || row.some(cell => !Number.isInteger(cell) || cell < 0 || cell > 9)) {
+            throw new Error(`${label}: сетка должна быть прямоугольной, цвета — целыми числами 0–9.`);
+          }
+        }
+      }
+
+      function validateTask(task) {
+        if (!task || typeof task !== 'object' || Array.isArray(task)) throw new Error('Корень JSON должен быть объектом.');
+        if (Object.keys(task).some(key => !['train', 'test', 'attempts'].includes(key))) throw new Error('Есть неизвестные поля. Допустимы только train, test и attempts.');
+        if (!Array.isArray(task.train) || task.train.length < 1 || task.train.length > 3) throw new Error('Добавьте от 1 до 3 train-пар.');
+        if (!Array.isArray(task.test) || task.test.length < 1 || task.test.length > 2) throw new Error('Добавьте от 1 до 2 test-входов.');
+        for (const [index, pair] of task.train.entries()) {
+          if (!pair || typeof pair !== 'object' || Array.isArray(pair) || Object.keys(pair).some(key => !['input', 'output'].includes(key))) throw new Error(`Train-пара ${index + 1}: нужны только input и output.`);
+          validateGrid(pair.input, `Train ${index + 1} input`);
+          validateGrid(pair.output, `Train ${index + 1} output`);
+        }
+        for (const [index, item] of task.test.entries()) {
+          if (!item || typeof item !== 'object' || Array.isArray(item) || Object.keys(item).some(key => key !== 'input')) throw new Error(`Test ${index + 1}: допустимо только поле input.`);
+          validateGrid(item.input, `Test ${index + 1} input`);
+        }
+        if (task.attempts === undefined) task.attempts = 2;
+        if (!Number.isInteger(task.attempts) || task.attempts < 1 || task.attempts > 2) throw new Error('attempts должен быть целым числом 1 или 2.');
+        if (new TextEncoder().encode(JSON.stringify(task)).byteLength > 24000) throw new Error('Размер JSON превышает 24 000 байт.');
+      }
+
+      document.getElementById('sample').addEventListener('click', () => {
+        taskInput.value = JSON.stringify(example, null, 2);
+        taskInput.focus();
+      });
+
+      runButton.addEventListener('click', async () => {
+        resultList.replaceChildren();
+        provenance.textContent = '';
+        emptyResult.hidden = true;
+        status.dataset.kind = '';
+        let task;
+        try { task = JSON.parse(taskInput.value); }
+        catch (_) { status.dataset.kind = 'error'; status.textContent = 'Проверьте JSON: формат не читается.'; return; }
+        try { validateTask(task); }
+        catch (error) { status.dataset.kind = 'error'; status.textContent = error.message; return; }
+        runButton.disabled = true;
+        status.textContent = 'Проверка identity и расчёт…';
+        try {
+          const response = await fetch('/api/v1/nexus/reason/smallworld', {
+            method: 'POST', credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(task)
+          });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(data.detail || `HTTP ${response.status}`);
+          for (const test of data.predictions || []) {
+            for (const candidate of test.candidates || []) {
+              const card = document.createElement('article');
+              card.className = 'sw-result';
+              const title = document.createElement('h3');
+              title.textContent = `Test ${test.test_index + 1} · Candidate ${candidate.rank}`;
+              const grid = document.createElement('pre');
+              grid.textContent = JSON.stringify(candidate.grid);
+              card.append(title, grid);
+              resultList.append(card);
+            }
+          }
+          const p = data.provenance || {};
+          provenance.textContent = `Source ${p.source_repository}@${p.source_commit} · config ${p.frozen_config_fingerprint} · input SHA-256 ${p.input_sha256} · result SHA-256 ${p.result_sha256} (digest excludes its own field) · ${p.processing_ms} ms. Test accuracy not evaluated.`;
+          status.dataset.kind = 'success';
+          status.textContent = 'Кандидаты рассчитаны; результат не проверен по ground truth.';
+        } catch (error) {
+          status.dataset.kind = 'error';
+          status.textContent = `Запрос не выполнен: ${error.message}`;
+          emptyResult.hidden = false;
+        } finally { runButton.disabled = false; }
+      });
+    })();
+  </script>
+  <script src="../../assets/portal-theme-switch.js" defer></script>
+  <script src="../../assets/pages-runtime.js" defer></script>
+  <script src="../../assets/product-cross-sell.js" data-product-id="smallworld-nexus" data-fallback-id="smallworld-related-fallback" defer></script>
+</body>
+</html>

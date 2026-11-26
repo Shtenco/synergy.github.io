@@ -1,0 +1,22 @@
+.synergy-related-products {
+  margin: 24px 0 32px;
+  width: 100%;
+  padding: clamp(16px, 2.4vw, 24px);
+  color: var(--sc-text, #15251b);
+  background: var(--sc-surface, #fff);
+  border: 1px solid var(--sc-border, #d5e2d8);
+  border-radius: var(--sc-radius-card, 18px);
+  box-shadow: var(--sc-shadow-card, 0 12px 36px rgb(19 48 30 / 7%));
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.synergy-related-products__header { margin-bottom: 16px; }
+.synergy-related-products__eyebrow { margin: 0 0 4px; color: var(--sc-accent, #087e40); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.synergy-related-products h2 { margin: 0; color: var(--sc-text, #15251b); font-size: clamp(18px, 2.5vw, 23px); letter-spacing: -.025em; }
+.synergy-related-products__note { max-width: 760px; margin: 6px 0 0; color: var(--sc-muted, #66766b); font-size: 13px; }
+.synergy-related-products__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 10px; }
+.synergy-related-products__card { display: flex; min-height: 120px; flex-direction: column; gap: 8px; padding: 15px; color: var(--sc-text, #15251b); background: var(--sc-surface-soft, #f7faf7); border: 1px solid var(--sc-border, #d5e2d8); border-radius: var(--sc-radius-control, 13px); text-decoration: none; transition: border-color .16s ease, transform .16s ease, box-shadow .16s ease; }
+.synergy-related-products__card:hover, .synergy-related-products__card:focus-visible { border-color: var(--sc-accent, #087e40); box-shadow: var(--sc-shadow-card, 0 12px 36px rgb(19 48 30 / 7%)); transform: translateY(-1px); outline: none; }
+.synergy-related-products__card strong { font-size: 14px; }
+.synergy-related-products__card span { color: var(--sc-muted, #66766b); font-size: 12px; line-height: 1.45; }
+.synergy-related-products__card em { margin-top: auto; color: var(--sc-accent-strong, #076636); font-size: 12px; font-style: normal; font-weight: 750; }
+@media (prefers-reduced-motion: reduce) { .synergy-related-products__card { transition: none; } .synergy-related-products__card:hover { transform: none; } }

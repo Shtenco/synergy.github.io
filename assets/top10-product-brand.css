@@ -1,0 +1,106 @@
+/* Brand tokens for the first ten product routes. Values mirror the main
+   SINERGY portal palette while keeping this layer away from other pages. */
+@import url("./vendor/navmax-fonts.css");
+
+:root[data-top10-shell="true"] {
+  --sc-canvas: #f6faf6;
+  --sc-surface: #ffffff;
+  --sc-raised: #eef7f0;
+  --sc-text: #15251b;
+  --sc-muted: #688372;
+  --sc-border: #dbe9df;
+  --sc-accent: #18ad65;
+  --sc-accent-strong: #087e40;
+  --sc-accent-soft: #e7f8ec;
+  --sc-on-accent: #ffffff;
+  --sc-focus: #087e40;
+  --sc-success: #087e40;
+  --sc-danger: #bd3434;
+  --sc-danger-soft: #fdeaea;
+  --sc-warning: #9a6400;
+  --sc-warning-soft: #fff4d6;
+  --sc-info: #2766a8;
+  --sc-info-soft: #e7f1fc;
+  --sc-purple: #0b9b51;
+  --sc-purple-soft: #e7f8ec;
+  --sc-feature: #103422;
+  --sc-feature-raised: #194a32;
+  --sc-on-feature: #f2fff4;
+  --sc-feature-muted: #b5d8c1;
+  --sc-feature-border: #376b4d;
+  --sc-shadow-float: 0 20px 60px rgba(22, 66, 37, .12);
+  --sc-shadow-card: 0 8px 26px rgba(13, 40, 24, .07);
+  --sc-font-body: 'DM Sans', 'Manrope', Arial, sans-serif;
+  --sc-radius-card: 20px;
+  --sc-radius-panel: 24px;
+}
+
+:root[data-top10-shell="true"][data-portal-theme="dark"] {
+  --sc-canvas: #0c1710;
+  --sc-surface: #14251a;
+  --sc-raised: #1b3223;
+  --sc-text: #f2fff4;
+  --sc-muted: #b5d8c1;
+  --sc-border: #315b40;
+  --sc-accent: #36c77b;
+  --sc-accent-strong: #72dfa1;
+  --sc-accent-soft: #1d462d;
+  --sc-on-accent: #07150b;
+  --sc-focus: #72dfa1;
+  --sc-danger: #ff8585;
+  --sc-danger-soft: #462125;
+  --sc-warning: #f2c15b;
+  --sc-warning-soft: #40351a;
+  --sc-info: #85bdff;
+  --sc-info-soft: #1b2d42;
+  --sc-purple: #72dfa1;
+  --sc-purple-soft: #1d462d;
+  --sc-feature: #102b1c;
+  --sc-feature-raised: #1b4430;
+  --sc-on-feature: #f2fff4;
+  --sc-feature-muted: #b5d8c1;
+  --sc-feature-border: #376b4d;
+}
+
+html[data-top10-shell="true"] body {
+  font-family: var(--sc-font-body) !important;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+html[data-top10-shell="true"] body :is(h1, h2, h3, h4, h5, h6) {
+  font-family: 'Manrope', 'DM Sans', Arial, sans-serif;
+  letter-spacing: -.045em;
+}
+
+html[data-top10-shell="true"] body :is(
+  .sw-card, .ac-card, .al-card, .ag-card, .ch-card, .cm-card, .lr-card,
+  .sw-result, .ac-result, .al-result, .ag-result, .ch-metric, .cm-record
+) {
+  border-radius: var(--sc-radius-card);
+  box-shadow: var(--sc-shadow-card);
+}
+
+html[data-top10-shell="true"] body :is(
+  .sw-header, .ac-header, .al-header, .ag-header, .ch-header, .cm-header, .lr-header
+) {
+  background-color: color-mix(in srgb, var(--sc-surface) 94%, transparent);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--sc-border) 85%, transparent);
+}
+
+html[data-top10-shell="true"] body :is(
+  .sw-brand, .ac-brand, .al-brand, .ag-brand, .ch-brand, .cm-brand, .lr-brand
+) {
+  letter-spacing: -.025em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-top10-shell="true"] body *,
+  html[data-top10-shell="true"] body *::before,
+  html[data-top10-shell="true"] body *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

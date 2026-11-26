@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ru" data-top10-app="true">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6faf6">
+<link rel="manifest" href="./manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>SINERGY SUPER APP — Demo</title>
+<meta name="description" content="Демонстрационный интерфейс SINERGY SUPER APP. Платёжные, блокчейн-, AI- и сетевые backend-сервисы не подключены.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#00e664;--g2:#00c250;--g3:rgba(0,230,100,.12);--g4:rgba(0,230,100,.06);
+  --blk:#000;--b1:#080808;--b2:#111;--b3:#191919;--b4:#242424;
+  --w:#fff;--w2:rgba(255,255,255,.85);--w3:rgba(255,255,255,.5);--w4:rgba(255,255,255,.22);--w5:rgba(255,255,255,.07);
+  --bdr:rgba(0,230,100,.18);--bdr2:rgba(255,255,255,.08);
+  --red:#ff4d6d;--red2:rgba(255,77,109,.1);--yellow:#fbbf24;--blue:#00c9ff;--violet:#a78bfa;
+  --serif:'Instrument Serif',Georgia,serif;--display:'Bebas Neue',sans-serif;--mono:'DM Mono',monospace;--body:'Manrope',sans-serif;
+  --bg:#020408;--bg2:#070d16;--bg3:#0d1a26;
+  --msg-out:#0a1f14;--msg-in:#0d1520;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{height:100%;overflow:hidden}
+body{height:100%;overflow:hidden;background:var(--bg);color:var(--w);font-family:var(--body);display:flex;flex-direction:column;position:relative}
+body:before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 15% 10%,rgba(0,230,100,.07),transparent 48%),radial-gradient(ellipse at 90% 90%,rgba(0,201,255,.04),transparent 50%);pointer-events:none;z-index:0}
+button,input,textarea,select{font-family:inherit}
+button{cursor:pointer;border:0}
+::-webkit-scrollbar{width:3px;height:3px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(0,230,100,.25);border-radius:4px}
+
+/* Header */
+.hdr{height:58px;flex-shrink:0;display:flex;align-items:center;gap:12px;padding:0 14px;background:rgba(0,0,0,.95);border-bottom:1px solid var(--bdr);backdrop-filter:blur(22px);position:relative;z-index:50}
+.logo{font-family:var(--display);font-size:21px;letter-spacing:3px;color:var(--g);line-height:1}
+.logo small{font-family:var(--mono);font-size:8px;color:var(--w3);letter-spacing:1px;margin-left:4px}
+.hdr-search{flex:1;min-width:0;height:34px;background:var(--b2);border:1px solid var(--bdr2);border-radius:18px;display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--w3);font-size:11px}
+.hdr-actions{display:flex;align-items:center;gap:8px}
+.ico-btn{width:34px;height:34px;border-radius:50%;background:var(--b2);border:1px solid var(--bdr2);color:var(--w2);display:flex;align-items:center;justify-content:center;font-size:16px;position:relative}
+.ico-btn .badge{position:absolute;top:-3px;right:-3px;width:15px;height:15px;border-radius:50%;background:var(--red);font-size:8px;color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--g);box-shadow:0 0 8px var(--g);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* Layout */
+.app{flex:1;min-height:0;position:relative;z-index:1;display:flex;overflow:hidden}
+.sidebar{width:270px;flex-shrink:0;background:rgba(0,0,0,.82);border-right:1px solid var(--bdr2);padding:14px;overflow-y:auto;display:block}
+.content{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.page{display:none;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px}
+.page.active{display:block;animation:fade .22s ease}
+@keyframes fade{from{opacity:.5;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Sidebar nav */
+.side-title{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:2px;color:var(--w3);margin:14px 0 8px}
+.nav-btn{width:100%;display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:transparent;color:var(--w3);text-align:left;margin-bottom:4px;transition:.2s}
+.nav-btn.active,.nav-btn:hover{background:var(--g3);color:var(--g)}
+.nav-ico{width:28px;height:28px;border-radius:9px;background:var(--b2);border:1px solid var(--bdr2);display:flex;align-items:center;justify-content:center;font-size:15px}
+.nav-name{font-size:12px;font-weight:800}
+.nav-sub{font-size:9px;color:var(--w3);margin-top:1px}
+.quick-card{background:var(--g3);border:1px solid var(--bdr);border-radius:16px;padding:14px;margin-top:14px}
+.quick-card h4{font-family:var(--display);font-size:20px;color:var(--g);letter-spacing:1px;margin-bottom:6px}
+.quick-card p{font-size:11px;line-height:1.65;color:var(--w3)}
+
+/* Bottom nav */
+.bnav{display:none;position:relative;z-index:60;flex-shrink:0;background:rgba(0,0,0,.97);border-top:1px solid var(--bdr);padding-bottom:env(safe-area-inset-bottom,0)}
+.bnav-btn{flex:1;background:none;color:var(--w3);font-size:8px;font-family:var(--mono);font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 7px;position:relative}
+.bnav-btn.active{color:var(--g);background:var(--g3)}
+.bnav-btn.active:before{content:'';position:absolute;top:0;left:22%;right:22%;height:2px;background:var(--g)}
+.bnav-ico{font-size:19px}
+
+/* Components */
+.hero-card{border:1px solid var(--bdr);border-radius:26px;padding:24px;background:radial-gradient(ellipse at 80% 0%,rgba(0,230,100,.16),transparent 45%),linear-gradient(135deg,#111,#050505);position:relative;overflow:hidden;margin-bottom:12px}
+.hero-card:before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,black,transparent 72%)}
+.hero-in{position:relative;z-index:1}
+.label{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--g);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.label:before{content:'';width:24px;height:1px;background:var(--g)}
+.h1{font-family:var(--display);font-size:clamp(44px,7vw,96px);line-height:.88;letter-spacing:1px}
+.h1 em{color:var(--g);font-style:normal}
+.lead{font-family:var(--serif);font-size:clamp(18px,2.2vw,29px);line-height:1.35;color:var(--w2);font-style:italic;max-width:960px;margin-top:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.card{background:var(--b2);border:1px solid var(--bdr2);border-radius:18px;padding:16px;margin-bottom:10px;position:relative;overflow:hidden;transition:.2s}
+.card:hover{border-color:var(--bdr)}
+.card.g{background:var(--g3);border-color:var(--bdr)}
+.card.blue{background:rgba(0,201,255,.08);border-color:rgba(0,201,255,.18)}
+.card.gold{background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.2)}
+.card.red{background:var(--red2);border-color:rgba(255,77,109,.25)}
+.card-title{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--g);margin-bottom:10px}
+.card-val{font-family:var(--display);font-size:34px;color:var(--g);letter-spacing:1px;line-height:1}
+.card-sub{font-size:11px;color:var(--w3);line-height:1.65;margin-top:5px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.kpi .card{margin-bottom:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:10px;font-size:12px;font-weight:900;transition:.2s}
+.btn-primary{background:var(--g);color:#000}
+.btn-outline{background:transparent;border:1px solid var(--bdr);color:var(--w2)}
+.btn-danger{background:var(--red2);color:var(--red);border:1px solid rgba(255,77,109,.25)}
+.btn-block{width:100%}
+.btn-sm{padding:8px 12px;font-size:10px;border-radius:8px;font-family:var(--mono)}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:14px;font-size:9px;font-weight:900;font-family:var(--mono)}
+.bdg-ok{background:var(--g3);color:var(--g)}
+.bdg-blue{background:rgba(0,201,255,.12);color:var(--blue)}
+.bdg-warn{background:rgba(251,191,36,.12);color:var(--yellow)}
+.bdg-red{background:var(--red2);color:var(--red)}
+.list{display:grid;gap:8px;margin-top:12px}
+.list div{background:rgba(255,255,255,.04);border-left:2px solid var(--g);border-radius:7px;padding:9px 10px;font-size:12px;color:var(--w2);line-height:1.5}
+.pill-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.pill{padding:5px 10px;border-radius:999px;background:var(--b3);border:1px solid var(--bdr2);font-family:var(--mono);font-size:9px;color:var(--w3);font-weight:700}
+.pill.g{background:var(--g3);border-color:var(--bdr);color:var(--g)}
+.section-title{font-family:var(--display);font-size:38px;line-height:.95;letter-spacing:1px;margin:16px 0 12px}
+.section-title em{color:var(--g);font-style:normal}
+
+/* Super app tiles */
+.tile-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}
+.tile{background:var(--b2);border:1px solid var(--bdr2);border-radius:18px;padding:14px 10px;text-align:center;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:.2s}
+.tile:active,.tile:hover{border-color:var(--g);background:var(--g3);transform:translateY(-2px)}
+.tile-ico{font-size:26px}
+.tile-name{font-size:11px;font-weight:900;line-height:1.15}
+.tile-sub{font-size:8px;color:var(--w3);font-family:var(--mono);line-height:1.2}
+
+/* Wallet UI */
+.total{font-family:var(--display);font-size:52px;color:var(--g);letter-spacing:2px;text-align:center}
+.total-sub{text-align:center;color:var(--w3);font-family:var(--mono);font-size:11px;margin:4px 0 16px}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.action{min-width:84px;background:var(--b3);border:1px solid var(--bdr2);border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.action:hover{border-color:var(--g);background:var(--g3)}
+.asset{display:flex;align-items:center;gap:12px;background:var(--b3);border:1px solid var(--bdr2);border-radius:15px;padding:12px;margin-bottom:8px}
+.asset-ico{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--g3);color:var(--g);font-weight:900}
+.asset-info{flex:1}.asset-name{font-size:14px;font-weight:900}.asset-chain{font-size:10px;color:var(--w3);font-family:var(--mono)}
+.asset-bal{text-align:right}.asset-amount{font-family:var(--mono);font-size:13px;font-weight:900}.asset-fiat{font-size:10px;color:var(--w3)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.tab{padding:8px 12px;border-radius:16px;background:var(--b3);border:1px solid var(--bdr2);color:var(--w3);font-family:var(--mono);font-size:10px;font-weight:900;white-space:nowrap}
+.tab.active{background:var(--g3);border-color:var(--g);color:var(--g)}
+.input{width:100%;background:var(--b3);border:1px solid var(--bdr2);border-radius:12px;padding:13px;color:var(--w);outline:none;font-size:14px}
+.input:focus{border-color:var(--g)}
+.swapbox{background:var(--b3);border:1px solid var(--bdr2);border-radius:18px;padding:14px;margin-bottom:8px}
+.swaprow{display:flex;align-items:center;gap:10px}
+.swapinput{flex:1;background:transparent;border:0;color:#fff;font-family:var(--display);font-size:34px;outline:none;min-width:0}
+.select{padding:8px 12px;border-radius:20px;background:var(--b2);border:1px solid var(--bdr2);font-family:var(--mono);font-size:12px;font-weight:900;color:var(--w)}
+.nfc-ring{width:150px;height:150px;border-radius:50%;border:3px solid var(--g);display:flex;align-items:center;justify-content:center;margin:20px auto;position:relative;box-shadow:0 0 35px rgba(0,230,100,.16)}
+.nfc-ring:before,.nfc-ring:after{content:'';position:absolute;inset:-18px;border:1px solid rgba(0,230,100,.2);border-radius:50%;animation:nfc 2s infinite}.nfc-ring:after{inset:-34px;animation-delay:.45s}
+@keyframes nfc{from{opacity:.7;transform:scale(.9)}to{opacity:0;transform:scale(1.15)}}
+
+/* Messenger */
+.chat-shell{height:calc(100vh - 150px);min-height:540px;display:grid;grid-template-columns:270px 1fr;border:1px solid var(--bdr2);border-radius:20px;overflow:hidden;background:var(--b2)}
+.rooms{border-right:1px solid var(--bdr2);padding:10px;overflow-y:auto}
+.room{padding:12px;border-radius:14px;margin-bottom:6px;background:var(--b3);border:1px solid var(--bdr2)}
+.room.active{background:var(--g3);border-color:var(--g)}
+.room-name{font-size:12px;font-weight:900}.room-last{font-size:10px;color:var(--w3);margin-top:4px}
+.chat{display:flex;flex-direction:column;min-width:0}
+.chat-top{height:54px;border-bottom:1px solid var(--bdr2);display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+.messages{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.bubble{max-width:76%;padding:10px 13px;border-radius:14px;font-size:13px;line-height:1.5}
+.bubble.in{align-self:flex-start;background:var(--b3);border:1px solid var(--bdr2);border-bottom-left-radius:4px}
+.bubble.out{align-self:flex-end;background:var(--g3);border:1px solid var(--bdr);border-bottom-right-radius:4px}
+.chat-input{display:flex;gap:8px;padding:10px;border-top:1px solid var(--bdr2)}
+.chat-input input{flex:1;background:var(--b3);border:1px solid var(--bdr2);border-radius:20px;padding:11px 14px;color:#fff;outline:none}
+.send{width:42px;height:42px;border-radius:50%;background:var(--g);color:#000;font-weight:900}
+
+/* AI screen */
+.ai-chat{height:320px;background:#000;border:1px solid var(--bdr2);border-radius:14px;padding:14px;overflow-y:auto;font-family:var(--mono);font-size:12px;line-height:1.6;color:var(--w2)}
+.ai-line{margin-bottom:10px}.ai-line b{color:var(--g)}
+.progress{height:10px;background:rgba(255,255,255,.06);border-radius:20px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:var(--g);border-radius:20px}
+
+/* Marketplace */
+.product{display:flex;gap:12px;align-items:center;background:var(--b3);border:1px solid var(--bdr2);border-radius:16px;padding:12px;margin-bottom:8px}
+.product-ico{width:48px;height:48px;border-radius:14px;background:var(--g3);display:flex;align-items:center;justify-content:center;font-size:24px}
+.product-info{flex:1}.product-name{font-size:14px;font-weight:900}.product-desc{font-size:11px;color:var(--w3);line-height:1.5}
+.price{font-family:var(--mono);font-size:12px;color:var(--g);font-weight:900}
+
+/* Desktop/mobile */
+@media(max-width:980px){
+  .sidebar{display:none}
+  .bnav{display:flex}
+  .hdr-search{display:none}
+  .page{padding:12px}
+  .grid2,.grid3,.grid4,.kpi{grid-template-columns:1fr 1fr}
+  .tile-grid{grid-template-columns:repeat(4,1fr)}
+  .chat-shell{grid-template-columns:1fr;height:calc(100vh - 130px);min-height:480px}
+  .rooms{display:none}
+}
+@media(max-width:560px){
+  .grid2,.grid3,.grid4,.kpi{grid-template-columns:1fr}
+  .tile-grid{grid-template-columns:repeat(3,1fr)}
+  .hero-card{padding:18px;border-radius:20px}
+  .h1{font-size:48px}
+  .lead{font-size:18px}
+  .total{font-size:42px}
+  .logo{font-size:18px;letter-spacing:2px}
+  .hdr{padding:0 10px}
+  .ico-btn{width:32px;height:32px}
+}
+.deployment-notice{flex:0 0 auto;z-index:40;padding:9px 14px;background:#241b09;border-bottom:1px solid rgba(251,191,36,.45);color:#ffe7ad;font:600 11px/1.45 var(--body);text-align:center}.deployment-notice strong{color:#ffcf70}.deployment-notice a{color:#ffcf70;text-decoration:underline}
+.catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}.catalog-item{display:flex;flex-direction:column;gap:8px;min-width:0;padding:14px;border-radius:15px;background:var(--b3);border:1px solid var(--bdr2)}.catalog-item h4{font-size:13px;line-height:1.35}.catalog-item p{font-size:10px;line-height:1.55;color:var(--w3)}.catalog-item a{align-self:flex-start;color:var(--g);font-size:10px;font-weight:900;text-decoration:none}.catalog-priority{align-self:flex-start;border:1px solid var(--bdr);border-radius:999px;padding:4px 8px;color:var(--g);font:700 8px/1.4 var(--mono)}.catalog-state{font:700 8px/1.4 var(--mono);letter-spacing:.05em;color:var(--yellow);text-transform:uppercase}.catalog-related{font-size:9px;color:var(--w3);line-height:1.5}.catalog-related a{font-size:9px;margin-right:8px}.catalog-error{font-size:10px;color:var(--w3);line-height:1.5}
+</style>
+<style>
+:root{
+  --g:#18ad65;--g2:#087e40;--g3:#e7f8ec;--g4:rgba(24,173,101,.06);
+  --blk:#f6faf6;--b1:#fff;--b2:#f9fcf9;--b3:#eef7f0;--b4:#dbe9df;
+  --w:#15251b;--w2:rgba(21,37,27,.85);--w3:#688372;--w4:rgba(21,37,27,.42);--w5:rgba(21,37,27,.08);
+  --bdr:rgba(24,173,101,.2);--bdr2:#dbe9df;
+  --red:#bd3434;--red2:#fdeaea;--yellow:#9a6400;--blue:#2766a8;--violet:#0b9b51;
+  --serif:'Manrope',sans-serif;--display:'Manrope',sans-serif;--mono:'DM Mono',monospace;--body:'Manrope',sans-serif;
+  --bg:#f6faf6;--bg2:#fff;--bg3:#eef7f0;
+  --msg-out:#e7f8ec;--msg-in:#fff;
+}
+html[data-top10-app="true"] body{background:var(--bg);color:var(--w);-webkit-font-smoothing:antialiased}
+html[data-top10-app="true"] body:before{background:radial-gradient(ellipse at 15% 10%,rgba(24,173,101,.08),transparent 48%),radial-gradient(ellipse at 90% 90%,rgba(39,102,168,.035),transparent 50%)}
+html[data-top10-app="true"] .hdr{background:rgba(255,255,255,.94);border-bottom:1px solid var(--bdr2)}
+html[data-top10-app="true"] .sidebar{background:rgba(255,255,255,.96);border-right:1px solid var(--bdr2)}
+html[data-top10-app="true"] .bnav{background:rgba(255,255,255,.97);border-top:1px solid var(--bdr2)}
+html[data-top10-app="true"] .hero-card{background:radial-gradient(ellipse at 80% 0%,rgba(24,173,101,.1),transparent 45%),linear-gradient(135deg,#fff 10%,#f0f8f1);color:var(--w);border-color:var(--bdr2)}
+html[data-top10-app="true"] .ai-chat{background:#f6faf6;color:var(--w2)}
+html[data-top10-app="true"] .swapinput,html[data-top10-app="true"] .chat-input input{color:var(--w)}
+html[data-top10-app="true"] .btn-primary,html[data-top10-app="true"] .send{color:#fff}
+html[data-top10-app="true"] .deployment-notice{background:#fff4d6;border-bottom-color:#e8d29a;color:#684900}
+html[data-top10-app="true"] .deployment-notice strong,html[data-top10-app="true"] .deployment-notice a{color:#684900}
+@media(prefers-reduced-motion:reduce){html[data-top10-app="true"] *,html[data-top10-app="true"] *::before,html[data-top10-app="true"] *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="logo">SINERGY<small>SUPERAPP</small></div>
+  <div class="hdr-search">⌕ Найти: оплатить, продать, запустить ИИ, создать DAO...</div>
+  <div class="hdr-actions">
+    <button class="ico-btn" onclick="toast('Уведомления недоступны: backend не подключён')">🔔<span class="badge">7</span></button>
+    <button class="ico-btn" onclick="toast('Узел и L1 не подключены')"><span class="dot"></span></button>
+  </div>
+</header>
+<div class="deployment-notice" role="status"><strong>DEMO · BACKEND НЕ ПОДКЛЮЧЁН.</strong> Балансы и статусы условные; реальные платежи, шифрование, блокчейн-записи и автопилот недоступны. Не вводите ключи или другие секреты.</div>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="side-title">Главное</div>
+    <button class="nav-btn active" data-page="home"><span class="nav-ico">🏠</span><span><div class="nav-name">Главная</div><div class="nav-sub">всё в одном</div></span></button>
+    <button class="nav-btn" data-page="money"><span class="nav-ico">💳</span><span><div class="nav-name">Деньги</div><div class="nav-sub">MetaPay, NFC, СБП</div></span></button>
+    <button class="nav-btn" data-page="ai"><span class="nav-ico">🧠</span><span><div class="nav-name">AI Autopilot</div><div class="nav-sub">личный AGI</div></span></button>
+    <button class="nav-btn" data-page="messenger"><span class="nav-ico">💬</span><span><div class="nav-name">Messenger</div><div class="nav-sub">PQ + mesh</div></span></button>
+    <div class="side-title">Бизнес</div>
+    <button class="nav-btn" data-page="business"><span class="nav-ico">📈</span><span><div class="nav-name">Бизнес</div><div class="nav-sub">Sales, CFO, Ads</div></span></button>
+    <button class="nav-btn" data-page="market"><span class="nav-ico">🛒</span><span><div class="nav-name">Маркетплейс</div><div class="nav-sub">услуги и продукты</div></span></button>
+    <button class="nav-btn" data-page="affiliate"><span class="nav-ico">🤝</span><span><div class="nav-name">Партнёрка</div><div class="nav-sub">CPA + AI traffic</div></span></button>
+    <div class="side-title">Экосистема</div>
+    <button class="nav-btn" data-page="dao"><span class="nav-ico">🧬</span><span><div class="nav-name">DAO</div><div class="nav-sub">ячейки 10+1</div></span></button>
+    <button class="nav-btn" data-page="invest"><span class="nav-ico">🏦</span><span><div class="nav-name">Инвестиции</div><div class="nav-sub">MIDAS, фонды</div></span></button>
+    <button class="nav-btn" data-page="tech"><span class="nav-ico">⚡</span><span><div class="nav-name">Технологии</div><div class="nav-sub">L1, Mesh, OS</div></span></button>
+    <button class="nav-btn" data-page="profile"><span class="nav-ico">👤</span><span><div class="nav-name">Профиль</div><div class="nav-sub">ID, KYC, статус</div></span></button>
+    <div class="quick-card">
+      <h4>SUPERAPP</h4>
+      <p>Не приложение для технарей. Это личный центр жизни, денег, бизнеса и ИИ — в одном удобном интерфейсе.</p>
+    </div>
+  </aside>
+
+  <main class="content">
+
+    <!-- HOME -->
+    <section class="page active" id="page-home">
+      <div class="hero-card">
+        <div class="hero-in">
+          <div class="label">Super App · Life · Business · Money · AI</div>
+          <h1 class="h1"><em>SINERGY</em><br>SUPERAPP</h1>
+          <p class="lead">Один экран для жизни, денег, бизнеса и ИИ. Оплатить, продать, создать контент, запустить рекламу, найти клиента, проверить финансы, войти в DAO, инвестировать, переписываться и управлять автопилотом — без технической боли.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
+            <button class="btn btn-primary" onclick="openPage('ai')">Запустить AI Autopilot →</button>
+            <button class="btn btn-outline" onclick="openPage('money')">Открыть MetaPay</button>
+          </div>
+          <div class="kpi">
+            <div class="card"><div class="card-val">1</div><div class="card-sub">приложение вместо десятков сервисов</div></div>
+            <div class="card"><div class="card-val">95%</div><div class="card-sub">рутинных задач можно отдать автопилоту</div></div>
+            <div class="card"><div class="card-val">24/7</div><div class="card-sub">AI помощник, продажи, финансы, реклама</div></div>
+            <div class="card"><div class="card-val">DAO</div><div class="card-sub">экономика взаимной помощи и роста</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">Что внутри <em>супераппа</em></div>
+      <div class="tile-grid">
+        <div class="tile" onclick="openPage('money')"><div class="tile-ico">💳</div><div class="tile-name">MetaPay</div><div class="tile-sub">фиат · крипта · NFC</div></div>
+        <div class="tile" onclick="openPage('ai')"><div class="tile-ico">🧠</div><div class="tile-name">AI Autopilot</div><div class="tile-sub">цель → результат</div></div>
+        <div class="tile" onclick="openPage('business')"><div class="tile-ico">📈</div><div class="tile-name">Бизнес</div><div class="tile-sub">sales · CFO · ads</div></div>
+        <div class="tile" onclick="openPage('messenger')"><div class="tile-ico">💬</div><div class="tile-name">Messenger</div><div class="tile-sub">PQ · mesh · DAO</div></div>
+        <div class="tile" onclick="openPage('dao')"><div class="tile-ico">🧬</div><div class="tile-name">DAO</div><div class="tile-sub">ячейки 10+1</div></div>
+        <div class="tile" onclick="openPage('market')"><div class="tile-ico">🛒</div><div class="tile-name">Market</div><div class="tile-sub">товары · услуги</div></div>
+        <div class="tile" onclick="openPage('affiliate')"><div class="tile-ico">🤝</div><div class="tile-name">CPA</div><div class="tile-sub">партнёрские ссылки</div></div>
+        <div class="tile" onclick="openPage('invest')"><div class="tile-ico">🏦</div><div class="tile-name">Invest</div><div class="tile-sub">MIDAS · пулы</div></div>
+        <div class="tile" onclick="openPage('tech')"><div class="tile-ico">⚡</div><div class="tile-name">Tech</div><div class="tile-sub">L1 · mesh · OS</div></div>
+        <div class="tile" onclick="openPage('profile')"><div class="tile-ico">👤</div><div class="tile-name">Profile</div><div class="tile-sub">ID · KYC · trust</div></div>
+      </div>
+
+      <div class="grid3">
+        <div class="card"><div class="card-title">Экономия AI</div><div class="card-val">—</div><div class="card-sub">Данные не подключены</div></div>
+        <div class="card"><div class="card-title">Заявки</div><div class="card-val">—</div><div class="card-sub">CRM и рекламные источники не подключены</div></div>
+        <div class="card"><div class="card-title">DAO status</div><div class="card-val">—</div><div class="card-sub">Сеть и голосования не подключены</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Рабочие продукты экосистемы</div>
+        <div class="card-sub">Откройте продукт в текущем интерфейсе. Портфельный балл — эвристика по исходным материалам, а не подтверждение спроса. Переход не переносит записи или доступы.</div>
+        <div class="catalog-grid" id="superapp-product-catalog" aria-live="polite">
+          <div class="catalog-item"><h4>SINERGY Finance One</h4><p>Локальное планирование бюджета в Emerald UI; кошелёк исключён до отдельной проверки.</p><span class="catalog-state">Локальный сценарий · без передачи данных</span><a href="../finance/mobile/" onclick="return openPortalProduct('apps/finance/mobile/')">Открыть Finance One →</a></div>
+          <div class="catalog-item"><h4>SYNERGY Growth OS</h4><p>Рабочий модуль роста и маркетинга.</p><span class="catalog-state">Веб-модуль · backend отдельно</span><a href="../../smm/" onclick="return openPortalProduct('smm/')">Открыть Growth OS →</a></div>
+          <div class="catalog-item"><h4>SYNERGY Life OS</h4><p>Общий интерфейс приложений экосистемы.</p><span class="catalog-state">Демонстрационный модуль</span><a href="../superapp/" onclick="return openPortalProduct('apps/superapp/')">Открыть Life OS →</a></div>
+          <div class="catalog-item"><h4>Personal Chief of Staff</h4><p>Персональная рабочая панель и сценарии помощника.</p><span class="catalog-state">Веб-модуль · backend отдельно</span><a href="../../portal/autopilot/" onclick="return openPortalProduct('portal/autopilot/')">Открыть Chief of Staff →</a></div>
+          <div class="catalog-item"><h4>SYNERGY Life Search</h4><p>Поиск по когнитивной памяти и знаниям.</p><span class="catalog-state">Демо-модуль · данные не передаются</span><a href="../cognitive-memory/" onclick="return openPortalProduct('apps/cognitive-memory/')">Открыть Life Search →</a></div>
+          <div class="catalog-item"><h4>SYNERGY Creator OS</h4><p>Инструменты создания и подготовки контента.</p><span class="catalog-state">Веб-модуль · backend отдельно</span><a href="../../smm/ai-studio.html" onclick="return openPortalProduct('smm/ai-studio.html')">Открыть Creator OS →</a></div>
+          <div class="catalog-item"><h4>SYNERGY Seller OS</h4><p>Рабочая точка для задач продавца.</p><span class="catalog-state">Веб-модуль · интеграции отдельно</span><a href="../../avito/" onclick="return openPortalProduct('avito/')">Открыть Seller OS →</a></div>
+          <div class="catalog-item"><h4>SYNERGY Career OS</h4><p>Языковой и карьерный учебный маршрут.</p><span class="catalog-state">Демонстрационный модуль</span><a href="../ai-language/" onclick="return openPortalProduct('apps/ai-language/')">Открыть Career OS →</a></div>
+          <div class="catalog-item"><h4>SYNERGY Personal University</h4><p>Персональная образовательная витрина.</p><span class="catalog-state">Веб-модуль · backend отдельно</span><a href="../../ai/" onclick="return openPortalProduct('ai/')">Открыть University →</a></div>
+          <div class="catalog-item"><h4>SYNERGY Offline NEXUS</h4><p>Исследовательский интерфейс SmallWorld / NEXUS.</p><span class="catalog-state">Research UI · точность отдельно</span><a href="../smallworld/" onclick="return openPortalProduct('apps/smallworld/')">Открыть NEXUS →</a></div>
+          <p class="catalog-error" data-catalog-status>Первая волна из 10 продуктов. Подключение и статус backend различаются по продуктам.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Главный принцип</div>
+        <div class="list">
+          <div><b>Цель продукта:</b> соединить рабочие модули через понятную навигацию, не скрывая статус подключения и полномочия.</div>
+          <div><b>Текущий срез:</b> общий demo-интерфейс и переходы в отдельные продукты; платежи, сеть и единая авторизация не подключены.</div>
+          <div><b>Безопасный переход:</b> межпродуктовые действия требуют самостоятельного входа и подтверждения в целевом приложении.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MONEY -->
+    <section class="page" id="page-money">
+      <div class="hero-card">
+        <div class="hero-in">
+          <div class="label">MetaPay · Wallet · NFC · СБП · Crypto</div>
+          <h1 class="h1"><em>ДЕНЬГИ</em><br>БЕЗ БОЛИ</h1>
+          <p class="lead">Один кошелёк для рубля, тенге, крипты, стейблкоинов, DAO‑фондов, подписок, выплат, NFC‑оплаты, СБП и escrow‑сделок.</p>
+        </div>
+      </div>
+      <div class="card g">
+        <div class="card-title">Ваш портфель</div>
+        <div class="total">$42,860</div>
+        <div class="total-sub">≈ 3 921 690 RUB · обновлено сейчас</div>
+        <div class="actions">
+          <button class="action" onclick="toast('Форма отправки открыта')"><span>▲</span><b>Send</b></button>
+          <button class="action" onclick="toast('QR для получения создан')"><span>▼</span><b>Receive</b></button>
+          <button class="action" onclick="toast('Обмен SYNA → BTC рассчитан')"><span>↔</span><b>Swap</b></button>
+          <button class="action" onclick="toast('NFC Pay активирован')"><span>💳</span><b>NFC</b></button>
+        </div>
+      </div>
+      <div class="tabs">
+        <button class="tab active">ALL</button><button class="tab">RUB</button><button class="tab">KZT</button><button class="tab">CRYPTO</button><button class="tab">DAO</button><button class="tab">ESCROW</button>
+      </div>
+      <div class="grid2">
+        <div>
+          <div class="asset"><div class="asset-ico">S</div><div class="asset-info"><div class="asset-name">SYNA</div><div class="asset-chain">SINERGY L1 · native</div></div><div class="asset-bal"><div class="asset-amount">18 420</div><div class="asset-fiat">$12 894</div></div></div>
+<div class="asset"><div class="asset-ico">₽</div><div class="asset-info"><div class="asset-name">RUB Balance · demo</div><div class="asset-chain">Банковский источник не подключён</div></div><div class="asset-bal"><div class="asset-amount">—</div><div class="asset-fiat">RUB</div></div></div>
+          <div class="asset"><div class="asset-ico">₿</div><div class="asset-info"><div class="asset-name">Bitcoin</div><div class="asset-chain">BTC bridge · HTLC</div></div><div class="asset-bal"><div class="asset-amount">0.184</div><div class="asset-fiat">$11 420</div></div></div>
+          <div class="asset"><div class="asset-ico">D</div><div class="asset-info"><div class="asset-name">DAO Reserve</div><div class="asset-chain">ячейка 10+1 · takaful</div></div><div class="asset-bal"><div class="asset-amount">2 400</div><div class="asset-fiat">USDT</div></div></div>
+        </div>
+        <div>
+          <div class="card"><div class="card-title">Быстрый обмен</div>
+            <div class="swapbox"><div class="card-sub">Отдаёте</div><div class="swaprow"><input class="swapinput" value="1000"><button class="select">SYNA ▾</button></div></div>
+            <div style="text-align:center;color:var(--g);font-size:24px">↕</div>
+            <div class="swapbox"><div class="card-sub">Получаете</div><div class="swaprow"><input class="swapinput" value="3780"><button class="select">RUB ▾</button></div></div>
+            <div class="card-sub">Курс: 1 SYNA = 3.78 ₽ · комиссия 0.1%</div>
+            <button class="btn btn-primary btn-block" style="margin-top:12px" onclick="toast('Демо: транзакция не выполнялась')">Обменять</button>
+          </div>
+          <div class="card"><div class="card-title">NFC Pay</div><div class="nfc-ring" onclick="toast('NFC: приложите телефон к терминалу')">💳</div><div class="card-sub" style="text-align:center">Крипта автоматически конвертируется в валюту магазина</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI -->
+    <section class="page" id="page-ai">
+      <div class="hero-card">
+        <div class="hero-in">
+          <div class="label">AGI · Autopilot · Personal Operator</div>
+          <h1 class="h1"><em>AI</em><br>AUTOPILOT</h1>
+          <p class="lead">Человек говорит цель — система сама раскладывает план, пишет тексты, запускает рекламу, продаёт, считает деньги, готовит документы и показывает контрольные точки.</p>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div class="card-title">AGI чат</div>
+          <div class="ai-chat" id="aiLog">
+            <div class="ai-line"><b>OLGA AGI:</b> Я вижу 4 быстрые точки роста: реклама, продажи, упаковка оффера и финансовый аудит.</div>
+            <div class="ai-line"><b>Вы:</b> Запусти автопилот для моего бизнеса.</div>
+            <div class="ai-line"><b>OLGA AGI:</b> Готовлю план на 7 дней: контент, лиды, дожим, оптимизация расходов.</div>
+          </div>
+          <textarea class="input" id="aiInput" rows="3" placeholder="Например: увеличь продажи, сократи расходы, запусти SMM, собери лендинг..."></textarea>
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+            <button class="btn btn-primary" onclick="sendAI()">Отправить</button>
+            <button class="btn btn-outline" onclick="runAutopilot()">Запустить автопилот</button>
+            <button class="btn btn-outline" onclick="syncAGINetwork();toast('Синхронизация с AGI сетью...')">Синхронизация</button>
+          </div>
+        </div>
+        <div>
+          <div class="card g"><div class="card-title">AI CFO нашёл</div><div class="card-val">−18%</div><div class="card-sub">расходов можно убрать без потери роста</div></div>
+          <div class="card"><div class="card-title">AI Sales</div><div class="progress"><i style="width:78%"></i></div><div class="card-sub">23 лида обработаны · 5 горячих · 3 требуют звонка</div></div>
+          <div class="card"><div class="card-title">AI SMM</div><div class="progress"><i style="width:86%"></i></div><div class="card-sub">контент‑план на 14 дней готов, 8 постов можно публиковать</div></div>
+          <div class="card"><div class="card-title">AI Advert</div><div class="progress"><i style="width:64%"></i></div><div class="card-sub">3 рекламные связки готовы к тесту</div></div>
+        </div>
+      </div>
+      <div class="section-title">Автопилоты <em>одной кнопкой</em></div>
+      <div class="tile-grid">
+        <div class="tile"><div class="tile-ico">📣</div><div class="tile-name">SMM</div><div class="tile-sub">контент и прогрев</div></div>
+        <div class="tile"><div class="tile-ico">☎️</div><div class="tile-name">Sales</div><div class="tile-sub">лиды и дожим</div></div>
+        <div class="tile"><div class="tile-ico">💰</div><div class="tile-name">CFO</div><div class="tile-sub">расходы и прибыль</div></div>
+        <div class="tile"><div class="tile-ico">🎯</div><div class="tile-name">Advert</div><div class="tile-sub">реклама и ROI</div></div>
+        <div class="tile"><div class="tile-ico">💻</div><div class="tile-name">Code</div><div class="tile-sub">боты и сайты</div></div>
+      </div>
+    </section>
+
+    <!-- MESSENGER -->
+    <section class="page" id="page-messenger">
+      <div class="hero-card">
+        <div class="hero-in">
+<div class="label">MESSENGER UI · SECURITY BACKEND NOT CONNECTED</div>
+          <h1 class="h1"><em>ЗАЩИЩЁННАЯ</em><br>СВЯЗЬ</h1>
+<p class="lead">Концепт-интерфейс чатов и DAO-комнат. Сквозное шифрование, mesh/offline доставка и AI-защита не подключены; не отправляйте сюда конфиденциальные данные.</p>
+        </div>
+      </div>
+      <div class="chat-shell">
+        <div class="rooms">
+          <div class="room active"><div class="room-name">DAO 10+1</div><div class="room-last">Голосование по фонду</div></div>
+          <div class="room"><div class="room-name">AI Autopilot</div><div class="room-last">12 задач в работе</div></div>
+          <div class="room"><div class="room-name">Business Deal</div><div class="room-last">Escrow ожидает milestone</div></div>
+          <div class="room"><div class="room-name">Mesh Local</div><div class="room-last">3 узла рядом</div></div>
+        </div>
+        <div class="chat">
+          <div class="chat-top"><b>DAO 10+1 · защищённая комната</b><span class="badge bdg-ok">PQ E2E</span></div>
+          <div class="messages">
+            <div class="bubble in">AI‑юрист проверил договор: риск низкий, escrow достаточно 30%.</div>
+            <div class="bubble out">Запускаем голосование по инвестиционному фонду.</div>
+            <div class="bubble in">7/10 участников подтвердили. Нужно ещё 1 подтверждение лидера.</div>
+            <div class="bubble out">Подтвердить выплату после milestone.</div>
+          </div>
+          <div class="chat-input"><input placeholder="Написать защищённое сообщение..."><button class="send" onclick="toast('Недоступно: шифрование и транспорт не настроены')">➤</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUSINESS -->
+    <section class="page" id="page-business">
+      <div class="hero-card"><div class="hero-in"><div class="label">Business cockpit · SMM · Sales · CFO · Advert</div><h1 class="h1"><em>БИЗНЕС</em><br>В АВТОПИЛОТЕ</h1><p class="lead">Эксперт, ИП или компания видит в одном экране клиентов, рекламу, финансы, заявки, контент, расходы и прибыль. AI не советует — он ведёт процесс.</p></div></div>
+      <div class="grid4">
+        <div class="card g"><div class="card-title">Выручка</div><div class="card-val">₽2.8M</div><div class="card-sub">+24% к прошлому месяцу</div></div>
+        <div class="card"><div class="card-title">Чистая прибыль</div><div class="card-val">₽840K</div><div class="card-sub">AI CFO улучшил маржу</div></div>
+        <div class="card"><div class="card-title">CAC</div><div class="card-val">₽1.2K</div><div class="card-sub">реклама оптимизирована</div></div>
+        <div class="card"><div class="card-title">LTV</div><div class="card-val">₽18K</div><div class="card-sub">подписки и повторные продажи</div></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><div class="card-title">AI Sales pipeline</div><div class="list"><div>184 лида в CRM</div><div>42 квалифицированы AI‑скорингом</div><div>17 готовы к оплате</div><div>5 требуют персонального оффера</div></div></div>
+        <div class="card"><div class="card-title">AI CFO аудит</div><div class="list"><div>перерасход рекламы: ₽84K</div><div>слабые подрядчики: 2 контракта</div><div>кассовый разрыв через 21 день: риск средний</div><div>точка роста: подписка PRO</div></div></div>
+      </div>
+    </section>
+
+    <!-- MARKET -->
+    <section class="page" id="page-market">
+      <div class="hero-card"><div class="hero-in"><div class="label">Marketplace · services · products · experts</div><h1 class="h1"><em>МАРКЕТ</em><br>SINERGY</h1><p class="lead">Витрина продуктов всей экосистемы: AI‑сервисы, эксперты, фрилансеры, DAO‑услуги, бизнес‑решения, подписки и токенизированные продукты.</p></div></div>
+      <div class="tabs"><button class="tab active">Все</button><button class="tab">AI</button><button class="tab">Бизнес</button><button class="tab">Финансы</button><button class="tab">DAO</button><button class="tab">Разработка</button></div>
+      <div class="grid2">
+        <div>
+          <div class="product"><div class="product-ico">🧠</div><div class="product-info"><div class="product-name">SINERGY Autopilot PRO</div><div class="product-desc">AI‑оператор для бизнеса и личных задач</div></div><div class="price">₽14 900/мес</div></div>
+          <div class="product"><div class="product-ico">📣</div><div class="product-info"><div class="product-name">SINERGYSMM</div><div class="product-desc">контент, кросс‑постинг, бренд‑менеджер</div></div><div class="price">₽9 900/мес</div></div>
+          <div class="product"><div class="product-ico">☎️</div><div class="product-info"><div class="product-name">SINERGYSALES</div><div class="product-desc">AI‑продажник, скоринг, автодожим</div></div><div class="price">₽19 900/мес</div></div>
+          <div class="product"><div class="product-ico">💳</div><div class="product-info"><div class="product-name">MetaPay Merchant</div><div class="product-desc">приём фиата, крипты, подписок и escrow</div></div><div class="price">1.5%</div></div>
+        </div>
+        <div>
+          <div class="card g"><div class="card-title">AI подбирает продукт</div><div class="card-sub">Для эксперта с аудиторией 5–20K лучше всего начать с SINERGYSMM + Sales + Affiliate.</div><button class="btn btn-primary btn-block" style="margin-top:12px" onclick="toast('AI подобрал 3 продукта под ваш профиль')">Подобрать мне</button></div>
+          <div class="card"><div class="card-title">Разместить свой продукт</div><div class="card-sub">ООО, ИП, эксперт, фрилансер или DAO может добавить оффер, комиссию и партнёрскую ссылку.</div><button class="btn btn-outline btn-block" style="margin-top:12px" onclick="toast('Форма размещения продукта открыта')">Добавить оффер</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AFFILIATE -->
+    <section class="page" id="page-affiliate">
+      <div class="hero-card"><div class="hero-in"><div class="label">CPA · referrals · AI traffic · compliance</div><h1 class="h1"><em>ПАРТНЁРСКАЯ</em><br>СЕТЬ</h1><p class="lead">Любой человек может рекомендовать продукты, получать ссылку, запускать AI‑трафик и получать выплату только за реальные продажи или целевые действия.</p></div></div>
+      <div class="grid4">
+        <div class="card g"><div class="card-title">Доход партнёра</div><div class="card-val">₽318K</div><div class="card-sub">approved commissions</div></div>
+        <div class="card"><div class="card-title">Клики</div><div class="card-val">24K</div><div class="card-sub">за 30 дней</div></div>
+        <div class="card"><div class="card-title">Продажи</div><div class="card-val">186</div><div class="card-sub">после hold</div></div>
+        <div class="card"><div class="card-title">ROI</div><div class="card-val">3.4×</div><div class="card-sub">AI traffic</div></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><div class="card-title">AI запустит трафик</div><div class="list"><div>создаст креативы</div><div>выберет аудитории</div><div>разметит UTM и postback</div><div>остановит слабые связки</div></div></div>
+        <div class="card gold"><div class="card-title">Комплаенс</div><div class="list"><div>не платим за регистрацию людей</div><div>только продажи, лиды или целевые действия</div><div>агентская/CPA модель</div><div>маркировка интернет‑рекламы и anti‑fraud</div></div></div>
+      </div>
+    </section>
+
+    <!-- DAO -->
+    <section class="page" id="page-dao">
+      <div class="hero-card"><div class="hero-in"><div class="label">DAO · mutual insurance · investments · help</div><h1 class="h1"><em>DAO</em><br>10+1</h1><p class="lead">DAO — это консорциум на земле и смарт‑контракт в блокчейне. 10 участников + лидер, фонды взаимопомощи, страхования, инвестиций и коллективного роста.</p></div></div>
+      <div class="grid3">
+        <div class="card g"><div class="card-title">Ячейка</div><div class="card-val">7/10</div><div class="card-sub">участников готовы</div></div>
+        <div class="card"><div class="card-title">Фонд помощи</div><div class="card-val">₽1.2M</div><div class="card-sub">takaful reserve</div></div>
+<div class="card"><div class="card-title">Trust score</div><div class="card-val">—</div><div class="card-sub">Оценка риска не подключена</div></div>
+      </div>
+      <div class="grid3">
+        <div class="card"><div class="card-title">Ликвидность</div><div class="card-sub">быстрая взаимопомощь, кассовые разрывы, микрофинансирование без пирамидальной модели.</div></div>
+        <div class="card"><div class="card-title">Инвестиции</div><div class="card-sub">мушарака, мудараба, долевое участие, токенизированные бизнес‑потоки.</div></div>
+        <div class="card"><div class="card-title">Страхование</div><div class="card-sub">mutual/takaful: помощь при проблемах через правила, доказательства и голосование.</div></div>
+      </div>
+    </section>
+
+    <!-- INVEST -->
+    <section class="page" id="page-invest">
+      <div class="hero-card"><div class="hero-in"><div class="label">MIDAS · pools · risk · tokenized revenue</div><h1 class="h1"><em>ИНВЕСТ</em><br>ЦЕНТР</h1><p class="lead">Пулы, MIDAS, DAO‑инвестиции, токенизированные бизнесы, risk‑manager, VaR/CVaR и портфельная оптимизация — в понятном интерфейсе.</p></div></div>
+      <div class="grid4">
+        <div class="card g"><div class="card-title">Портфель</div><div class="card-val">$128K</div><div class="card-sub">assets under personal control</div></div>
+        <div class="card"><div class="card-title">Risk</div><div class="card-val">LOW</div><div class="card-sub">VaR/CVaR в норме</div></div>
+        <div class="card"><div class="card-title">MIDAS</div><div class="card-val">ON</div><div class="card-sub">AI hedge layer</div></div>
+        <div class="card"><div class="card-title">DAO pools</div><div class="card-val">12</div><div class="card-sub">доступно</div></div>
+      </div>
+      <div class="card gold"><div class="card-title">Важно</div><div class="card-sub">Интерфейс показывает риск и сценарии. Нет обещаний гарантированного дохода. Любые инвестиции требуют проверки, лимитов и согласия пользователя.</div></div>
+    </section>
+
+    <!-- TECH -->
+    <section class="page" id="page-tech">
+<div class="hero-card"><div class="hero-in"><div class="label">INTEGRATION ROADMAP · DEMO CLIENT</div><h1 class="h1"><em>ТЕХНОЛОГИИ</em><br>В ПЛАНЕ</h1><p class="lead">Единая оболочка для будущих модулей SINERGY. Платежи, блокчейн, mesh-сеть, защищённый мессенджер и автопилот требуют отдельных работающих сервисов и независимой проверки.</p></div></div>
+      <div class="grid4">
+        <div class="card"><div class="card-title">AI L1</div><div class="card-sub">узел = валидатор + AI inference + ledger</div></div>
+        <div class="card"><div class="card-title">Turbo Mesh</div><div class="card-sub">децентрализованная доставка, cache, relay</div></div>
+        <div class="card"><div class="card-title">DeepCompress</div><div class="card-sub">сжатие моделей, данных, обновлений</div></div>
+        <div class="card"><div class="card-title">SHTENCO OS</div><div class="card-sub">среда для приложений и AI‑операций</div></div>
+      </div>
+      <div class="card"><div class="card-title">Принцип UX</div><div class="list"><div>сложные технологии не показываем обычному человеку как “сложность”</div><div>показываем как действия: оплатить, продать, защитить, создать, получить, запустить</div><div>технические панели остаются для power users, разработчиков и DAO‑администраторов</div></div></div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="page" id="page-profile">
+      <div class="hero-card"><div class="hero-in"><div class="label">PROFILE CONCEPT · IDENTITY BACKEND NOT CONNECTED</div><h1 class="h1"><em>ПРОФИЛЬ</em><br>DEMO</h1><p class="lead">Экран профиля — демонстрационный макет. Проверка SINERGY ID, KYC/KYB, ролей и доверия не настроена.</p></div></div>
+      <div class="grid2">
+        <div class="card"><div class="card-title">Preview ID</div><div class="card-val">DEMO</div><div class="card-sub">Не подтверждён · не является SINERGY ID</div></div>
+        <div class="card"><div class="card-title">Trust score</div><div class="card-val">—</div><div class="card-sub">Оценка доверия не подключена</div></div>
+      </div>
+      <div class="card"><div class="card-title">Роли</div><div class="pill-row"><span class="pill g">User</span><span class="pill g">Partner</span><span class="pill g">DAO candidate</span><span class="pill">Merchant</span><span class="pill">AI operator</span><span class="pill">Investor profile</span></div></div>
+      <div class="card"><div class="card-title">Безопасность</div><div class="list"><div>Криптографические ключи: не настроены</div><div>Подписи и multisig: не подключены</div><div>Проверка транзакций и фишинга: недоступна</div><div>Recovery: не настроен; не храните здесь секреты</div></div></div>
+    </section>
+
+  </main>
+</div>
+
+<nav class="bnav">
+  <button class="bnav-btn active" data-page="home"><span class="bnav-ico">🏠</span>HOME</button>
+  <button class="bnav-btn" data-page="money"><span class="bnav-ico">💳</span>PAY</button>
+  <button class="bnav-btn" data-page="ai"><span class="bnav-ico">🧠</span>AI</button>
+  <button class="bnav-btn" data-page="business"><span class="bnav-ico">📈</span>BIZ</button>
+  <button class="bnav-btn" data-page="messenger"><span class="bnav-ico">💬</span>CHAT</button>
+  <button class="bnav-btn" data-page="market"><span class="bnav-ico">☰</span>MORE</button>
+</nav>
+
+<div id="toast" style="position:fixed;left:50%;bottom:78px;transform:translateX(-50%) translateY(20px);background:var(--g3);border:1px solid var(--bdr);color:var(--g);font-family:var(--mono);font-size:11px;font-weight:700;padding:12px 18px;border-radius:12px;z-index:999;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════════
+//  SINERGYSUPERAPP — AGI + L1 Blockchain + Collective AI Integration
+// ═══════════════════════════════════════════════════════════════════════════
+
+// No authenticated AI, collective, or ledger backend is configured.
+const AGI_CFG = { backendConfigured: false };
+
+// AGI State
+const AGI_STATE = {
+  did: 'preview-unconfigured',
+  commits: [],
+  peers: 0
+};
+
+// Hash16D simple hash function
+async function hash16D(data) {
+  const encoder = new TextEncoder();
+  const dataBuffer = encoder.encode(data);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', dataBuffer);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 16);
+}
+
+// Initialize AGI Node
+async function initAGI() {
+  AGI_STATE.commits = [];
+  logAGI('Демо-режим: AI backend и коллективная сеть не подключены.');
+}
+
+const isAndroidAssetOrigin = location.hostname === 'appassets.androidplatform.net';
+const isTauriAssetOrigin = location.hostname === 'tauri.localhost' || location.hostname === 'localhost' && location.protocol === 'tauri:';
+const PORTAL_BASE = location.protocol === 'file:' || isAndroidAssetOrigin || isTauriAssetOrigin
+  ? 'https://shtenco.github.io/synergy.github.io/'
+  : new URL('../../', location.href).href;
+function openPortalProduct(route) {
+  const allowed = new Set(['apps/superapp/', 'portal/autopilot/', 'apps/smallworld/', 'apps/ai-language/', 'apps/finance/mobile/', 'apps/cognitive-memory/', 'smm/', 'smm/ai-studio.html', 'avito/', 'ai/']);
+  if (!allowed.has(route)) return;
+  return openPortalUrl(new URL(route, PORTAL_BASE));
+}
+
+function openPortalUrl(target) {
+  const portalBase = new URL(PORTAL_BASE);
+  const url = target instanceof URL ? target : new URL(target, portalBase);
+  if (url.origin !== portalBase.origin || !url.pathname.startsWith(portalBase.pathname)) return false;
+  location.assign(url.href);
+  return false;
+}
+
+function renderProductCatalog(manifest) {
+  const root = document.getElementById('superapp-product-catalog');
+  if (!root || !manifest || !Array.isArray(manifest.products)) return;
+  const manifestUrl = new URL('manifests/product-catalog.v1.json', PORTAL_BASE);
+  const products = manifest.products;
+  const byId = new Map(products.map((product) => [product.id, product]));
+  const edges = Array.isArray(manifest.cross_sell) ? manifest.cross_sell : [];
+  const cards = [];
+
+  for (const product of products) {
+    if (typeof product.website_path !== 'string' || !product.website_path) continue;
+    let destination;
+    try { destination = new URL(product.website_path, manifestUrl); } catch (_) { continue; }
+    if (destination.origin !== manifestUrl.origin || !destination.pathname.startsWith(new URL(PORTAL_BASE).pathname)) continue;
+
+    const card = document.createElement('article');
+    card.className = 'catalog-item';
+    const title = document.createElement('h4');
+    title.textContent = product.name || product.id;
+    const priority = document.createElement('span');
+    priority.className = 'catalog-priority';
+    const score = Number.isFinite(product.portfolio?.score) ? ` · ${product.portfolio.score}/100` : '';
+    priority.textContent = `Приоритет #${product.rank || '—'}${score}`;
+    const description = document.createElement('p');
+    description.textContent = product.capability || 'Сведения о возможностях не указаны.';
+    const status = document.createElement('span');
+    status.className = 'catalog-state';
+    const statusName = manifest.readiness_states?.[product.state] || product.state || 'Статус не указан';
+    status.textContent = `${product.surfaces?.web || 'web'} · ${statusName}`;
+    const link = document.createElement('a');
+    link.href = destination.href;
+    link.textContent = 'Открыть продукт →';
+    link.addEventListener('click', (event) => { event.preventDefault(); openPortalUrl(destination); });
+    card.append(title, priority, description, status, link);
+
+    const related = edges.filter((edge) => edge.from === product.id && edge.data_transfer === 'none')
+      .map((edge) => byId.get(edge.to)).filter((target) => target && target.id !== product.id && typeof target.website_path === 'string');
+    if (related.length) {
+      const row = document.createElement('div');
+      row.className = 'catalog-related';
+      row.append(document.createTextNode('Связанные продукты: '));
+      for (const target of related.slice(0, 3)) {
+        let targetUrl;
+        try { targetUrl = new URL(target.website_path, manifestUrl); } catch (_) { continue; }
+        if (targetUrl.origin !== manifestUrl.origin || !targetUrl.pathname.startsWith(new URL(PORTAL_BASE).pathname)) continue;
+        const relatedLink = document.createElement('a');
+        relatedLink.href = targetUrl.href;
+        relatedLink.textContent = target.name || target.id;
+        relatedLink.addEventListener('click', (event) => { event.preventDefault(); openPortalUrl(targetUrl); });
+        row.append(relatedLink);
+      }
+      card.append(row);
+    }
+    cards.push(card);
+  }
+
+  if (!cards.length) return;
+  root.replaceChildren(...cards);
+}
+
+async function loadProductCatalog() {
+  const root = document.getElementById('superapp-product-catalog');
+  const remoteUrl = new URL('manifests/product-catalog.v1.json', PORTAL_BASE);
+  const sources = [remoteUrl];
+  if (isAndroidAssetOrigin) sources.push(new URL('manifests/product-catalog.v1.json', location.href));
+  if (window.SYNERGY_PUBLIC_PRODUCT_MANIFEST) {
+    renderProductCatalog(window.SYNERGY_PUBLIC_PRODUCT_MANIFEST);
+    root?.querySelector('[data-catalog-status]')?.remove();
+  }
+  try {
+    let manifest = null;
+    for (const source of sources) {
+      try {
+        const response = await fetch(source, {
+          method: 'GET', credentials: 'omit', cache: 'default', redirect: 'error',
+          headers: { Accept: 'application/json' }
+        });
+        if (!response.ok) continue;
+        manifest = await response.json();
+        break;
+      } catch (_) {
+        // Try the packaged Android manifest if the public catalog is offline or not yet deployed.
+      }
+    }
+    if (!manifest) return;
+    renderProductCatalog(manifest);
+    root?.querySelector('[data-catalog-status]')?.remove();
+  } catch (_) {
+    // Keep the small curated set in the HTML so the Super App remains useful offline.
+  }
+}
+
+// Log to AGI chat
+function logAGI(msg) {
+  const log = document.getElementById('aiLog');
+  if (log) {
+    log.innerHTML += '<div class="ai-line" style="color:var(--g)"><b>SYS:</b> ' + escapeHtml(msg) + '</div>';
+    log.scrollTop = log.scrollHeight;
+  }
+}
+
+// Send to OLGA AGI (embedded in APK)
+async function sendAI() {
+  const inp = document.getElementById('aiInput');
+  const log = document.getElementById('aiLog');
+  const val = (inp.value || '').trim();
+  if (!val) return;
+  log.innerHTML += '<div class="ai-line"><b>Вы:</b> ' + escapeHtml(val) + '</div>';
+  inp.value = '';
+  log.innerHTML += '<div class="ai-line"><b>Система:</b> AI backend не настроен. Запрос не отправлялся, не сохранялся и не передавался по сети.</div>';
+  log.scrollTop = log.scrollHeight;
+  toast('AI backend не настроен');
+}
+// Persistent commits, browser-to-browser message relay, and network receipts are disabled
+// until an authenticated, signed backend protocol and explicit user consent exist.
+function commitAGIKnowledge() { toast('Недоступно: подписанный backend не настроен'); }
+function syncAGINetwork() { toast('Синхронизация недоступна: узел не подключён'); }
+// Run Autopilot
+function runAutopilot() { toast('Автопилот недоступен: backend и подтверждение действий не настроены'); }
+// Page navigation
+const pages=[...document.querySelectorAll('.page')];
+const navs=[...document.querySelectorAll('[data-page]')];
+function openPage(id){
+  pages.forEach(p=>p.classList.remove('active'));
+  const page=document.getElementById('page-'+id);
+  if(page) page.classList.add('active');
+  navs.forEach(n=>n.classList.toggle('active', n.dataset.page===id));
+}
+navs.forEach(n=>n.addEventListener('click',()=>openPage(n.dataset.page)));
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.style.opacity='1';
+  t.style.transform='translateX(-50%) translateY(0)';
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer=setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(-50%) translateY(20px)';},2200);
+}
+
+function escapeHtml(s){return s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));}
+
+// Initialize on load
+window.addEventListener('DOMContentLoaded', async () => { await initAGI(); });
+
+// No L1 provider is configured.
+const L1_STATE = { connected: false, blocks: null, hash: null };
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname !== 'appassets.androidplatform.net') navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+</script>
+<script src="./catalog-manifest.js" defer></script>
+</body>
+</html>
