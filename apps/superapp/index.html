@@ -116,28 +116,11 @@ button{cursor:pointer;border:0}
 .tile-name{font-size:11px;font-weight:900;line-height:1.15}
 .tile-sub{font-size:8px;color:var(--w3);font-family:var(--mono);line-height:1.2}
 
-/* Wallet UI */
-.total{font-family:var(--display);font-size:52px;color:var(--g);letter-spacing:2px;text-align:center}
-.total-sub{text-align:center;color:var(--w3);font-family:var(--mono);font-size:11px;margin:4px 0 16px}
-.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.action{min-width:84px;background:var(--b3);border:1px solid var(--bdr2);border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px}
-.action:hover{border-color:var(--g);background:var(--g3)}
-.asset{display:flex;align-items:center;gap:12px;background:var(--b3);border:1px solid var(--bdr2);border-radius:15px;padding:12px;margin-bottom:8px}
-.asset-ico{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--g3);color:var(--g);font-weight:900}
-.asset-info{flex:1}.asset-name{font-size:14px;font-weight:900}.asset-chain{font-size:10px;color:var(--w3);font-family:var(--mono)}
-.asset-bal{text-align:right}.asset-amount{font-family:var(--mono);font-size:13px;font-weight:900}.asset-fiat{font-size:10px;color:var(--w3)}
 .tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
 .tab{padding:8px 12px;border-radius:16px;background:var(--b3);border:1px solid var(--bdr2);color:var(--w3);font-family:var(--mono);font-size:10px;font-weight:900;white-space:nowrap}
 .tab.active{background:var(--g3);border-color:var(--g);color:var(--g)}
 .input{width:100%;background:var(--b3);border:1px solid var(--bdr2);border-radius:12px;padding:13px;color:var(--w);outline:none;font-size:14px}
 .input:focus{border-color:var(--g)}
-.swapbox{background:var(--b3);border:1px solid var(--bdr2);border-radius:18px;padding:14px;margin-bottom:8px}
-.swaprow{display:flex;align-items:center;gap:10px}
-.swapinput{flex:1;background:transparent;border:0;color:#fff;font-family:var(--display);font-size:34px;outline:none;min-width:0}
-.select{padding:8px 12px;border-radius:20px;background:var(--b2);border:1px solid var(--bdr2);font-family:var(--mono);font-size:12px;font-weight:900;color:var(--w)}
-.nfc-ring{width:150px;height:150px;border-radius:50%;border:3px solid var(--g);display:flex;align-items:center;justify-content:center;margin:20px auto;position:relative;box-shadow:0 0 35px rgba(0,230,100,.16)}
-.nfc-ring:before,.nfc-ring:after{content:'';position:absolute;inset:-18px;border:1px solid rgba(0,230,100,.2);border-radius:50%;animation:nfc 2s infinite}.nfc-ring:after{inset:-34px;animation-delay:.45s}
-@keyframes nfc{from{opacity:.7;transform:scale(.9)}to{opacity:0;transform:scale(1.15)}}
 
 /* Messenger */
 .chat-shell{height:calc(100vh - 150px);min-height:540px;display:grid;grid-template-columns:270px 1fr;border:1px solid var(--bdr2);border-radius:20px;overflow:hidden;background:var(--b2)}
