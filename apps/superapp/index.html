@@ -231,7 +231,7 @@ html[data-top10-app="true"] .deployment-notice strong,html[data-top10-app="true"
   <aside class="sidebar">
     <div class="side-title">Главное</div>
     <button class="nav-btn active" data-page="home"><span class="nav-ico">🏠</span><span><div class="nav-name">Главная</div><div class="nav-sub">всё в одном</div></span></button>
-    <button class="nav-btn" data-page="money"><span class="nav-ico">💳</span><span><div class="nav-name">Деньги</div><div class="nav-sub">MetaPay, NFC, СБП</div></span></button>
+    <button class="nav-btn" onclick="openPortalProduct('apps/finance/mobile/')"><span class="nav-ico">📊</span><span><div class="nav-name">Finance One</div><div class="nav-sub">планирование бюджета</div></span></button>
     <button class="nav-btn" data-page="ai"><span class="nav-ico">🧠</span><span><div class="nav-name">AI Autopilot</div><div class="nav-sub">личный AGI</div></span></button>
     <button class="nav-btn" data-page="messenger"><span class="nav-ico">💬</span><span><div class="nav-name">Messenger</div><div class="nav-sub">PQ + mesh</div></span></button>
     <div class="side-title">Бизнес</div>
@@ -260,7 +260,7 @@ html[data-top10-app="true"] .deployment-notice strong,html[data-top10-app="true"
           <p class="lead">Один экран для жизни, денег, бизнеса и ИИ. Оплатить, продать, создать контент, запустить рекламу, найти клиента, проверить финансы, войти в DAO, инвестировать, переписываться и управлять автопилотом — без технической боли.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
             <button class="btn btn-primary" onclick="openPage('ai')">Запустить AI Autopilot →</button>
-            <button class="btn btn-outline" onclick="openPage('money')">Открыть MetaPay</button>
+            <button class="btn btn-outline" onclick="openPortalProduct('apps/finance/mobile/')">Открыть Finance One</button>
           </div>
           <div class="kpi">
             <div class="card"><div class="card-val">1</div><div class="card-sub">приложение вместо десятков сервисов</div></div>
@@ -273,7 +273,7 @@ html[data-top10-app="true"] .deployment-notice strong,html[data-top10-app="true"
 
       <div class="section-title">Что внутри <em>супераппа</em></div>
       <div class="tile-grid">
-        <div class="tile" onclick="openPage('money')"><div class="tile-ico">💳</div><div class="tile-name">MetaPay</div><div class="tile-sub">фиат · крипта · NFC</div></div>
+        <div class="tile" onclick="openPortalProduct('apps/finance/mobile/')"><div class="tile-ico">📊</div><div class="tile-name">Finance One</div><div class="tile-sub">планирование бюджета</div></div>
         <div class="tile" onclick="openPage('ai')"><div class="tile-ico">🧠</div><div class="tile-name">AI Autopilot</div><div class="tile-sub">цель → результат</div></div>
         <div class="tile" onclick="openPage('business')"><div class="tile-ico">📈</div><div class="tile-name">Бизнес</div><div class="tile-sub">sales · CFO · ads</div></div>
         <div class="tile" onclick="openPage('messenger')"><div class="tile-ico">💬</div><div class="tile-name">Messenger</div><div class="tile-sub">PQ · mesh · DAO</div></div>
@@ -315,49 +315,6 @@ html[data-top10-app="true"] .deployment-notice strong,html[data-top10-app="true"
           <div><b>Цель продукта:</b> соединить рабочие модули через понятную навигацию, не скрывая статус подключения и полномочия.</div>
           <div><b>Текущий срез:</b> общий demo-интерфейс и переходы в отдельные продукты; платежи, сеть и единая авторизация не подключены.</div>
           <div><b>Безопасный переход:</b> межпродуктовые действия требуют самостоятельного входа и подтверждения в целевом приложении.</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- MONEY -->
-    <section class="page" id="page-money">
-      <div class="hero-card">
-        <div class="hero-in">
-          <div class="label">MetaPay · Wallet · NFC · СБП · Crypto</div>
-          <h1 class="h1"><em>ДЕНЬГИ</em><br>БЕЗ БОЛИ</h1>
-          <p class="lead">Один кошелёк для рубля, тенге, крипты, стейблкоинов, DAO‑фондов, подписок, выплат, NFC‑оплаты, СБП и escrow‑сделок.</p>
-        </div>
-      </div>
-      <div class="card g">
-        <div class="card-title">Ваш портфель</div>
-        <div class="total">$42,860</div>
-        <div class="total-sub">≈ 3 921 690 RUB · обновлено сейчас</div>
-        <div class="actions">
-          <button class="action" onclick="toast('Форма отправки открыта')"><span>▲</span><b>Send</b></button>
-          <button class="action" onclick="toast('QR для получения создан')"><span>▼</span><b>Receive</b></button>
-          <button class="action" onclick="toast('Обмен SYNA → BTC рассчитан')"><span>↔</span><b>Swap</b></button>
-          <button class="action" onclick="toast('NFC Pay активирован')"><span>💳</span><b>NFC</b></button>
-        </div>
-      </div>
-      <div class="tabs">
-        <button class="tab active">ALL</button><button class="tab">RUB</button><button class="tab">KZT</button><button class="tab">CRYPTO</button><button class="tab">DAO</button><button class="tab">ESCROW</button>
-      </div>
-      <div class="grid2">
-        <div>
-          <div class="asset"><div class="asset-ico">S</div><div class="asset-info"><div class="asset-name">SYNA</div><div class="asset-chain">SINERGY L1 · native</div></div><div class="asset-bal"><div class="asset-amount">18 420</div><div class="asset-fiat">$12 894</div></div></div>
-<div class="asset"><div class="asset-ico">₽</div><div class="asset-info"><div class="asset-name">RUB Balance · demo</div><div class="asset-chain">Банковский источник не подключён</div></div><div class="asset-bal"><div class="asset-amount">—</div><div class="asset-fiat">RUB</div></div></div>
-          <div class="asset"><div class="asset-ico">₿</div><div class="asset-info"><div class="asset-name">Bitcoin</div><div class="asset-chain">BTC bridge · HTLC</div></div><div class="asset-bal"><div class="asset-amount">0.184</div><div class="asset-fiat">$11 420</div></div></div>
-          <div class="asset"><div class="asset-ico">D</div><div class="asset-info"><div class="asset-name">DAO Reserve</div><div class="asset-chain">ячейка 10+1 · takaful</div></div><div class="asset-bal"><div class="asset-amount">2 400</div><div class="asset-fiat">USDT</div></div></div>
-        </div>
-        <div>
-          <div class="card"><div class="card-title">Быстрый обмен</div>
-            <div class="swapbox"><div class="card-sub">Отдаёте</div><div class="swaprow"><input class="swapinput" value="1000"><button class="select">SYNA ▾</button></div></div>
-            <div style="text-align:center;color:var(--g);font-size:24px">↕</div>
-            <div class="swapbox"><div class="card-sub">Получаете</div><div class="swaprow"><input class="swapinput" value="3780"><button class="select">RUB ▾</button></div></div>
-            <div class="card-sub">Курс: 1 SYNA = 3.78 ₽ · комиссия 0.1%</div>
-            <button class="btn btn-primary btn-block" style="margin-top:12px" onclick="toast('Демо: транзакция не выполнялась')">Обменять</button>
-          </div>
-          <div class="card"><div class="card-title">NFC Pay</div><div class="nfc-ring" onclick="toast('NFC: приложите телефон к терминалу')">💳</div><div class="card-sub" style="text-align:center">Крипта автоматически конвертируется в валюту магазина</div></div>
         </div>
       </div>
     </section>
@@ -456,7 +413,6 @@ html[data-top10-app="true"] .deployment-notice strong,html[data-top10-app="true"
           <div class="product"><div class="product-ico">🧠</div><div class="product-info"><div class="product-name">SINERGY Autopilot PRO</div><div class="product-desc">AI‑оператор для бизнеса и личных задач</div></div><div class="price">₽14 900/мес</div></div>
           <div class="product"><div class="product-ico">📣</div><div class="product-info"><div class="product-name">SINERGYSMM</div><div class="product-desc">контент, кросс‑постинг, бренд‑менеджер</div></div><div class="price">₽9 900/мес</div></div>
           <div class="product"><div class="product-ico">☎️</div><div class="product-info"><div class="product-name">SINERGYSALES</div><div class="product-desc">AI‑продажник, скоринг, автодожим</div></div><div class="price">₽19 900/мес</div></div>
-          <div class="product"><div class="product-ico">💳</div><div class="product-info"><div class="product-name">MetaPay Merchant</div><div class="product-desc">приём фиата, крипты, подписок и escrow</div></div><div class="price">1.5%</div></div>
         </div>
         <div>
           <div class="card g"><div class="card-title">AI подбирает продукт</div><div class="card-sub">Для эксперта с аудиторией 5–20K лучше всего начать с SINERGYSMM + Sales + Affiliate.</div><button class="btn btn-primary btn-block" style="margin-top:12px" onclick="toast('AI подобрал 3 продукта под ваш профиль')">Подобрать мне</button></div>
@@ -535,7 +491,7 @@ html[data-top10-app="true"] .deployment-notice strong,html[data-top10-app="true"
 
 <nav class="bnav">
   <button class="bnav-btn active" data-page="home"><span class="bnav-ico">🏠</span>HOME</button>
-  <button class="bnav-btn" data-page="money"><span class="bnav-ico">💳</span>PAY</button>
+  <button class="bnav-btn" onclick="openPortalProduct('apps/finance/mobile/')"><span class="bnav-ico">📊</span>FINANCE</button>
   <button class="bnav-btn" data-page="ai"><span class="bnav-ico">🧠</span>AI</button>
   <button class="bnav-btn" data-page="business"><span class="bnav-ico">📈</span>BIZ</button>
   <button class="bnav-btn" data-page="messenger"><span class="bnav-ico">💬</span>CHAT</button>
