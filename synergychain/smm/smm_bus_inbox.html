@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html data-syn-path="smm/smm_bus_inbox.html" class="syn-premium" data-syn-app="smm" lang="ru" data-syn-v9="true">
+<head>
+<meta charset="utf-8"/><script src="/synergy.github.io/synergychain/assets/synergy-metrika.js"></script>
+<meta content="width=device-width,initial-scale=1" name="viewport"/><meta name="description" content="Входящие задачи из ИИ Финансиста и ИИ Ольги собраны в одном списке." data-i18n-content="smm.busInbox.meta.description"/>
+<title data-i18n="smm.busInbox.meta.title">SYNERGY BUS · Входящие для ИИ СММ</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#000;--panel:#0d0d0d;--line:rgba(0,230,100,.15);--g:#00e664;--muted:rgba(255,255,255,.5);--text:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;padding:28px;max-width:920px;margin:0 auto}
+h1{font-family:'Unbounded',sans-serif;font-size:22px;margin-bottom:4px}
+p.lead{color:var(--muted);font-size:13px;margin-top:0;margin-bottom:20px}
+.secret-row{display:flex;gap:8px;margin-bottom:20px}
+.secret-row input{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 12px;color:var(--text)}
+.secret-row button,.refresh{background:var(--g);border:0;color:#000;font-weight:800;padding:10px 16px;border-radius:9px;cursor:pointer}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;margin-bottom:12px}
+.card header{display:flex;justify-content:space-between;color:var(--g);font-size:11px;font-weight:800;margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em}
+.card p{white-space:pre-wrap;font-size:13px;line-height:1.6;color:#dfe7e1;margin:0 0 12px}
+.card .actions{display:flex;gap:8px}
+.card button{background:#141414;border:1px solid var(--line);color:var(--text);padding:8px 14px;border-radius:8px;font-size:12px;cursor:pointer}
+.card button:hover{border-color:var(--g);color:var(--g)}
+.card.done{opacity:.45}
+.empty{color:var(--muted);font-size:13px}
+</style>
+<!-- SYNERGY V8 NEXUS bridge --><link rel="stylesheet" href="/synergy.github.io/synergychain/nexus-bridge.css"><script defer src="/synergy.github.io/synergychain/nexus-bridge.js"></script>
+<link rel="stylesheet" href="/synergy.github.io/synergychain/assets/synergy-premium.css">
+<link rel="stylesheet" href="/synergy.github.io/synergychain/assets/synergy-premium-v88.css"><link rel="stylesheet" href="/synergy.github.io/synergychain/assets/synergy-atelier-v9.css"><link rel="stylesheet" href="/synergy.github.io/synergychain/assets/synergy-stability-v9.css" data-syn-stability="v9.1.4.1"><script defer src="/synergy.github.io/synergychain/assets/pages-runtime.js"></script>
+<script data-synergy-portal-theme-preflight>(function(){var r=document.documentElement,p=location.pathname.indexOf("/synergy.github.io/synergychain/themes/legacy-dark/")!==-1,t="";r.dataset.portalSurface=p?"legacy":"modern";try{t=localStorage.getItem("synergy.portal.theme")||""}catch(e){}r.dataset.portalTheme=(t==="light"||t==="dark")?t:"light";r.style.colorScheme=r.dataset.portalTheme;})();</script>
+<link rel="stylesheet" href="../assets/portal-theme-system.css" data-synergy-portal-theme-system>
+<link rel="stylesheet" href="../assets/portal-theme-switch.css" data-synergy-portal-theme-controls>
+<meta name="robots" content="noindex,follow"></head>
+<body><noscript><div><img src="https://mc.yandex.ru/watch/114129748" style="position:absolute;left:-9999px" alt=""></div></noscript>
+  <h1 data-i18n="smm.busInbox.copy.001">SYNERGY BUS → ИИ СММ</h1>
+  <p class="lead" data-i18n="smm.busInbox.copy.002">Контент-задачи, присланные из ИИ Финансиста через ИИ Ольгу. Публикация постов выполняется отдельно; эта страница собирает идеи в одном месте.</p>
+  <div class="secret-row">
+    <input id="secret" type="password" placeholder="Секрет доступа к SINERGY BUS" aria-label="Секрет доступа к SINERGY BUS" data-i18n-placeholder="smm.busInbox.placeholder.secret" data-i18n-aria-label="smm.busInbox.aria.secret">
+    <button id="refresh" data-i18n="smm.busInbox.copy.003">Обновить</button>
+  </div>
+  <div id="list"><p class="empty" data-i18n="smm.busInbox.copy.004">Введите секрет доступа и нажмите «Обновить».</p></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const t = (key, fallback, params = {}) => { const k='smm.busInbox.runtime.'+key; const v=window.SynergyPortalLanguage?.t?.(k,params); const raw=v&&v!==k?v:fallback; return String(raw).replace(/\{([A-Za-z0-9_.-]+)\}/g,(_,name)=>String(params[name]??'{'+name+'}')); };
+function statusLabel(status){const known={done:t('state.done','Выполнено'),pending:t('state.pending','Ожидает обработки'),new:t('state.new','Новая задача')};return known[status]||status;}
+$('#secret').value = sessionStorage.getItem('smm_bus_secret') || '';
+async function call(action, opts = {}) {
+  const secret = $('#secret').value;
+  sessionStorage.setItem('smm_bus_secret', secret);
+  const res = await fetch(`api/bus_intake.php${opts.method === 'POST' ? '' : '?action=' + action}`, {
+    method: opts.method || 'GET',
+    headers: { 'X-Bus-Secret': secret, 'Content-Type': 'application/json' },
+    body: opts.body ? JSON.stringify(opts.body) : undefined
+  });
+  const data = await res.json().catch(() => ({ error: t('state.httpError', 'HTTP {status}', {status: res.status}) }));
+  if (!res.ok) throw new Error(data.error || t('state.genericError', 'Ошибка'));
+  return data;
+}
+function esc(s){return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function load() {
+  $('#list').innerHTML = `<p class="empty">${t('state.loading', 'Загрузка…')}</p>`;
+  try {
+    const { events } = await call('list');
+    $('#list').innerHTML = events.length ? events.map(e => `
+      <div class="card ${e.status === 'done' ? 'done' : ''}">
+        <header><span>${esc(e.from)} · ${new Date(e.ts).toLocaleString(document.documentElement.lang || undefined)}</span><span>${esc(statusLabel(e.status))}</span></header>
+        <b>${esc(e.title)}</b>
+        <p>${esc(e.body)}</p>
+        <div class="actions">
+          <button data-copy="${e.id}">${t('action.copy', 'Копировать текст')}</button>
+          ${e.status !== 'done' ? `<button data-done="${e.id}">${t('action.markDone', 'Отметить выполненным')}</button>` : ''}
+        </div>
+      </div>`).join('') : `<p class="empty">${t('state.empty', 'Пока нет задач от ИИ Финансиста / ИИ Ольги.')}</p>`;
+    document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => {
+      const card = b.closest('.card');
+      navigator.clipboard.writeText(card.querySelector('p').textContent);
+    });
+    document.querySelectorAll('[data-done]').forEach(b => b.onclick = async () => {
+      await call('ack', { method: 'POST', body: { id: b.dataset.done, status: 'done' } });
+      load();
+    });
+  } catch (err) { $('#list').innerHTML = `<p class="empty">${esc(err.message)}</p>`; }
+}
+$('#refresh').onclick = load;
+window.addEventListener('synergy:localechange', () => { if ($('#secret').value) load(); });
+if ($('#secret').value) load();
+</script>
+<script defer src="/synergy.github.io/synergychain/assets/synergy-premium.js"></script>
+<script defer src="/synergy.github.io/synergychain/assets/synergy-premium-v88.js"></script><script defer src="/synergy.github.io/synergychain/assets/synergy-atelier-v9.js?v=20261110-public-health"></script><script defer src="/synergy.github.io/synergychain/assets/synergy-stability-v9.js"></script><script src="../assets/portal-theme-switch.js" defer data-synergy-portal-theme-switch></script>
+</body>
+</html>

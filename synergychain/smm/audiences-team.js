@@ -1,0 +1,17 @@
+/* Privacy-constrained, tenant-keyed audience intersections. No raw ID export. */
+(()=>{'use strict';const $=id=>document.getElementById(id),base='/synergy.github.io/synergychain/api/v2/smm/team';let csrf=sessionStorage.getItem('smm_team_csrf')||'';
+const tr=(key,params={})=>{const full='smm.audiencesTeam.runtime.'+key,value=window.SynergyPortalLanguage?.t?.(full,params);return String(value&&value!==full?value:full).replace(/\{([A-Za-z0-9_.-]+)\}/g,(_,name)=>String(params[name]??'{'+name+'}'))};
+const ready=Promise.resolve(window.SynergyPortalLanguage?.ready?.());
+const msg=(v,bad=false)=>{const el=$('feedback');el.textContent=v;el.classList.toggle('error',bad)};
+const text=(tag,value,cls)=>{const n=document.createElement(tag);n.textContent=String(value??'');if(cls)n.className=cls;return n};
+async function api(path,options={}){const write=['POST','PUT'].includes(options.method);const r=await fetch(base+path,{credentials:'same-origin',cache:'no-store',...options,headers:{...(options.body?{'Content-Type':'application/json'}:{}),...(write?{'Origin':location.origin,'X-SMM-CSRF':csrf}:{}),...(options.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.detail||`HTTP ${r.status}`);return d}
+const post=data=>({method:'POST',body:JSON.stringify(data)});
+const lines=s=>s.split(/[\r\n,;]+/).map(v=>v.trim()).filter(Boolean).slice(0,3000);
+async function refresh(){const d=await api('/synergy.github.io/synergychain/audiences'),a=d.audiences;const root=$('cohort-list');root.replaceChildren();for(const x of a){const row=text('div',tr('cohorts.row',{title:x.title,size:x.size,active:x.active_size}),'item');root.append(row)}if(!a.length)root.append(text('div',tr('cohorts.empty'),'small'));
+for(const name of ['first_id','second_id']){const sel=$('compare-form').elements[name];sel.replaceChildren();for(const aItem of a){const opt=document.createElement('option');opt.value=aItem.id;opt.textContent=aItem.title;sel.append(opt)}}
+$('auth-indicator').textContent='● '+tr('auth.active')}
+$('cohort-form').addEventListener('submit',async e=>{e.preventDefault();if(!csrf)return msg(tr('status.loginAgain'),true);const f=Object.fromEntries(new FormData(e.currentTarget).entries());try{await api('/synergy.github.io/synergychain/audiences',post({title:f.label,platform:f.platform,members:lines(f.member_identifiers),active:lines(f.active_identifiers||''),authorized:f.authorized_to_process==='on',retention_days:30}));msg(tr('status.saved'));await refresh()}catch(err){msg(err.message,true)}});
+$('compare-form').addEventListener('submit',async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.currentTarget).entries());try{const d=await api(`/audiences/compare?left=${encodeURIComponent(f.first_id)}&right=${encodeURIComponent(f.second_id)}`);$('compare-result').replaceChildren(text('strong',tr('compare.intersection',{count:d.intersection,score:Math.round(d.jaccard*10000)/100})),text('div',tr('compare.activeUnion',{count:d.active_intersection,union:d.union})));msg(tr('compare.success'))}catch(err){msg(err.message,true)}});
+$('refresh').addEventListener('click',()=>refresh().catch(e=>msg(e.message,true)));
+ready.then(()=>{msg(tr('status.orgOnly'));$('auth-indicator').textContent=tr('auth.required');return api('/synergy.github.io/synergychain/session')}).then(d=>{$('login-note').hidden=true;$('workspace').hidden=false;refresh()}).catch(()=>{$('login-note').hidden=false;$('workspace').hidden=true;$('auth-indicator').textContent='● '+tr('auth.signIn');msg(tr('status.sessionRequired'),true)});
+})();

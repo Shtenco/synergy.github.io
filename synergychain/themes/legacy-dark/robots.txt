@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://synergychain.ru/sitemap.xml

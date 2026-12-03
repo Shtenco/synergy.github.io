@@ -1,0 +1,23 @@
+{
+  "meta-api.meta.description": "Choose the workspace where you want to connect a service: AI SMM, AI Avito, or AI Financist.",
+  "meta-api.meta.title": "AI INTEGRATIONS — SYNERGY AI BLOCKCHAIN",
+  "meta-api.copy.001": "SYNERGY AI BLOCKCHAIN",
+  "meta-api.copy.002": "PRODUCTS",
+  "meta-api.copy.003": "WORKSPACE",
+  "meta-api.copy.004": "CONNECT SERVICES",
+  "meta-api.copy.005": "Connect the service you need",
+  "meta-api.copy.006": "Each platform is configured in its own workspace. Choose a task and open the right product.",
+  "meta-api.copy.007": "Workspaces for connecting services",
+  "meta-api.copy.008": "AI SMM",
+  "meta-api.copy.009": "Prepare content and manage social accounts after signing in and connecting the required profile.",
+  "meta-api.copy.010": "Open the SMM workspace ↗",
+  "meta-api.copy.011": "AI AVITO",
+  "meta-api.copy.012": "Open the workspace for Avito listings and messages. Access depends on the connected account.",
+  "meta-api.copy.013": "Open the Avito workspace ↗",
+  "meta-api.copy.014": "AI FINANCIST",
+  "meta-api.copy.015": "Review a financial document in your workspace and check the totals against the original.",
+  "meta-api.copy.016": "Open the Financist workspace ↗",
+  "meta-api.copy.017": "Connecting an account does not automatically enable every action. Available operations depend on account rights and the selected platform’s permissions. Review the action before confirming.",
+  "meta-api.copy.018": "© 2026 SYNERGY AI BLOCKCHAIN ·",
+  "meta-api.copy.019": "Product catalog"
+}

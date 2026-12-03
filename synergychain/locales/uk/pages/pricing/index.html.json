@@ -1,0 +1,23 @@
+{
+  "pricing.meta.title": "ТАРИФИ Й ОПЦІЇ — SYNERGY AI BLOCKCHAIN",
+  "pricing.meta.description": "Тарифи та щомісячні ціни на продукти SYNERGY AI BLOCKCHAIN.",
+  "pricing.nav.catalog": "КАТАЛОГ",
+  "pricing.nav.workspace": "РОБОЧИЙ ПРОСТІР",
+  "pricing.hero.eyebrow": "ТАРИФИ Й ОПЦІЇ",
+  "pricing.hero.title": "Оберіть потрібні",
+  "pricing.hero.emphasis": "інструменти.",
+  "pricing.hero.description": "Для кожного продукту оформлюється окрема підписка. Ціна вказана за один обліковий запис користувача на місяць; умови для команд відрізняються та погоджуються окремо.",
+  "pricing.state.heading": "ЦІНИ НА ПІДПИСКИ",
+  "pricing.state.description": "Наразі оплатити підписку на сайті неможливо. Ціни наведені для планування; доступ до продуктів залежить від прав вашого облікового запису.",
+  "pricing.limits.heading": "Ліміти AI за планом",
+  "pricing.limits.description": "Ліміт поширюється на текст у запитах і відповідях AI для одного облікового запису. Довгі повідомлення витрачають його швидше.",
+  "pricing.loading.catalog": "Завантажуємо каталог тарифів…",
+  "pricing.loading.limits": "Завантажуємо ліміти…",
+  "pricing.included.heading": "Інструменти в робочих продуктах",
+  "pricing.included.description": "Ці розділи не продаються як окрема підписка та відкриваються разом із відповідним продуктом.",
+  "pricing.access.heading": "Доступ до продуктів",
+  "pricing.access.description": "Ліміти враховуються для облікового запису. Доступ до окремих кабінетів призначається у профілі; оформити й оплатити підписку на сайті поки що не можна.",
+  "pricing.access.catalog": "Повернутися до каталогу ↗",
+  "pricing.footer.home": "Головна",
+  "pricing.footer.catalog": "Каталог продуктів"
+}

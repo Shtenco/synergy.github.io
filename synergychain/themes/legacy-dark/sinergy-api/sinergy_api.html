@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="legacy.sinergyApi.attr.title">SINERGY API · Платформа разработчика</title>
+  <meta name="description" content="Платформа SINERGY API: готовая к production документация API, авторизация, лимиты запросов, SDK, песочница и мониторинг." data-i18n-content="legacy.sinergyApi.attr.description" />
+  <link rel="icon" href="https://synergychain.ru/favicon.png?v=20260507" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --g:#00e664;--g2:#00c250;--g3:rgba(0,230,100,.12);--g4:rgba(0,230,100,.06);
+      --blk:#000;--b1:#080808;--b2:#111;--b3:#191919;--b4:#242424;
+      --w:#fff;--w2:rgba(255,255,255,.86);--w3:rgba(255,255,255,.58);--w4:rgba(255,255,255,.30);
+      --bdr:rgba(0,230,100,.2);--bdr2:rgba(255,255,255,.09);
+      --blue:#40c8ff;--orange:#ffb030;--red:#ff6060;
+      --serif:'Instrument Serif',serif;--display:'Bebas Neue',sans-serif;--mono:'DM Mono',monospace;--body:'Manrope',sans-serif;
+      --r2:10px;--r3:18px;
+    }
+    @media (prefers-color-scheme: light){
+      :root{--blk:#f6faf7;--b1:#fff;--b2:#f3f8f4;--b3:#eaf3ec;--b4:#dde9e0;--w:#061109;--w2:rgba(6,17,9,.86);--w3:rgba(6,17,9,.62);--w4:rgba(6,17,9,.35);--bdr2:rgba(0,0,0,.12)}
+    }
+    [data-theme='dark']{--blk:#000;--b1:#080808;--b2:#111;--b3:#191919;--b4:#242424;--w:#fff;--w2:rgba(255,255,255,.86);--w3:rgba(255,255,255,.58);--w4:rgba(255,255,255,.30);--bdr2:rgba(255,255,255,.09)}
+    [data-theme='light']{--blk:#f6faf7;--b1:#fff;--b2:#f3f8f4;--b3:#eaf3ec;--b4:#dde9e0;--w:#061109;--w2:rgba(6,17,9,.86);--w3:rgba(6,17,9,.62);--w4:rgba(6,17,9,.35);--bdr2:rgba(0,0,0,.12)}
+    *{box-sizing:border-box;margin:0;padding:0} html{scroll-behavior:smooth}
+    body{font-family:var(--body);background:var(--blk);color:var(--w)} a{text-decoration:none;color:inherit}
+    #nav-wrapper{position:fixed;top:0;left:0;right:0;z-index:9999;}
+    #nav-primary{height:62px;display:flex;align-items:center;padding:0 20px;gap:0;background:rgba(0,0,0,.97);border-bottom:1px solid rgba(255,255,255,.05);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px)}
+    .nav-logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:5px;color:var(--g);flex-shrink:0;margin-right:14px;cursor:pointer}
+    .nav-logo span{color:var(--w)}
+    .np-right{display:flex;gap:4px;margin-left:auto;align-items:center}
+    .np-right .ctrl-btn{padding:8px 12px;border-radius:999px;border:1px solid var(--bdr2);background:var(--b2);color:var(--w3);font:600 11px var(--mono);cursor:pointer}
+    .np-right .ctrl-btn.active{color:var(--g);border-color:var(--bdr)}
+
+    #nav-ticker{height:32px;background:rgba(0,0,0,.96);border-bottom:1px solid rgba(0,230,100,.12);overflow:hidden;position:relative;display:flex;align-items:center}
+    #nav-ticker::before,#nav-ticker::after{content:'';position:absolute;top:0;bottom:0;width:60px;z-index:2;pointer-events:none}
+    #nav-ticker::before{left:0;background:linear-gradient(90deg,rgba(0,0,0,.95),transparent)}
+    #nav-ticker::after{right:0;background:linear-gradient(270deg,rgba(0,0,0,.95),transparent)}
+    .cat-legend{display:flex;align-items:center;gap:4px;padding:0 12px;border-right:1px solid rgba(255,255,255,.06);flex-shrink:0;height:32px;z-index:3;background:rgba(0,0,0,.96)}
+    .cat-dot{width:5px;height:5px;border-radius:50%}
+    .ticker-track{display:flex;gap:0;width:max-content;animation:ticker 70s linear infinite}
+    .ticker-track:hover{animation-play-state:paused}
+    @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    .nt-ticker{cursor:pointer;background:none;border:none;font-family:inherit;padding:0 11px;height:32px;display:inline-flex;align-items:center;font-size:10px;font-weight:600;letter-spacing:.5px;white-space:nowrap;transition:background .15s;color:rgba(255,255,255,.32);flex-shrink:0}
+    .nt-ticker::before{content:'';display:inline-block;width:3px;height:3px;border-radius:50%;margin-right:5px;background:currentColor;opacity:.6}
+    .nt-ticker:hover{background:rgba(255,255,255,.04)}
+    .nt-ticker.active{background:rgba(255,255,255,.05);color:var(--g)}
+
+    .layout{display:grid;grid-template-columns:300px 1fr;gap:0;padding-top:94px;min-height:100vh}
+    .side{position:sticky;top:94px;height:calc(100vh - 94px);overflow:auto;border-right:1px solid var(--bdr2);background:var(--b1);padding:16px}
+    .s-title{font:10px var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--g);margin:12px 8px}
+    .s-item{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;border:1px solid transparent;color:var(--w3);cursor:pointer}
+    .s-item:hover,.s-item.active{background:var(--g3);border-color:var(--bdr);color:var(--w)}
+    .m{font:10px var(--mono);padding:3px 6px;border-radius:6px;background:var(--b3)}
+    .m.get{color:var(--blue)} .m.post{color:var(--g)}
+
+    .main{padding:28px 34px}.wrap{max-width:1180px}
+    .hero{padding:28px;border:1px solid var(--bdr2);border-radius:18px;background:radial-gradient(circle at 85% 10%,rgba(0,230,100,.12),transparent 35%),var(--b1)}
+    .label{font:10px var(--mono);letter-spacing:3px;text-transform:uppercase;color:var(--g);display:flex;align-items:center;gap:10px;margin-bottom:16px}
+    .label:before{content:'';width:30px;height:1px;background:var(--g)}
+    .h1{font-family:var(--display);font-size:clamp(58px,9vw,148px);line-height:.86;letter-spacing:2px}
+    .h1 em{color:var(--g);font-style:normal}
+    .lead{font-family:var(--serif);font-size:clamp(18px,2.4vw,34px);line-height:1.45;color:var(--w2);max-width:950px;margin-top:16px}
+    .kpi{margin-top:24px;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;border:1px solid var(--bdr2);border-radius:14px;overflow:hidden}
+    .kpi>div{padding:18px;background:var(--b2)} .kpi b{font-family:var(--display);font-size:34px;color:var(--g);line-height:1;display:block}
+    .kpi span{font-size:11px;color:var(--w3);letter-spacing:.7px;text-transform:uppercase}
+
+    .sec{margin-top:18px;padding:24px;border:1px solid var(--bdr2);border-radius:16px;background:var(--b1)}
+    .head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+    .badge{font:11px var(--mono);padding:6px 10px;border-radius:7px;border:1px solid var(--bdr2)}
+    .badge.get{color:var(--blue);background:rgba(64,200,255,.1)} .badge.post{color:var(--g);background:var(--g3)}
+    .path{font:600 14px var(--mono);color:var(--w2)}
+    .title{font-size:24px;font-weight:800;margin-bottom:8px}
+    .desc{font-size:14px;color:var(--w3);line-height:1.8}
+
+    .split{margin-top:14px;display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+    .card{border:1px solid var(--bdr2);border-radius:12px;background:var(--b2);overflow:hidden}
+    .card-h{padding:10px 12px;border-bottom:1px solid var(--bdr2);display:flex;justify-content:space-between;align-items:center;background:var(--b3)}
+    .card-h span{font:10px var(--mono);letter-spacing:1px;color:var(--w3)}
+    .copy{padding:6px 9px;border:1px solid var(--bdr2);background:var(--b2);color:var(--w3);border-radius:6px;font:10px var(--mono);cursor:pointer}
+    pre{padding:14px;margin:0;font:12px/1.7 var(--mono);color:var(--w2);white-space:pre-wrap}
+    .meta{padding:12px;font-size:12px;color:var(--w3);line-height:1.8}
+    .try{margin-top:12px;display:flex;gap:10px;align-items:center}
+    .btn{padding:11px 16px;border:none;border-radius:10px;background:var(--g);color:#000;font-weight:800;cursor:pointer}
+    .out{display:none;margin-top:10px}.out.show{display:block}
+
+    .foot{margin-top:18px;padding:16px;border:1px solid var(--bdr2);border-radius:12px;font:10px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--w3)}
+
+    @media (max-width:1080px){.layout{grid-template-columns:1fr}.side{position:relative;top:0;height:auto}.split{grid-template-columns:1fr}.main{padding:20px}.kpi{grid-template-columns:1fr 1fr}}
+    @media (max-width:640px){.kpi{grid-template-columns:1fr}}
+  </style>
+<link rel="stylesheet" href="../assets/vision.css">
+<script data-synergy-portal-theme-preflight>(function(){var r=document.documentElement,p=location.pathname.indexOf("/synergy.github.io/synergychain/themes/legacy-dark/")!==-1,t="";r.dataset.portalSurface=p?"legacy":"modern";try{t=localStorage.getItem("synergy.portal.theme")||""}catch(e){}r.dataset.portalTheme=(t==="light"||t==="dark")?t:"light";r.style.colorScheme=r.dataset.portalTheme;})();</script>
+<link rel="stylesheet" href="../../../assets/portal-theme-system.css" data-synergy-portal-theme-system>
+<link rel="stylesheet" href="../../../assets/portal-theme-switch.css" data-synergy-portal-theme-controls>
+</head>
+<body>
+  <div id="nav-wrapper">
+    <div id="nav-primary">
+      <div class="nav-logo">SINERGY <span>API</span></div>
+      <div class="np-right">
+        <button id="themeBtn" class="ctrl-btn" data-i18n="legacy.sinergyApi.copy.theme">THEME: AUTO</button>
+        <button id="ruBtn" class="ctrl-btn active">RU</button>
+        <button id="enBtn" class="ctrl-btn">EN</button>
+      </div>
+    </div>
+    <div id="nav-ticker">
+      <div class="cat-legend">
+        <div class="cat-dot" style="background:#00e664"></div>
+        <div class="cat-dot" style="background:#40c8ff"></div>
+        <div class="cat-dot" style="background:#b060ff"></div>
+        <div class="cat-dot" style="background:#ffb030"></div>
+        <div class="cat-dot" style="background:#ff6060"></div>
+      </div>
+      <div class="ticker-track" id="ticker-track">
+        <button class="nt-ticker active" data-jump="#hero" data-i18n="legacy.sinergyApi.nav.overview">Overview</button>
+        <button class="nt-ticker" data-jump="#auth" data-i18n="legacy.sinergyApi.nav.auth">Auth</button>
+        <button class="nt-ticker" data-jump="#status" data-i18n="legacy.sinergyApi.nav.status">Status</button>
+        <button class="nt-ticker" data-jump="#chat" data-i18n="legacy.sinergyApi.nav.chat">Chat</button>
+        <button class="nt-ticker" data-jump="#hedge" data-i18n="legacy.sinergyApi.nav.hedge">Hedge Signal</button>
+        <button class="nt-ticker" data-jump="#smm" data-i18n="legacy.sinergyApi.nav.smm">SMM</button>
+        <button class="nt-ticker" data-jump="#errors" data-i18n="legacy.sinergyApi.nav.errors">Errors</button>
+        <button class="nt-ticker" data-jump="#sdk" data-i18n="legacy.sinergyApi.nav.sdk">SDK</button>
+
+        <button class="nt-ticker active" data-jump="#hero" data-i18n="legacy.sinergyApi.nav.overview">Overview</button>
+        <button class="nt-ticker" data-jump="#auth" data-i18n="legacy.sinergyApi.nav.auth">Auth</button>
+        <button class="nt-ticker" data-jump="#status" data-i18n="legacy.sinergyApi.nav.status">Status</button>
+        <button class="nt-ticker" data-jump="#chat" data-i18n="legacy.sinergyApi.nav.chat">Chat</button>
+        <button class="nt-ticker" data-jump="#hedge" data-i18n="legacy.sinergyApi.nav.hedge">Hedge Signal</button>
+        <button class="nt-ticker" data-jump="#smm" data-i18n="legacy.sinergyApi.nav.smm">SMM</button>
+        <button class="nt-ticker" data-jump="#errors" data-i18n="legacy.sinergyApi.nav.errors">Errors</button>
+        <button class="nt-ticker" data-jump="#sdk" data-i18n="legacy.sinergyApi.nav.sdk">SDK</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="side" id="side"></aside>
+    <main class="main"><div class="wrap">
+
+      <section class="hero" id="hero">
+        <div class="label" data-i18n="legacy.sinergyApi.copy.heroLabel">Production API · Auth · Rate limits · Observability</div>
+        <h1 class="h1"><em>SINERGY</em> <span data-i18n="legacy.sinergyApi.copy.heroTitle">API для разработчиков</span></h1><a class="sinergy-vision-jump" href="#sinergy-story" data-i18n="legacy.sinergyApi.copy.heroJump">Возможности и путь участия</a>
+        <p class="lead" data-i18n="legacy.sinergyApi.copy.heroLead">Best-practice API platform: stable contracts, clear errors, idempotent flows, and instant playground for AI/Trading/SMM routes.</p>
+        <div class="kpi">
+          <div><b>99.95%</b><span data-i18n="legacy.sinergyApi.copy.uptime">target uptime</span></div>
+          <div><b>&lt;300ms</b><span data-i18n="legacy.sinergyApi.copy.latency">p95 latency</span></div>
+          <div><b>JSON</b><span data-i18n="legacy.sinergyApi.copy.schema">strict schema</span></div>
+          <div><b>Trace-ID</b><span data-i18n="legacy.sinergyApi.copy.trace">in every response</span></div>
+        </div>
+      </section>
+
+      <section class="sec" id="auth">
+        <div class="title" data-i18n="legacy.sinergyApi.copy.authTitle">Authentication & Rate Limits</div>
+        <p class="desc" data-i18n="legacy.sinergyApi.copy.authDesc">Use `Authorization: Bearer <API_KEY>`. Respect 429 with exponential backoff and idempotency keys for retry-safe writes.</p>
+        <div class="split">
+          <div class="card"><div class="card-h"><span data-i18n="legacy.sinergyApi.copy.requestHeaders">REQUEST HEADERS</span><button class="copy" onclick="copyCode(this)" data-i18n="legacy.sinergyApi.copy.copy">COPY</button></div><pre>Authorization: Bearer sk_live_xxx
+Content-Type: application/json
+X-Request-Id: client-uuid-123
+Idempotency-Key: 4d8e... (for POST retries)</pre></div>
+          <div class="card"><div class="card-h"><span data-i18n="legacy.sinergyApi.copy.limits">LIMITS</span></div><div class="meta" data-i18n="legacy.sinergyApi.copy.limitDefault">Default: 120 req/min per key<br data-i18n="legacy.sinergyApi.copy.limitHeaders">Headers: `X-RateLimit-*` + `Retry-After`<br data-i18n="legacy.sinergyApi.copy.limitTrace">All responses include `trace_id` for support.</div></div>
+        </div>
+      </section>
+
+      <section class="sec" id="status">
+        <div class="head"><span class="badge get">GET</span><span class="path">/api/status</span></div>
+        <div class="title" data-i18n="legacy.sinergyApi.copy.statusTitle">Service Status</div>
+        <p class="desc" data-i18n="legacy.sinergyApi.copy.statusDesc">Health endpoint for uptime checks and model configuration snapshot.</p>
+        <div class="split">
+          <div class="card"><div class="card-h"><span data-i18n="legacy.sinergyApi.copy.response">RESPONSE</span><button class="copy" onclick="copyCode(this)" data-i18n="legacy.sinergyApi.copy.copy">COPY</button></div><pre>{
+  "status": "ONLINE",
+  "model": "SHTENCO AI",
+  "temperature": 0.22,
+  "trace_id": "srv_..."
+}</pre></div>
+          <div>
+            <button class="btn" onclick="probe('/synergy.github.io/synergychain/api/status','statusOut','statusBox')" data-i18n="legacy.sinergyApi.copy.sendRequest">Send request</button>
+            <div class="out" id="statusBox"><div class="card"><div class="card-h"><span data-i18n="legacy.sinergyApi.copy.liveResponse">LIVE RESPONSE</span></div><pre id="statusOut"></pre></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="chat">
+        <div class="head"><span class="badge post">POST</span><span class="path">/api/chat</span></div>
+        <div class="title" data-i18n="legacy.sinergyApi.copy.chatTitle">AI Chat</div>
+        <p class="desc" data-i18n="legacy.sinergyApi.copy.chatDesc">Single-turn or multi-turn chat endpoint. Pass compact message history for best latency/cost ratio.</p>
+        <div class="split">
+          <div class="card"><div class="card-h"><span data-i18n="legacy.sinergyApi.copy.request">REQUEST</span><button class="copy" onclick="copyCode(this)" data-i18n="legacy.sinergyApi.copy.copy">COPY</button></div><pre>{
+  "messages": [
+    {"role": "user", "content": "Привет!"}
+  ]
+}</pre></div>
+          <div>
+            <button class="btn" onclick="probe('/synergy.github.io/synergychain/api/chat','chatOut','chatBox',{messages:[{role:'user',content:'Hello'}]})" data-i18n="legacy.sinergyApi.copy.sendRequest">Send request</button>
+            <div class="out" id="chatBox"><div class="card"><div class="card-h"><span data-i18n="legacy.sinergyApi.copy.liveResponse">LIVE RESPONSE</span></div><pre id="chatOut"></pre></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="hedge">
+        <div class="head"><span class="badge post">POST</span><span class="path">/api/hedge/signal</span></div>
+        <div class="title" data-i18n="legacy.sinergyApi.copy.hedgeTitle">MIDAS Hedge Signal</div>
+        <p class="desc" data-i18n="legacy.sinergyApi.copy.hedgeDesc">Returns signal candidate with direction, confidence and rationale fields.</p>
+        <div class="split">
+          <div class="card"><div class="card-h"><span data-i18n="legacy.sinergyApi.copy.request">REQUEST</span><button class="copy" onclick="copyCode(this)" data-i18n="legacy.sinergyApi.copy.copy">COPY</button></div><pre>{
+  "symbol": "EURUSD",
+  "timeframe": "H1",
+  "context": "volatility up"
+}</pre></div>
+          <div>
+            <button class="btn" onclick="probe('/synergy.github.io/synergychain/api/hedge/signal','hedgeOut','hedgeBox',{symbol:'EURUSD',timeframe:'H1'})" data-i18n="legacy.sinergyApi.copy.sendRequest">Send request</button>
+            <div class="out" id="hedgeBox"><div class="card"><div class="card-h"><span data-i18n="legacy.sinergyApi.copy.liveResponse">LIVE RESPONSE</span></div><pre id="hedgeOut"></pre></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="smm">
+        <div class="head"><span class="badge post">POST</span><span class="path">/api/smm/chat</span></div>
+        <div class="title" data-i18n="legacy.sinergyApi.copy.smmTitle">SMM Copy Generator</div>
+        <p class="desc" data-i18n="legacy.sinergyApi.copy.smmDesc">Generate platform-specific marketing copy with tone controls.</p>
+        <div class="split">
+          <div class="card"><div class="card-h"><span data-i18n="legacy.sinergyApi.copy.request">REQUEST</span><button class="copy" onclick="copyCode(this)" data-i18n="legacy.sinergyApi.copy.copy">COPY</button></div><pre>{
+  "topic": "New SEO service",
+  "platform": "VK",
+  "style": "sales"
+}</pre></div>
+          <div>
+            <button class="btn" onclick="probe('/synergy.github.io/synergychain/api/smm/chat','smmOut','smmBox',{topic:'SEO service',platform:'VK',style:'sales'})" data-i18n="legacy.sinergyApi.copy.sendRequest">Send request</button>
+            <div class="out" id="smmBox"><div class="card"><div class="card-h"><span data-i18n="legacy.sinergyApi.copy.liveResponse">LIVE RESPONSE</span></div><pre id="smmOut"></pre></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="errors">
+        <div class="title" data-i18n="legacy.sinergyApi.copy.errorTitle">Error Model</div>
+        <div class="card"><div class="card-h"><span data-i18n="legacy.sinergyApi.copy.standardError">STANDARD ERROR</span><button class="copy" onclick="copyCode(this)" data-i18n="legacy.sinergyApi.copy.copy">COPY</button></div><pre>{
+  "error": {
+    "code": "validation_error",
+    "message": "symbol is required",
+    "details": [{"field":"symbol","reason":"missing"}]
+  },
+  "trace_id": "srv_..."
+}</pre></div>
+      </section>
+
+      <section class="sec" id="sdk">
+        <div class="title" data-i18n="legacy.sinergyApi.copy.sdkTitle">SDK Quickstart</div>
+        <div class="split">
+          <div class="card"><div class="card-h"><span data-i18n="legacy.sinergyApi.copy.python">PYTHON</span><button class="copy" onclick="copyCode(this)" data-i18n="legacy.sinergyApi.copy.copy">COPY</button></div><pre>import requests
+r = requests.get('https://api.sinergy.ai/api/status',
+  headers={'Authorization':'Bearer sk_live_xxx'})
+print(r.json())</pre></div>
+          <div class="card"><div class="card-h"><span data-i18n="legacy.sinergyApi.copy.javascript">JAVASCRIPT</span><button class="copy" onclick="copyCode(this)" data-i18n="legacy.sinergyApi.copy.copy">COPY</button></div><pre>const r = await fetch('https://api.sinergy.ai/api/status', {
+  headers: { Authorization: 'Bearer sk_live_xxx' }
+});
+console.log(await r.json());</pre></div>
+        </div>
+      </section>
+
+      <div class="foot" data-i18n="legacy.sinergyApi.copy.footer">SINERGY API · STABLE CONTRACTS · OBSERVABILITY · DEVELOPER EXPERIENCE</div>
+
+    </div></main>
+  </div>
+
+  <script>
+    const sideData=[['GET','/synergy.github.io/synergychain/api/status','#status','get'],['POST','/synergy.github.io/synergychain/api/chat','#chat','post'],['POST','/synergy.github.io/synergychain/api/hedge/signal','#hedge','post'],['POST','/synergy.github.io/synergychain/api/smm/chat','#smm','post']];
+    const side=document.getElementById('side');
+    side.innerHTML='<div class="s-title" data-i18n="legacy.sinergyApi.runtime.endpoints">Методы API</div>'+sideData.map((x,i)=>`<div class="s-item ${i===0?'active':''}" data-target="${x[2]}"><span class="m ${x[3]}">${x[0]}</span><span>${x[1]}</span></div>`).join('');
+    side.querySelectorAll('.s-item').forEach(el=>el.onclick=()=>{document.querySelector(el.dataset.target).scrollIntoView({behavior:'smooth',block:'start'});side.querySelectorAll('.s-item').forEach(z=>z.classList.remove('active'));el.classList.add('active')});
+
+    document.querySelectorAll('.nt-ticker').forEach(t=>t.onclick=()=>{document.querySelector(t.dataset.jump).scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.nt-ticker').forEach(x=>x.classList.remove('active'));t.classList.add('active')});
+
+    function copyCode(btn){const text=btn.closest('.card').querySelector('pre').innerText;navigator.clipboard.writeText(text);btn.textContent=window.SynergyPortalLanguage?.t('legacy.sinergyApi.runtime.copied')||'СКОПИРОВАНО';setTimeout(()=>btn.textContent=window.SynergyPortalLanguage?.t('legacy.sinergyApi.copy.copy')||'КОПИРОВАТЬ',1200)}
+    async function probe(url,outId,boxId,body){const out=document.getElementById(outId),box=document.getElementById(boxId);box.classList.add('show');try{const opt={method:body?'POST':'GET',headers:{'Content-Type':'application/json'}};if(body)opt.body=JSON.stringify(body);const r=await fetch(url,opt);out.textContent=await r.text();}catch(e){out.textContent=(window.SynergyPortalLanguage?.t('legacy.sinergyApi.runtime.errorPrefix')||'Ошибка: ')+e.message;}}
+
+    function applyLang(lang){if(window.SynergyPortalLanguage)window.SynergyPortalLanguage.setLocale(lang);document.getElementById('ruBtn').classList.toggle('active',lang==='ru');document.getElementById('enBtn').classList.toggle('active',lang==='en');}
+    function applyTheme(mode){localStorage.setItem('sinergy_api_theme',mode);if(mode==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',mode);const key=mode==='auto'?'themeAuto':mode==='dark'?'themeDark':'themeLight';document.getElementById('themeBtn').textContent=(window.SynergyPortalLanguage?.t('legacy.sinergyApi.runtime.themePrefix')||'ТЕМА: ')+(window.SynergyPortalLanguage?.t('legacy.sinergyApi.runtime.'+key)||mode.toUpperCase());document.getElementById('themeBtn').classList.toggle('active',mode!=='auto')}
+
+    document.getElementById('ruBtn').onclick=()=>applyLang('ru');
+    document.getElementById('enBtn').onclick=()=>applyLang('en');
+    document.getElementById('themeBtn').onclick=()=>{const c=localStorage.getItem('sinergy_api_theme')||'auto';applyTheme(c==='auto'?'dark':c==='dark'?'light':'auto')};
+    const savedLang=localStorage.getItem('synergy.portal.language')||localStorage.getItem('sinergy_api_lang')||'ru';
+    applyLang(savedLang);
+    applyTheme(localStorage.getItem('sinergy_api_theme')||'auto');
+    window.addEventListener('synergy:localechange',()=>{applyTheme(localStorage.getItem('sinergy_api_theme')||'auto');applyLang(window.SynergyPortalLanguage?.locale()||'ru')});
+  </script>
+
+<section class="sinergy-vision" id="sinergy-vision" aria-labelledby="sinergy-vision-title">
+  <h2 id="sinergy-vision-title" data-i18n="legacy.sinergyApi.copy.visionTitle">От первого запроса до надёжной интеграции</h2>
+  <p class="sinergy-vision-intro" data-i18n="legacy.sinergyApi.copy.visionIntro">Разработчик может быстро проверить контракт и заранее спланировать обработку ошибок в своём сервисе.</p>
+  <div class="sinergy-story" id="sinergy-story">
+    <h3 data-i18n="legacy.sinergyApi.copy.storyTitle">Разработчик быстро превращает идею в работающую связь</h3>
+    <p data-i18n="legacy.sinergyApi.copy.storyP1">Первый успешный запрос даёт ощущение, что задача решаема. Понятные примеры и объяснения помогают пройти от эксперимента к сервису, которым пользуются другие люди. Команда получает возможность строить собственный продукт вокруг нужной функции.</p>
+    <p data-i18n="legacy.sinergyApi.copy.storyP2">Хорошая платформа поддерживает дальнейший рост интеграции. Ошибки можно понять, запросы — проследить, изменения — подготовить заранее. Это создаёт основу для долгого сотрудничества разработчика и сервиса.</p>
+    <p class="sinergy-story-invitation" data-i18n="legacy.sinergyApi.copy.storyInvitation">Выберите одну функцию и пройдите путь от примера запроса до её применения в вашем сценарии.</p>
+  </div>
+  <div class="sinergy-vision-grid">
+    <div><h3 data-i18n="legacy.sinergyApi.copy.practicalTitle">Как это работает на практике</h3><p data-i18n="legacy.sinergyApi.copy.practicalText">Выберите один доступный метод и проверьте валидный запрос, недостаточные права и неверный формат. Запишите ответы и идентификаторы запросов.</p></div>
+    <div><h3 data-i18n="legacy.sinergyApi.copy.checkTitle">Что проверять</h3><p data-i18n="legacy.sinergyApi.copy.checkText">Оцените время до первого успешного ответа, понятность ошибок и возможность трассировать операцию.</p></div>
+  </div>
+  <div class="sinergy-vision-depth">
+    <div class="sinergy-vision-outcome"><h3 data-i18n="legacy.sinergyApi.copy.outcomeTitle">Как выглядит результат</h3><p data-i18n="legacy.sinergyApi.copy.outcomeText">Разработчик получает первый ответ по примеру и понимает, что делать с ошибкой. После запуска команда может найти проблемный запрос без ручной передачи чувствительных данных.</p></div>
+    <div class="sinergy-vision-detail"><h3 data-i18n="legacy.sinergyApi.copy.exampleTitle">Что показать на примере</h3><p data-i18n="legacy.sinergyApi.copy.exampleText">Покажите тестовый запрос с минимальными правами, затем проверьте истечение доступа и повтор отправки. Зафиксируйте код ошибки, идентификатор и условия безопасного повтора.</p></div>
+    <div class="sinergy-vision-detail"><h3 data-i18n="legacy.sinergyApi.copy.trustTitle">На чём держится доверие</h3><p data-i18n="legacy.sinergyApi.copy.trustText">Попросите другого разработчика повторить интеграцию по странице. Измерьте время до первого успешного запроса и уточните, где понадобились дополнительные сведения.</p></div>
+  </div>
+  <a class="sinergy-vision-link" href="../meta-api/index.html" data-i18n="legacy.sinergyApi.copy.cta">Изучить универсальный слой API</a>
+</section>
+<script src="../../../assets/portal-language.js" defer data-synergy-portal-language></script>
+<script src="../../../assets/portal-theme-switch.js" defer data-synergy-portal-theme-switch></script>
+</body>
+</html>

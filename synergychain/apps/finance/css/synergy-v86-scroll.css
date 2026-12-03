@@ -1,0 +1,24 @@
+/* SYNERGY Finance 8.6 — Android WebView vertical gesture / page-scrolling fix.
+   Keep one dedicated scroller for the app pages; embedded Wallet scrolls itself. */
+html,body{height:100%;min-height:100%;overscroll-behavior-y:auto!important}
+body{overflow-y:hidden!important;touch-action:pan-y}
+.app-shell{height:100%;min-height:100%;overflow:visible!important}
+.main{height:100vh!important;height:100dvh!important;min-height:0!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  -webkit-overflow-scrolling:touch;touch-action:pan-y;
+  overscroll-behavior-y:contain;scrollbar-width:thin;scroll-padding-top:95px;
+  padding-bottom:max(115px,calc(98px + env(safe-area-inset-bottom)))!important}
+.main>.route.active{height:auto!important;min-height:0!important;overflow:visible}
+/* Dialogs remain independent of the page scroller. */
+dialog[open]{overscroll-behavior:contain;max-height:calc(100dvh - 24px);overflow-y:auto;
+  -webkit-overflow-scrolling:touch;touch-action:pan-y}
+/* An embedded wallet has its own scrollable viewport, not a scroll-blocking overlay. */
+.sinergy-wallet-host-route{touch-action:pan-y}
+.sinergy-wallet-frame{display:block;touch-action:pan-y;background:#f7faf8!important;
+  min-height:calc(100dvh - 67px)!important;height:calc(100dvh - 67px)!important}
+@media(max-width:760px){
+  .main{padding-bottom:calc(105px + env(safe-area-inset-bottom))!important;
+    overscroll-behavior-y:contain}
+  .sinergy-wallet-host-route{margin-bottom:0!important}
+  .sinergy-wallet-frame{height:calc(100dvh - 67px)!important}
+}

@@ -1,0 +1,19 @@
+{
+  "smm.busInbox.meta.title": "SYNERGY BUS · Воридот барои ИИ SMM",
+  "smm.busInbox.meta.description": "Вазифаҳои воридотӣ аз ИИ Молиячӣ ва ИИ Олга дар як рӯйхат ҷамъ шудаанд.",
+  "smm.busInbox.copy.001": "SYNERGY BUS → ИИ SMM",
+  "smm.busInbox.copy.002": "Вазифаҳои муҳтаво, ки аз ИИ Молиячӣ тавассути ИИ Олга фиристода шудаанд. Нашрияҳо алоҳида нашр мешаванд; ин саҳифа ғояҳоро дар як ҷо ҷамъ мекунад.",
+  "smm.busInbox.placeholder.secret": "Сирри дастрасӣ ба SINERGY BUS",
+  "smm.busInbox.aria.secret": "Сирри дастрасӣ ба SINERGY BUS",
+  "smm.busInbox.copy.003": "Навсозӣ",
+  "smm.busInbox.copy.004": "Сирри дастрасиро ворид карда, «Навсозӣ»-ро пахш кунед.",
+  "smm.busInbox.runtime.state.genericError": "Хато",
+  "smm.busInbox.runtime.state.httpError": "HTTP {status}",
+  "smm.busInbox.runtime.state.loading": "Бор шуда истодааст…",
+  "smm.busInbox.runtime.state.empty": "Ҳоло аз ИИ Молиячӣ / ИИ Олга вазифа нест.",
+  "smm.busInbox.runtime.action.copy": "Матнро нусхабардорӣ кунед",
+  "smm.busInbox.runtime.action.markDone": "Ҳамчун иҷро‌شуда қайд кунед",
+  "smm.busInbox.runtime.state.done": "Иҷро шуд",
+  "smm.busInbox.runtime.state.pending": "Интизори коркард",
+  "smm.busInbox.runtime.state.new": "Вазифаи нав"
+}

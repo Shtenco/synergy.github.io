@@ -1,0 +1,112 @@
+/* Единый кластер управления оформлением: тема и язык образуют одну компактную
+   группу в строке навигации. Переключатель меняет только палитру текущего URL. */
+#synergy-portal-theme-switcher {
+  all: initial;
+  box-sizing: border-box;
+  position: static;
+  z-index: 2147481000;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: 0 0 auto;
+  align-self: center;
+  margin-inline-start: 6px;
+  max-width: calc(100vw - 32px);
+  min-height: var(--sc-control-height, 40px);
+  padding: 4px;
+  border: 1px solid var(--sc-border, #d5e2d8);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--sc-surface, #fff) 94%, transparent);
+  color: var(--sc-muted, #536b5b);
+  box-shadow: var(--sc-shadow-float, 0 10px 30px rgba(16, 42, 25, .18));
+  font: 600 var(--sc-control-font-size, 13px)/var(--sc-control-line-height, 1.2) var(--sc-font-body, Manrope, 'DM Sans', Arial, sans-serif);
+  backdrop-filter: blur(16px);
+}
+
+#synergy-portal-theme-switcher[data-placement="fallback"] {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  margin: 0;
+  padding: 8px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+#synergy-portal-theme-switcher,
+#synergy-portal-theme-switcher * { box-sizing: border-box; }
+
+#synergy-portal-theme-switcher .synergy-theme-label {
+  padding: 0 7px;
+  color: var(--sc-muted, #536b5b);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .09em;
+}
+
+#synergy-portal-theme-switcher .synergy-theme-choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--sc-text, #15251b);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .16s ease, background-color .16s ease, border-color .16s ease, transform .16s ease;
+}
+
+#synergy-portal-theme-switcher .synergy-theme-choice:hover { transform: translateY(-1px); }
+#synergy-portal-theme-switcher .synergy-theme-choice:focus-visible {
+  outline: 3px solid var(--sc-focus, #087e40);
+  outline-offset: 2px;
+}
+
+#synergy-portal-theme-switcher .synergy-theme-choice.is-active {
+  border-color: var(--sc-accent, #0b9651);
+  background: var(--sc-accent, #0b9651);
+  color: var(--sc-on-accent, #fff);
+}
+
+#synergy-portal-theme-switcher .synergy-theme-symbol { font-size: 14px; line-height: 1; }
+
+/* Оба контроллера используют одинаковую геометрию и читаются как один блок. */
+.synergy-theme-switch-host #synergy-portal-theme-switcher,
+.synergy-language-switch-host #synergy-portal-language-switcher {
+  min-height: var(--sc-control-height, 40px);
+  padding-block: 4px;
+  border-radius: 999px;
+}
+
+@media (max-width: 480px) {
+  #synergy-portal-theme-switcher { gap: 2px; padding: 3px; max-width: calc(100vw - 16px); }
+  #synergy-portal-theme-switcher[data-placement="fallback"] {
+    padding-top: max(8px, env(safe-area-inset-top));
+    padding-right: max(8px, env(safe-area-inset-right));
+    padding-left: max(8px, env(safe-area-inset-left));
+  }
+  #synergy-portal-theme-switcher .synergy-theme-label { display: none; }
+  #synergy-portal-theme-switcher .synergy-theme-choice { min-height: 34px; padding: 5px 7px; font-size: 11px; }
+}
+
+@media (max-width: 1180px) {
+  .synergy-theme-switch-host { flex-wrap: wrap; }
+  #synergy-portal-theme-switcher[data-placement="header"] {
+    flex: 1 1 calc(50% - 6px);
+    justify-content: center;
+    margin-inline-start: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #synergy-portal-theme-switcher .synergy-theme-choice { transition: none; }
+}

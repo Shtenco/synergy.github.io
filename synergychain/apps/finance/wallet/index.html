@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#020403">
+  <title>SYNERGY Finance — Кошелёк</title>
+  <link rel="stylesheet" href="css/minimal-wallet.css">
+  <link rel="stylesheet" href="css/synergy-light-v85.css">
+</head>
+<body>
+  <div class="mw-app">
+    <header class="mw-head">
+      <div>
+        <h1>КОШЕЛЁК</h1>
+        <p>BTC · SYNA · SOL · EVM · TRON · TON</p>
+      </div>
+      <button class="mw-icon-btn" id="mwRefresh" aria-label="Обновить" title="Обновить">↻</button>
+    </header>
+
+    <section class="mw-setup" id="mwSetup" hidden>
+      <div class="mw-setup-copy">
+        <span class="mw-setup-mark">◇</span>
+        <div>
+          <strong>Настройте кошелёк</strong>
+          <small>Одна seed-фраза для BTC, SOL, 10 EVM-сетей, TRON и TON.</small>
+        </div>
+      </div>
+      <div class="mw-setup-actions">
+        <button class="mw-setup-action primary" id="mwCreate">
+          <span>＋</span>
+          <b>Создать новый</b>
+          <small>Быстро создать безопасный кошелёк</small>
+          <i>›</i>
+        </button>
+        <button class="mw-setup-action" id="mwImport">
+          <span>↓</span>
+          <b>Импортировать</b>
+          <small>Восстановить по seed-фразе</small>
+          <i>›</i>
+        </button>
+      </div>
+    </section>
+
+    <section class="mw-list" aria-label="Криптоактивы">
+      <div class="mw-network-label"><span>BITCOIN</span></div>
+      <button class="mw-asset" data-asset="btc">
+        <span class="mw-logo mw-btc"><img class="mw-logo-img" src="https://assets-cdn.trustwallet.com/blockchains/bitcoin/info/logo.png" alt="BTC" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="mw-logo-fallback" hidden>BTC</span></span>
+        <span class="mw-meta"><b>BTC</b><small>Bitcoin</small></span>
+        <span class="mw-value"><b id="mwBtcBalance">—</b><small id="mwBtcState">Bitcoin</small></span><i>›</i>
+      </button>
+      <button type="button" class="mw-asset mw-syna-asset" id="mwSynaInfo" aria-label="SYNA: состояние интеграции">
+        <span class="mw-logo mw-syna"><img class="mw-syna-brand-img" src="../icons/logo.svg" alt="SYNA"></span>
+        <span class="mw-meta"><b>SYNA</b><small>Synergy</small></span>
+        <span class="mw-value"><b>—</b><small>Не подключено</small></span><i>›</i>
+      </button>
+      <div class="mw-network-label"><span>SOLANA</span></div>
+      <button class="mw-asset" data-asset="sol">
+        <span class="mw-logo mw-sol"><img class="mw-logo-img" src="https://assets-cdn.trustwallet.com/blockchains/solana/info/logo.png" alt="SOL" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="mw-logo-fallback" hidden>SOL</span></span>
+        <span class="mw-meta"><b>SOL</b><small>Solana</small></span>
+        <span class="mw-value"><b id="mwSolBalance">—</b><small id="mwSolState">Solana Mainnet</small></span>
+        <i>›</i>
+      </button>
+
+      <div class="mw-network-label"><span>BASE MAINNET</span></div>
+      <button class="mw-asset" data-asset="eth">
+        <span class="mw-logo mw-eth"><img class="mw-logo-img" src="https://assets-cdn.trustwallet.com/blockchains/ethereum/info/logo.png" alt="ETH" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="mw-logo-fallback" hidden>ETH</span></span>
+        <span class="mw-meta"><b>ETH</b><small>Base</small></span>
+        <span class="mw-value"><b id="mwEthBalance">—</b><small id="mwEthState">Base Mainnet</small></span>
+        <i>›</i>
+      </button>
+      <button class="mw-asset" data-asset="usdc">
+        <span class="mw-logo mw-usdc"><img class="mw-logo-img" src="https://assets-cdn.trustwallet.com/blockchains/base/assets/0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913/logo.png" alt="USDC" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="mw-logo-fallback" hidden>USDC</span></span>
+        <span class="mw-meta"><b>USDC</b><small>Base</small></span>
+        <span class="mw-value"><b id="mwUsdcBalance">—</b><small>USD Coin</small></span>
+        <i>›</i>
+      </button>
+
+      <div class="mw-network-label"><span>TRON</span></div>
+      <button class="mw-asset" data-asset="trx">
+        <span class="mw-logo mw-trx"><img class="mw-logo-img" src="https://assets-cdn.trustwallet.com/blockchains/tron/info/logo.png" alt="TRX" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="mw-logo-fallback" hidden>TRX</span></span>
+        <span class="mw-meta"><b>TRX</b><small>TRON</small></span>
+        <span class="mw-value"><b id="mwTrxBalance">—</b><small id="mwTronState">TRON Mainnet</small></span>
+        <i>›</i>
+      </button>
+      <button class="mw-asset" data-asset="usdt">
+        <span class="mw-logo mw-usdt"><img class="mw-logo-img" src="https://assets-cdn.trustwallet.com/blockchains/tron/assets/TXLAQ63Xg1NAzckPwKHvzw7CSEmLMEqcdj/logo.png" alt="USDT" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="mw-logo-fallback" hidden>USDT</span></span>
+        <span class="mw-meta"><b>USDT</b><small>TRON</small></span>
+        <span class="mw-value"><b id="mwUsdtBalance">—</b><small>TRC-20</small></span>
+        <i>›</i>
+      </button>
+      <button class="mw-asset" data-asset="a7a5_tron">
+        <span class="mw-logo mw-a7a5"><img class="mw-logo-img" src="https://www.a7a5.kg/assets/background-sazB1cTQ.png" alt="A7A5" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="mw-logo-fallback" hidden>A7</span></span>
+        <span class="mw-meta"><b>A7A5</b><small>TRON · рублёвый токен</small></span>
+        <span class="mw-value"><b id="mwA7a5TronBalance">—</b><small>TRC-20</small></span>
+        <i>›</i>
+      </button>
+
+      <div class="mw-network-label"><span>TON</span></div>
+      <button class="mw-asset" data-asset="ton">
+        <span class="mw-logo mw-gram"><img class="mw-logo-img" src="https://assets-cdn.trustwallet.com/blockchains/ton/info/logo.png" alt="TON" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="mw-logo-fallback" hidden>TON</span></span>
+        <span class="mw-meta"><b>TON</b><small>TON</small></span>
+        <span class="mw-value"><b id="mwTonBalance">—</b><small id="mwTonState">TON Mainnet</small></span>
+        <i>›</i>
+      </button>
+      <div class="mw-network-label"><span>DEX / BRIDGE</span></div>
+      <button class="mw-asset" id="mwDexOpen">
+        <span class="mw-logo mw-dex">⇄</span><span class="mw-meta"><b>Обмен через DEX</b><small>LI.FI · реальные маршруты</small></span><span class="mw-value"><b>10 EVM</b><small>swap / bridge</small></span><i>›</i>
+      </button>
+      <button class="mw-asset" id="mwVeloraOpen">
+        <span class="mw-logo mw-dex">⇆</span><span class="mw-meta"><b>Cross-chain DEX</b><small>ParaSwap / Velora Delta</small></span><span class="mw-value"><b>EVM ↔ EVM</b><small>intent / bridge</small></span><i>›</i>
+      </button>
+      <button class="mw-asset" id="mwArbOpen">
+        <span class="mw-logo mw-arb">⌁</span><span class="mw-meta"><b>Арбитражный сканер</b><small>LI.FI + ParaSwap / Velora</small></span><span class="mw-value"><b>AUTO SEARCH</b><small>net &gt; gas + fees</small></span><i>›</i>
+      </button>
+      <button class="mw-asset" id="mwJupiterOpen">
+        <span class="mw-logo mw-sol"><img class="mw-logo-img" src="https://assets-cdn.trustwallet.com/blockchains/solana/info/logo.png" alt="SOL" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="mw-logo-fallback" hidden>SOL</span></span><span class="mw-meta"><b>Solana DEX</b><small>Jupiter · SPL swaps</small></span><span class="mw-value"><b>SOL / SPL</b><small>реальный swap</small></span><i>›</i>
+      </button>
+      <div id="mwEvmNetworks"></div>
+    </section>
+  </div>
+
+  <div class="mw-backdrop" id="mwBackdrop" hidden></div>
+  <section class="mw-sheet" id="mwSheet" hidden aria-modal="true" role="dialog">
+    <div class="mw-sheet-grip"></div>
+    <button class="mw-sheet-close" id="mwSheetClose" aria-label="Закрыть">×</button>
+    <div id="mwSheetBody"></div>
+  </section>
+  <div class="mw-toast" id="mwToast" hidden></div>
+
+  <script src="js/wallet-crypto.js"></script>
+  <script src="js/multichain.js"></script>
+  <script src="js/extra-chains.js"></script>
+  <script src="js/minimal-wallet.js"></script>
+</body>
+</html>

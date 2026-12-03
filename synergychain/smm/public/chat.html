@@ -1,0 +1,220 @@
+<!doctype html>
+<html data-syn-path="smm/public/chat.html" class="syn-premium" data-syn-app="smm" lang="ru" data-syn-v9="true">
+<head>
+<meta charset="utf-8"><script src="/synergy.github.io/synergychain/assets/synergy-metrika.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="smm.publicChat.copy.001">ИИ Ольга — чат СММ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#00e664;--g2:#00c250;--g3:rgba(0,230,100,.12);
+  --blk:#000;--b1:#060606;--b2:#0b0b0c;--b3:#121214;--b4:#1a1a1d;
+  --w:#fff;--w3:rgba(255,255,255,.56);--w4:rgba(255,255,255,.3);
+  --bdr2:rgba(255,255,255,.07);
+  --r2:10px;--r3:18px;
+  --body:'Manrope',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);background:var(--blk);color:var(--w);min-height:100vh;display:flex;flex-direction:column}
+.header{padding:16px 24px;border-bottom:1px solid var(--bdr2);display:flex;align-items:center;gap:12px;background:var(--b1)}
+.header-logo{width:40px;height:40px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#000}
+.header-title{font-size:18px;font-weight:700}
+.header-subtitle{font-size:12px;color:var(--w4)}
+.chat-container{flex:1;display:flex;flex-direction:column;max-width:900px;margin:0 auto;width:100%;padding:20px}
+.suggestions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.suggest{padding:10px 16px;border-radius:99px;background:var(--g3);border:1px solid var(--g);color:var(--g);font-size:12px;font-weight:600;cursor:pointer;transition:all .2s}
+.suggest:hover{background:var(--g);color:#000}
+.messages{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:16px;padding:20px 0}
+.msg{display:flex;gap:12px;max-width:80%}
+.msg-user{align-self:flex-end;flex-direction:row-reverse}
+.msg-assistant{align-self:flex-start}
+.msg-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0}
+.msg-user .msg-avatar{background:#4680c2;color:#fff}
+.msg-assistant .msg-avatar{background:var(--g);color:#000}
+.msg-content{background:var(--b3);border:1px solid var(--bdr2);border-radius:var(--r2);padding:14px 18px}
+.msg-user .msg-content{background:rgba(70,128,194,.15);border-color:#4680c2}
+.msg-text{font-size:14px;line-height:1.6;white-space:pre-wrap}
+.msg-data{margin-top:10px;padding-top:10px;border-top:1px solid var(--bdr2);font-size:11px;color:var(--w3)}
+.msg-time{font-size:10px;color:var(--w4);margin-top:6px}
+.input-area{padding:16px 0;border-top:1px solid var(--bdr2);display:flex;gap:12px}
+.input-area textarea{flex:1;background:var(--b2);border:1px solid var(--bdr2);border-radius:var(--r2);padding:14px 16px;color:var(--w);resize:none;font-size:14px;min-height:50px;max-height:150px;outline:none}
+.input-area textarea:focus{border-color:var(--g)}
+.input-area textarea::placeholder{color:var(--w4)}
+.btn{padding:12px 24px;border-radius:var(--r2);background:var(--g);color:#000;font-weight:700;font-size:14px;border:none;cursor:pointer;transition:all .2s}
+.btn:hover{background:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.typing{display:flex;gap:4px;padding:8px 0}
+.typing span{width:8px;height:8px;background:var(--g);border-radius:50%;animation:typing .6s infinite alternate}
+.typing span:nth-child(2){animation-delay:.2s}
+.typing span:nth-child(3){animation-delay:.4s}
+@keyframes typing{from{opacity:.3;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+</style>
+<!-- SYNERGY V8 NEXUS bridge --><link rel="stylesheet" href="/synergy.github.io/synergychain/nexus-bridge.css"><script defer src="/synergy.github.io/synergychain/nexus-bridge.js"></script>
+<link rel="stylesheet" href="/synergy.github.io/synergychain/assets/synergy-premium.css">
+<link rel="stylesheet" href="/synergy.github.io/synergychain/assets/synergy-premium-v88.css"><link rel="stylesheet" href="/synergy.github.io/synergychain/assets/synergy-atelier-v9.css"><link rel="stylesheet" href="/synergy.github.io/synergychain/assets/synergy-stability-v9.css" data-syn-stability="v9.1.4.1"><script defer src="/synergy.github.io/synergychain/assets/pages-runtime.js"></script>
+<script data-synergy-portal-theme-preflight>(function(){var r=document.documentElement,p=location.pathname.indexOf("/synergy.github.io/synergychain/themes/legacy-dark/")!==-1,t="";r.dataset.portalSurface=p?"legacy":"modern";try{t=localStorage.getItem("synergy.portal.theme")||""}catch(e){}r.dataset.portalTheme=(t==="light"||t==="dark")?t:"light";r.style.colorScheme=r.dataset.portalTheme;})();</script>
+<link rel="stylesheet" href="../../assets/portal-theme-system.css" data-synergy-portal-theme-system>
+<link rel="stylesheet" href="../../assets/portal-theme-switch.css" data-synergy-portal-theme-controls>
+<meta name="robots" content="noindex,follow"></head>
+<body><noscript><div><img src="https://mc.yandex.ru/watch/114129748" style="position:absolute;left:-9999px" alt=""></div></noscript>
+
+<div class="header">
+  <div class="header-logo">O</div>
+  <div>
+    <div class="header-title"><span data-i18n="smm.publicChat.copy.002">ИИ Ольга</span></div>
+    <div class="header-subtitle"><span data-i18n="smm.publicChat.copy.003">Директор по СММ с обработкой естественного языка</span></div>
+  </div>
+</div>
+
+<div class="chat-container">
+  <div class="suggestions">
+    <button class="suggest" data-prompt="Создай 3 продающих поста для VK" data-i18n-prompt="smm.publicChat.attr.prompt.001"><span data-i18n="smm.publicChat.copy.004">Посты VK</span></button>
+    <button class="suggest" data-prompt="Проанализируй конкурента" data-i18n-prompt="smm.publicChat.attr.prompt.002"><span data-i18n="smm.publicChat.copy.005">Анализ конкурента</span></button>
+    <button class="suggest" data-prompt="Найди вирусный контент" data-i18n-prompt="smm.publicChat.attr.prompt.003"><span data-i18n="smm.publicChat.copy.006">Вирусный контент</span></button>
+    <button class="suggest" data-prompt="Покажи статус API" data-i18n-prompt="smm.publicChat.attr.prompt.004"><span data-i18n="smm.publicChat.copy.007">Статус</span></button>
+    <button class="suggest" data-prompt="Создай серию из 5 постов для прогрева" data-i18n-prompt="smm.publicChat.attr.prompt.005"><span data-i18n="smm.publicChat.copy.008">Серия постов</span></button>
+    <button class="suggest" data-prompt="Что ты умеешь?" data-i18n-prompt="smm.publicChat.attr.prompt.006"><span data-i18n="smm.publicChat.copy.009">Возможности</span></button>
+    <button class="suggest" data-prompt="Горячие лиды" data-i18n-prompt="smm.publicChat.attr.prompt.007"><span data-i18n="smm.publicChat.copy.012">Горячие лиды</span></button>
+    <button class="suggest" data-prompt="Входящие сообщения" data-i18n-prompt="smm.publicChat.attr.prompt.008"><span data-i18n="smm.publicChat.copy.013">Входящие</span></button>
+  </div>
+
+  <div class="messages" id="messages">
+    <div class="msg msg-assistant">
+      <div class="msg-avatar">O</div>
+      <div class="msg-content">
+        <div class="msg-text"><span data-i18n="smm.publicChat.copy.010">Привет! Я Ольга, твой AI-директор по SMM. Управляю всеми соцсетями через естественный язык.
+
+Что могу:
+- Создавать контент для любых платформ
+- Анализировать конкурентов
+- Искать вирусные посты и тренды
+- Парсить аудиторию и делать рассылки
+- Находить горячих лидов
+- Автоматизировать рутину
+
+Просто напиши, что нужно — разберусь.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="input-area">
+    <textarea id="input" placeholder="Напишите задачу..." rows="1" data-i18n-placeholder="smm.publicChat.attr.placeholder.input"></textarea>
+    <button class="btn" id="send"><span data-i18n="smm.publicChat.copy.011">Отправить</span></button>
+  </div>
+</div>
+
+<script>
+const API_BASE = '/synergy.github.io/synergychain/smm/api';
+const tr=(key,fallback,params={})=>{const full=key.startsWith('smm.')?key:'smm.publicChat.runtime.'+key;const value=window.SynergyPortalLanguage?.t?.(full,params);const text=value&&value!==full?value:fallback;return String(text).replace(/\{([A-Za-z0-9_.-]+)\}/g,(_,name)=>String(params[name]??'{'+name+'}'));};
+document.querySelectorAll('.suggest[data-i18n-prompt]').forEach(btn=>{const key=btn.getAttribute('data-i18n-prompt');btn.dataset.prompt=tr(key,btn.dataset.prompt);});
+const messages = document.getElementById('messages');
+const input = document.getElementById('input');
+const sendBtn = document.getElementById('send');
+let busy = false;
+
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function addMessage(role, text, data = null) {
+  const div = document.createElement('div');
+  div.className = `msg msg-${role}`;
+  const avatar = role === 'user' ? 'U' : 'O';
+  let dataHtml = '';
+  if (data && Object.keys(data).length > 0) {
+    const preview = JSON.stringify(data, null, 2).slice(0, 300);
+    dataHtml = `<div class="msg-data"><pre style="margin:0;font-size:10px">${escapeHtml(preview)}${preview.length >= 300 ? '...' : ''}</pre></div>`;
+  }
+  const time = new Date().toLocaleTimeString(document.documentElement.lang || 'ru-RU', {hour:'2-digit',minute:'2-digit'});
+  div.innerHTML = `
+    <div class="msg-avatar">${avatar}</div>
+    <div class="msg-content">
+      <div class="msg-text">${escapeHtml(text)}</div>
+      ${dataHtml}
+      <div class="msg-time">${time}</div>
+    </div>
+  `;
+  messages.appendChild(div);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function showTyping() {
+  const div = document.createElement('div');
+  div.className = 'msg msg-assistant';
+  div.id = 'typing';
+  div.innerHTML = `
+    <div class="msg-avatar">O</div>
+    <div class="msg-content">
+      <div class="typing"><span></span><span></span><span></span></div>
+    </div>
+  `;
+  messages.appendChild(div);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function hideTyping() {
+  const el = document.getElementById('typing');
+  if (el) el.remove();
+}
+
+async function send() {
+  const text = input.value.trim();
+  if (!text || busy) return;
+
+  addMessage('user', text);
+  input.value = '';
+  input.style.height = 'auto';
+  busy = true;
+  sendBtn.disabled = true;
+  showTyping();
+
+  try {
+    const token = localStorage.getItem('sinergy_smm_session');
+    const response = await fetch(API_BASE + '/synergy.github.io/synergychain/chat', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? {'Authorization': 'Bearer ' + token} : {})
+      },
+      body: JSON.stringify({ message: text })
+    });
+    const data = await response.json();
+    hideTyping();
+    if (data.error || data.detail) {
+      addMessage('assistant', data.error || data.detail);
+    } else {
+      addMessage('assistant', data.response || tr('noAnswer','Нет ответа'), data.data);
+    }
+  } catch (err) {
+    hideTyping();
+    addMessage('assistant', tr('connectionError','Ошибка подключения: {error}',{error:err.message}));
+  } finally {
+    busy = false;
+    sendBtn.disabled = false;
+  }
+}
+
+sendBtn.addEventListener('click', send);
+input.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    send();
+  }
+});
+input.addEventListener('input', () => {
+  input.style.height = 'auto';
+  input.style.height = Math.min(150, input.scrollHeight) + 'px';
+});
+
+document.querySelectorAll('.suggest').forEach(btn => {
+  btn.addEventListener('click', () => {
+    input.value = btn.dataset.prompt;
+    input.focus();
+  });
+});
+</script>
+<script defer src="/synergy.github.io/synergychain/assets/synergy-premium.js"></script>
+<script defer src="/synergy.github.io/synergychain/assets/synergy-premium-v88.js"></script><script defer src="/synergy.github.io/synergychain/assets/synergy-atelier-v9.js?v=20261110-public-health"></script><script defer src="/synergy.github.io/synergychain/assets/synergy-stability-v9.js"></script><script src="../../assets/portal-theme-switch.js" defer data-synergy-portal-theme-switch></script>
+</body>
+</html>

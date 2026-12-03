@@ -1,0 +1,28 @@
+/* SYNERGY Finance Emerald Brand, style-shared with METAVERSE v0.6.1.
+   Presentation only. All data-route, data-business-tab and finance handlers unchanged. */
+.sy-boot{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 31%,#135c43 0%,#061d17 59%,#020e0b 100%)!important;color:#f0df9b;transition:opacity .4s ease,visibility .4s ease}
+.sy-boot:before{content:"";position:absolute;width:89vmin;height:89vmin;max-width:530px;max-height:530px;top:16%;border-radius:50%;border:1px solid #26c9852c;box-shadow:0 0 65px #08ad6a27,inset 0 0 55px #28dc832a;pointer-events:none}
+.sy-boot.done{opacity:0;visibility:hidden;pointer-events:none}
+.sy-boot-inner{width:100%;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;padding:12px;position:relative;z-index:1}
+.sy-boot-orbit{width:min(55vw,260px);aspect-ratio:1;display:grid;place-items:center;filter:drop-shadow(0 10px 31px #13e2804c)}
+.sy-boot .sy-boot-logo{display:block;width:100%;height:100%;object-fit:contain;border-radius:22%;animation:none;filter:none}
+.sy-boot .sy-boot-inner>b{display:block;font-size:clamp(34px,8vw,55px);letter-spacing:.22em;font-weight:900;line-height:1.14;margin:8px 0 0;color:#f3d979;text-shadow:0 4px 20px #ad7e368a}
+.sy-boot .sy-boot-inner>small{display:block;font-size:clamp(10px,2.8vw,13px);letter-spacing:.22em;font-weight:750;color:#abe9c3;margin:0;line-height:1.55}
+.sy-boot .sy-loader{width:min(220px,62vw);height:3px;background:#2f6f50;border-radius:99px;margin-top:25px;position:relative;overflow:hidden}
+.sy-boot .sy-loader:after{content:none!important}
+.sy-boot .sy-loader span{display:block;height:100%;width:48%;background:linear-gradient(90deg,#31e6a9,#e2c467);animation:syFinLoad 1.3s ease-in-out infinite alternate}
+@keyframes syFinLoad{from{transform:translateX(-90%)}to{transform:translateX(155%)}}
+.sy-boot .sy-boot-footnote{display:block;color:#75aa93;letter-spacing:.19em;font-size:10px;margin-top:12px}
+@media(prefers-reduced-motion:reduce){.sy-boot .sy-loader span{animation:none;transform:none}}
+.brand img,.side-brand img{border-radius:22%!important;padding:0!important;object-fit:cover!important;background:#063525!important;box-shadow:0 0 0 2px #15845725,0 2px 14px #14684e22!important}
+@media(max-width:760px){
+ .bottom-nav{display:flex!important;justify-content:flex-start!important;align-items:center;gap:3px!important;overflow-x:auto!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scrollbar-width:none;min-height:73px;height:auto!important;padding:8px 8px max(8px,env(safe-area-inset-bottom))!important;background:rgba(255,255,255,.985)!important;border-top:1px solid #d8e5d9!important;box-shadow:0 -9px 22px #15382313!important}
+ .bottom-nav::-webkit-scrollbar{display:none}
+ .bottom-nav button{flex:0 0 78px!important;min-width:78px!important;min-height:55px;height:55px;scroll-snap-align:start;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px!important;padding:5px 2px!important;border:0;border-radius:10px;background:transparent!important;color:#698674!important;white-space:nowrap;font-size:10px!important;font-weight:800;line-height:1.15;transition:background .16s ease,color .16s ease,transform .15s ease}
+ .bottom-nav button .sy-fin-nav-icon{width:27px;height:24px;display:grid;place-items:center;color:#377953!important;font-size:unset;line-height:1;background:transparent;border-radius:8px;flex:none;font-style:normal}
+ .bottom-nav button .sy-fin-nav-svg{display:block;width:21px;height:21px;flex:none;stroke:currentColor;stroke-width:1.65;fill:none}
+ .bottom-nav button.active{background:#e4f2e8!important;color:#135b3b!important;box-shadow:inset 0 1px 0 #ffffffbb}
+ .bottom-nav button.active .sy-fin-nav-icon{color:#135b3b!important;background:#d6ebde}
+ .bottom-nav button:active{transform:translateY(1px)}
+ .bottom-nav button:focus-visible{outline:2px solid #148854;outline-offset:-2px}
+}

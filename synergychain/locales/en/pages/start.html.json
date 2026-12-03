@@ -1,0 +1,20 @@
+{
+  "start.meta.title": "SYNERGY · How to open the system correctly",
+  "start.meta.description": "How to open the SYNERGY portal locally for a preview or run the working site with the Python API.",
+  "start.hero.kicker": "SYNERGY / FIRST RUN / VERIFIED MODE",
+  "start.hero.line1": "One project.",
+  "start.hero.line2": "Two ways to open it.",
+  "start.design.heading": "01 · Design without a server",
+  "start.design.body": "Open",
+  "start.design.or": "or",
+  "start.design.body2": "directly from disk. Styles and navigation should load from relative paths. Sign-in and data will not be available.",
+  "start.design.portal": "Preview the portal ↗",
+  "start.design.smm": "Open SMM ↗",
+  "start.api.heading": "02 · Working site with the Python API",
+  "start.api.body": "From the unpacked project root, install the dependencies and start the server. Use a second console for the background worker if needed.",
+  "start.api.powershell": "In PowerShell, set the variables with",
+  "start.api.and": "and",
+  "start.api.address": ". Address:",
+  "start.empty.heading": "03 · Why is it empty?",
+  "start.empty.body": "On 8 protected pages, data and working forms may stay hidden until you sign in to CaseFlow Team. Access depends on your role and organization. In a local preview, this is not a CSS problem; there is no server session. Live VK/Telegram and Gemini require a separate authenticated integration."
+}

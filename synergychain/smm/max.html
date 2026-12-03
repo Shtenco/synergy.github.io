@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html data-syn-path="smm/max.html" class="syn26" data-syn-app="smm" lang="ru" data-syn-v9="true">
+<head><meta charset="utf-8"><script src="/synergy.github.io/synergychain/assets/synergy-metrika.js"></script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f9f5"><meta name="description" content="ИИ СММ Синергия — MAX Messenger: Боты · Чаты · События." data-i18n-content="smm.max.attr.meta.description"><title data-i18n="smm.max.copy.001">ИИ СММ Синергия / MAX Messenger</title><link rel="icon" type="image/webp" href="../assets/synergy-logo.webp"><link rel="stylesheet" href="smm26-platform.css?v=1"><script defer src="../assets/pages-runtime.js"></script><script data-synergy-portal-theme-preflight>(function(){var r=document.documentElement,p=location.pathname.indexOf("/synergy.github.io/synergychain/themes/legacy-dark/")!==-1,t="";r.dataset.portalSurface=p?"legacy":"modern";try{t=localStorage.getItem("synergy.portal.theme")||""}catch(e){}r.dataset.portalTheme=(t==="light"||t==="dark")?t:"light";r.style.colorScheme=r.dataset.portalTheme;})();</script>
+<link rel="stylesheet" href="../assets/portal-theme-system.css" data-synergy-portal-theme-system>
+<link rel="stylesheet" href="../assets/portal-theme-switch.css" data-synergy-portal-theme-controls>
+<meta name="robots" content="noindex,follow"></head>
+<body data-platform="max" data-smm-workspace="platform"><noscript><div><img src="https://mc.yandex.ru/watch/114129748" style="position:absolute;left:-9999px" alt=""></div></noscript>
+<nav class="nav" aria-label="Навигация платформы" data-i18n-aria-label="smm.max.attr.aria.nav"><div class="nav-in"><a class="nav-logo" href="../portal/"><img src="../assets/synergy-logo.webp" width="45" height="45" alt=""><span><strong>SYNERGY</strong><small data-i18n="smm.max.copy.099">УПРАВЛЕНИЕ БОТОМ / MAX</small></span></a><div class="nav-links"><a href="workspaces.html" data-i18n="smm.max.copy.101">Рабочие пространства SMM</a><a href="cabinet.html"><span data-i18n="smm.max.copy.002">Общий кабинет</span></a><a href="p14.html"><span data-i18n="smm.max.copy.003">144 функции</span></a><a href="../portal/"><span data-i18n="smm.max.copy.004">Каталог продуктов ↗</span></a></div></div></nav>
+
+<div class="layout">
+<aside class="side">
+<div class="side-title" data-i18n="smm.max.copy.106">Бот API MAX</div>
+<a class="side-link" href="#max-connect"><span data-i18n="smm.max.copy.005">Подключение</span></a>
+<a class="side-link" href="#max-check"><span data-i18n="smm.max.copy.006">Проверка токена</span></a>
+<a class="side-link" href="#max-send"><span data-i18n="smm.max.copy.007">Отправка сообщения</span></a>
+<a class="side-link" href="#max-chats"><span data-i18n="smm.max.copy.008">Известные чаты</span></a>
+<a class="side-link" href="#max-updates"><span data-i18n="smm.max.copy.009">Получить обновления</span></a>
+<div class="side-sep"></div>
+<div class="side-title"><span data-i18n="smm.max.copy.010">Рассылки</span></div>
+<a class="side-link" href="#max-mass"><span data-i18n="smm.max.copy.011">Массовая рассылка</span></a>
+<a class="side-link" href="#max-cooldown"><span data-i18n="smm.max.copy.012">Настройки периода ожидания</span></a>
+</aside>
+
+<main class="main">
+<div class="hero"><p class="platform-eyebrow"><span data-i18n="smm.max.copy.107">SYNERGY / КОНСОЛЬ БОТА</span></p>
+<h1>MAX <em data-i18n="smm.max.copy.108">Мессенджер</em></h1>
+<p><span data-i18n="smm.max.copy.013">MAX — мессенджер с официальным Bot API. Здесь можно подключить бота, отправлять сообщения, получать события и делать рассылки с защитой от повторных сообщений.</span></p>
+</div><div class="hero-tags"><span data-i18n="smm.max.copy.100">УПРАВЛЕНИЕ БОТОМ / MAX</span><span data-i18n="smm.max.copy.102">ТРЕБУЕТСЯ ПОДТВЕРЖДЁННЫЙ ДОСТУП</span><span data-i18n="smm.max.copy.103">КОНТРОЛЬ ПОЛЬЗОВАТЕЛЯ</span></div></div>
+<nav class="section-jump" aria-label="Быстрые переходы" data-i18n-aria-label="smm.max.attr.aria.section-jump"><a href="#max-connect"><span data-i18n="smm.max.copy.014">01 · Подключение</span></a><a href="#max-check"><span data-i18n="smm.max.copy.015">02 · Проверка токена</span></a><a href="#max-send"><span data-i18n="smm.max.copy.016">03 · Отправка сообщения</span></a><a href="#max-chats"><span data-i18n="smm.max.copy.017">04 · Известные чаты</span></a><a href="#max-updates"><span data-i18n="smm.max.copy.018">05 · Получить обновления</span></a><a href="#max-mass"><span data-i18n="smm.max.copy.019">06 · Массовая рассылка</span></a><a href="#resultBox"><span data-i18n="smm.max.copy.020">Результаты ↓</span></a></nav>
+<div class="platform-notice" role="note"><strong><span data-i18n="smm.max.copy.021">ПЕРЕД НАЧАЛОМ</span></strong><span><span data-i18n="smm.max.copy.022">Подключите бота MAX и проверьте его права в нужном чате.</span></span></div>
+
+
+<section class="sec" id="max-connect">
+<h2><span data-i18n="smm.max.copy.023">Подключение бота MAX</span></h2>
+<div class="desc"><strong><span data-i18n="smm.max.copy.024">Что это:</span></strong> <span data-i18n="smm.max.copy.025">Сохранение токена бота MAX.</span> <strong><span data-i18n="smm.max.copy.026">Зачем нужен:</span></strong> <span data-i18n="smm.max.copy.027">Без токена невозможно отправлять сообщения и получать события.</span> <strong><span data-i18n="smm.max.copy.028">Как получить:</span></strong> <span data-i18n="smm.max.copy.029">откройте платформу MAX для бизнеса → «Чат-боты» → «Расширенные настройки» → «Настроить» → скопируйте токен.</span></div>
+<div class="tool">
+<div class="method">POST /api/tool — tool: max_save_token</div>
+<form class="tf" data-t="max_save_token">
+<div class="params">
+<label class="w"><span data-i18n="smm.max.copy.104">Токен бота</span><input name="bot_token" type="password" placeholder="Вставьте токен бота MAX" data-i18n-placeholder="smm.max.attr.placeholder.bot_token"/></label>
+</div>
+<button class="btn btn-g"><span data-i18n="smm.max.copy.030">Сохранить и проверить</span></button>
+</form>
+</div>
+<div id="max-status" class="status-box" style="display:none;margin-top:14px"></div>
+</section>
+
+<section class="sec" id="max-check">
+<h2><span data-i18n="smm.max.copy.031">Проверка токена</span></h2>
+<div class="desc"><strong><span data-i18n="smm.max.copy.032">Что это:</span></strong> <span data-i18n="smm.max.copy.033">Проверка что сохранённый токен бота валиден и бот работает.</span></div>
+<div class="tool">
+<div class="method">POST /api/tool — tool: max_check</div>
+<form class="tf" data-t="max_check">
+<button class="btn btn-g"><span data-i18n="smm.max.copy.034">Проверить подключение</span></button>
+</form>
+</div>
+</section>
+
+<section class="sec" id="max-send">
+<h2><span data-i18n="smm.max.copy.035">Отправить сообщение</span></h2>
+<div class="desc"><strong><span data-i18n="smm.max.copy.036">Что это:</span></strong> <span data-i18n="smm.max.copy.037">Отправка одного сообщения в указанный чат.</span> <strong><span data-i18n="smm.max.copy.038">Зачем нужен:</span></strong> <span data-i18n="smm.max.copy.039">Для тестирования бота или отправки уведомлений.</span></div>
+<div class="tool">
+<div class="method">POST /api/tool — tool: max_send_message</div>
+<form class="tf" data-t="max_send_message">
+<div class="params">
+<label><span data-i18n="smm.max.copy.105">ID чата</span><input name="chat_id" placeholder="ID чата или пользователя" data-i18n-placeholder="smm.max.attr.placeholder.chat_id"/></label>
+<label class="w"><span data-i18n="smm.max.copy.040">Текст сообщения</span><textarea name="text" rows="3" placeholder="Введите текст сообщения..." data-i18n-placeholder="smm.max.attr.placeholder.text"></textarea></label>
+</div>
+<button class="btn btn-g"><span data-i18n="smm.max.copy.041">Отправить</span></button>
+</form>
+</div>
+</section>
+
+<section class="sec" id="max-chats">
+<h2><span data-i18n="smm.max.copy.042">Известные чаты</span></h2>
+<div class="desc"><strong><span data-i18n="smm.max.copy.043">Что это:</span></strong> <span data-i18n="smm.max.copy.044">Показ chat_id, которые система уже увидела в событиях или использовала при отправке.</span> <strong><span data-i18n="smm.max.copy.045">Важно:</span></strong> <span data-i18n="smm.max.copy.046">MAX удалил метод полного списка чатов в июне 2026 года. Для production подключите Webhook: система должна сохранять chat_id из событий bot_added, bot_started и message_created.</span></div>
+<div class="tool">
+<div class="method">POST /api/tool — tool: max_get_chats</div>
+<form class="tf" data-t="max_get_chats">
+<button class="btn btn-g"><span data-i18n="smm.max.copy.047">Показать известные chat_id</span></button>
+</form>
+</div>
+</section>
+
+<section class="sec" id="max-updates">
+<h2><span data-i18n="smm.max.copy.048">Получить обновления</span></h2>
+<div class="desc"><strong><span data-i18n="smm.max.copy.049">Что это:</span></strong> <span data-i18n="smm.max.copy.050">Получение новых сообщений и событий через Long Polling.</span> <strong><span data-i18n="smm.max.copy.051">Важно:</span></strong> <span data-i18n="smm.max.copy.052">используйте это для тестов; для production официальный API MAX рекомендует Webhook.</span></div>
+<div class="tool">
+<div class="method">POST /api/tool — tool: max_get_updates</div>
+<form class="tf" data-t="max_get_updates">
+<div class="params">
+<label><span data-i18n="smm.max.copy.053">Лимит</span><input name="limit" type="number" value="100" min="1" max="1000"/></label>
+<label><span data-i18n="smm.max.copy.054">Маркер (необязательно)</span><input name="marker" placeholder="Для пагинации" data-i18n-placeholder="smm.max.attr.placeholder.marker"/></label>
+<label><span data-i18n="smm.max.copy.055">Ожидание, сек.</span><input name="timeout" type="number" value="0" min="0" max="90"/></label>
+</div>
+<button class="btn btn-g"><span data-i18n="smm.max.copy.056">Получить обновления</span></button>
+</form>
+</div>
+</section>
+
+<section class="sec" id="max-mass">
+<h2><span data-i18n="smm.max.copy.057">Массовая рассылка</span></h2>
+<div class="desc"><strong><span data-i18n="smm.max.copy.058">Что это:</span></strong> <span data-i18n="smm.max.copy.059">Отправка одного сообщения нескольким получателям.</span> <strong><span data-i18n="smm.max.copy.060">Важно:</span></strong> <span data-i18n="smm.max.copy.061">Встроена защита от спама: система проверяет, когда каждому получателю отправляли последнее сообщение, и пропускает тех, кому писали недавно. Интервал настраивается в параметрах периода ожидания.</span></div>
+<div class="helper"><strong><span data-i18n="smm.max.copy.062">Формат получателей:</span></strong> <span data-i18n="smm.max.copy.063">Chat ID через запятую, точку с запятой или каждый на новой строке.</span></div>
+<div class="tool">
+<div class="method">POST /api/tool — tool: max_mass_message</div>
+<form class="tf" data-t="max_mass_message">
+<div class="params">
+<label class="w"><span data-i18n="smm.max.copy.064">Получатели (chat_id)</span><textarea name="recipients" rows="4" placeholder="123456789&#10;987654321&#10;..."></textarea></label>
+<label class="w"><span data-i18n="smm.max.copy.065">Сообщение</span><textarea name="message" rows="4" placeholder="Текст рассылки..." data-i18n-placeholder="smm.max.attr.placeholder.message"></textarea></label>
+<label><span data-i18n="smm.max.copy.066">Лимит</span><input name="limit" type="number" value="50" min="1" max="200"/></label>
+<label><span data-i18n="smm.max.copy.067">Задержка мин (сек)</span><input name="delay_min" type="number" value="2" min="1"/></label>
+<label><span data-i18n="smm.max.copy.068">Задержка макс (сек)</span><input name="delay_max" type="number" value="5" min="1"/></label>
+</div>
+<div class="chk-row"><input type="checkbox" name="dry_run" checked/> <span data-i18n="smm.max.copy.069">Тестовый режим (dry_run) — не отправлять реально</span></div>
+<div class="chk-row"><input type="checkbox" name="skip_cooldown"/> <span data-i18n="smm.max.copy.070">Игнорировать период ожидания</span></div>
+<div class="chk-row"><input type="checkbox" name="confirm"/> <span data-i18n="smm.max.copy.071">Подтверждаю согласие получателей</span></div>
+<button class="btn btn-danger"><span data-i18n="smm.max.copy.072">Запустить рассылку</span></button>
+</form>
+</div>
+</section>
+
+<section class="sec" id="max-cooldown">
+<h2><span data-i18n="smm.max.copy.073">Настройки периода ожидания (антиспам)</span></h2>
+<div class="desc"><strong><span data-i18n="smm.max.copy.074">Что это:</span></strong> <span data-i18n="smm.max.copy.075">Защита от повторных рассылок одним и тем же людям. Система запоминает кому и когда вы отправляли сообщения, и не даёт писать повторно раньше установленного срока.</span> <strong><span data-i18n="smm.max.copy.076">Пример:</span></strong> <span data-i18n="smm.max.copy.077">Если период ожидания составляет 7 дней и вы написали пользователю сегодня, следующее сообщение ему можно будет отправить только через неделю.</span></div>
+<div class="tool">
+<h3><span data-i18n="smm.max.copy.078">Текущие настройки</span></h3>
+<div class="method">POST /api/tool — tool: mailing_get_settings</div>
+<form class="tf" data-t="mailing_get_settings">
+<button class="btn"><span data-i18n="smm.max.copy.079">Показать настройки</span></button>
+</form>
+</div>
+<div class="tool">
+<h3><span data-i18n="smm.max.copy.080">Изменить настройки</span></h3>
+<div class="method">POST /api/tool — tool: mailing_set_settings</div>
+<form class="tf" data-t="mailing_set_settings">
+<div class="params">
+<label><span data-i18n="smm.max.copy.081">Интервал VK между рассылками (дней)</span><input name="vk_cooldown_days" type="number" value="7" min="0"/></label>
+<label><span data-i18n="smm.max.copy.082">Интервал Telegram между рассылками (дней)</span><input name="telegram_cooldown_days" type="number" value="7" min="0"/></label>
+<label><span data-i18n="smm.max.copy.083">Интервал MAX между рассылками (дней)</span><input name="max_cooldown_days" type="number" value="7" min="0"/></label>
+</div>
+<div class="helper"><strong><span data-i18n="smm.max.copy.084">0 = отключить проверку</span></strong> <span data-i18n="smm.max.copy.085">— сообщения будут отправляться всем без ограничений.</span></div>
+<button class="btn btn-g"><span data-i18n="smm.max.copy.086">Сохранить настройки</span></button>
+</form>
+</div>
+<div class="tool">
+<h3><span data-i18n="smm.max.copy.087">Проверить получателя</span></h3>
+<div class="method">POST /api/tool — tool: mailing_check_recipient</div>
+<form class="tf" data-t="mailing_check_recipient">
+<div class="params">
+<label><span data-i18n="smm.max.copy.088">Платформа</span><select name="platform"><option value="max">MAX</option><option value="vk">VK</option><option value="telegram">Telegram</option></select></label>
+<label><span data-i18n="smm.max.copy.089">ID получателя</span><input name="recipient_id" placeholder="123456789"/></label>
+</div>
+<button class="btn"><span data-i18n="smm.max.copy.090">Проверить</span></button>
+</form>
+</div>
+<div class="tool">
+<h3><span data-i18n="smm.max.copy.091">История рассылок</span></h3>
+<div class="method">POST /api/tool — tool: mailing_history</div>
+<form class="tf" data-t="mailing_history">
+<div class="params">
+<label><span data-i18n="smm.max.copy.092">Платформа (опционально)</span><select name="platform"><option value="" data-i18n="smm.max.copy.093">Все</option><option value="max">MAX</option><option value="vk">VK</option><option value="telegram">Telegram</option></select></label>
+<label><span data-i18n="smm.max.copy.094">Лимит</span><input name="limit" type="number" value="100" min="1" max="500"/></label>
+</div>
+<button class="btn"><span data-i18n="smm.max.copy.095">Показать историю</span></button>
+</form>
+</div>
+</section>
+
+<div class="result-box" id="resultBox"><span class="empty"><span data-i18n="smm.max.copy.096">Результат появится здесь после выполнения запроса.</span></span></div>
+<div class="result-actions">
+<button class="btn" id="copyResultBtn"><span data-i18n="smm.max.copy.097">Копировать</span></button>
+<button class="btn" id="downloadResultBtn"><span data-i18n="smm.max.copy.098">Скачать JSON</span></button>
+</div>
+</main>
+</div>
+
+<script>
+const $$=(q,root=document)=>Array.from(root.querySelectorAll(q));
+const tr=(key,fallback,params={})=>{const full='smm.max.runtime.'+key;const value=window.SynergyPortalLanguage?.t?.(full,params);const text=value&&value!==full?value:fallback;return String(text).replace(/\{([A-Za-z0-9_.-]+)\}/g,(_,name)=>String(params[name]??'{'+name+'}'));};
+const tk="sinergy_smm_session";
+function au(p){return(location.hostname==="localhost"||location.hostname==="127.0.0.1")?p:"/synergy.github.io/synergychain/smm/api/index.php?route="+encodeURIComponent(p.replace(/^\/api\//,""))}
+async function ap(p,o={}){
+  const h={"Content-Type":"application/json"};
+  const t=localStorage.getItem(tk);
+  if(t)h.Authorization="Bearer "+t;
+  const r=await fetch(au(p),{...o,headers:h});
+  const tx=await r.text();
+  let d={};try{d=tx?JSON.parse(tx):{}}catch{d={raw:tx}}
+  if(!r.ok)throw new Error(d.detail||d.error||tr("httpError","Ошибка HTTP {status}",{status:r.status}));
+  return d;
+}
+function fv(f){
+  const v={};
+  new FormData(f).forEach((vl,k)=>{
+    const e=f.elements[k];
+    if(e?.dataset?.list!==undefined)v[k]=String(vl).split(/\r?\n|[;,]/).map(x=>x.trim()).filter(Boolean);
+    else if(e?.type==="checkbox")v[k]=e.checked;
+    else if(e?.type==="number"&&vl!=="")v[k]=Number(vl);
+    else if(vl!=="")v[k]=vl;
+  });
+  $$("input[type=checkbox]",f).forEach(fe=>v[fe.name]=fe.checked);
+  return v;
+}
+function showResult(data){
+  const box=document.getElementById("resultBox");
+  box.innerHTML="";
+  box.textContent=JSON.stringify(data,null,2);
+}
+$$(".tf").forEach(f=>f.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const box=document.getElementById("resultBox");
+  const loading=document.createElement("span");loading.className="empty";loading.textContent=tr("loading","Загрузка…");box.replaceChildren(loading);
+  try{
+    const d=await ap("/synergy.github.io/synergychain/api/tool",{method:"POST",body:JSON.stringify({tool:f.dataset.t,params:fv(f)})});
+    showResult(d);
+    if(f.dataset.t==="max_save_token"||f.dataset.t==="max_check"){
+      const st=document.getElementById("max-status");
+      if(d.bot||d.ok){
+        st.style.display="block";
+        st.className="status-box";
+        st.textContent=tr("connected","Подключено! Бот: {bot}",{bot:d.bot?.name||d.bot?.username||"OK"});
+      }
+    }
+  }catch(err){
+    showResult({error:err.message});
+    if(f.dataset.t==="max_save_token"||f.dataset.t==="max_check"){
+      const st=document.getElementById("max-status");
+      st.style.display="block";
+      st.className="status-box error";
+      st.textContent=tr("statusError","Ошибка: {error}",{error:err.message});
+    }
+  }
+}));
+document.getElementById("copyResultBtn")?.addEventListener("click",()=>{
+  const t=document.getElementById("resultBox").textContent;
+  navigator.clipboard.writeText(t).then(()=>{
+    document.getElementById("copyResultBtn").textContent=tr("copied","Скопировано!");
+    setTimeout(()=>document.getElementById("copyResultBtn").textContent=tr("copy","Копировать"),1200);
+  });
+});
+document.getElementById("downloadResultBtn")?.addEventListener("click",()=>{
+  const c=document.getElementById("resultBox").textContent;
+  const b=new Blob([c],{type:"application/json"});
+  const u=URL.createObjectURL(b);
+  const a=document.createElement("a");
+  a.href=u;a.download="max_result.json";a.click();
+  URL.revokeObjectURL(u);
+});
+</script>
+
+<script src="../assets/portal-theme-switch.js" defer data-synergy-portal-theme-switch></script>
+</body>
+</html>

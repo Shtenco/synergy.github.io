@@ -1,0 +1,23 @@
+{
+  "pricing.meta.title": "PRICING AND OPTIONS — SYNERGY AI BLOCKCHAIN",
+  "pricing.meta.description": "Plans and monthly prices for SYNERGY AI BLOCKCHAIN products.",
+  "pricing.nav.catalog": "CATALOG",
+  "pricing.nav.workspace": "WORKSPACE",
+  "pricing.hero.eyebrow": "PRICING AND OPTIONS",
+  "pricing.hero.title": "Choose the",
+  "pricing.hero.emphasis": "tools you need.",
+  "pricing.hero.description": "Each product is subscribed to separately. Prices are per user account per month; team terms differ and are agreed separately.",
+  "pricing.state.heading": "SUBSCRIPTION PRICES",
+  "pricing.state.description": "Subscriptions cannot currently be purchased on the website. Prices are shown for planning; product access depends on your account permissions.",
+  "pricing.limits.heading": "AI usage limits by plan",
+  "pricing.limits.description": "The limit applies to text in AI requests and responses per account. Longer messages use it up faster.",
+  "pricing.loading.catalog": "Loading the plans catalog…",
+  "pricing.loading.limits": "Loading limits…",
+  "pricing.included.heading": "Tools included in work products",
+  "pricing.included.description": "These tools are not sold as separate subscriptions. They are available with the relevant product.",
+  "pricing.access.heading": "Product access",
+  "pricing.access.description": "Limits apply to your account. Access to individual workspaces is assigned in your profile; subscriptions cannot yet be purchased on the site.",
+  "pricing.access.catalog": "Back to catalog ↗",
+  "pricing.footer.home": "Home",
+  "pricing.footer.catalog": "Product catalog"
+}

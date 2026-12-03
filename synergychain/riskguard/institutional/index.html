@@ -1,0 +1,192 @@
+<!doctype html>
+<html data-syn-path="riskguard/institutional/index.html" class="syn-premium" data-syn-app="riskguard" lang="ru" data-syn-v9="true">
+<head>
+<script src="../../assets/portal-language.js"></script>
+  <meta charset="utf-8"><script src="/synergy.github.io/synergychain/assets/synergy-metrika.js"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Институциональный мониторинг рисков, лимиты и контроль исполнения в режиме read-only." data-i18n-content="riskguard.institutional.meta.description">
+  <title data-i18n="riskguard.institutional.meta.title">SYNERGY КОНТРОЛЬ РИСКОВ · Institutional</title>
+  <link rel="stylesheet" href="/synergy.github.io/synergychain/riskguard/institutional/original.css">
+  <link rel="stylesheet" href="/synergy.github.io/synergychain/riskguard/institutional/theme.css">
+<link rel="stylesheet" href="/synergy.github.io/synergychain/assets/synergy-premium.css">
+<link rel="stylesheet" href="/synergy.github.io/synergychain/assets/synergy-premium-v88.css"><link rel="stylesheet" href="/synergy.github.io/synergychain/assets/synergy-atelier-v9.css"><link rel="stylesheet" href="/synergy.github.io/synergychain/assets/synergy-stability-v9.css" data-syn-stability="v9.1.4.1"><link rel="stylesheet" href="/synergy.github.io/synergychain/assets/finance-v94.css"><script defer src="/synergy.github.io/synergychain/assets/pages-runtime.js"></script>
+<script data-synergy-portal-theme-preflight>(function(){var r=document.documentElement,p=location.pathname.indexOf("/synergy.github.io/synergychain/themes/legacy-dark/")!==-1,t="";r.dataset.portalSurface=p?"legacy":"modern";try{t=localStorage.getItem("synergy.portal.theme")||""}catch(e){}r.dataset.portalTheme=(t==="light"||t==="dark")?t:"light";r.style.colorScheme=r.dataset.portalTheme;})();</script>
+<link rel="stylesheet" href="../../assets/portal-theme-system.css" data-synergy-portal-theme-system>
+<link rel="stylesheet" href="../../assets/portal-theme-switch.css" data-synergy-portal-theme-controls>
+<meta name="robots" content="noindex,follow"></head>
+<body><noscript><div><img src="https://mc.yandex.ru/watch/114129748" style="position:absolute;left:-9999px" alt=""></div></noscript>
+<div class="synergy-backbar"><a href="/synergy.github.io/synergychain/broker-mesh/" style="color:#25ee76;text-decoration:none;font:10px DM Mono,monospace;white-space:nowrap;padding:7px;border:1px solid #306b43"><span data-i18n="riskguard.institutional.copy.002">ПОДКЛЮЧЕНИЕ БРОКЕРОВ ↗</span></a><a href="/synergy.github.io/synergychain/"><span data-i18n="riskguard.institutional.copy.003">← SINERGYCHAIN</span></a><a href="/synergy.github.io/synergychain/riskguard/"><span data-i18n="riskguard.institutional.copy.004">КАБИНЕТ ТРЕЙДЕРА</span></a><span><span data-i18n="riskguard.institutional.copy.005">INSTITUTIONAL ИНСТИТУЦИОНАЛЬНЫЕ ЛИМИТЫ · V2.2</span></span><b><span data-i18n="riskguard.institutional.copy.006">READ-ONLY GATEWAY / EXECUTION LOCKED BY DEFAULT</span></b></div>
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="mark big"><span data-i18n="riskguard.institutional.copy.007">RG</span></div>
+    <div class="eyebrow"><span data-i18n="riskguard.institutional.copy.008">INSTITUTIONAL RISK MONITOR · READ ONLY</span></div>
+    <h1><span data-i18n="riskguard.institutional.copy.009">Контроль рисков V2.2</span></h1>
+    <p><span data-i18n="riskguard.institutional.copy.010">HA quorum risk, isolated execution and multi-tenant prop control.</span></p>
+    <input id="loginEmail"  placeholder="Email" data-i18n-placeholder="riskguard.institutional.attr.001">
+    <input id="loginPassword" type="password" placeholder="Password" data-i18n-placeholder="riskguard.institutional.attr.002">
+    <button id="loginBtn"><span data-i18n="riskguard.institutional.copy.011">Sign in</span></button>
+    <small><span data-i18n="riskguard.institutional.copy.012">Для входа нужны защищённая учётная запись и доступ вашей организации. Если кабинет не открывается, обратитесь к администратору.</span></small>
+  </div>
+</div>
+
+<header>
+  <div class="brand">
+    <div class="mark"><span data-i18n="riskguard.institutional.copy.007">RG</span></div>
+    <div><b><span data-i18n="riskguard.institutional.copy.009">Контроль рисков V2.2</span></b><span><span data-i18n="riskguard.institutional.copy.013">HA Cluster · Binance · Bybit · OKX</span></span></div>
+  </div>
+  <div class="header-actions">
+    <select id="tenantSelect" class="tenant-select"></select>
+    <span id="liveBadge" class="badge" data-i18n="riskguard.institutional.runtime.health.checking">ТЕКУЩЕЕ СОСТОЯНИЕ</span>
+    <button class="ghost" id="logoutBtn"><span data-i18n="riskguard.institutional.copy.014">Logout</span></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero compact-hero">
+    <div>
+      <div class="eyebrow"><span data-i18n="riskguard.institutional.copy.015">CENTRAL EXECUTION CONTROL PLANE</span></div>
+      <h1><span data-i18n="riskguard.institutional.copy.016">One risk boundary.</span><br><span data-i18n="riskguard.institutional.copy.017">Three independent votes.</span></h1>
+      <p><span data-i18n="riskguard.institutional.copy.018">Bots, MIDAS AI, TradingView and humans submit intents. A 2-of-3 risk quorum approves new risk, Redpanda queues it, and an isolated execution worker alone touches the exchanges.</span></p>
+    </div>
+    <button class="kill" id="killBtn"><span><span data-i18n="riskguard.institutional.copy.019">●</span></span><span data-i18n="riskguard.institutional.copy.020">KILL SWITCH</span></button>
+  </section>
+
+  <section class="flow institutional-flow">
+    <div><span data-i18n="riskguard.institutional.copy.021">BOT</span></div><div><span data-i18n="riskguard.institutional.copy.022">TRADINGVIEW</span></div><div><span data-i18n="riskguard.institutional.copy.023">MIDAS AI</span></div><div><span data-i18n="riskguard.institutional.copy.024">MANUAL</span></div>
+    <b><span data-i18n="riskguard.institutional.copy.025">→</span></b><strong><span data-i18n="riskguard.institutional.copy.026">GATEWAY</span></strong><em><span data-i18n="riskguard.institutional.copy.027">INTENT → 2/3 QUORUM → REDPANDA → EXECUTION WORKER</span></em><b><span data-i18n="riskguard.institutional.copy.025">→</span></b>
+    <div><span data-i18n="riskguard.institutional.copy.028">BINANCE</span></div><div><span data-i18n="riskguard.institutional.copy.029">BYBIT</span></div><div><span data-i18n="riskguard.institutional.copy.030">OKX</span></div>
+  </section>
+
+  <section class="status-grid six">
+    <article class="card"><span><span data-i18n="riskguard.institutional.copy.031">Risk state</span></span><strong id="riskState">—</strong><small id="riskReason" data-i18n="riskguard.institutional.runtime.common.waiting">Ожидание</small></article>
+    <article class="card"><span><span data-i18n="riskguard.institutional.copy.032">Equity</span></span><strong id="equity">$—</strong><small><span data-i18n="riskguard.institutional.copy.033">Tenant portfolio</span></small></article>
+    <article class="card"><span><span data-i18n="riskguard.institutional.copy.034">VaR 95%</span></span><strong id="var95">—</strong><small id="cvar95">CVaR —</small></article>
+    <article class="card"><span><span data-i18n="riskguard.institutional.copy.035">Stress loss</span></span><strong id="stressLoss">—</strong><small id="stressScenario" data-i18n="riskguard.institutional.runtime.risk.worstScenario">Наихудший сценарий</small></article>
+    <article class="card"><span><span data-i18n="riskguard.institutional.copy.036">Margin ratio</span></span><strong id="marginRatio">—</strong><small><span data-i18n="riskguard.institutional.copy.037">Worst exchange</span></small></article>
+    <article class="card"><span><span data-i18n="riskguard.institutional.copy.038">Gross exposure</span></span><strong id="exposure">$—</strong><small id="exposureX">—</small></article>
+  </section>
+
+  <section class="three">
+    <article class="panel">
+      <div class="panel-head"><div><span class="eyebrow"><span data-i18n="riskguard.institutional.copy.039">TENANT</span></span><h2><span data-i18n="riskguard.institutional.copy.040">Prop desk</span></h2></div></div>
+      <div id="tenantSummary" class="mini-grid"></div>
+      <div class="panel-head subhead"><div><span class="eyebrow"><span data-i18n="riskguard.institutional.copy.041">MEMBERS</span></span><h2><span data-i18n="riskguard.institutional.copy.042">RBAC</span></h2></div></div>
+      <div id="members" class="compact-list"></div>
+      <form id="memberForm" class="stack-form">
+        <input id="memberEmail" placeholder="newtrader@example.com" data-i18n-placeholder="riskguard.institutional.attr.017">
+        <input id="memberPassword" type="password" placeholder="Temporary password" data-i18n-placeholder="riskguard.institutional.attr.003">
+        <select id="memberRole"><option><span data-i18n="riskguard.institutional.copy.043">trader</span></option><option><span data-i18n="riskguard.institutional.copy.044">viewer</span></option><option><span data-i18n="riskguard.institutional.copy.045">risk_manager</span></option><option><span data-i18n="riskguard.institutional.copy.046">owner</span></option></select>
+        <button><span data-i18n="riskguard.institutional.copy.047">Add / update member</span></button>
+      </form>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head"><div><span class="eyebrow"><span data-i18n="riskguard.institutional.copy.048">EXECUTION</span></span><h2><span data-i18n="riskguard.institutional.copy.049">Manual intent</span></h2></div></div>
+      <form id="manualForm" class="stack-form">
+        <select id="m_connection"></select>
+        <input id="m_symbol" value="BTCUSDT" placeholder="BTCUSDT / BTC-USDT-SWAP" data-i18n-placeholder="riskguard.institutional.attr.018">
+        <div class="inline"><select id="m_side"><option><span data-i18n="riskguard.institutional.copy.050">BUY</span></option><option><span data-i18n="riskguard.institutional.copy.051">SELL</span></option></select><select id="m_type"><option><span data-i18n="riskguard.institutional.copy.052">MARKET</span></option><option><span data-i18n="riskguard.institutional.copy.053">LIMIT</span></option></select></div>
+        <input id="m_notional" type="number" value="100" placeholder="Notional USD" data-i18n-placeholder="riskguard.institutional.attr.004">
+        <input id="m_price" type="number" placeholder="Limit price" data-i18n-placeholder="riskguard.institutional.attr.005">
+        <label class="switch-row"><input id="m_reduce" type="checkbox"><span><span data-i18n="riskguard.institutional.copy.054">Reduce only — exits stay available during breaches</span></span></label>
+        <button><span data-i18n="riskguard.institutional.copy.055">Submit through firewall</span></button>
+      </form>
+      <pre id="manualResult" class="result"></pre>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head"><div><span class="eyebrow"><span data-i18n="riskguard.institutional.copy.056">STRATEGIES</span></span><h2><span data-i18n="riskguard.institutional.copy.057">Scoped API keys</span></h2></div></div>
+      <div id="strategies" class="compact-list"></div>
+      <form id="strategyForm" class="stack-form">
+        <input id="s_name" value="MIDAS AI" placeholder="Strategy name" data-i18n-placeholder="riskguard.institutional.attr.006">
+        <div class="inline"><input id="s_order" type="number" value="2500" placeholder="Max/order" data-i18n-placeholder="riskguard.institutional.attr.007"><input id="s_daily" type="number" value="25000" placeholder="Daily" data-i18n-placeholder="riskguard.institutional.attr.008"></div>
+        <input id="s_orders" type="number" value="100" placeholder="Orders/day" data-i18n-placeholder="riskguard.institutional.attr.009">
+        <button><span data-i18n="riskguard.institutional.copy.058">Create strategy credentials</span></button>
+      </form>
+      <pre id="newSecret" class="result"></pre>
+    </article>
+  </section>
+
+  <section class="two lower">
+    <article class="panel">
+      <div class="panel-head"><div><span class="eyebrow"><span data-i18n="riskguard.institutional.copy.059">POLICY</span></span><h2><span data-i18n="riskguard.institutional.copy.060">Institutional limits</span></h2></div><button id="saveRules"><span data-i18n="riskguard.institutional.copy.061">Save</span></button></div>
+      <div class="form-grid">
+        <label><span data-i18n="riskguard.institutional.copy.062">Daily loss %</span><input id="max_daily_loss_pct" type="number" step=".1"></label>
+        <label><span data-i18n="riskguard.institutional.copy.063">Weekly loss %</span><input id="max_weekly_loss_pct" type="number" step=".1"></label>
+        <label><span data-i18n="riskguard.institutional.copy.064">Peak DD %</span><input id="max_drawdown_pct" type="number" step=".1"></label>
+        <label><span data-i18n="riskguard.institutional.copy.065">Gross exposure ×</span><input id="max_gross_exposure_x" type="number" step=".1"></label>
+        <label><span data-i18n="riskguard.institutional.copy.066">Max positions</span><input id="max_positions" type="number"></label>
+        <label><span data-i18n="riskguard.institutional.copy.067">Single position %</span><input id="max_single_position_pct" type="number" step=".1"></label>
+        <label><span data-i18n="riskguard.institutional.copy.068">VaR95 %</span><input id="max_var95_pct" type="number" step=".1"></label>
+        <label><span data-i18n="riskguard.institutional.copy.069">CVaR95 %</span><input id="max_cvar95_pct" type="number" step=".1"></label>
+        <label><span data-i18n="riskguard.institutional.copy.070">Same-dir corr</span><input id="max_same_direction_corr" type="number" step=".01"></label>
+        <label><span data-i18n="riskguard.institutional.copy.071">Stress loss %</span><input id="max_stress_loss_pct" type="number" step=".1"></label>
+        <label><span data-i18n="riskguard.institutional.copy.072">Min margin ratio</span><input id="min_exchange_margin_ratio" type="number" step=".05"></label>
+        <label><span data-i18n="riskguard.institutional.copy.073">Max MM rate</span><input id="max_exchange_mm_rate" type="number" step=".01"></label>
+      </div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head"><div><span class="eyebrow"><span data-i18n="riskguard.institutional.copy.074">EXCHANGE VAULT</span></span><h2><span data-i18n="riskguard.institutional.copy.075">Connections</span></h2></div></div>
+      <div id="connections" class="compact-list"></div>
+      <form id="connectionForm" class="stack-form">
+        <select id="exchange"><option value="binance"><span data-i18n="riskguard.institutional.copy.076">Binance USDⓈ-M</span></option><option value="bybit"><span data-i18n="riskguard.institutional.copy.077">Bybit Unified</span></option><option value="okx"><span data-i18n="riskguard.institutional.copy.078">OKX SWAP</span></option></select>
+        <input id="label" placeholder="Main derivatives account" data-i18n-placeholder="riskguard.institutional.attr.010">
+        <input id="api_key" placeholder="API key" data-i18n-placeholder="riskguard.institutional.attr.016">
+        <input id="api_secret" type="password" placeholder="API secret" data-i18n-placeholder="riskguard.institutional.attr.011">
+        <input id="api_passphrase" type="password" placeholder="OKX passphrase (OKX only)" data-i18n-placeholder="riskguard.institutional.attr.012">
+        <button><span data-i18n="riskguard.institutional.copy.079">Encrypt & store</span></button>
+      </form>
+      <p class="hint"><span data-i18n="riskguard.institutional.copy.080">Trading permission only. Never enable withdrawals. Use IP allowlists and demo/testnet first.</span></p>
+    </article>
+  </section>
+
+  <section class="two lower">
+    <article class="panel">
+      <div class="panel-head"><div><span class="eyebrow"><span data-i18n="riskguard.institutional.copy.081">HA CLUSTER</span></span><h2><span data-i18n="riskguard.institutional.copy.082">Quorum / Bus / Vault</span></h2></div></div>
+      <div id="haStatus" class="mini-grid"></div>
+      <p class="hint"><span data-i18n="riskguard.institutional.copy.083">New risk fails closed if quorum is unavailable. Reduce-only exits use the emergency escape quorum.</span></p>
+      <div class="panel-head subhead"><div><span class="eyebrow"><span data-i18n="riskguard.institutional.copy.084">SECURITY</span></span><h2><span data-i18n="riskguard.institutional.copy.085">2FA / Passkeys</span></h2></div></div>
+      <div id="mfaStatus" class="mini-grid"></div>
+      <div class="inline security-actions">
+        <button id="setupTotp" type="button"><span data-i18n="riskguard.institutional.copy.086">Enable TOTP</span></button>
+        <button id="registerPasskey" type="button" class="ghost"><span data-i18n="riskguard.institutional.copy.087">Register passkey</span></button>
+      </div>
+      <pre id="mfaResult" class="result"></pre>
+    </article>
+    <article class="panel">
+      <div class="panel-head"><div><span class="eyebrow"><span data-i18n="riskguard.institutional.copy.088">PROP RISK</span></span><h2><span data-i18n="riskguard.institutional.copy.089">Trader books / quarantine</span></h2></div></div>
+      <div id="traderBooks" class="compact-list"></div>
+    </article>
+  </section>
+
+  <section class="two lower">
+    <article class="panel">
+      <div class="panel-head"><div><span class="eyebrow"><span data-i18n="riskguard.institutional.copy.090">ALERTS</span></span><h2><span data-i18n="riskguard.institutional.copy.091">Telegram / Slack</span></h2></div><button id="testAlert"><span data-i18n="riskguard.institutional.copy.092">Test</span></button></div>
+      <div id="alerts" class="compact-list"></div>
+      <form id="alertForm" class="stack-form">
+        <select id="alertKind"><option value="slack"><span data-i18n="riskguard.institutional.copy.093">Slack webhook</span></option><option value="telegram"><span data-i18n="riskguard.institutional.copy.094">Telegram</span></option></select>
+        <input id="alertLabel" placeholder="Risk desk alerts" data-i18n-placeholder="riskguard.institutional.attr.013">
+        <input id="alertTarget" placeholder="Slack webhook URL or Telegram chat_id" data-i18n-placeholder="riskguard.institutional.attr.014">
+        <input id="alertSecret" type="password" placeholder="Telegram bot token (only Telegram)" data-i18n-placeholder="riskguard.institutional.attr.015">
+        <button><span data-i18n="riskguard.institutional.copy.095">Add alert endpoint</span></button>
+      </form>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head"><div><span class="eyebrow"><span data-i18n="riskguard.institutional.copy.096">STRESS LAB</span></span><h2><span data-i18n="riskguard.institutional.copy.097">Scenario firewall</span></h2></div><button id="runStress"><span data-i18n="riskguard.institutional.copy.098">Run</span></button></div>
+      <pre id="stressResult" class="result tall" data-i18n="riskguard.institutional.runtime.stress.noRun">Стресс-тест ещё не запускался.</pre>
+    </article>
+  </section>
+
+  <section class="two lower">
+    <article class="panel"><div class="panel-head"><div><span class="eyebrow"><span data-i18n="riskguard.institutional.copy.099">ORDER STATE MACHINE</span></span><h2><span data-i18n="riskguard.institutional.copy.100">Execution ledger</span></h2></div></div><div id="executions" class="events"></div></article>
+    <article class="panel"><div class="panel-head"><div><span class="eyebrow"><span data-i18n="riskguard.institutional.copy.101">AUDIT</span></span><h2><span data-i18n="riskguard.institutional.copy.102">Risk events</span></h2></div></div><div id="events" class="events"></div></article>
+  </section>
+</main>
+<div id="toast"></div>
+<script src="/synergy.github.io/synergychain/riskguard/institutional/app.js"></script>
+<script defer src="/synergy.github.io/synergychain/assets/synergy-premium.js"></script>
+<script defer src="/synergy.github.io/synergychain/assets/synergy-premium-v88.js"></script><script defer src="/synergy.github.io/synergychain/assets/synergy-atelier-v9.js?v=20261110-public-health"></script><script defer src="/synergy.github.io/synergychain/assets/synergy-stability-v9.js"></script><script defer src="/synergy.github.io/synergychain/assets/finance-v94.js"></script><script src="../../assets/portal-theme-switch.js" defer data-synergy-portal-theme-switch></script>
+</body>
+</html>

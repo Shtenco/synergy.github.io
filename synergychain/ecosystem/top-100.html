@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru" data-portal-surface="modern">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Каталог 100 GitHub-проектов SYNERGY с рейтингом, архитектурными карточками и ссылками на исходные репозитории.">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#f6faf7">
+  <title>Top 100 · SYNERGY Product Portfolio</title>
+  <script>(function(){var r=document.documentElement,t='';try{t=localStorage.getItem('synergy.portal.theme')||''}catch(e){}r.dataset.portalTheme=(t==='light'||t==='dark')?t:'light';r.style.colorScheme=r.dataset.portalTheme;})();</script>
+  <link rel="stylesheet" href="../assets/portal-theme-system.css">
+  <link rel="stylesheet" href="../assets/portal-theme-switch.css">
+  <link rel="stylesheet" href="./portfolio-100.css">
+</head>
+<body>
+  <header class="p100-header">
+    <div class="p100-shell p100-nav">
+      <a class="p100-brand" href="../ecosystem/">SYNERGY <span>PRODUCT PORTFOLIO</span></a>
+      <nav aria-label="Основная навигация">
+        <a href="./">Экосистема</a>
+        <a href="../portal/">Портал</a>
+        <a href="#catalog">Каталог 100</a>
+      </nav>
+    </div>
+  </header>
+  <main class="p100-shell">
+    <section class="p100-hero">
+      <p class="p100-eyebrow">GITHUB REPOSITORY REVIEW · 100 CANDIDATES</p>
+      <h1>Каталог идей и проектов</h1>
+      <p class="p100-lead">Сто направлений из репозиториев Shtenco. Первые десять связаны с рабочими интерфейсами портала; для остальных доступны исходник и архитектурная карточка. Баллы — эвристика портфельного приоритета, не оценка рыночного спроса. Формула: 20 × (0,25 польза + 0,25 готовность исходника + 0,20 связь с экосистемой + 0,15 простота реализации + 0,15 управляемость риска); равные баллы упорядочены по имени репозитория.</p>
+      <div class="p100-summary" aria-label="Сводка каталога">
+        <span><strong id="p100-total">—</strong> проектов в каталоге</span>
+        <span><strong>10</strong> направлений первой волны</span>
+        <span><strong>0</strong> автоматических передач данных</span>
+      </div>
+    </section>
+    <section id="catalog" class="p100-catalog" aria-labelledby="p100-catalog-title">
+      <div class="p100-section-head">
+        <div>
+          <p class="p100-eyebrow">BROWSE BY PRODUCT, DOMAIN OR SCORE</p>
+          <h2 id="p100-catalog-title">Все 100 направлений</h2>
+        </div>
+        <a class="p100-back" href="./#first-ten">К реализуемой первой десятке →</a>
+      </div>
+      <div class="p100-controls">
+        <label class="p100-search-label" for="p100-search">Поиск по названию, репозиторию или основанию</label>
+        <div class="p100-control-row">
+          <input id="p100-search" type="search" maxlength="120" autocomplete="off" placeholder="Например: Finance, memory, synergy_…">
+          <select id="p100-domain" aria-label="Фильтр по домену">
+            <option value="">Все домены</option>
+          </select>
+          <select id="p100-wave" aria-label="Фильтр по волне">
+            <option value="">Все волны</option>
+          </select>
+          <button id="p100-reset" type="button">Сбросить</button>
+        </div>
+        <p id="p100-status" class="p100-status" role="status" aria-live="polite">Загружаю локальный каталог…</p>
+      </div>
+      <div id="p100-results" class="p100-grid"></div>
+      <noscript><p class="p100-error">Для фильтрации каталога включите JavaScript. Исходный рейтинг доступен в CSV-файле репозитория портала.</p></noscript>
+    </section>
+  </main>
+  <footer class="p100-footer">
+    <div class="p100-shell">Источник: локальный `docs/app-portfolio-100/catalog.csv`. Статус карточки и наличие README не доказывают сборку, production-готовность или рыночный спрос.</div>
+  </footer>
+  <script src="../assets/portal-theme-switch.js" defer></script>
+  <script src="../assets/pages-runtime.js" defer></script>
+  <script src="./portfolio-100.js" defer></script>
+</body>
+</html>

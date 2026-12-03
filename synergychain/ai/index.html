@@ -1,0 +1,113 @@
+<!doctype html>
+<html data-syn-path="ai/index.html" class="syn-2026" data-syn-app="ai" lang="ru" data-syn-v9="true">
+<head><meta charset="utf-8"><script src="/synergy.github.io/synergychain/assets/synergy-metrika.js"></script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6faf6"><title data-i18n="ai.index.text.000">ИИ ОЛЬГА — SYNERGY Intelligence</title><meta name="description" content="ИИ ОЛЬГА — интеллектуальное рабочее пространство моделей и мультиагентных процессов." data-i18n-content="ai.index.metaDescription"><link rel="icon" href="../assets/synergy-logo.webp"><link rel="stylesheet" href="olga-2026.css?v=1"><script data-synergy-portal-theme-preflight>(function(){var r=document.documentElement,p=location.pathname.indexOf("/synergy.github.io/synergychain/themes/legacy-dark/")!==-1,t="";r.dataset.portalSurface=p?"legacy":"modern";try{t=localStorage.getItem("synergy.portal.theme")||""}catch(e){}r.dataset.portalTheme=(t==="light"||t==="dark")?t:"light";r.style.colorScheme=r.dataset.portalTheme;})();</script>
+<link rel="stylesheet" href="../assets/portal-theme-system.css" data-synergy-portal-theme-system>
+<link rel="stylesheet" href="../assets/portal-theme-switch.css" data-synergy-portal-theme-controls>
+<script src="../assets/portal-language.js" defer data-synergy-portal-language></script><meta name="robots" content="noindex,follow"></head>
+<body><noscript><div><img src="https://mc.yandex.ru/watch/114129748" style="position:absolute;left:-9999px" alt=""></div></noscript>
+
+  <aside class="sidebar">
+    <a class="brand" href="../portal/"><img src="../assets/synergy-logo.webp" width="48" height="48" alt="SYNERGY"><span>SYNERGY<small>AI / OLGA</small></span></a>
+    <div class="sidebar-caption" data-i18n="ai.index.text.002">YOUR WORKSPACE</div><button class="primary new-chat" id="newChat" data-i18n="ai.index.text.003">＋ Новый диалог</button>
+    <div class="side-label" data-i18n="ai.index.text.004">История</div>
+    <div class="chat-list" id="chatList"></div>
+    <div class="trial-mini" id="trialMini">
+      <div><span class="pulse"></span><b data-i18n="ai.index.copy.trial">Пробный период</b><span id="trialDays" data-i18n="ai.index.runtime.trialDaysDefault">7 дней</span></div>
+      <div class="mini-track"><i id="trialProgress"></i></div>
+      <small id="trialUsage" data-i18n="ai.index.runtime.trialUsageDefault">0 / 100 сообщений</small>
+    </div>
+    <button class="ghost settings-open" id="settingsOpen" data-i18n="ai.index.text.008">⚙ Настройки моделей</button>
+    <button class="user-button" id="userButton"><span class="avatar">O</span><span><b id="userName" data-i18n="ai.index.runtime.guest">Гость</b><small id="userStatus" data-i18n="ai.index.text.011">Войти в OLGA</small></span></button>
+  </aside>
+
+  <main class="workspace">
+    <header><span class="workspace-crumb">SYNERGY / <b>ИИ ОЛЬГА</b></span>
+      <button class="mobile-menu" id="mobileMenu">☰</button>
+      <div class="mode-switch" id="modeSwitch">
+        <button data-mode="single" class="active" data-i18n="ai.index.text.014">Одна модель</button>
+        <button data-mode="chain" data-i18n="ai.index.text.015">Цепочка</button>
+        <button data-mode="consensus" data-i18n="ai.index.text.016">Консенсус</button>
+        <button data-mode="department" data-i18n="ai.index.text.017">AI-отдел</button>
+      </div>
+      <button class="agent-pill" id="agentPill"><i></i><span id="activeLabel" data-i18n="ai.index.runtime.activeDefault">OLGA · 1 агент</span></button>
+      <button class="agent-pill" id="busPill" title="Сообщения от ИИ ФИНАНСИСТ и ИИ СММ" data-i18n-title="ai.index.busTitle"><i></i><span id="busLabel" data-i18n="ai.index.runtime.busDefault">SINERGY BUS · 0</span></button>
+    </header>
+
+    <section class="context-panel">
+      <div class="context-title"><span data-i18n="ai.index.text.020">РАБОЧАЯ ПАМЯТЬ</span><b id="contextValue">0 / 128K</b></div>
+      <div class="context-track"><i id="contextProgress"></i><em class="threshold">80%</em></div>
+      <div class="context-meta"><span id="archiveValue" data-i18n="ai.index.runtime.archiveDefault">LZMA-9 архив · 0 токенов</span><span id="compressionValue" data-i18n="ai.index.runtime.compressionsDefault">0 циклов сжатия</span></div>
+    </section>
+
+    <section class="messages" id="messages">
+      <div class="welcome" id="welcome">
+        <div class="orb"><img src="../assets/synergy-logo.webp" width="64" height="64" alt=""></div><p class="eyebrow" data-i18n="ai.index.text.025">ИИ ОЛЬГА / MULTI-AGENT WORKSPACE</p>
+        <h1><span data-i18n="ai.index.copy.heroOne">Один запрос.</span><br><em data-i18n="ai.index.text.026">Команда интеллектов.</em></h1>
+        <p class="lead" data-i18n="ai.index.text.027">Исследуйте идеи, стройте сложные цепочки и управляйте агентными сценариями в едином рабочем пространстве. Работа моделей зависит от подтверждённого серверного подключения.</p>
+        <div class="suggestions">
+          <button data-prompt="Разработай стратегию запуска нового AI-продукта на российском рынке"><b data-i18n="ai.index.text.028">Стратегия запуска</b><span data-i18n="ai.index.text.029">исследование → план → критика</span></button>
+          <button data-prompt="Проведи коллективный аудит этой идеи, найди риски и предложи улучшенную версию"><b data-i18n="ai.index.text.030">Экспертный консенсус</b><span data-i18n="ai.index.text.031">несколько независимых мнений</span></button>
+          <button data-prompt="Организуй AI-отдел для решения задачи: "><b data-i18n="ai.index.text.032">Собрать AI-отдел</b><span data-i18n="ai.index.text.033">руководитель + специалисты</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="composer-area">
+      <div class="files" id="files"></div>
+      <div class="composer">
+        <label class="attach" title="Добавить файлы" data-i18n-title="ai.index.addFilesTitle">＋<input type="file" id="fileInput" multiple hidden></label>
+        <textarea id="prompt" rows="1" placeholder="Поставьте задачу OLGA…" data-i18n-placeholder="ai.index.promptPlaceholder"></textarea>
+        <button class="send" id="send" title="Отправить" data-i18n-title="ai.index.sendTitle">↑</button>
+      </div>
+      <div class="composer-hint"><span data-i18n="ai.index.text.035">Enter — отправить · Shift+Enter — новая строка</span><button id="traceOpen" data-i18n="ai.index.text.036">Ход работы агентов</button></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="settingsModal">
+    <section class="modal settings-modal">
+      <div class="modal-head"><div><p class="eyebrow" data-i18n="ai.index.copy.modelControl">Управление моделями</p><h2 data-i18n="ai.index.text.038">Команда OLGA</h2></div><button class="close" data-close="settingsModal">×</button></div>
+      <div class="mode-info" id="modeInfo"></div>
+      <div class="model-list" id="modelList"></div>
+      <button class="add-model" id="addModel"><span data-i18n="ai.index.copy.addModel">＋ Добавить модель</span> <span data-i18n="ai.index.text.040">до 5 агентов</span></button>
+      <div class="security-note" data-i18n="ai.index.text.041">🔒 Новые API-ключи провайдеров принимаются только сервером; устаревшая клиентская настройка отключена. Legacy-вход OLGA ещё требует миграции на корпоративную SSO.</div>
+      <div class="modal-actions"><button class="ghost" data-close="settingsModal" data-i18n="ai.index.text.042">Отмена</button><button class="primary" id="saveSettings" data-i18n="ai.index.text.043">Сохранить команду</button></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="authModal">
+    <section class="modal auth-modal">
+      <button class="close auth-close" data-close="authModal">×</button>
+      <div class="trial-badge" data-i18n="ai.index.text.045">7 ДНЕЙ · 100 ЗАПРОСОВ</div>
+      <div class="orb small"><span>O</span></div>
+      <h2 data-i18n="ai.index.text.047">Откройте ИИ ОЛЬГА</h2>
+      <p data-i18n="ai.index.text.048">Полный мультиагентный режим бесплатно. Без карты и скрытых списаний.</p>
+      <div class="auth-tabs"><button class="active" data-auth="register" data-i18n="ai.index.text.049">Создать аккаунт</button><button data-auth="login" data-i18n="ai.index.text.050">Войти</button></div>
+      <form id="registerForm">
+        <label><span data-i18n="ai.index.copy.yourName">Ваше имя</span><input name="name" required maxlength="80" placeholder="Александр" data-i18n-placeholder="ai.index.namePlaceholder"></label>
+        <label><span data-i18n="ai.index.copy.email">Email</span><input name="email" type="email" required placeholder="you@company.ru" data-i18n-placeholder="ai.index.emailPlaceholder"></label>
+        <label><span data-i18n="ai.index.copy.password">Пароль</span><input name="password" type="password" minlength="8" required placeholder="Минимум 8 символов" data-i18n-placeholder="ai.index.passwordPlaceholder"></label>
+        <button class="primary" type="submit" data-i18n="ai.index.text.051">Начать бесплатный trial →</button>
+      </form>
+      <form id="loginForm" hidden>
+        <label><span data-i18n="ai.index.copy.email">Email</span><input name="email" type="email" required></label>
+        <label><span data-i18n="ai.index.copy.password">Пароль</span><input name="password" type="password" required></label>
+        <button class="primary" type="submit" data-i18n="ai.index.text.052">Войти →</button>
+      </form>
+      <div class="auth-error" id="authError"></div>
+      <small data-i18n="ai.index.text.053">Создавая аккаунт, вы принимаете условия использования сервиса.</small>
+    </section>
+  </div>
+
+  <aside class="trace-drawer" id="traceDrawer">
+    <div class="modal-head"><div><p class="eyebrow" data-i18n="ai.index.copy.agentTrace">Журнал работы агентов</p><h2 data-i18n="ai.index.text.055">Ход работы</h2></div><button class="close" id="traceClose">×</button></div>
+    <div id="traceList" class="trace-list"><p class="empty" data-i18n="ai.index.text.057">Здесь появятся этапы рассуждения команды после первого запроса.</p></div>
+  </aside>
+  <aside class="trace-drawer" id="busDrawer">
+    <div class="modal-head"><div><p class="eyebrow">SINERGY BUS</p><h2 data-i18n="ai.index.text.059">Сообщения от ИИ ФИНАНСИСТ / ИИ СММ</h2></div><button class="close" id="busClose">×</button></div>
+    <div id="busList" class="trace-list"><p class="empty" data-i18n="ai.index.text.061">Здесь появятся финансовые инсайты от ИИ ФИНАНСИСТ и задачи для ИИ СММ.</p></div>
+  </aside>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+<script src="../assets/portal-theme-switch.js" defer data-synergy-portal-theme-switch></script>
+</body>
+</html>

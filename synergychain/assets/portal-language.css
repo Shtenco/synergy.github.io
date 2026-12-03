@@ -1,0 +1,81 @@
+/* Языковой переключатель — вторая половина единого кластера управления
+   в шапке. Выбор языка не меняет маршрут, тему и состояние форм. */
+#synergy-portal-language-switcher {
+  all: initial;
+  box-sizing: border-box;
+  position: static;
+  z-index: 2147481000;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  align-self: center;
+  margin-inline-start: 4px;
+  max-width: calc(100vw - 32px);
+  min-height: var(--sc-control-height, 40px);
+  padding: 4px 5px;
+  border: 1px solid var(--sc-border, #d5e2d8);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--sc-surface, #fff) 94%, transparent);
+  color: var(--sc-muted, #536b5b);
+  box-shadow: var(--sc-shadow-float, 0 10px 30px rgba(16, 42, 25, .18));
+  font: 600 var(--sc-control-font-size, 13px)/var(--sc-control-line-height, 1.2) var(--sc-font-body, Manrope, 'DM Sans', Arial, sans-serif);
+  backdrop-filter: blur(16px);
+}
+
+#synergy-portal-language-switcher,
+#synergy-portal-language-switcher * { box-sizing: border-box; }
+
+#synergy-portal-language-switcher .synergy-language-label {
+  padding: 0 5px;
+  color: var(--sc-muted, #536b5b);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .09em;
+}
+
+#synergy-portal-language-switcher select {
+  max-width: min(170px, calc(100vw - 110px));
+  min-height: 32px;
+  padding: 4px 22px 4px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--sc-surface, #fff);
+  color: var(--sc-text, #15251b);
+  font: inherit;
+  cursor: pointer;
+}
+
+#synergy-portal-language-switcher select:focus-visible {
+  outline: 3px solid var(--sc-focus, #087e40);
+  outline-offset: 2px;
+}
+
+#synergy-portal-language-switcher[data-placement="fallback"] {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  margin: 0;
+  padding: 8px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+@media (max-width: 1180px) {
+  .synergy-language-switch-host { flex-wrap: wrap; }
+  #synergy-portal-language-switcher[data-placement="header"] {
+    flex: 1 1 calc(50% - 6px);
+    justify-content: center;
+    margin-inline-start: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  #synergy-portal-language-switcher { gap: 3px; padding: 3px 4px; }
+  #synergy-portal-language-switcher .synergy-language-label { display: none; }
+  #synergy-portal-language-switcher select { max-width: 100%; min-height: 34px; }
+}

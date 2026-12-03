@@ -1,0 +1,23 @@
+{
+  "pricing.meta.title": "TARIFLAR VA IMKONIYATLAR — SYNERGY AI BLOCKCHAIN",
+  "pricing.meta.description": "SYNERGY AI BLOCKCHAIN mahsulotlarining tariflari va oylik narxlari.",
+  "pricing.nav.catalog": "KATALOG",
+  "pricing.nav.workspace": "ISH MAYDONI",
+  "pricing.hero.eyebrow": "TARIFLAR VA IMKONIYATLAR",
+  "pricing.hero.title": "Kerakli",
+  "pricing.hero.emphasis": "vositalarni tanlang.",
+  "pricing.hero.description": "Har bir mahsulot uchun obuna alohida ulanadi. Narx oyiga bitta foydalanuvchi hisobi uchun ko‘rsatilgan; jamoaviy shartlar farq qiladi va alohida kelishiladi.",
+  "pricing.state.heading": "OBUNA NARXLARI",
+  "pricing.state.description": "Hozircha saytda obuna uchun to‘lov qilib bo‘lmaydi. Narxlar rejalashtirish uchun ko‘rsatilgan; mahsulotlardan foydalanish hisobingiz ruxsatlariga bog‘liq.",
+  "pricing.limits.heading": "Reja bo‘yicha AI cheklovlari",
+  "pricing.limits.description": "Cheklov bitta hisobdagi AI so‘rovlari va javoblaridagi matnga taalluqli. Uzun xabarlar limitni tezroq sarflaydi.",
+  "pricing.loading.catalog": "Tariflar katalogi yuklanmoqda…",
+  "pricing.loading.limits": "Limitlar yuklanmoqda…",
+  "pricing.included.heading": "Ish mahsulotlari tarkibidagi vositalar",
+  "pricing.included.description": "Bu bo‘limlar alohida obuna sifatida sotilmaydi va tegishli mahsulot bilan birga ochiladi.",
+  "pricing.access.heading": "Mahsulotlardan foydalanish",
+  "pricing.access.description": "Limitlar hisob uchun belgilanadi. Alohida kabinetlarga kirish profil orqali beriladi; saytda hozircha obunani rasmiylashtirish va to‘lash mumkin emas.",
+  "pricing.access.catalog": "Katalogga qaytish ↗",
+  "pricing.footer.home": "Bosh sahifa",
+  "pricing.footer.catalog": "Mahsulotlar katalogi"
+}

@@ -1,0 +1,22 @@
+{
+  "whatsapp.meta.title": "SYNERGY AI SMM / WhatsApp",
+  "whatsapp.meta.description": "SYNERGY AI SMM for WhatsApp: connect a business number, reply to customer inquiries, and route high-intent requests to a manager.",
+  "whatsapp.nav.products": "Product catalog",
+  "whatsapp.nav.workspaces": "SMM workspaces",
+  "whatsapp.nav.tools": "All tools",
+  "whatsapp.hero.kicker": "A SIMPLE WHATSAPP WORKSPACE",
+  "whatsapp.hero.title": "MESSAGES AND INQUIRIES",
+  "whatsapp.hero.emphasis": "WITHOUT THE JARGON",
+  "whatsapp.hero.intro": "WhatsApp customer messages in one place: reply, assign a manager, and keep every inquiry in view.",
+  "whatsapp.step1.tag": "STEP 1",
+  "whatsapp.step1.title": "Connect a number",
+  "whatsapp.step1.body": "Add your WhatsApp Business number and check that new messages are arriving.",
+  "whatsapp.step2.tag": "STEP 2",
+  "whatsapp.step2.title": "Reply and notify",
+  "whatsapp.step2.body": "Reply with a regular message during the first 24 hours. Later, use a pre-approved template.",
+  "whatsapp.step3.tag": "STEP 3",
+  "whatsapp.step3.title": "Hand off a ready-to-buy customer",
+  "whatsapp.step3.body": "AI can understand the question and urgency, then suggest the manager’s next step.",
+  "whatsapp.cta": "Open WhatsApp →",
+  "whatsapp.disclaimer": "Platform features require server-side authorization and permission checks for the relevant provider. This page does not confirm an API connection."
+}

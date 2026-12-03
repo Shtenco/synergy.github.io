@@ -1,0 +1,146 @@
+
+<html data-syn-path="smm/signal.html" class="syn26" data-syn-app="smm" lang="ru" data-syn-v9="true">
+<head><meta charset="utf-8"><script src="/synergy.github.io/synergychain/assets/synergy-metrika.js"></script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f9f5"><meta name="description" content="ИИ СММ Синергия — Signal: Setup · Messages · Groups." data-i18n-content="smm.signal.meta.description"><title data-i18n="smm.signal.copy.001">ИИ СММ Синергия / Signal</title><link rel="icon" type="image/webp" href="../assets/synergy-logo.webp"><link rel="stylesheet" href="smm26-platform.css?v=1"><script defer src="../assets/pages-runtime.js"></script><script data-synergy-portal-theme-preflight>(function(){var r=document.documentElement,p=location.pathname.indexOf("/synergy.github.io/synergychain/themes/legacy-dark/")!==-1,t="";r.dataset.portalSurface=p?"legacy":"modern";try{t=localStorage.getItem("synergy.portal.theme")||""}catch(e){}r.dataset.portalTheme=(t==="light"||t==="dark")?t:"light";r.style.colorScheme=r.dataset.portalTheme;})();</script>
+<link rel="stylesheet" href="../assets/portal-theme-system.css" data-synergy-portal-theme-system>
+<link rel="stylesheet" href="../assets/portal-theme-switch.css" data-synergy-portal-theme-controls>
+<meta name="robots" content="noindex,follow"></head>
+<body data-platform="signal" data-smm-workspace="platform"><noscript><div><img src="https://mc.yandex.ru/watch/114129748" style="position:absolute;left:-9999px" alt=""></div></noscript>
+<nav class="nav" aria-label="Навигация платформы" data-i18n-aria-label="smm.signal.attr.aria.platform"><div class="nav-in"><a class="nav-logo" href="../portal/"><img src="../assets/synergy-logo.webp" width="45" height="45" alt=""><span><strong><span data-i18n="smm.signal.copy.002">SYNERGY</span></strong><small><span data-i18n="smm.signal.copy.003">SELF-HOSTED / MESSAGING</span></small></span></a><div class="nav-links"><a href="workspaces.html"><span data-i18n="smm.signal.copy.004">SMM Workspaces</span></a><a href="cabinet.html"><span data-i18n="smm.signal.copy.005">Общий кабинет</span></a><a href="p14.html"><span data-i18n="smm.signal.copy.006">144 функции</span></a><a href="../portal/"><span data-i18n="smm.signal.copy.007">Каталог продуктов ↗</span></a></div></div></nav>
+
+<div class="layout">
+<aside class="side">
+<div class="side-title"><span data-i18n="smm.signal.copy.008">Signal CLI API</span></div>
+<a class="side-link" href="#signal-about"><span data-i18n="smm.signal.copy.009">О Signal</span></a>
+<a class="side-link" href="#signal-setup"><span data-i18n="smm.signal.copy.010">Настройка сервера</span></a>
+<a class="side-link" href="#signal-connect"><span data-i18n="smm.signal.copy.011">Подключение</span></a>
+<a class="side-link" href="#signal-send"><span data-i18n="smm.signal.copy.012">Отправка сообщений</span></a>
+<a class="side-link" href="#signal-receive"><span data-i18n="smm.signal.copy.013">Получение сообщений</span></a>
+<a class="side-link" href="#signal-groups"><span data-i18n="smm.signal.copy.014">Группы</span></a>
+</aside>
+
+<main class="main">
+<div class="hero"><p class="platform-eyebrow"><span data-i18n="smm.signal.copy.015">SYNERGY / SELF-HOSTED DESK</span></p>
+<h1><span data-i18n="smm.signal.copy.016">Signal</span> <em><span data-i18n="smm.signal.copy.017">Messenger</span></em></h1>
+<p><span data-i18n="smm.signal.copy.018">Приватный мессенджер с end-to-end шифрованием. Signal не имеет официального Bot API, но можно автоматизировать через signal-cli-rest-api на своём сервере.</span></p>
+</div><div class="hero-tags"><span><span data-i18n="smm.signal.copy.019">SELF-HOSTED / MESSAGING</span></span><span><span data-i18n="smm.signal.copy.020">VERIFIED ACCESS REQUIRED</span></span><span><span data-i18n="smm.signal.copy.021">HUMAN CONTROL</span></span></div></div>
+<nav class="section-jump" aria-label="Быстрые переходы" data-i18n-aria-label="smm.signal.attr.aria.quickJumps"><a href="#signal-about"><span data-i18n="smm.signal.copy.022">01 · О Signal</span></a><a href="#signal-setup"><span data-i18n="smm.signal.copy.023">02 · Настройка сервера</span></a><a href="#signal-connect"><span data-i18n="smm.signal.copy.024">03 · Подключение</span></a><a href="#signal-send"><span data-i18n="smm.signal.copy.025">04 · Отправка сообщений</span></a><a href="#signal-receive"><span data-i18n="smm.signal.copy.026">05 · Получение сообщений</span></a><a href="#signal-groups"><span data-i18n="smm.signal.copy.027">06 · Группы</span></a><a href="#resultBox"><span data-i18n="smm.signal.copy.028">Результаты ↓</span></a></nav>
+<div class="platform-notice" role="note"><strong><span data-i18n="smm.signal.copy.029">СТАТУС ПОДКЛЮЧЕНИЯ</span></strong><span><span data-i18n="smm.signal.copy.030">Signal не предоставляет официальный Bot API; для управления через signal-cli нужен собственный сервер, полномочия и согласие получателей. Публичная версия не подтверждает активный Python API.</span></span></div>
+
+
+<section class="sec" id="signal-about">
+<h2><span data-i18n="smm.signal.copy.031">О Signal и автоматизации</span></h2>
+<div class="warning">
+<strong><span data-i18n="smm.signal.copy.032">Важно:</span></strong> <span data-i18n="smm.signal.copy.033">Signal не предоставляет официальный Bot API в целях приватности. Автоматизация возможна только через signal-cli — консольный клиент, который нужно запустить на своём сервере. Это требует технической настройки.</span>
+</div>
+<div class="desc">
+<strong><span data-i18n="smm.signal.copy.034">Что возможно:</span></strong>
+<ul style="margin-top:8px;padding-left:20px;color:var(--w3)">
+<li><span data-i18n="smm.signal.copy.035">Отправка и получение сообщений</span></li>
+<li><span data-i18n="smm.signal.copy.036">Управление группами</span></li>
+<li><span data-i18n="smm.signal.copy.037">Отправка вложений (фото, файлы)</span></li>
+<li><span data-i18n="smm.signal.copy.038">Реакции на сообщения</span></li>
+<li><span data-i18n="smm.signal.copy.039">Интеграция с автоматизацией (Home Assistant, n8n, etc.)</span></li>
+</ul>
+</div>
+</section>
+
+<section class="sec" id="signal-setup">
+<h2><span data-i18n="smm.signal.copy.040">Настройка signal-cli-rest-api</span></h2>
+<div class="desc"><strong><span data-i18n="smm.signal.copy.041">Требуется:</span></strong> <span data-i18n="smm.signal.copy.042">Docker на вашем сервере. Запустите контейнер с signal-cli-rest-api, затем зарегистрируйте или привяжите номер телефона.</span></div>
+<div class="helper">
+<strong><span data-i18n="smm.signal.copy.043">Docker запуск:</span></strong><br>
+<code>docker run -d --name signal-api -p 8080:8080 -v signal-data:/home/.local/share/signal-cli bbernhard/signal-cli-rest-api</code><br><br>
+<strong><span data-i18n="smm.signal.copy.044">Привязка как вторичное устройство:</span></strong><br>
+<span data-i18n="smm.signal.copy.045">Откройте</span> <code>http://your-server:8080/v1/qrcodelink?device_name=sinergy-smm</code> <span data-i18n="smm.signal.copy.046">и отсканируйте QR в Signal на телефоне.</span>
+</div>
+</section>
+
+<section class="sec" id="signal-connect">
+<h2><span data-i18n="smm.signal.copy.047">Подключение к Signal API</span></h2>
+<div class="desc"><strong><span data-i18n="smm.signal.copy.048">Укажите URL вашего signal-cli-rest-api сервера и номер телефона, привязанный к Signal.</span></strong></div>
+<div class="tool">
+<div class="method"><span data-i18n="smm.signal.copy.049">POST /api/tool — tool: signal_save_config</span></div>
+<form class="tf" data-t="signal_save_config">
+<div class="params">
+<label class="w"><span data-i18n="smm.signal.copy.050">API URL</span><input name="api_url" placeholder="http://your-server:8080" data-i18n-placeholder="smm.signal.attr.placeholder.apiUrl"/></input></label>
+<label class="w"><span data-i18n="smm.signal.copy.051">Номер телефона</span><input name="phone_number" placeholder="+79991234567" data-i18n-placeholder="smm.signal.attr.placeholder.phoneNumber"/></input></label>
+</div>
+<button class="btn btn-g"><span data-i18n="smm.signal.copy.052">Сохранить и проверить</span></button>
+</form>
+</div>
+<div class="tool">
+<div class="method"><span data-i18n="smm.signal.copy.053">POST /api/tool — tool: signal_check</span></div>
+<form class="tf" data-t="signal_check">
+<button class="btn"><span data-i18n="smm.signal.copy.054">Проверить подключение</span></button>
+</form>
+</div>
+</section>
+
+<section class="sec" id="signal-send">
+<h2><span data-i18n="smm.signal.copy.055">Отправка сообщений</span></h2>
+<div class="desc"><strong><span data-i18n="smm.signal.copy.056">Отправка сообщения одному или нескольким получателям.</span></strong> <span data-i18n="smm.signal.copy.057">Получатели — номера телефонов в формате +79991234567.</span></div>
+<div class="tool">
+<div class="method"><span data-i18n="smm.signal.copy.058">POST /api/tool — tool: signal_send_message</span></div>
+<form class="tf" data-t="signal_send_message">
+<div class="helper"><strong><span data-i18n="smm.signal.copy.059">Период охлаждения:</span></strong> <span data-i18n="smm.signal.copy.060">номера, которым уже отправляли сообщение, автоматически пропускаются. Срок задаётся в основном кабинете → «Защита от повторов» → Signal.</span></div>
+<div class="params">
+<label class="w"><span data-i18n="smm.signal.copy.061">Получатели (номера телефонов)</span><textarea name="recipients" rows="3" placeholder="+79991234567&#10;+79997654321" required data-i18n-placeholder="smm.signal.attr.placeholder.recipients"></textarea></label>
+<label class="w"><span data-i18n="smm.signal.copy.062">Сообщение</span><textarea name="message" rows="4" placeholder="Текст сообщения..." required data-i18n-placeholder="smm.signal.attr.placeholder.message"></textarea></label>
+<label class="w"><input type="checkbox" name="dry_run" checked/></input> <span data-i18n="smm.signal.copy.063">Только проверить список — ничего не отправлять</span></label>
+<label class="w"><input type="checkbox" name="consent_confirm"/></input> <span data-i18n="smm.signal.copy.064">Подтверждаю: получатели ожидают это сообщение</span></label>
+</div>
+<button class="btn btn-g"><span data-i18n="smm.signal.copy.065">Проверить / отправить</span></button>
+</form>
+</div>
+</section>
+
+<section class="sec" id="signal-receive">
+<h2><span data-i18n="smm.signal.copy.066">Получение сообщений</span></h2>
+<div class="desc"><strong><span data-i18n="smm.signal.copy.067">Получить новые входящие сообщения.</span></strong> <span data-i18n="smm.signal.copy.068">Signal не поддерживает webhooks, поэтому нужно периодически запрашивать обновления.</span></div>
+<div class="tool">
+<div class="method"><span data-i18n="smm.signal.copy.069">POST /api/tool — tool: signal_receive</span></div>
+<form class="tf" data-t="signal_receive">
+<button class="btn btn-g"><span data-i18n="smm.signal.copy.070">Получить сообщения</span></button>
+</form>
+</div>
+</section>
+
+<section class="sec" id="signal-groups">
+<h2><span data-i18n="smm.signal.copy.071">Группы Signal</span></h2>
+<div class="desc"><strong><span data-i18n="smm.signal.copy.072">Получить список групп, в которых вы состоите.</span></strong></div>
+<div class="tool">
+<div class="method"><span data-i18n="smm.signal.copy.073">POST /api/tool — tool: signal_groups</span></div>
+<form class="tf" data-t="signal_groups">
+<button class="btn btn-g"><span data-i18n="smm.signal.copy.074">Список групп</span></button>
+</form>
+</div>
+<div class="tool">
+<h3><span data-i18n="smm.signal.copy.075">Контакты / Identities</span></h3>
+<div class="method"><span data-i18n="smm.signal.copy.076">POST /api/tool — tool: signal_identities</span></div>
+<form class="tf" data-t="signal_identities">
+<button class="btn"><span data-i18n="smm.signal.copy.077">Получить контакты</span></button>
+</form>
+</div>
+</section>
+
+<div class="result-box" id="resultBox"><span class="empty"><span data-i18n="smm.signal.copy.078">Результат появится здесь.</span></span></div>
+<div class="result-actions"><button class="btn" id="copyResultBtn"><span data-i18n="smm.signal.copy.079">Копировать</span></button><button class="btn" id="downloadResultBtn"><span data-i18n="smm.signal.copy.080">Скачать JSON</span></button></div>
+</main>
+</div>
+
+<script>
+const $$=(q,root=document)=>Array.from(root.querySelectorAll(q));
+const tr=(key,source,params={})=>{const k='smm.signal.runtime.'+key;const value=window.SynergyPortalLanguage?.t?.(k,params);return value&&value!==k?value:String(source).replace(/\{([A-Za-z0-9_.-]+)\}/g,(_,name)=>String(params[name]??'{'+name+'}'));};
+const tk="sinergy_smm_session";
+function au(p){return(location.hostname==="localhost"||location.hostname==="127.0.0.1")?p:"/synergy.github.io/synergychain/smm/api/index.php?route="+encodeURIComponent(p.replace(/^\/api\//,""))}
+async function ap(p,o={}){const h={"Content-Type":"application/json"};const t=localStorage.getItem(tk);if(t)h.Authorization="Bearer "+t;const r=await fetch(au(p),{...o,headers:h});const tx=await r.text();let d={};try{d=tx?JSON.parse(tx):{}}catch{d={raw:tx}}if(!r.ok)throw new Error(d.detail||d.error||tr("httpError","HTTP error {status}",{status:r.status}));return d;}
+function fv(f){const v={};new FormData(f).forEach((vl,k)=>{const e=f.elements[k];if(e?.type==="checkbox")v[k]=e.checked;else if(e?.type==="number"&&vl!=="")v[k]=Number(vl);else if(vl!=="")v[k]=vl;});return v;}
+function showResult(data){document.getElementById("resultBox").textContent=JSON.stringify(data,null,2);}
+$$(".tf").forEach(f=>f.addEventListener("submit",async e=>{e.preventDefault();document.getElementById("resultBox").innerHTML='<span class="empty">'+tr("loading","Loading…")+'</span>';try{const d=await ap("/synergy.github.io/synergychain/api/tool",{method:"POST",body:JSON.stringify({tool:f.dataset.t,params:fv(f)})});showResult(d);}catch(err){showResult({error:err.message});}}));
+document.getElementById("copyResultBtn")?.addEventListener("click",()=>{navigator.clipboard.writeText(document.getElementById("resultBox").textContent).then(()=>{document.getElementById("copyResultBtn").textContent=tr("copied","Copied!");setTimeout(()=>document.getElementById("copyResultBtn").textContent=tr("copy","Copy"),1200)})});
+document.getElementById("downloadResultBtn")?.addEventListener("click",()=>{const b=new Blob([document.getElementById("resultBox").textContent],{type:"application/json"});const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download="signal_result.json";a.click();URL.revokeObjectURL(u)});
+</script>
+
+<script src="../assets/portal-theme-switch.js" defer data-synergy-portal-theme-switch></script>
+</body>
+</html>

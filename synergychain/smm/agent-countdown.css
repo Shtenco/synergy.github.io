@@ -1,0 +1,2 @@
+.live-countdown{display:flex;align-items:center;gap:8px;margin:10px 0 4px;padding:9px 12px;border:1px solid #cfe4d6;border-radius:12px;background:#f6faf6;color:#315c43;font-size:13px}
+.live-countdown b{min-width:54px;color:#08783e;font:700 17px/1 'DM Sans','Manrope',sans-serif;letter-spacing:.04em}

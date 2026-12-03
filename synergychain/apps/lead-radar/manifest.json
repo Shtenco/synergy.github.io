@@ -1,0 +1,22 @@
+{
+  "id": "./index.html",
+  "name": "SYNERGY Lead Radar",
+  "short_name": "Lead Radar",
+  "description": "Локальная ручная проверка сигналов Lead Radar; файлы не загружаются в облако.",
+  "lang": "ru",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f6faf7",
+  "theme_color": "#087e40",
+  "categories": ["business", "productivity"],
+  "icons": [
+    {
+      "src": "../finance/icons/logo.svg",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

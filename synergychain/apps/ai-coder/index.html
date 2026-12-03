@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru" data-portal-surface="modern" data-top10-shell="true">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Локальная рабочая область AI CODER для трассировки требований и evidence">
+  <meta name="robots" content="noindex,follow">
+  <title>AI CODER · Evidence Workspace</title>
+  <script>(function(){var r=document.documentElement,t='';try{t=localStorage.getItem('synergy.portal.theme')||''}catch(e){}r.dataset.portalTheme=(t==='dark'||t==='light')?t:'light';r.style.colorScheme=r.dataset.portalTheme})();</script>
+  <link rel="stylesheet" href="../../assets/portal-theme-system.css">
+  <link rel="stylesheet" href="../../assets/top10-product-brand.css">
+  <link rel="stylesheet" href="../../assets/portal-theme-switch.css">
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:var(--sc-canvas);color:var(--sc-text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--sc-accent-strong)}
+    .ac-shell{width:min(1120px,calc(100% - 36px));margin:auto}.ac-header{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--sc-surface) 93%,transparent);border-bottom:1px solid var(--sc-border);backdrop-filter:blur(14px)}
+    .ac-nav{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}.ac-brand{font-weight:900;letter-spacing:.06em;text-decoration:none;color:var(--sc-text)}.ac-brand span,.ac-kicker{color:var(--sc-accent)}.ac-navlinks{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}
+    .ac-hero{padding:42px 0 20px}.ac-kicker{font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}h1{font-size:clamp(32px,5vw,56px);line-height:1.05;letter-spacing:-.04em;margin:10px 0}.ac-lead{max-width:790px;color:var(--sc-muted);font-size:17px}
+    .ac-note{border-left:4px solid var(--sc-warning);background:var(--sc-warning-soft);padding:13px 15px;border-radius:8px}.ac-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:20px 0}.ac-card{background:var(--sc-surface);border:1px solid var(--sc-border);border-radius:18px;padding:20px;box-shadow:var(--sc-shadow-card)}h2{font-size:20px;margin:0 0 5px}.ac-caption{font-size:13px;color:var(--sc-muted);margin:0 0 14px}.ac-field{display:grid;gap:6px;margin:14px 0}.ac-field input,.ac-field textarea,.ac-field select{width:100%;border:1px solid var(--sc-border);border-radius:10px;background:var(--sc-raised);color:var(--sc-text);padding:10px 12px;font:inherit}.ac-field textarea{min-height:90px;resize:vertical}.ac-field textarea#out{min-height:300px;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}.ac-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ac-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.ac-button{border:0;border-radius:10px;background:var(--sc-accent);color:var(--sc-on-accent);font-weight:750;padding:10px 14px;cursor:pointer}.ac-button.secondary{border:1px solid var(--sc-border);background:var(--sc-raised);color:var(--sc-text)}.ac-button:disabled{opacity:.55;cursor:not-allowed}.ac-status{min-height:25px;font-size:13px;color:var(--sc-muted)}.ac-status[data-kind="error"]{color:var(--sc-danger)}.ac-status[data-kind="success"]{color:var(--sc-success)}.ac-mapping{width:100%;border-collapse:collapse;font-size:13px}.ac-mapping th,.ac-mapping td{border-bottom:1px solid var(--sc-border);text-align:left;padding:8px 6px;vertical-align:top}.ac-mapping input{width:100%;padding:7px;border:1px solid var(--sc-border);border-radius:8px;background:var(--sc-raised);color:var(--sc-text)}.ac-mapping select{padding:7px;border:1px solid var(--sc-border);border-radius:8px;background:var(--sc-raised);color:var(--sc-text)}.ac-footer{padding:8px 0 36px;color:var(--sc-muted);font-size:13px}
+    @media(max-width:760px){.ac-grid{grid-template-columns:1fr}.ac-nav{align-items:flex-start;flex-direction:column;padding:14px 0}.ac-row{grid-template-columns:1fr}.ac-hero{padding-top:30px}}
+  </style>
+  <style>
+    .ac-server-panel{display:grid;gap:10px;margin-top:14px;padding:14px;border:1px solid var(--sc-border);border-radius:14px;background:var(--sc-raised)}
+    .ac-server-consent{display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--sc-muted)}
+    .ac-server-consent input{width:18px;height:18px;flex:none;accent-color:var(--sc-accent)}
+    .ac-server-result{margin:0;min-height:22px;font-size:13px;color:var(--sc-muted)}
+    .ac-server-result[data-kind="error"]{color:var(--sc-danger)}.ac-server-result[data-kind="success"]{color:var(--sc-success)}
+  </style>
+</head>
+<body>
+  <header class="ac-header"><div class="ac-shell ac-nav"><a class="ac-brand" href="../../ecosystem/"><span>SYNERGY</span> · AI CODER</a><nav class="ac-navlinks" aria-label="Навигация"><a href="../../ecosystem/">Каталог</a><a href="../smallworld/">SMALLWORLD</a><a href="../../ai/">AI Workspace</a></nav></div></header>
+  <main class="ac-shell">
+    <section class="ac-hero"><div class="ac-kicker">Requirement trace · Checks · Evidence</div><h1>Evidence Workspace</h1><p class="ac-lead">Соберите локальный пакет проверки изменений: свяжите REQ-идентификаторы с PASS/FAIL/SKIP, добавьте ревьюера и вычислите SHA-256 выбранного артефакта.</p></section>
+    <div class="ac-note" role="note"><strong>Локальный инструмент.</strong> По умолчанию данные и выбранный файл обрабатываются только в этой вкладке. Серверная проверка запускается отдельным действием после явного согласия и передаёт только JSON-метаданные, без байтов файла. Экспортированный JSON сам по себе не является подписанным или авторизованным approval. Код здесь не запускается; репозиторий и CI не подключены.</div>
+    <div class="ac-grid">
+      <section class="ac-card" aria-labelledby="change-heading"><h2 id="change-heading">Изменение и требования</h2><p class="ac-caption">Идентификаторы требования должны иметь префикс REQ-. Для нескольких значений используйте запятую или перенос строки.</p>
+        <label class="ac-field">Repository identifier<input id="repo" maxlength="200" autocomplete="off" placeholder="owner/repository"></label>
+        <div class="ac-row"><label class="ac-field">Commit (40 hex)<input id="commit" maxlength="40" autocomplete="off" spellcheck="false" placeholder="40-символьный SHA"></label><label class="ac-field">Reviewer<input id="reviewer" maxlength="160" autocomplete="name" placeholder="имя или корпоративный ID"></label></div>
+        <label class="ac-field">Requirement IDs<textarea id="reqs" maxlength="2000" placeholder="REQ-123\nREQ-456"></textarea></label>
+        <div class="ac-field"><label for="artifact">Artifact для локального SHA-256 (необязательно)</label><input id="artifact" type="file"><span id="artifact-meta" class="ac-caption">Файл не загружен; содержимое никуда не отправляется.</span></div>
+      </section>
+      <section class="ac-card" aria-labelledby="checks-heading"><h2 id="checks-heading">Проверки и пакет</h2><p class="ac-caption">APPROVED формируется только если ревьюер указан и каждая проверка отмечена PASS. Это локальная декларация, не серверное решение.</p>
+        <table class="ac-mapping"><thead><tr><th scope="col">Check</th><th scope="col">Status</th><th scope="col">Evidence note</th></tr></thead><tbody id="checks"></tbody></table>
+        <div class="ac-actions" style="margin-top:14px"><button id="add-check" class="ac-button secondary" type="button">Добавить проверку</button><button id="build" class="ac-button" type="button">Собрать evidence</button><button id="download" class="ac-button secondary" type="button" disabled>Скачать JSON</button></div>
+        <div class="ac-server-panel"><label class="ac-server-consent"><input id="server-consent" type="checkbox"><span>Разрешаю отправить весь JSON-контракт на сервер для проверки структуры. Он включает repository/commit, REQ IDs, check names/status/notes, reviewer, generated time, change ID и метаданные/хеш артефакта; байты файла не отправляются. Проверка не подтверждает репозиторий, CI, reviewer или approval.</span></label><button id="validate-server" class="ac-button secondary" type="button" disabled>Проверить контракт на сервере</button><p id="server-result" class="ac-server-result" role="status" aria-live="polite">Проверяем наличие backend; данные пакета пока не отправлялись.</p></div>
+        <p id="status" class="ac-status" role="status" aria-live="polite"></p><label class="ac-field" for="out">Evidence JSON<textarea id="out" readonly spellcheck="false" placeholder="Здесь появится локальный пакет."></textarea></label>
+      </section>
+    </div>
+    <section class="ac-card"><h2>Дальше по экосистеме</h2><p class="ac-caption">Переходы не передают пакет, repository identifier или локальные файлы.</p><div class="ac-actions"><a href="../superapp/">SINERGY Super App</a><a href="../smallworld/">SMALLWORLD / NEXUS</a><a href="../../ecosystem/">Все продукты</a></div></section>
+    <footer class="ac-footer">Совпадение SHA-256 подтверждает идентичность байтов, а не корректность содержимого. Для доверенного approval нужны аутентификация, policy, подписанная provenance и серверная проверка.</footer>
+  </main>
+  <script>
+    (() => {
+      'use strict';
+      const $ = (id) => document.getElementById(id);
+      const checks = $('checks'), status = $('status'), output = $('out'), download = $('download');
+      const serverConsent = $('server-consent'), serverValidate = $('validate-server'), serverResult = $('server-result');
+      let artifact = null;
+      let serverAvailable = false;
+      const syncServerButton = () => { serverValidate.disabled = !serverAvailable || !serverConsent.checked || !output.value; };
+      function addCheck(name = '', state = 'SKIP', note = '') {
+        const row = document.createElement('tr');
+        const nameCell = document.createElement('td'); const nameInput = document.createElement('input'); nameInput.maxLength = 160; nameInput.value = name; nameInput.setAttribute('aria-label', 'Название проверки'); nameCell.append(nameInput);
+        const stateCell = document.createElement('td'); const select = document.createElement('select'); select.setAttribute('aria-label', 'Статус проверки');
+        for (const value of ['PASS', 'FAIL', 'SKIP']) { const option = document.createElement('option'); option.value = value; option.textContent = value; select.append(option); } select.value = state; stateCell.append(select);
+        const noteCell = document.createElement('td'); const noteInput = document.createElement('input'); noteInput.maxLength = 500; noteInput.value = note; noteInput.setAttribute('aria-label', 'Evidence проверки'); noteCell.append(noteInput);
+        row.append(nameCell, stateCell, noteCell); checks.append(row);
+      }
+      addCheck('');
+      function invalidatePackage() {
+        output.value = ''; download.disabled = true; syncServerButton();
+        serverResult.dataset.kind = ''; serverResult.textContent = 'Данные изменились. Соберите пакет заново перед проверкой.';
+      }
+      const form = document.querySelector('.ac-grid');
+      form.addEventListener('input', event => { if (event.target.id !== 'server-consent' && output.value) invalidatePackage(); });
+      form.addEventListener('change', event => { if (event.target.id !== 'server-consent' && output.value) invalidatePackage(); });
+      serverConsent.addEventListener('change', syncServerButton);
+      async function checkServer() {
+        const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), 4000);
+        try {
+          const response = await fetch('/synergy.github.io/synergychain/api/v1/ai-coder/evidence/health', { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' }, signal: controller.signal });
+          const data = await response.json().catch(() => ({}));
+          serverAvailable = Boolean(response.ok && data.service === 'ai-coder-evidence-validator' && data.status === 'available' && data.code_execution === false && data.approval_issued === false);
+          serverResult.dataset.kind = serverAvailable ? '' : 'error';
+          serverResult.textContent = serverAvailable ? 'Backend доступен. Отправка JSON остаётся закрытой до отдельного согласия и нажатия кнопки.' : 'На этом хосте AI CODER API недоступен; проверка останется локальной.';
+        } catch (_) {
+          serverAvailable = false; serverResult.dataset.kind = 'error'; serverResult.textContent = 'AI CODER API не ответил; данные пакета не отправлялись.';
+        } finally { clearTimeout(timeout); syncServerButton(); }
+      }
+      checkServer();
+      $('add-check').addEventListener('click', () => { if (checks.rows.length >= 30) return; if (output.value) invalidatePackage(); addCheck(); });
+      $('artifact').addEventListener('change', async (event) => {
+        const file = event.target.files && event.target.files[0]; artifact = null;
+        if (!file) { $('artifact-meta').textContent = 'Файл не загружен; содержимое никуда не отправляется.'; return; }
+        if (file.size > 25 * 1024 * 1024) { event.target.value = ''; $('artifact-meta').textContent = 'Максимальный размер файла — 25 MiB.'; status.dataset.kind = 'error'; status.textContent = 'Файл слишком большой.'; return; }
+        try { const digest = await crypto.subtle.digest('SHA-256', await file.arrayBuffer()); artifact = { name: file.name.slice(0, 240), size_bytes: file.size, sha256: Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('') }; $('artifact-meta').textContent = `${artifact.name} · ${artifact.size_bytes} bytes · SHA-256 ${artifact.sha256}`; }
+        catch (_) { $('artifact-meta').textContent = 'Браузер не смог локально вычислить SHA-256.'; status.dataset.kind = 'error'; status.textContent = 'Web Crypto недоступен. Откройте страницу через HTTPS или localhost.'; }
+      });
+      $('build').addEventListener('click', () => {
+        status.dataset.kind = ''; download.disabled = true; output.value = ''; syncServerButton(); serverResult.dataset.kind = ''; serverResult.textContent = 'Пакет собирается локально; передача на сервер не выполняется.';
+        const repo = $('repo').value.trim(), commit = $('commit').value.trim(), reviewer = $('reviewer').value.trim();
+        const requirements = $('reqs').value.split(/[\s,;]+/).map(v => v.trim()).filter(Boolean);
+        const rows = Array.from(checks.rows).map(row => ({ name: row.cells[0].querySelector('input').value.trim(), status: row.cells[1].querySelector('select').value, evidence: row.cells[2].querySelector('input').value.trim() }));
+        const errors = [];
+        if (!/^Shtenco\/[A-Za-z0-9_.-]{1,100}$/.test(repo)) errors.push('Укажите canonical repository identifier в формате Shtenco/repository.');
+        if (!/^[0-9a-f]{40}$/i.test(commit)) errors.push('Commit должен быть SHA из 40 hex символов.');
+        if (!reviewer) errors.push('Укажите reviewer.');
+        if (!requirements.length || requirements.some(id => !/^REQ-[A-Za-z0-9][A-Za-z0-9._-]{0,78}$/.test(id))) errors.push('Требуются корректные идентификаторы REQ-.');
+        if (!rows.length || rows.some(row => !row.name)) errors.push('У каждой проверки должно быть название.');
+        if (errors.length) { status.dataset.kind = 'error'; status.textContent = errors.join(' '); return; }
+        const approved = rows.every(row => row.status === 'PASS');
+        const pkg = { schema_version: '1.0.0', generated_at: new Date().toISOString(), change_id: crypto.randomUUID(), repository: repo, commit_sha: commit.toLowerCase(), requirements: [...new Set(requirements)], checks: rows.map(row => ({ name: row.name, status: row.status, evidence_id: null, note: row.evidence })), reviewer, review_status: approved ? 'APPROVED' : 'REVIEWABLE', artifact_sha256: artifact ? artifact.sha256 : null, artifact: artifact ? { name: artifact.name, size_bytes: artifact.size_bytes } : null, execution: 'local-only; no code executed; no server authorization' };
+        output.value = JSON.stringify(pkg, null, 2); download.disabled = false; syncServerButton(); serverResult.dataset.kind = ''; serverResult.textContent = serverAvailable ? 'Пакет готов. Для передачи метаданных серверу подтвердите согласие и нажмите отдельную кнопку.' : 'Пакет готов локально; сервер на этом хосте не доступен.'; status.dataset.kind = approved ? 'success' : ''; status.textContent = approved ? 'Все проверки PASS. Сформирована локальная декларация APPROVED.' : 'Сформирован пакет PENDING: каждая проверка должна быть PASS для локальной декларации APPROVED.';
+      });
+      serverValidate.addEventListener('click', async () => {
+        if (!serverConsent.checked || !output.value) return;
+        serverValidate.disabled = true; serverResult.dataset.kind = ''; serverResult.textContent = 'Проверка структуры…';
+        const submittedBody = output.value;
+        const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), 15000);
+        try {
+          const response = await fetch('/synergy.github.io/synergychain/api/v1/ai-coder/evidence/validate', {
+            method: 'POST', credentials: 'same-origin', cache: 'no-store', signal: controller.signal,
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: submittedBody
+          });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) {
+            const message = response.status === 401 ? 'Войдите в рабочее пространство и повторите проверку.' : response.status === 403 ? 'Для серверной проверки нужна роль исследователя.' : response.status === 422 ? 'Контракт не прошёл серверную проверку схемы.' : response.status === 429 ? 'Лимит запросов исчерпан; повторите позже.' : response.status === 413 ? 'Пакет превышает серверный лимит.' : response.status === 503 ? 'Сервис identity не настроен для серверной проверки.' : `Серверная проверка недоступна (HTTP ${response.status}).`;
+            throw new Error(message);
+          }
+          if (output.value !== submittedBody) throw new Error('Данные изменились во время запроса. Соберите пакет и выполните проверку заново.');
+          if (data.status !== 'structurally-valid' || data.authority !== 'validation-only') throw new Error('Сервер вернул неожиданный формат результата.');
+          serverResult.dataset.kind = 'success'; serverResult.textContent = `Структура корректна · contract SHA-256 ${data.contract_sha256} · approval не выдан, repository/commit/checks не проверялись.`;
+        } catch (error) {
+          serverResult.dataset.kind = 'error'; serverResult.textContent = error.name === 'AbortError' ? 'Истекло время ожидания сервера.' : error.message;
+        } finally {
+          clearTimeout(timeout); syncServerButton();
+        }
+      });
+      download.addEventListener('click', () => {
+        if (!output.value) return;
+        const blob = new Blob([output.value], { type: 'application/json' }); const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = 'synergy-evidence-contract.json'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+    })();
+  </script>
+  <script src="../../assets/portal-theme-switch.js" defer></script><script src="../../assets/pages-runtime.js" defer></script>
+  <script src="../../assets/product-cross-sell.js" data-product-id="ai-coder" defer></script>
+</body>
+</html>

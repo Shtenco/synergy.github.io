@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<link rel="icon" href="https://synergychain.ru/favicon.png?v=20260503" type="image/png">
+<link rel="shortcut icon" href="https://synergychain.ru/favicon.ico?v=20260503" type="image/x-icon">
+<link rel="apple-touch-icon" href="https://synergychain.ru/favicon.png?v=20260503">
+<title data-i18n="legacy.deepcompress.copy.001">DeepCompress — Сжатие данных ИИ | СИНЕРГИЯ</title>
+<meta name="description" content="DeepCompress — нейросетевое сжатие данных. 50-500x сжатие без потерь качества." data-i18n-content="legacy.deepcompress.attr.001"/>
+<meta name="keywords" content="DeepCompress, сжатие данных, AI, нейросети" data-i18n-content="legacy.deepcompress.attr.002"/>
+<meta property="og:title" content="DeepCompress — Сжатие данных ИИ | СИНЕРГИЯ" data-i18n-content="legacy.deepcompress.attr.003"/>
+<meta property="og:description" content="DeepCompress — нейросетевое сжатие данных. 50-500x сжатие без потерь качества." data-i18n-content="legacy.deepcompress.attr.001"/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://synergychain.ru/deepcompress/"/>
+<title data-i18n="legacy.deepcompress.copy.001">DeepCompress — Сжатие данных ИИ | СИНЕРГИЯ</title>
+<meta name="description" content="DeepCompress — нейросетевое сжатие данных. 50-500x сжатие без потерь качества." data-i18n-content="legacy.deepcompress.attr.001"/>
+<meta name="keywords" content="DeepCompress, сжатие данных, AI, нейросети" data-i18n-content="legacy.deepcompress.attr.002"/>
+<meta property="og:title" content="DeepCompress — Сжатие данных ИИ | СИНЕРГИЯ" data-i18n-content="legacy.deepcompress.attr.003"/>
+<meta property="og:description" content="DeepCompress — нейросетевое сжатие данных. 50-500x сжатие без потерь качества." data-i18n-content="legacy.deepcompress.attr.001"/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://synergychain.ru/deepcompress/"/>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="legacy.deepcompress.copy.002">DEEPCOMPRESS SYNERGY | Сжатие нейросетей, данных и энтропии</title>
+<meta name="description" content="DEEPCOMPRESS SYNERGY — технология сжатия нейросетей, моделей, данных и архивов: TurboSpatial, recursive multi-pass, dictionary compression, Spatial RAM, Morton Z-order, RLE/CRLE/BWT/LZMA/ZLIB, Grover search и снижение энтропии." data-i18n-content="legacy.deepcompress.attr.004">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<rect width='100' height='100' rx='18' fill='black'/><text x='50' y='66' font-size='42' text-anchor='middle' fill='%2300e664' font-family='Arial' font-weight='900'>DC</text></svg>">
+<style>
+:root{
+  --g:#00e664;--g2:#00c250;--g3:rgba(0,230,100,.12);--g4:rgba(0,230,100,.06);
+  --blk:#000;--b1:#070707;--b2:#101010;--b3:#171717;--b4:#242424;
+  --w:#fff;--w2:rgba(255,255,255,.86);--w3:rgba(255,255,255,.56);--w4:rgba(255,255,255,.25);
+  --bdr:rgba(0,230,100,.2);--bdr2:rgba(255,255,255,.08);
+  --red:#ff5151;--red2:rgba(255,81,81,.11);--gold:#f2c15b;--gold2:rgba(242,193,91,.1);
+  --serif:'Instrument Serif',Georgia,serif;--display:'Bebas Neue',sans-serif;--mono:'DM Mono',monospace;--body:'Manrope',sans-serif;
+  --r2:10px;--r3:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0} html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--blk);color:var(--w);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit} button,input,textarea{font-family:inherit}
+.wrap{max-width:1220px;margin:0 auto;padding:0 40px}.wide{max-width:1460px;margin:0 auto;padding:0 40px}.sec{padding:105px 0}.divider{height:1px;background:linear-gradient(90deg,transparent,var(--bdr),transparent)}
+nav{position:fixed;top:0;left:0;right:0;height:66px;z-index:999;display:flex;align-items:center;padding:0 36px;background:rgba(0,0,0,.93);border-bottom:1px solid var(--bdr);backdrop-filter:blur(24px)}
+.logo{font-family:var(--display);font-size:22px;letter-spacing:4px;color:var(--g);margin-right:auto}.logo span{color:#fff}
+.nav{display:flex;gap:4px}.nav a{font-size:12px;font-weight:700;color:var(--w3);padding:8px 12px;border-radius:var(--r2);transition:.2s}.nav a:hover{color:var(--g);background:var(--g3)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 30px;border-radius:var(--r2);font-weight:800;font-size:14px;border:1px solid var(--bdr);transition:.25s}
+.cta-g{background:var(--g);color:#000}.cta-g:hover{background:#fff;transform:translateY(-2px);box-shadow:0 15px 45px rgba(0,230,100,.35)}
+.cta-o{color:var(--w2);background:transparent}.cta-o:hover{color:var(--g);background:var(--g3)}
+.label{font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--g);display:flex;align-items:center;gap:10px;margin-bottom:18px}.label:before{content:'';width:32px;height:1px;background:var(--g)}
+.h1{font-family:var(--display);font-size:clamp(66px,12vw,168px);line-height:.86;letter-spacing:2px}.h1 em,.h2 em{color:var(--g);font-style:normal}
+.h2{font-size:clamp(30px,5vw,62px);line-height:1.07;font-weight:900}.lead{font-size:19px;line-height:1.85;color:var(--w2);max-width:900px}.text{font-size:15px;line-height:1.82;color:var(--w3)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:2px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.card{background:var(--b2);border:1px solid var(--bdr2);border-radius:var(--r3);padding:30px;transition:.25s}.card:hover{border-color:var(--bdr);transform:translateY(-4px)}.card.g{background:var(--g3);border-color:var(--bdr)}.card.gold{background:var(--gold2);border-color:rgba(242,193,91,.28)}.card.red{background:var(--red2);border-color:rgba(255,81,81,.28)}
+.k{font-family:var(--display);font-size:clamp(38px,6vw,74px);color:var(--g);line-height:1}.small{font-size:12px;color:var(--w3);line-height:1.65}.title{font-size:17px;font-weight:900;color:#fff;margin:10px 0}
+.hero{min-height:calc(100vh - 66px);padding:145px 0 86px;position:relative;overflow:hidden;display:flex;align-items:center}
+.hero:before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 62% at 50% 35%,black 30%,transparent 78%)}
+.hero:after{content:'';position:absolute;width:880px;height:880px;top:-300px;right:-220px;background:radial-gradient(circle,rgba(0,230,100,.16),transparent 70%)}
+.hero .wrap{position:relative;z-index:1;width:100%}.hero-line{font-family:var(--serif);font-size:clamp(20px,2.7vw,32px);line-height:1.35;color:var(--w2);font-style:italic;max-width:960px;margin-top:24px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--bdr2);border-radius:var(--r3);overflow:hidden;margin-top:60px}.stat{padding:34px 24px;background:rgba(16,16,16,.78);border-right:1px solid var(--bdr2)}.stat:last-child{border-right:0}
+.mq-w{overflow:hidden;border-top:1px solid var(--bdr2);border-bottom:1px solid var(--bdr2);background:var(--b1);padding:15px 0}.mq{display:flex;gap:70px;width:max-content;animation:mq 30s linear infinite}.mq span{font-family:var(--display);font-size:24px;letter-spacing:4px;color:var(--w4);white-space:nowrap}.mq b{color:var(--g);margin-right:8px}@keyframes mq{to{transform:translateX(-50%)}}
+.steps{display:flex;flex-direction:column}.step{display:grid;grid-template-columns:58px 1fr;gap:22px}.num{width:58px;height:58px;border:1px solid var(--bdr);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);color:var(--g);background:#000;position:relative}.step:not(:last-child) .num:after{content:'';position:absolute;top:58px;bottom:-68px;width:2px;background:linear-gradient(var(--g),var(--bdr2))}.sc{padding:11px 0 42px}
+.list{display:grid;gap:8px;margin-top:18px}.list div{font-size:13px;color:var(--w2);padding:10px 12px;background:rgba(255,255,255,.04);border-left:2px solid var(--g)}
+.matrix{border:1px solid var(--bdr);border-radius:var(--r3);padding:28px;background:radial-gradient(circle at 50% 50%,rgba(0,230,100,.1),rgba(0,0,0,.2) 55%,#050505)}
+.layer{padding:22px;border:1px solid var(--bdr2);border-radius:var(--r2);background:rgba(255,255,255,.035);margin-bottom:14px}.layer:last-child{margin-bottom:0}
+.device{border:1px solid var(--bdr);background:linear-gradient(180deg,#111,#050505);border-radius:28px;padding:18px;box-shadow:0 24px 80px rgba(0,230,100,.13)}
+.screen{background:#050505;border:1px solid var(--bdr2);border-radius:20px;padding:22px;min-height:430px;position:relative;overflow:hidden}.screen:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 75% 12%,rgba(0,230,100,.13),transparent 42%);pointer-events:none}
+.bar{height:10px;border-radius:20px;background:rgba(255,255,255,.06);margin:14px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--g);border-radius:20px}
+.flow{display:grid;grid-template-columns:1fr 46px 1fr 46px 1fr;gap:10px;align-items:center}.arrow{font-family:var(--display);font-size:42px;color:var(--g);text-align:center}
+.form{display:grid;gap:12px} input,textarea{width:100%;background:var(--b3);border:1px solid var(--bdr2);border-radius:var(--r2);padding:15px;color:#fff;outline:none} input:focus,textarea:focus{border-color:var(--g)} textarea{min-height:110px;resize:vertical}
+footer{padding:64px 0;border-top:1px solid var(--bdr2);color:var(--w3)}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;letter-spacing:1px}
+.reveal{opacity:0;transform:translateY(22px);transition:.65s}.reveal.in{opacity:1;transform:none}.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@media(max-width:900px){.wrap,.wide{padding:0 24px}.nav{display:none}.grid2,.grid3,.grid4,.stats,.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}.stat{border-right:0;border-bottom:1px solid var(--bdr2)}.hero{padding-top:116px}.sec{padding:76px 0}.h1{font-size:76px}}
+</style>
+<link rel="stylesheet" href="../assets/vision.css">
+<script data-synergy-portal-theme-preflight>(function(){var r=document.documentElement,p=location.pathname.indexOf("/synergy.github.io/synergychain/themes/legacy-dark/")!==-1,t="";r.dataset.portalSurface=p?"legacy":"modern";try{t=localStorage.getItem("synergy.portal.theme")||""}catch(e){}r.dataset.portalTheme=(t==="light"||t==="dark")?t:"light";r.style.colorScheme=r.dataset.portalTheme;})();</script>
+<link rel="stylesheet" href="../../../assets/portal-theme-system.css" data-synergy-portal-theme-system>
+<link rel="stylesheet" href="../../../assets/portal-theme-switch.css" data-synergy-portal-theme-controls>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#top"><span data-i18n="legacy.deepcompress.copy.003">DEEPCOMPRESS</span><span><span data-i18n="legacy.deepcompress.copy.004">SYNERGY</span></span></a>
+  <div class="nav">
+    <a href="#pain"><span data-i18n="legacy.deepcompress.copy.005">Боль</span></a><a href="#dream"><span data-i18n="legacy.deepcompress.copy.006">Мечта</span></a><a href="#architecture"><span data-i18n="legacy.deepcompress.copy.007">Архитектура</span></a><a href="#algorithms"><span data-i18n="legacy.deepcompress.copy.008">Алгоритмы</span></a><a href="#spatial"><span data-i18n="legacy.deepcompress.copy.009">Spatial</span></a><a href="#neural"><span data-i18n="legacy.deepcompress.copy.010">Нейросети</span></a><a href="#sinergy"><span data-i18n="legacy.deepcompress.copy.011">SINERGY</span></a><a href="#contact"><span data-i18n="legacy.deepcompress.copy.012">Демо</span></a>
+  </div>
+<a href="../ai-agro/index.html" style="margin-left:12px;color:#00e664"><span data-i18n="legacy.deepcompress.copy.013">AI AGRO</span></a><a href="../ai-dao-invest/index.html" style="margin-left:12px;color:#f2c15b"><span data-i18n="legacy.deepcompress.copy.014">AI DAO INVEST</span></a></nav>
+
+<div style="padding:10px 40px 0;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap">
+  <a class="cta cta-o" href="../index.html" style="padding:10px 16px;font-size:11px"><span data-i18n="legacy.deepcompress.copy.015">Портал</span></a>
+  <a class="cta cta-o" href="../home/index.html" style="padding:10px 16px;font-size:11px"><span data-i18n="legacy.deepcompress.copy.016">Главный сайт</span></a>
+</div>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="label reveal"><span data-i18n="legacy.deepcompress.copy.017">DEEPCOMPRESS · neural compression · entropy reduction · archive intelligence</span></div>
+    <h1 class="h1 reveal d1"><em><span data-i18n="legacy.deepcompress.copy.018">DEEP</span></em><br><span data-i18n="legacy.deepcompress.copy.019">COMPRESS</span></h1><a class="sinergy-vision-jump" href="#sinergy-story"><span data-i18n="legacy.deepcompress.copy.020">Возможности и путь участия</span></a>
+    <p class="hero-line reveal d2"><span data-i18n="legacy.deepcompress.copy.021">
+      DEEPCOMPRESS SYNERGY — технология сжатия нейросетей, моделей, архивов и больших данных:
+      recursive multi-pass, TurboSpatial, dictionary compression, Spatial RAM, Morton Z-order,
+      RLE/CRLE/BWT/LZMA/ZLIB, Grover search и снижение энтропии как отдельный слой AI-инфраструктуры.
+    </span></p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:42px" class="reveal d3">
+      <a class="cta cta-g" href="#contact"><span data-i18n="legacy.deepcompress.copy.022">Получить демо →</span></a>
+      <a class="cta cta-o" href="#architecture"><span data-i18n="legacy.deepcompress.copy.023">Разобрать архитектуру</span></a>
+    </div>
+    <div class="stats reveal d3">
+      <div class="stat"><div class="k"><span data-i18n="legacy.deepcompress.copy.024">V8–V20</span></div><div class="small"><span data-i18n="legacy.deepcompress.copy.025">много поколений Ultra Compressor: от v9 до v20 final/lossless/static/CRLE</span></div></div>
+      <div class="stat"><div class="k"><span data-i18n="legacy.deepcompress.copy.026">RLE/BWT</span></div><div class="small"><span data-i18n="legacy.deepcompress.copy.027">RLE, CRLE, phrase, BWT, dictionary, context, delta, XOR и LZMA/ZLIB ветки</span></div></div>
+      <div class="stat"><div class="k"><span data-i18n="legacy.deepcompress.copy.028">SPATIAL</span></div><div class="small"><span data-i18n="legacy.deepcompress.copy.029">TurboSpatial, Morton Z-order, Spatial RAM и пространственная локальность данных</span></div></div>
+      <div class="stat"><div class="k"><span data-i18n="legacy.deepcompress.copy.030">MODEL</span></div><div class="small"><span data-i18n="legacy.deepcompress.copy.031">цель — сжимать не только файлы, а память, модели, веса, контексты и AI‑состояния</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="mq-w"><div class="mq">
+  <span><b><span data-i18n="legacy.deepcompress.copy.032">◆</span></b><span data-i18n="legacy.deepcompress.copy.033">TURBOSPATIAL</span></span><span><b><span data-i18n="legacy.deepcompress.copy.032">◆</span></b><span data-i18n="legacy.deepcompress.copy.034">RECURSIVE MULTI-PASS</span></span><span><b><span data-i18n="legacy.deepcompress.copy.032">◆</span></b><span data-i18n="legacy.deepcompress.copy.035">DICTIONARY</span></span><span><b><span data-i18n="legacy.deepcompress.copy.032">◆</span></b><span data-i18n="legacy.deepcompress.copy.036">RLE / CRLE</span></span><span><b><span data-i18n="legacy.deepcompress.copy.032">◆</span></b><span data-i18n="legacy.deepcompress.copy.037">BWT</span></span><span><b><span data-i18n="legacy.deepcompress.copy.032">◆</span></b><span data-i18n="legacy.deepcompress.copy.038">LZMA2</span></span><span><b><span data-i18n="legacy.deepcompress.copy.032">◆</span></b><span data-i18n="legacy.deepcompress.copy.039">MORTON Z-ORDER</span></span><span><b><span data-i18n="legacy.deepcompress.copy.032">◆</span></b><span data-i18n="legacy.deepcompress.copy.040">GROVER SEARCH</span></span><span><b><span data-i18n="legacy.deepcompress.copy.032">◆</span></b><span data-i18n="legacy.deepcompress.copy.041">NEURAL COMPRESSION</span></span>
+  <span><b><span data-i18n="legacy.deepcompress.copy.032">◆</span></b><span data-i18n="legacy.deepcompress.copy.033">TURBOSPATIAL</span></span><span><b><span data-i18n="legacy.deepcompress.copy.032">◆</span></b><span data-i18n="legacy.deepcompress.copy.034">RECURSIVE MULTI-PASS</span></span><span><b><span data-i18n="legacy.deepcompress.copy.032">◆</span></b><span data-i18n="legacy.deepcompress.copy.035">DICTIONARY</span></span><span><b><span data-i18n="legacy.deepcompress.copy.032">◆</span></b><span data-i18n="legacy.deepcompress.copy.036">RLE / CRLE</span></span><span><b><span data-i18n="legacy.deepcompress.copy.032">◆</span></b><span data-i18n="legacy.deepcompress.copy.037">BWT</span></span><span><b><span data-i18n="legacy.deepcompress.copy.032">◆</span></b><span data-i18n="legacy.deepcompress.copy.038">LZMA2</span></span><span><b><span data-i18n="legacy.deepcompress.copy.032">◆</span></b><span data-i18n="legacy.deepcompress.copy.039">MORTON Z-ORDER</span></span><span><b><span data-i18n="legacy.deepcompress.copy.032">◆</span></b><span data-i18n="legacy.deepcompress.copy.040">GROVER SEARCH</span></span><span><b><span data-i18n="legacy.deepcompress.copy.032">◆</span></b><span data-i18n="legacy.deepcompress.copy.041">NEURAL COMPRESSION</span></span>
+</div></div>
+
+<section class="sec" id="pain" style="background:var(--b1)">
+  <div class="wrap grid2" style="gap:80px;align-items:start">
+    <div>
+      <div class="label reveal"><span data-i18n="legacy.deepcompress.copy.042">Боль AI-инфраструктуры</span></div>
+      <h2 class="h2 reveal d1"><span data-i18n="legacy.deepcompress.copy.043">Нейросети становятся умнее.</span><br><em><span data-i18n="legacy.deepcompress.copy.044">Но тяжелее, дороже и медленнее.</span></em></h2>
+      <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.deepcompress.copy.045">
+        Модели растут, веса занимают гигабайты, контексты пухнут, RAG-базы увеличиваются,
+        локальный inference требует всё больше памяти, а передача и хранение AI-данных становятся отдельной болью.
+        Вопрос уже не “как обучить модель”, а “как удержать интеллект в доступной форме”.
+      </span></p>
+    </div>
+    <div class="card red reveal d2">
+      <div class="title"><span data-i18n="legacy.deepcompress.copy.046">Где сгорают ресурсы</span></div>
+      <div class="list">
+        <div><span data-i18n="legacy.deepcompress.copy.047">веса моделей занимают слишком много места</span></div>
+        <div><span data-i18n="legacy.deepcompress.copy.048">контексты, embeddings и RAG‑память растут быстрее инфраструктуры</span></div>
+        <div><span data-i18n="legacy.deepcompress.copy.049">архивы теряют структуру и не используют повторяемость данных</span></div>
+        <div><span data-i18n="legacy.deepcompress.copy.050">обычное сжатие не понимает пространственную и словарную природу данных</span></div>
+        <div><span data-i18n="legacy.deepcompress.copy.051">в AI важна не только степень сжатия, но и скорость восстановления</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="dream">
+  <div class="wrap">
+    <div class="label reveal"><span data-i18n="legacy.deepcompress.copy.052">Мечта инженера</span></div>
+    <h2 class="h2 reveal d1"><span data-i18n="legacy.deepcompress.copy.053">Сжать не файл.</span><br><em><span data-i18n="legacy.deepcompress.copy.054">Сжать энтропию.</span></em></h2>
+    <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.deepcompress.copy.055">
+      Идеальная технология не просто “уменьшает размер”. Она видит повторяемость, паттерны, фразы,
+      блоки, пространственную локальность, словари, контексты и структуру данных.
+      Она превращает хаос в компактное представление, которое можно хранить, передавать, восстанавливать и использовать в AI.
+    </span></p>
+
+    <div class="grid4" style="margin-top:42px">
+      <div class="card reveal"><div class="k"><span data-i18n="legacy.deepcompress.copy.056">ZIP?</span></div><div class="title"><span data-i18n="legacy.deepcompress.copy.057">Обычный архиватор</span></div><p class="small"><span data-i18n="legacy.deepcompress.copy.058">сжимает поток байтов, но не думает о природе AI‑данных</span></p></div>
+      <div class="card reveal d1"><div class="k"><span data-i18n="legacy.deepcompress.copy.059">DICT</span></div><div class="title"><span data-i18n="legacy.deepcompress.copy.060">Словари</span></div><p class="small"><span data-i18n="legacy.deepcompress.copy.061">повторяемые фразы и блоки становятся короткими кодами</span></p></div>
+      <div class="card reveal d2"><div class="k"><span data-i18n="legacy.deepcompress.copy.062">SPACE</span></div><div class="title"><span data-i18n="legacy.deepcompress.copy.009">Spatial</span></div><p class="small"><span data-i18n="legacy.deepcompress.copy.063">данные перестраиваются так, чтобы паттерны стали ближе</span></p></div>
+      <div class="card g reveal d3"><div class="k"><span data-i18n="legacy.deepcompress.copy.064">AI</span></div><div class="title"><span data-i18n="legacy.deepcompress.copy.065">DeepCompress</span></div><p class="small"><span data-i18n="legacy.deepcompress.copy.066">цель — сжатие моделей, памяти, контекстов и интеллектуальных состояний</span></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="architecture" style="background:var(--b1)">
+  <div class="wide">
+    <div class="label reveal"><span data-i18n="legacy.deepcompress.copy.067">Архитектура по архиву</span></div>
+    <h2 class="h2 reveal d1"><span data-i18n="legacy.deepcompress.copy.068">Не один алгоритм.</span><br><em><span data-i18n="legacy.deepcompress.copy.069">Комбайн сжатия.</span></em></h2>
+
+    <div class="matrix reveal d2" style="margin-top:44px">
+      <div class="layer">
+        <div class="label"><span data-i18n="legacy.deepcompress.copy.070">Нижний слой · transforms</span></div>
+        <div class="grid4">
+          <div><div class="title"><span data-i18n="legacy.deepcompress.copy.071">Byte reorder</span></div><p class="small"><span data-i18n="legacy.deepcompress.copy.072">перестановка байтов для повышения локальности и повторяемости</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.deepcompress.copy.073">Delta / XOR</span></div><p class="small"><span data-i18n="legacy.deepcompress.copy.074">разностное и XOR‑кодирование для снижения хаоса в потоке</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.deepcompress.copy.036">RLE / CRLE</span></div><p class="small"><span data-i18n="legacy.deepcompress.copy.075">run-length и count RLE для повторяющихся областей</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.deepcompress.copy.076">BWT / Phrase</span></div><p class="small"><span data-i18n="legacy.deepcompress.copy.077">преобразования и фразовые паттерны для усиления дальнейшего сжатия</span></p></div>
+        </div>
+      </div>
+
+      <div class="layer">
+        <div class="label"><span data-i18n="legacy.deepcompress.copy.078">Средний слой · dictionary + spatial</span></div>
+        <div class="grid4">
+          <div><div class="title"><span data-i18n="legacy.deepcompress.copy.079">Injection dictionary</span></div><p class="small"><span data-i18n="legacy.deepcompress.copy.080">словарь строится из предыдущего блока и не записывается в архив</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.deepcompress.copy.081">Universal dictionary</span></div><p class="small"><span data-i18n="legacy.deepcompress.copy.082">общие паттерны и повторяющиеся конструкции превращаются в компактные токены</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.deepcompress.copy.083">Morton Z-order</span></div><p class="small"><span data-i18n="legacy.deepcompress.copy.084">пространственная локальность через Morton code и Sparse Voxel Grid</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.deepcompress.copy.085">Grover search</span></div><p class="small"><span data-i18n="legacy.deepcompress.copy.086">экспериментальный контур ускоренного поиска паттернов и совпадений</span></p></div>
+        </div>
+      </div>
+
+      <div class="layer">
+        <div class="label"><span data-i18n="legacy.deepcompress.copy.087">Верхний слой · recursive compression</span></div>
+        <div class="grid4">
+          <div><div class="title"><span data-i18n="legacy.deepcompress.copy.088">Multi-pass</span></div><p class="small"><span data-i18n="legacy.deepcompress.copy.089">сжатие повторяется, пока есть улучшение</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.deepcompress.copy.090">Strategy selection</span></div><p class="small"><span data-i18n="legacy.deepcompress.copy.091">система выбирает лучшую стратегию для конкретного типа данных</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.deepcompress.copy.092">LZMA/ZLIB backend</span></div><p class="small"><span data-i18n="legacy.deepcompress.copy.093">финальный упаковщик после трансформаций и словарей</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.deepcompress.copy.094">SHA integrity</span></div><p class="small"><span data-i18n="legacy.deepcompress.copy.095">контроль восстановления через SHA256 и метаданные архива</span></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="algorithms">
+  <div class="wrap">
+    <div class="label reveal"><span data-i18n="legacy.deepcompress.copy.096">Алгоритмическая линейка</span></div>
+    <h2 class="h2 reveal d1"><span data-i18n="legacy.deepcompress.copy.097">DEEPCOMPRESS вырос из десятков версий.</span><br><em><span data-i18n="legacy.deepcompress.copy.098">От RLE до V20 lossless.</span></em></h2>
+    <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.deepcompress.copy.099">
+      В архиве есть целая эволюция: Ultra Compressor v9–v20, Ultimate Compressor, Dictionary Hyper Compressor,
+      Hierarchical Compressor, Multi‑Stage Compressor, Tree‑Based Compressor, TurboSpatial Archivator,
+      DeepCompress Pro и Graal‑варианты.
+    </span></p>
+
+    <div class="grid3" style="margin-top:42px">
+      <div class="card reveal"><div class="k"><span data-i18n="legacy.deepcompress.copy.100">V20</span></div><div class="title"><span data-i18n="legacy.deepcompress.copy.101">Final lossless compressor</span></div><p class="text"><span data-i18n="legacy.deepcompress.copy.102">CRLE + phrase patterns + zlib + LZMA и выбор лучшего результата с проверкой восстановления.</span></p></div>
+      <div class="card reveal d1"><div class="k"><span data-i18n="legacy.deepcompress.copy.103">V8</span></div><div class="title"><span data-i18n="legacy.deepcompress.copy.104">Recursive edition</span></div><p class="text"><span data-i18n="legacy.deepcompress.copy.105">Recursive multi-pass compression: система делает проходы, пока улучшение не перестаёт быть значимым.</span></p></div>
+      <div class="card g reveal d2"><div class="k"><span data-i18n="legacy.deepcompress.copy.106">TSAF</span></div><div class="title"><span data-i18n="legacy.deepcompress.copy.107">TurboSpatial Archivator</span></div><p class="text"><span data-i18n="legacy.deepcompress.copy.108">Adaptive lossless solid compression, MAGIC_STREAM / MAGIC_ARCHIVE, метаданные и восстановление архивов.</span></p></div>
+      <div class="card reveal"><div class="k"><span data-i18n="legacy.deepcompress.copy.059">DICT</span></div><div class="title"><span data-i18n="legacy.deepcompress.copy.109">Dictionary archivers</span></div><p class="text"><span data-i18n="legacy.deepcompress.copy.110">Словарные компрессоры, `.pkl/.dcdict` словари, sliding-window RAM dictionary и injection‑логика.</span></p></div>
+      <div class="card reveal d1"><div class="k"><span data-i18n="legacy.deepcompress.copy.111">TREE</span></div><div class="title"><span data-i18n="legacy.deepcompress.copy.112">Tree / hierarchical</span></div><p class="text"><span data-i18n="legacy.deepcompress.copy.113">Иерархические и древовидные подходы к структурированию данных перед упаковкой.</span></p></div>
+      <div class="card reveal d2"><div class="k"><span data-i18n="legacy.deepcompress.copy.114">GRAAL</span></div><div class="title"><span data-i18n="legacy.deepcompress.copy.115">Graal archiver</span></div><p class="text"><span data-i18n="legacy.deepcompress.copy.116">Экспериментальная ветка архивации как отдельный системный слой для данных и моделей.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="spatial" style="background:var(--b1)">
+  <div class="wrap grid2" style="gap:80px;align-items:center">
+    <div>
+      <div class="label reveal"><span data-i18n="legacy.deepcompress.copy.117">Spatial compression</span></div>
+      <h2 class="h2 reveal d1"><span data-i18n="legacy.deepcompress.copy.118">Данные можно сжимать лучше,</span><br><em><span data-i18n="legacy.deepcompress.copy.119">если правильно расположить их в пространстве.</span></em></h2>
+      <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.deepcompress.copy.120">
+        Spatial‑ветка использует Morton Code / Z‑Order Curve, Sparse Voxel Grid, batch operations,
+        соседние запросы и spatial locality. Идея простая: если данные расположены ближе по смыслу и доступу,
+        компрессору легче найти закономерности.
+      </span></p>
+      <div class="list reveal d3" style="max-width:680px">
+        <div><span data-i18n="legacy.deepcompress.copy.121">Morton encode/decode для 3D координат</span></div>
+        <div><span data-i18n="legacy.deepcompress.copy.122">Sparse Voxel Grid вместо плотных массивов</span></div>
+        <div><span data-i18n="legacy.deepcompress.copy.123">neighbor queries через spatial grid</span></div>
+        <div><span data-i18n="legacy.deepcompress.copy.124">vector operations и batch read/write</span></div>
+        <div><span data-i18n="legacy.deepcompress.copy.125">Grover‑optimized search для ускоренного поиска</span></div>
+      </div>
+    </div>
+    <div class="device reveal d2">
+      <div class="screen">
+        <div class="label"><span data-i18n="legacy.deepcompress.copy.126">Spatial compression cockpit</span></div>
+        <div class="title"><span data-i18n="legacy.deepcompress.copy.127">Data locality map</span></div>
+        <div class="bar"><i style="width:92%"></i></div>
+        <div class="small"><span data-i18n="legacy.deepcompress.copy.128">Morton Z-order locality</span></div>
+        <div class="bar"><i style="width:84%"></i></div>
+        <div class="small"><span data-i18n="legacy.deepcompress.copy.129">Sparse voxel grid compression</span></div>
+        <div class="bar"><i style="width:76%"></i></div>
+        <div class="small"><span data-i18n="legacy.deepcompress.copy.130">Dictionary phrase gain</span></div>
+        <div class="bar"><i style="width:66%"></i></div>
+        <div class="small"><span data-i18n="legacy.deepcompress.copy.131">RLE / CRLE repetitive blocks</span></div>
+        <div class="card g" style="margin-top:28px">
+          <div class="title"><span data-i18n="legacy.deepcompress.copy.132">AI recommendation</span></div>
+          <p class="small"><span data-i18n="legacy.deepcompress.copy.133">Перед LZMA применить spatial reorder + delta + RLE, затем выбрать стратегию по минимальному размеру.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="neural">
+  <div class="wrap">
+    <div class="label reveal"><span data-i18n="legacy.deepcompress.copy.134">Сжатие нейросетей</span></div>
+    <h2 class="h2 reveal d1"><span data-i18n="legacy.deepcompress.copy.135">Модель — это не просто файл.</span><br><em><span data-i18n="legacy.deepcompress.copy.136">Это структура повторяемых состояний.</span></em></h2>
+    <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.deepcompress.copy.137">
+      DEEPCOMPRESS SYNERGY можно позиционировать как слой для сжатия нейросетевых объектов:
+      весов, GGUF‑моделей, контекстов, embeddings, RAG‑памяти, промежуточных кэшей и датасетов.
+      Главная идея — использовать не один архиватор, а каскад трансформаций под природу AI‑данных.
+    </span></p>
+
+    <div class="grid4" style="margin-top:42px">
+      <div class="card reveal"><div class="k"><span data-i18n="legacy.deepcompress.copy.138">GGUF</span></div><div class="title"><span data-i18n="legacy.deepcompress.copy.139">Модели</span></div><p class="small"><span data-i18n="legacy.deepcompress.copy.140">сжатие и архивация локальных моделей и их вариантов</span></p></div>
+      <div class="card reveal d1"><div class="k"><span data-i18n="legacy.deepcompress.copy.141">CTX</span></div><div class="title"><span data-i18n="legacy.deepcompress.copy.142">Контексты</span></div><p class="small"><span data-i18n="legacy.deepcompress.copy.143">история диалогов, системные промпты, reasoning‑следы, длинные состояния</span></p></div>
+      <div class="card reveal d2"><div class="k"><span data-i18n="legacy.deepcompress.copy.144">RAG</span></div><div class="title"><span data-i18n="legacy.deepcompress.copy.145">Память</span></div><p class="small"><span data-i18n="legacy.deepcompress.copy.146">документы, embeddings, chunks, словари и повторяемые знания</span></p></div>
+      <div class="card g reveal d3"><div class="k"><span data-i18n="legacy.deepcompress.copy.147">CACHE</span></div><div class="title"><span data-i18n="legacy.deepcompress.copy.148">Inference</span></div><p class="small"><span data-i18n="legacy.deepcompress.copy.149">кэши, ответы, блоки, частые запросы и повторяемые вычисления</span></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" style="background:var(--b1)">
+  <div class="wrap grid2" style="gap:80px;align-items:start">
+    <div>
+      <div class="label reveal"><span data-i18n="legacy.deepcompress.copy.150">Как работает pipeline</span></div>
+      <h2 class="h2 reveal d1"><span data-i18n="legacy.deepcompress.copy.151">Сначала порядок.</span><br><em><span data-i18n="legacy.deepcompress.copy.152">Потом сжатие.</span></em></h2>
+      <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.deepcompress.copy.153">
+        Обычный архиватор сразу давит байты. DEEPCOMPRESS сначала пытается сделать данные более удобными для сжатия:
+        перестроить, закодировать разности, найти повторения, построить словарь, выбрать стратегию и только потом финально упаковать.
+      </span></p>
+    </div>
+    <div class="steps reveal d2">
+      <div class="step"><div class="num"><span data-i18n="legacy.deepcompress.copy.154">01</span></div><div class="sc"><div class="title"><span data-i18n="legacy.deepcompress.copy.155">Analyze</span></div><p class="small"><span data-i18n="legacy.deepcompress.copy.156">тип данных, размер, повторяемость, энтропия, паттерны</span></p></div></div>
+      <div class="step"><div class="num"><span data-i18n="legacy.deepcompress.copy.157">02</span></div><div class="sc"><div class="title"><span data-i18n="legacy.deepcompress.copy.158">Transform</span></div><p class="small"><span data-i18n="legacy.deepcompress.copy.159">spatial reorder, delta, XOR, BWT, RLE/CRLE, phrase encoding</span></p></div></div>
+      <div class="step"><div class="num"><span data-i18n="legacy.deepcompress.copy.160">03</span></div><div class="sc"><div class="title"><span data-i18n="legacy.deepcompress.copy.161">Dictionary</span></div><p class="small"><span data-i18n="legacy.deepcompress.copy.162">локальные и универсальные словари, injection из предыдущих блоков</span></p></div></div>
+      <div class="step"><div class="num"><span data-i18n="legacy.deepcompress.copy.163">04</span></div><div class="sc"><div class="title"><span data-i18n="legacy.deepcompress.copy.164">Pack + verify</span></div><p class="small"><span data-i18n="legacy.deepcompress.copy.165">LZMA/ZLIB финал, metadata, SHA256, проверка восстановления</span></p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="sinergy">
+  <div class="wrap">
+    <div class="label reveal"><span data-i18n="legacy.deepcompress.copy.166">Связь с SINERGY</span></div>
+    <h2 class="h2 reveal d1"><span data-i18n="legacy.deepcompress.copy.167">DEEPCOMPRESS — нижний слой.</span><br><em><span data-i18n="legacy.deepcompress.copy.168">Для AGI, Meta‑OS, HyperVRAM и MIDAS.</span></em></h2>
+    <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.deepcompress.copy.169">
+      Если SINERGY AGI — мозг, SHTENCO OS — вычислительная среда, HYPER VRAM — память,
+      а MIDAS — финансовый интеллект, то DEEPCOMPRESS становится слоем сжатия:
+      меньше энтропии, меньше веса, меньше стоимости хранения, быстрее перенос и доступ.
+    </span></p>
+
+    <div class="flow reveal d2" style="margin-top:42px">
+      <div class="card"><div class="k"><span data-i18n="legacy.deepcompress.copy.170">DATA</span></div><div class="title"><span data-i18n="legacy.deepcompress.copy.171">Данные</span></div><p class="small"><span data-i18n="legacy.deepcompress.copy.172">модели, веса, документы, RAG, кэш, архивы</span></p></div>
+      <div class="arrow"><span data-i18n="legacy.deepcompress.copy.173">→</span></div>
+      <div class="card"><div class="k"><span data-i18n="legacy.deepcompress.copy.174">COMP</span></div><div class="title"><span data-i18n="legacy.deepcompress.copy.175">Сжатие</span></div><p class="small"><span data-i18n="legacy.deepcompress.copy.176">spatial, dictionary, recursive, LZMA/ZLIB, integrity</span></p></div>
+      <div class="arrow"><span data-i18n="legacy.deepcompress.copy.173">→</span></div>
+      <div class="card g"><div class="k"><span data-i18n="legacy.deepcompress.copy.064">AI</span></div><div class="title"><span data-i18n="legacy.deepcompress.copy.177">Экосистема</span></div><p class="small"><span data-i18n="legacy.deepcompress.copy.178">AGI, OS, VRAM, MIDAS, Automation, RAG</span></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" style="background:var(--b1)">
+  <div class="wrap">
+    <div class="label reveal"><span data-i18n="legacy.deepcompress.copy.179">Экономика продукта</span></div>
+    <h2 class="h2 reveal d1"><span data-i18n="legacy.deepcompress.copy.180">Сжатие — это не утилита.</span><br><em><span data-i18n="legacy.deepcompress.copy.181">Это экономия инфраструктуры.</span></em></h2>
+
+    <div class="grid4" style="margin-top:42px">
+      <div class="card reveal"><div class="k"><span data-i18n="legacy.deepcompress.copy.182">SDK</span></div><div class="title"><span data-i18n="legacy.deepcompress.copy.183">Developer SDK</span></div><p class="small"><span data-i18n="legacy.deepcompress.copy.184">библиотека для интеграции в AI/ML продукты и backend‑сервисы</span></p></div>
+      <div class="card reveal d1"><div class="k"><span data-i18n="legacy.deepcompress.copy.185">APP</span></div><div class="title"><span data-i18n="legacy.deepcompress.copy.186">Desktop/Web archiver</span></div><p class="small"><span data-i18n="legacy.deepcompress.copy.187">визуальный продукт для файлов, архивов, моделей и папок</span></p></div>
+      <div class="card reveal d2"><div class="k"><span data-i18n="legacy.deepcompress.copy.188">B2B</span></div><div class="title"><span data-i18n="legacy.deepcompress.copy.189">Enterprise compression</span></div><p class="small"><span data-i18n="legacy.deepcompress.copy.190">кастомное сжатие под модели, RAG, документы и инфраструктуру</span></p></div>
+      <div class="card g reveal d3"><div class="k"><span data-i18n="legacy.deepcompress.copy.191">INFRA</span></div><div class="title"><span data-i18n="legacy.deepcompress.copy.192">SINERGY layer</span></div><p class="small"><span data-i18n="legacy.deepcompress.copy.193">встроенный слой сжатия для AGI, Meta‑OS и HyperVRAM</span></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="contact">
+  <div class="wrap grid2" style="gap:80px;align-items:start">
+    <div>
+      <div class="label reveal"><span data-i18n="legacy.deepcompress.copy.012">Демо</span></div>
+      <h2 class="h2 reveal d1"><span data-i18n="legacy.deepcompress.copy.194">Покажем, как данные становятся легче.</span><br><em><span data-i18n="legacy.deepcompress.copy.195">А интеллект — мобильнее.</span></em></h2>
+      <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.deepcompress.copy.196">
+        DEEPCOMPRESS SYNERGY — продукт для локального AI, сжатия нейросетей, архивов,
+        RAG‑памяти, моделей, датасетов и инфраструктурных продуктов SINERGY.
+      </span></p>
+      <div class="card g reveal d3" style="margin-top:30px">
+        <div class="title"><span data-i18n="legacy.deepcompress.copy.197">Что внутри демо</span></div>
+        <div class="list">
+          <div><span data-i18n="legacy.deepcompress.copy.198">TurboSpatial Archivator и DeepCompress Pro</span></div>
+          <div><span data-i18n="legacy.deepcompress.copy.199">recursive multi-pass и выбор лучшей стратегии</span></div>
+          <div><span data-i18n="legacy.deepcompress.copy.200">dictionary / injection / phrase compression</span></div>
+          <div><span data-i18n="legacy.deepcompress.copy.201">Spatial RAM, Morton Z-order и Grover search</span></div>
+        </div>
+      </div>
+    </div>
+    <form class="card form reveal d2" onsubmit="event.preventDefault(); alert(window.SynergyPortalLanguage&&window.SynergyPortalLanguage.t('legacy.deepcompress.runtime.formSaved')||'Заявка сохранена в демо-форме. Подключите Telegram Bot / CRM webhook перед публикацией.');">
+      <input placeholder="Имя / команда" data-i18n-placeholder="legacy.deepcompress.attr.005">
+      <input placeholder="Telegram или email" data-i18n-placeholder="legacy.deepcompress.attr.006">
+      <input placeholder="Что сжимаете: модели, RAG, архивы, датасеты?" data-i18n-placeholder="legacy.deepcompress.attr.007">
+      <textarea placeholder="Опишите задачу: размер файлов, тип данных, нужен lossless, скорость восстановления, интеграция в AI/ML?" data-i18n-placeholder="legacy.deepcompress.attr.008"></textarea>
+      <button class="cta cta-g" type="submit"><span data-i18n="legacy.deepcompress.copy.022">Получить демо →</span></button>
+      <p class="small"><span data-i18n="legacy.deepcompress.copy.202">Форма демонстрационная. Для боевого сайта подключается Telegram Bot, CRM webhook или почта.</span></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><span data-i18n="legacy.deepcompress.copy.203">© 2026 DEEPCOMPRESS SYNERGY · neural compression layer</span></div>
+    <div><span data-i18n="legacy.deepcompress.copy.204">TurboSpatial · Dictionary · Recursive · Spatial RAM · Morton · RLE/CRLE/BWT/LZMA</span></div>
+  </div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); }});
+},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+
+<section class="sinergy-vision" id="sinergy-vision" aria-labelledby="sinergy-vision-title">
+  <h2 id="sinergy-vision-title"><span data-i18n="legacy.deepcompress.copy.205">Сжатие, которое окупается на реальной нагрузке</span></h2>
+  <p class="sinergy-vision-intro"><span data-i18n="legacy.deepcompress.copy.206">Инженер может заранее оценить объём передачи и время восстановления данных для своего приложения.</span></p>
+  <div class="sinergy-story" id="sinergy-story">
+    <h3><span data-i18n="legacy.deepcompress.copy.207">Данные становятся доступнее для передачи и работы</span></h3>
+    <p><span data-i18n="legacy.deepcompress.copy.208">Сжатие открывает возможности там, где связь, память и хранение ограничивают полезную задачу. Инженер может приблизить модель к устройству пользователя, ускорить обмен и эффективнее использовать оборудование. Пользователь ощущает это через доступность функции и время ожидания.</span></p>
+    <p><span data-i18n="legacy.deepcompress.copy.209">Идеальное применение учитывает весь путь данных. Выигрыш в объёме связывается со временем восстановления, качеством результата и стоимостью эксплуатации, чтобы решение соответствовало конкретному сценарию.</span></p>
+    <p class="sinergy-story-invitation"><span data-i18n="legacy.deepcompress.copy.210">Возьмите набор данных, который действительно ограничивает вашу систему, и оцените весь цикл его использования.</span></p>
+  </div>
+  <div class="sinergy-vision-grid">
+    <div><h3><span data-i18n="legacy.deepcompress.copy.211">Как это работает на практике</span></h3><p><span data-i18n="legacy.deepcompress.copy.212">Подготовьте три набора, характерные для вашей нагрузки, и сравните их с текущим способом сжатия на одном оборудовании.</span></p></div>
+    <div><h3><span data-i18n="legacy.deepcompress.copy.213">Что проверять</span></h3><p><span data-i18n="legacy.deepcompress.copy.214">Измерьте размер, время кодирования и восстановления, потребление памяти и точность данных после восстановления.</span></p></div>
+  </div>
+  <div class="sinergy-vision-depth">
+    <div class="sinergy-vision-outcome"><h3><span data-i18n="legacy.deepcompress.copy.215">Как выглядит результат</span></h3><p><span data-i18n="legacy.deepcompress.copy.216">Команда передаёт и хранит больше данных в пределах текущего бюджета, а пользователь получает результат в согласованное время. Инженер заранее знает, какой тип данных выгодно сжимать.</span></p></div>
+    <div class="sinergy-vision-detail"><h3><span data-i18n="legacy.deepcompress.copy.217">Что показать на примере</span></h3><p><span data-i18n="legacy.deepcompress.copy.218">На типовых текстах, моделях и бинарных данных сравните размер, время и память. Для сценария с допустимой потерей качества зафиксируйте критерий приёмки до теста.</span></p></div>
+    <div class="sinergy-vision-detail"><h3><span data-i18n="legacy.deepcompress.copy.219">На чём держится доверие</span></h3><p><span data-i18n="legacy.deepcompress.copy.220">Рассчитайте, сколько стоит экономия передачи с учётом восстановления и хранения. Покажите случаи, где действующий формат даёт лучшее соотношение размера и задержки.</span></p></div>
+  </div>
+  <a class="sinergy-vision-link" href="../hypervram/index.html"><span data-i18n="legacy.deepcompress.copy.221">Связать сжатие с работой памяти</span></a>
+</section>
+<script src="../../../assets/portal-language.js" defer data-synergy-portal-language></script>
+<script src="../../../assets/portal-theme-switch.js" defer data-synergy-portal-theme-switch></script>
+</body>
+</html>

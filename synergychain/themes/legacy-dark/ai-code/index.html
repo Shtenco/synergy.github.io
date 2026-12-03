@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<link rel="icon" href="https://synergychain.ru/favicon.png?v=20260503" type="image/png">
+<link rel="shortcut icon" href="https://synergychain.ru/favicon.ico?v=20260503" type="image/x-icon">
+<link rel="apple-touch-icon" href="https://synergychain.ru/favicon.png?v=20260503">
+<title data-i18n="legacy.aiCode.copy.001">AI Code — Генерация кода | СИНЕРГИЯ</title>
+<meta name="description" content="AI Code — ИИ-генерация кода. Автоматическое создание программ." data-i18n-content="legacy.aiCode.attr.001"/>
+<meta name="keywords" content="AI Code, генерация кода, программирование" data-i18n-content="legacy.aiCode.attr.002"/>
+<meta property="og:title" content="AI Code — Генерация кода | СИНЕРГИЯ" data-i18n-content="legacy.aiCode.attr.003"/>
+<meta property="og:description" content="AI Code — ИИ-генерация кода. Автоматическое создание программ." data-i18n-content="legacy.aiCode.attr.001"/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://synergychain.ru/ai-code/"/>
+<title data-i18n="legacy.aiCode.copy.001">AI Code — Генерация кода | СИНЕРГИЯ</title>
+<meta name="description" content="AI Code — ИИ-генерация кода. Автоматическое создание программ." data-i18n-content="legacy.aiCode.attr.001"/>
+<meta name="keywords" content="AI Code, генерация кода, программирование" data-i18n-content="legacy.aiCode.attr.002"/>
+<meta property="og:title" content="AI Code — Генерация кода | СИНЕРГИЯ" data-i18n-content="legacy.aiCode.attr.003"/>
+<meta property="og:description" content="AI Code — ИИ-генерация кода. Автоматическое создание программ." data-i18n-content="legacy.aiCode.attr.001"/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://synergychain.ru/ai-code/"/>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="legacy.aiCode.copy.002">SHTENCOCODE | ИИ вайбкодинг, AI IDE и язык программирования для машин</title>
+<meta name="description" content="SHTENCOCODE — AI IDE, вайбкодинг, AI programming language, multi-agent coding assistant, LSP/MCP, sandbox execution, browser automation, turbo inference и автопилот разработки для программистов, продактов и тех-компаний." data-i18n-content="legacy.aiCode.attr.004">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<rect width='100' height='100' rx='18' fill='black'/><text x='50' y='66' font-size='38' text-anchor='middle' fill='%2300e664' font-family='Arial' font-weight='900'>SC</text></svg>">
+<style>
+:root{
+  --g:#00e664;--g2:#00c250;--g3:rgba(0,230,100,.12);--g4:rgba(0,230,100,.06);
+  --blk:#000;--b1:#070707;--b2:#101010;--b3:#171717;--b4:#242424;
+  --w:#fff;--w2:rgba(255,255,255,.86);--w3:rgba(255,255,255,.56);--w4:rgba(255,255,255,.25);
+  --bdr:rgba(0,230,100,.2);--bdr2:rgba(255,255,255,.08);
+  --red:#ff5151;--red2:rgba(255,81,81,.11);--gold:#f2c15b;--gold2:rgba(242,193,91,.1);
+  --serif:'Instrument Serif',Georgia,serif;--display:'Bebas Neue',sans-serif;--mono:'DM Mono',monospace;--body:'Manrope',sans-serif;
+  --r2:10px;--r3:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0} html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--blk);color:var(--w);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit} button,input,textarea{font-family:inherit}
+.wrap{max-width:1220px;margin:0 auto;padding:0 40px}.wide{max-width:1460px;margin:0 auto;padding:0 40px}.sec{padding:105px 0}.divider{height:1px;background:linear-gradient(90deg,transparent,var(--bdr),transparent)}
+nav{position:fixed;top:0;left:0;right:0;height:66px;z-index:999;display:flex;align-items:center;padding:0 36px;background:rgba(0,0,0,.93);border-bottom:1px solid var(--bdr);backdrop-filter:blur(24px)}
+.logo{font-family:var(--display);font-size:22px;letter-spacing:4px;color:var(--g);margin-right:auto}.logo span{color:#fff}
+.nav{display:flex;gap:4px}.nav a{font-size:12px;font-weight:700;color:var(--w3);padding:8px 12px;border-radius:var(--r2);transition:.2s}.nav a:hover{color:var(--g);background:var(--g3)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 30px;border-radius:var(--r2);font-weight:800;font-size:14px;border:1px solid var(--bdr);transition:.25s}
+.cta-g{background:var(--g);color:#000}.cta-g:hover{background:#fff;transform:translateY(-2px);box-shadow:0 15px 45px rgba(0,230,100,.35)}
+.cta-o{color:var(--w2);background:transparent}.cta-o:hover{color:var(--g);background:var(--g3)}
+.label{font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--g);display:flex;align-items:center;gap:10px;margin-bottom:18px}.label:before{content:'';width:32px;height:1px;background:var(--g)}
+.h1{font-family:var(--display);font-size:clamp(66px,12vw,168px);line-height:.86;letter-spacing:2px}.h1 em,.h2 em{color:var(--g);font-style:normal}
+.h2{font-size:clamp(30px,5vw,62px);line-height:1.07;font-weight:900}.lead{font-size:19px;line-height:1.85;color:var(--w2);max-width:930px}.text{font-size:15px;line-height:1.82;color:var(--w3)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:2px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.card{background:var(--b2);border:1px solid var(--bdr2);border-radius:var(--r3);padding:30px;transition:.25s}.card:hover{border-color:var(--bdr);transform:translateY(-4px)}.card.g{background:var(--g3);border-color:var(--bdr)}.card.gold{background:var(--gold2);border-color:rgba(242,193,91,.28)}.card.red{background:var(--red2);border-color:rgba(255,81,81,.28)}
+.k{font-family:var(--display);font-size:clamp(38px,6vw,74px);color:var(--g);line-height:1}.small{font-size:12px;color:var(--w3);line-height:1.65}.title{font-size:17px;font-weight:900;color:#fff;margin:10px 0}
+.hero{min-height:calc(100vh - 66px);padding:145px 0 86px;position:relative;overflow:hidden;display:flex;align-items:center}
+.hero:before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 62% at 50% 35%,black 30%,transparent 78%)}
+.hero:after{content:'';position:absolute;width:880px;height:880px;top:-300px;right:-220px;background:radial-gradient(circle,rgba(0,230,100,.16),transparent 70%)}
+.hero .wrap{position:relative;z-index:1;width:100%}.hero-line{font-family:var(--serif);font-size:clamp(20px,2.7vw,32px);line-height:1.35;color:var(--w2);font-style:italic;max-width:980px;margin-top:24px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--bdr2);border-radius:var(--r3);overflow:hidden;margin-top:60px}.stat{padding:34px 24px;background:rgba(16,16,16,.78);border-right:1px solid var(--bdr2)}.stat:last-child{border-right:0}
+.mq-w{overflow:hidden;border-top:1px solid var(--bdr2);border-bottom:1px solid var(--bdr2);background:var(--b1);padding:15px 0}.mq{display:flex;gap:70px;width:max-content;animation:mq 30s linear infinite}.mq span{font-family:var(--display);font-size:24px;letter-spacing:4px;color:var(--w4);white-space:nowrap}.mq b{color:var(--g);margin-right:8px}@keyframes mq{to{transform:translateX(-50%)}}
+.steps{display:flex;flex-direction:column}.step{display:grid;grid-template-columns:58px 1fr;gap:22px}.num{width:58px;height:58px;border:1px solid var(--bdr);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);color:var(--g);background:#000;position:relative}.step:not(:last-child) .num:after{content:'';position:absolute;top:58px;bottom:-68px;width:2px;background:linear-gradient(var(--g),var(--bdr2))}.sc{padding:11px 0 42px}
+.list{display:grid;gap:8px;margin-top:18px}.list div{font-size:13px;color:var(--w2);padding:10px 12px;background:rgba(255,255,255,.04);border-left:2px solid var(--g)}
+.matrix{border:1px solid var(--bdr);border-radius:var(--r3);padding:28px;background:radial-gradient(circle at 50% 50%,rgba(0,230,100,.1),rgba(0,0,0,.2) 55%,#050505)}
+.layer{padding:22px;border:1px solid var(--bdr2);border-radius:var(--r2);background:rgba(255,255,255,.035);margin-bottom:14px}.layer:last-child{margin-bottom:0}
+.device{border:1px solid var(--bdr);background:linear-gradient(180deg,#111,#050505);border-radius:28px;padding:18px;box-shadow:0 24px 80px rgba(0,230,100,.13)}
+.screen{background:#050505;border:1px solid var(--bdr2);border-radius:20px;padding:22px;min-height:430px;position:relative;overflow:hidden}.screen:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 75% 12%,rgba(0,230,100,.13),transparent 42%);pointer-events:none}
+.bar{height:10px;border-radius:20px;background:rgba(255,255,255,.06);margin:14px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--g);border-radius:20px}
+.flow{display:grid;grid-template-columns:1fr 46px 1fr 46px 1fr;gap:10px;align-items:center}.arrow{font-family:var(--display);font-size:42px;color:var(--g);text-align:center}
+.form{display:grid;gap:12px} input,textarea{width:100%;background:var(--b3);border:1px solid var(--bdr2);border-radius:var(--r2);padding:15px;color:#fff;outline:none} input:focus,textarea:focus{border-color:var(--g)} textarea{min-height:110px;resize:vertical}
+footer{padding:64px 0;border-top:1px solid var(--bdr2);color:var(--w3)}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;letter-spacing:1px}
+.reveal{opacity:0;transform:translateY(22px);transition:.65s}.reveal.in{opacity:1;transform:none}.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@media(max-width:900px){.wrap,.wide{padding:0 24px}.nav{display:none}.grid2,.grid3,.grid4,.stats,.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}.stat{border-right:0;border-bottom:1px solid var(--bdr2)}.hero{padding-top:116px}.sec{padding:76px 0}.h1{font-size:76px}}
+</style>
+<link rel="stylesheet" href="../assets/vision.css">
+<script data-synergy-portal-theme-preflight>(function(){var r=document.documentElement,p=location.pathname.indexOf("/synergy.github.io/synergychain/themes/legacy-dark/")!==-1,t="";r.dataset.portalSurface=p?"legacy":"modern";try{t=localStorage.getItem("synergy.portal.theme")||""}catch(e){}r.dataset.portalTheme=(t==="light"||t==="dark")?t:"light";r.style.colorScheme=r.dataset.portalTheme;})();</script>
+<link rel="stylesheet" href="../../../assets/portal-theme-system.css" data-synergy-portal-theme-system>
+<link rel="stylesheet" href="../../../assets/portal-theme-switch.css" data-synergy-portal-theme-controls>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#top"><span data-i18n="legacy.aiCode.copy.003">SHTENCO</span><span><span data-i18n="legacy.aiCode.copy.004">CODE</span></span></a>
+  <div class="nav">
+    <a href="#pain"><span data-i18n="legacy.aiCode.copy.005">Боль</span></a><a href="#dream"><span data-i18n="legacy.aiCode.copy.006">Мечта</span></a><a href="#architecture"><span data-i18n="legacy.aiCode.copy.007">Архитектура</span></a><a href="#ide"><span data-i18n="legacy.aiCode.copy.008">AI IDE</span></a><a href="#language"><span data-i18n="legacy.aiCode.copy.009">AI Language</span></a><a href="#agents"><span data-i18n="legacy.aiCode.copy.010">Агенты</span></a><a href="#company"><span data-i18n="legacy.aiCode.copy.011">Компании</span></a><a href="#contact"><span data-i18n="legacy.aiCode.copy.012">Демо</span></a>
+  </div>
+<a href="../ai-agro/index.html" style="margin-left:12px;color:#00e664"><span data-i18n="legacy.aiCode.copy.013">AI AGRO</span></a><a href="../ai-dao-invest/index.html" style="margin-left:12px;color:#f2c15b"><span data-i18n="legacy.aiCode.copy.014">AI DAO INVEST</span></a></nav>
+
+<div style="padding:10px 40px 0;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap">
+  <a class="cta cta-o" href="../index.html" style="padding:10px 16px;font-size:11px"><span data-i18n="legacy.aiCode.copy.015">Портал</span></a>
+  <a class="cta cta-o" href="../home/index.html" style="padding:10px 16px;font-size:11px"><span data-i18n="legacy.aiCode.copy.016">Главный сайт</span></a>
+</div>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="label reveal"><span data-i18n="legacy.aiCode.copy.017">AI VIBECODING · AI IDE · machine-native programming language · multi-agent coding</span></div>
+    <h1 class="h1 reveal d1"><em><span data-i18n="legacy.aiCode.copy.003">SHTENCO</span></em><br><span data-i18n="legacy.aiCode.copy.004">CODE</span></h1><a class="sinergy-vision-jump" href="#sinergy-story"><span data-i18n="legacy.aiCode.copy.018">Возможности и путь участия</span></a>
+    <p class="hero-line reveal d2"><span data-i18n="legacy.aiCode.copy.019">
+      ИИ‑вайбкодинг нового поколения: AI IDE, язык программирования, который идеально понимают машины,
+      multi‑agent coding assistant, sandbox execution, LSP/MCP, browser automation и turbo inference.
+      Путь от идеи до рабочего софта — не через недели ручной рутины, а через управляемый AI‑pipeline разработки.
+    </span></p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:42px" class="reveal d3">
+      <a class="cta cta-g" href="#contact"><span data-i18n="legacy.aiCode.copy.020">Получить демо →</span></a>
+      <a class="cta cta-o" href="#architecture"><span data-i18n="legacy.aiCode.copy.021">Разобрать архитектуру</span></a>
+    </div>
+    <div class="stats reveal d3">
+      <div class="stat"><div class="k"><span data-i18n="legacy.aiCode.copy.022">IDE</span></div><div class="small"><span data-i18n="legacy.aiCode.copy.023">AI IDE с проектным деревом, AI‑чатом, compiler flow и рабочим UI</span></div></div>
+      <div class="stat"><div class="k"><span data-i18n="legacy.aiCode.copy.024">LANG</span></div><div class="small"><span data-i18n="legacy.aiCode.copy.025">AI Language: DSL/IR/compiler/pipeline, который переводит намерения в код</span></div></div>
+      <div class="stat"><div class="k"><span data-i18n="legacy.aiCode.copy.026">AGENTS</span></div><div class="small"><span data-i18n="legacy.aiCode.copy.027">Planner, Researcher, Coder, Executor, Reviewer — команда ИИ‑разработки</span></div></div>
+      <div class="stat"><div class="k"><span data-i18n="legacy.aiCode.copy.028">SAFE</span></div><div class="small"><span data-i18n="legacy.aiCode.copy.029">sandbox, tools, LSP, MCP, browser automation и контроль исполнения</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="mq-w"><div class="mq">
+  <span><b><span data-i18n="legacy.aiCode.copy.030">◆</span></b><span data-i18n="legacy.aiCode.copy.031">VIBECODING</span></span><span><b><span data-i18n="legacy.aiCode.copy.030">◆</span></b><span data-i18n="legacy.aiCode.copy.008">AI IDE</span></span><span><b><span data-i18n="legacy.aiCode.copy.030">◆</span></b><span data-i18n="legacy.aiCode.copy.032">AI LANGUAGE</span></span><span><b><span data-i18n="legacy.aiCode.copy.030">◆</span></b><span data-i18n="legacy.aiCode.copy.033">COMPILER / IR</span></span><span><b><span data-i18n="legacy.aiCode.copy.030">◆</span></b><span data-i18n="legacy.aiCode.copy.034">LSP</span></span><span><b><span data-i18n="legacy.aiCode.copy.030">◆</span></b><span data-i18n="legacy.aiCode.copy.035">MCP</span></span><span><b><span data-i18n="legacy.aiCode.copy.030">◆</span></b><span data-i18n="legacy.aiCode.copy.036">SANDBOX</span></span><span><b><span data-i18n="legacy.aiCode.copy.030">◆</span></b><span data-i18n="legacy.aiCode.copy.037">MULTI-AGENT CODING</span></span><span><b><span data-i18n="legacy.aiCode.copy.030">◆</span></b><span data-i18n="legacy.aiCode.copy.038">TURBO INFERENCE</span></span>
+  <span><b><span data-i18n="legacy.aiCode.copy.030">◆</span></b><span data-i18n="legacy.aiCode.copy.031">VIBECODING</span></span><span><b><span data-i18n="legacy.aiCode.copy.030">◆</span></b><span data-i18n="legacy.aiCode.copy.008">AI IDE</span></span><span><b><span data-i18n="legacy.aiCode.copy.030">◆</span></b><span data-i18n="legacy.aiCode.copy.032">AI LANGUAGE</span></span><span><b><span data-i18n="legacy.aiCode.copy.030">◆</span></b><span data-i18n="legacy.aiCode.copy.033">COMPILER / IR</span></span><span><b><span data-i18n="legacy.aiCode.copy.030">◆</span></b><span data-i18n="legacy.aiCode.copy.034">LSP</span></span><span><b><span data-i18n="legacy.aiCode.copy.030">◆</span></b><span data-i18n="legacy.aiCode.copy.035">MCP</span></span><span><b><span data-i18n="legacy.aiCode.copy.030">◆</span></b><span data-i18n="legacy.aiCode.copy.036">SANDBOX</span></span><span><b><span data-i18n="legacy.aiCode.copy.030">◆</span></b><span data-i18n="legacy.aiCode.copy.037">MULTI-AGENT CODING</span></span><span><b><span data-i18n="legacy.aiCode.copy.030">◆</span></b><span data-i18n="legacy.aiCode.copy.038">TURBO INFERENCE</span></span>
+</div></div>
+
+<section class="sec" id="pain" style="background:var(--b1)">
+  <div class="wrap grid2" style="gap:80px;align-items:start">
+    <div>
+      <div class="label reveal"><span data-i18n="legacy.aiCode.copy.039">Боль разработки</span></div>
+      <h2 class="h2 reveal d1"><span data-i18n="legacy.aiCode.copy.040">Разработка стала слишком дорогой.</span><br><em><span data-i18n="legacy.aiCode.copy.041">И слишком медленной для скорости идей.</span></em></h2>
+      <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.aiCode.copy.042">
+        Программист хочет писать архитектуру, а не тонуть в boilerplate. Продакт хочет быстро проверить гипотезу,
+        а не ждать спринт. CTO хочет скорость, качество, безопасность и контроль, но получает backlog, legacy,
+        бесконечные pull request’ы, сломанные интеграции и зависимость от редких сильных инженеров.
+      </span></p>
+    </div>
+    <div class="card red reveal d2">
+      <div class="title"><span data-i18n="legacy.aiCode.copy.043">Что ломает команду</span></div>
+      <div class="list">
+        <div><span data-i18n="legacy.aiCode.copy.044">идея продукта быстрее, чем цикл разработки</span></div>
+        <div><span data-i18n="legacy.aiCode.copy.045">код пишется, но контекст теряется между разработчиками, задачами и файлами</span></div>
+        <div><span data-i18n="legacy.aiCode.copy.046">AI‑ассистент генерирует куски, но не ведёт проект как система</span></div>
+        <div><span data-i18n="legacy.aiCode.copy.047">нет безопасного execution‑loop: написать → запустить → проверить → исправить</span></div>
+        <div><span data-i18n="legacy.aiCode.copy.048">продакт не может говорить с кодом на языке намерений</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="dream">
+  <div class="wrap">
+    <div class="label reveal"><span data-i18n="legacy.aiCode.copy.049">Мечта разработчика и продакта</span></div>
+    <h2 class="h2 reveal d1"><span data-i18n="legacy.aiCode.copy.050">Ты описываешь намерение.</span><br><em><span data-i18n="legacy.aiCode.copy.051">Система строит продукт.</span></em></h2>
+    <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.aiCode.copy.052">
+      SHTENCOCODE превращает разработку в диалог с инженерной системой:
+      ты задаёшь цель, агент планирует, исследует, пишет, запускает, проверяет, ревьюит и улучшает.
+      А AI Language становится промежуточным языком между человеческой идеей и машинным кодом.
+    </span></p>
+
+    <div class="grid4" style="margin-top:42px">
+      <div class="card reveal"><div class="k"><span data-i18n="legacy.aiCode.copy.053">IDEA</span></div><div class="title"><span data-i18n="legacy.aiCode.copy.054">Идея</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.055">продакт формулирует продуктовую задачу обычным языком</span></p></div>
+      <div class="card reveal d1"><div class="k"><span data-i18n="legacy.aiCode.copy.056">PLAN</span></div><div class="title"><span data-i18n="legacy.aiCode.copy.057">План</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.058">Planner Agent раскладывает требования, шаги и архитектуру</span></p></div>
+      <div class="card reveal d2"><div class="k"><span data-i18n="legacy.aiCode.copy.004">CODE</span></div><div class="title"><span data-i18n="legacy.aiCode.copy.059">Код</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.060">Coder Agent пишет реализацию с учётом контекста проекта</span></p></div>
+      <div class="card g reveal d3"><div class="k"><span data-i18n="legacy.aiCode.copy.061">SHIP</span></div><div class="title"><span data-i18n="legacy.aiCode.copy.062">Релиз</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.063">Executor/Reviewer запускают, проверяют и доводят до рабочего состояния</span></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="architecture" style="background:var(--b1)">
+  <div class="wide">
+    <div class="label reveal"><span data-i18n="legacy.aiCode.copy.064">Архитектура по архиву</span></div>
+    <h2 class="h2 reveal d1"><span data-i18n="legacy.aiCode.copy.065">SHTENCOCODE — это не один чат.</span><br><em><span data-i18n="legacy.aiCode.copy.066">Это полный AI‑stack разработки.</span></em></h2>
+
+    <div class="matrix reveal d2" style="margin-top:44px">
+      <div class="layer">
+        <div class="label"><span data-i18n="legacy.aiCode.copy.067">Нижний слой · execution + context</span></div>
+        <div class="grid4">
+          <div><div class="title"><span data-i18n="legacy.aiCode.copy.068">Sandbox Runner</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.069">безопасный запуск кода: Python, JS, Bash, Go, timeout, workdir, результат</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.aiCode.copy.070">Tool Registry</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.071">Read/Edit/Write/Bash/Grep/Glob/Web tools как у OpenCode/Devika‑подхода</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.aiCode.copy.072">LSP Client</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.073">completion, hover, definition, references, diagnostics и language‑server протокол</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.aiCode.copy.074">MCP Client/Server</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.075">Model Context Protocol: tools, resources, prompts, external context</span></p></div>
+        </div>
+      </div>
+
+      <div class="layer">
+        <div class="label"><span data-i18n="legacy.aiCode.copy.076">Средний слой · AI language + IDE</span></div>
+        <div class="grid4">
+          <div><div class="title"><span data-i18n="legacy.aiCode.copy.009">AI Language</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.077">DSL, который описывает намерения и компилируется в Python через pipeline</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.aiCode.copy.078">Compiler / IR</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.079">parser, intermediate representation, pipeline result и target‑generation</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.aiCode.copy.008">AI IDE</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.080">AST, semantic graph, transpilers, AI chat, token input, project tree</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.aiCode.copy.081">VibeCoding Studio</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.082">desktop/TUI/app интерфейсы для общения с AGI, IDE и AI Language</span></p></div>
+        </div>
+      </div>
+
+      <div class="layer">
+        <div class="label"><span data-i18n="legacy.aiCode.copy.083">Верхний слой · multi-agent autopilot</span></div>
+        <div class="grid4">
+          <div><div class="title"><span data-i18n="legacy.aiCode.copy.084">Planner Agent</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.085">разбивает идею на requirements, steps и архитектурный план</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.aiCode.copy.086">Researcher Agent</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.087">собирает практики, ссылки, контекст, technical decisions</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.aiCode.copy.088">Coder / Executor</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.089">пишет код, запускает его в sandbox и возвращает stdout/stderr</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.aiCode.copy.090">Reviewer Agent</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.091">делает ревью, ищет ошибки, security issues и улучшения</span></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="ide">
+  <div class="wrap grid2" style="gap:80px;align-items:center">
+    <div>
+      <div class="label reveal"><span data-i18n="legacy.aiCode.copy.008">AI IDE</span></div>
+      <h2 class="h2 reveal d1"><span data-i18n="legacy.aiCode.copy.092">IDE больше не редактор.</span><br><em><span data-i18n="legacy.aiCode.copy.093">IDE становится инженером.</span></em></h2>
+      <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.aiCode.copy.094">
+        В архиве есть прототип AI IDE: Parser → AST → semantic graph → transpilers,
+        AI chat, token input, локальное сохранение токена и project file tree.
+        Это не просто “поле для промпта”, а попытка сделать среду, где AI понимает структуру проекта,
+        язык, ошибки, файлы и цель разработки.
+      </span></p>
+      <div class="list reveal d3" style="max-width:680px">
+        <div><span data-i18n="legacy.aiCode.copy.095">дерево проекта и работа с файлами</span></div>
+        <div><span data-i18n="legacy.aiCode.copy.096">AI‑чат внутри IDE, связанный с кодом и проектом</span></div>
+        <div><span data-i18n="legacy.aiCode.copy.097">parser / AST / semantic graph для машинного понимания программы</span></div>
+        <div><span data-i18n="legacy.aiCode.copy.098">transpilers и компиляция AI Language в обычный код</span></div>
+        <div><span data-i18n="legacy.aiCode.copy.099">локальный token input и подготовка к разным провайдерам</span></div>
+      </div>
+    </div>
+    <div class="device reveal d2">
+      <div class="screen">
+        <div class="label"><span data-i18n="legacy.aiCode.copy.100">ShtenCo VibeCoding Studio</span></div>
+        <div class="title"><span data-i18n="legacy.aiCode.copy.101">AI IDE cockpit</span></div>
+        <div class="bar"><i style="width:92%"></i></div><div class="small"><span data-i18n="legacy.aiCode.copy.102">project tree · loaded</span></div>
+        <div class="bar"><i style="width:84%"></i></div><div class="small"><span data-i18n="legacy.aiCode.copy.103">AI Language source · parsed</span></div>
+        <div class="bar"><i style="width:73%"></i></div><div class="small"><span data-i18n="legacy.aiCode.copy.104">semantic graph · building</span></div>
+        <div class="bar"><i style="width:66%"></i></div><div class="small"><span data-i18n="legacy.aiCode.copy.105">sandbox execution · safe mode</span></div>
+        <div class="card g" style="margin-top:28px">
+          <div class="title"><span data-i18n="legacy.aiCode.copy.106">AI recommendation</span></div>
+          <p class="small"><span data-i18n="legacy.aiCode.copy.107">Сначала сгенерировать API contract, затем создать service layer, тесты и sandbox‑проверку.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="language" style="background:var(--b1)">
+  <div class="wrap">
+    <div class="label reveal"><span data-i18n="legacy.aiCode.copy.009">AI Language</span></div>
+    <h2 class="h2 reveal d1"><span data-i18n="legacy.aiCode.copy.108">Нужен язык, который понимает не человек.</span><br><em><span data-i18n="legacy.aiCode.copy.109">А машина.</span></em></h2>
+    <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.aiCode.copy.110">
+      Классические языки создавались для людей и компиляторов старого мира.
+      AI‑эпохе нужен промежуточный язык намерений: достаточно строгий для машины,
+      достаточно выразительный для человека и идеально удобный для агента.
+      В архиве уже есть `ai_language`: CLI, compiler, config, IR, pipeline и пример `.ailang`.
+    </span></p>
+
+    <div class="grid4" style="margin-top:42px">
+      <div class="card reveal"><div class="k"><span data-i18n="legacy.aiCode.copy.111">DSL</span></div><div class="title"><span data-i18n="legacy.aiCode.copy.112">Язык намерений</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.113">описание сервиса, правил, retry, auth, logs и контрактов</span></p></div>
+      <div class="card reveal d1"><div class="k"><span data-i18n="legacy.aiCode.copy.114">IR</span></div><div class="title"><span data-i18n="legacy.aiCode.copy.115">Промежуточное представление</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.116">машинно‑понятная структура перед генерацией кода</span></p></div>
+      <div class="card reveal d2"><div class="k"><span data-i18n="legacy.aiCode.copy.117">PY</span></div><div class="title"><span data-i18n="legacy.aiCode.copy.118">Компиляция в Python</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.119">pipeline переводит source в артефакты target‑языка</span></p></div>
+      <div class="card g reveal d3"><div class="k"><span data-i18n="legacy.aiCode.copy.120">AI</span></div><div class="title"><span data-i18n="legacy.aiCode.copy.121">Agent-native</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.122">язык оптимизирован под AI‑агентов, а не только под ручное написание</span></p></div>
+    </div>
+
+    <div class="card gold reveal d2" style="margin-top:28px">
+      <div class="title"><span data-i18n="legacy.aiCode.copy.123">Пример идеи</span></div>
+      <p class="lead"><span data-i18n="legacy.aiCode.copy.124">`generate payment_service | retries; auth; logs` — человек задаёт намерение, AI Language превращает его в структуру, а pipeline — в код.</span></p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="agents">
+  <div class="wrap grid2" style="gap:80px;align-items:start">
+    <div>
+      <div class="label reveal"><span data-i18n="legacy.aiCode.copy.125">Multi‑Agent Coding</span></div>
+      <h2 class="h2 reveal d1"><span data-i18n="legacy.aiCode.copy.126">Один ассистент пишет кусок кода.</span><br><em><span data-i18n="legacy.aiCode.copy.127">Команда агентов строит продукт.</span></em></h2>
+      <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.aiCode.copy.128">
+        В `shtencode/agent.py` уже заложена архитектура продвинутого multi‑agent AI programming assistant:
+        Planner, Researcher, Coder, Executor, Reviewer. Это ближе к цифровой команде разработки,
+        чем к обычному autocomplete.
+      </span></p>
+    </div>
+    <div class="steps reveal d2">
+      <div class="step"><div class="num"><span data-i18n="legacy.aiCode.copy.129">01</span></div><div class="sc"><div class="title"><span data-i18n="legacy.aiCode.copy.130">Planner</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.131">понимает задачу, собирает requirements, steps и проектный план</span></p></div></div>
+      <div class="step"><div class="num"><span data-i18n="legacy.aiCode.copy.132">02</span></div><div class="sc"><div class="title"><span data-i18n="legacy.aiCode.copy.133">Researcher</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.134">исследует контекст, практики, зависимости и архитектурные решения</span></p></div></div>
+      <div class="step"><div class="num"><span data-i18n="legacy.aiCode.copy.135">03</span></div><div class="sc"><div class="title"><span data-i18n="legacy.aiCode.copy.136">Coder</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.137">генерирует код с учётом требований и исследования</span></p></div></div>
+      <div class="step"><div class="num"><span data-i18n="legacy.aiCode.copy.138">04</span></div><div class="sc"><div class="title"><span data-i18n="legacy.aiCode.copy.139">Executor + Reviewer</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.140">запускают, проверяют, читают ошибки, ревьюят и улучшают код</span></p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" style="background:var(--b1)">
+  <div class="wrap">
+    <div class="label reveal"><span data-i18n="legacy.aiCode.copy.141">VibeCoding как продукт</span></div>
+    <h2 class="h2 reveal d1"><span data-i18n="legacy.aiCode.copy.142">Вайбкодинг — это не “лениво писать код”.</span><br><em><span data-i18n="legacy.aiCode.copy.143">Это новый интерфейс разработки.</span></em></h2>
+    <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.aiCode.copy.144">
+      В архиве есть `vibecoding_app`, `vibecoding_desktop`, `vibecoding_tui`.
+      Это разные входы в одну идею: разработчик, продакт или founder общается с системой,
+      запускает AGI, компилирует AI Language, открывает IDE, держит сессии и управляет проектом через natural workflow.
+    </span></p>
+
+    <div class="grid3" style="margin-top:42px">
+      <div class="card reveal"><div class="k"><span data-i18n="legacy.aiCode.copy.145">APP</span></div><div class="title"><span data-i18n="legacy.aiCode.copy.146">VibeCoding App</span></div><p class="text"><span data-i18n="legacy.aiCode.copy.147">Команды `/stack-up`, `/ide`, `/agi`, `/ailang`, `/status` как единый CLI‑контур разработки.</span></p></div>
+      <div class="card reveal d1"><div class="k"><span data-i18n="legacy.aiCode.copy.148">TUI</span></div><div class="title"><span data-i18n="legacy.aiCode.copy.149">Terminal UX</span></div><p class="text"><span data-i18n="legacy.aiCode.copy.150">TUI 2.0 для быстрой работы в консоли: история, чат, команды, компиляция AI Language.</span></p></div>
+      <div class="card g reveal d2"><div class="k"><span data-i18n="legacy.aiCode.copy.151">GUI</span></div><div class="title"><span data-i18n="legacy.aiCode.copy.152">Desktop Studio</span></div><p class="text"><span data-i18n="legacy.aiCode.copy.153">ShtenCo VibeCoding Studio: сессии, чат, AI Language source, compile → Python, stack controls.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="company">
+  <div class="wrap">
+    <div class="label reveal"><span data-i18n="legacy.aiCode.copy.154">Для кого</span></div>
+    <h2 class="h2 reveal d1"><span data-i18n="legacy.aiCode.copy.155">SHTENCOCODE нужен всем,</span><br><em><span data-i18n="legacy.aiCode.copy.156">кто хочет строить софт быстрее.</span></em></h2>
+
+    <div class="grid3" style="margin-top:42px">
+      <div class="card reveal"><div class="k"><span data-i18n="legacy.aiCode.copy.157">DEV</span></div><div class="title"><span data-i18n="legacy.aiCode.copy.158">Программисты</span></div><p class="text"><span data-i18n="legacy.aiCode.copy.159">Меньше рутины, больше архитектуры: агенты помогают писать, запускать, искать ошибки и делать ревью.</span></p><div class="list"><div><span data-i18n="legacy.aiCode.copy.160">боль: boilerplate и context switching</span></div><div><span data-i18n="legacy.aiCode.copy.161">мечта: AI‑напарник, который держит проект</span></div></div></div>
+      <div class="card reveal d1"><div class="k"><span data-i18n="legacy.aiCode.copy.162">PM</span></div><div class="title"><span data-i18n="legacy.aiCode.copy.163">Продакт‑менеджеры</span></div><p class="text"><span data-i18n="legacy.aiCode.copy.164">Можно превращать продуктовые гипотезы в прототипы, API, сервисы и фичи быстрее, чем через классический цикл.</span></p><div class="list"><div><span data-i18n="legacy.aiCode.copy.165">боль: долго ждать dev‑ресурсы</span></div><div><span data-i18n="legacy.aiCode.copy.166">мечта: идея → рабочий MVP</span></div></div></div>
+      <div class="card g reveal d2"><div class="k"><span data-i18n="legacy.aiCode.copy.167">CTO</span></div><div class="title"><span data-i18n="legacy.aiCode.copy.168">Тех‑компании</span></div><p class="text"><span data-i18n="legacy.aiCode.copy.169">Автоматизация разработки, код‑ревью, sandbox, стандарты, скорость delivery и снижение зависимости от ручной рутины.</span></p><div class="list"><div><span data-i18n="legacy.aiCode.copy.170">боль: backlog и дорогая разработка</span></div><div><span data-i18n="legacy.aiCode.copy.171">мечта: AI‑pipeline delivery</span></div></div></div>
+      <div class="card reveal"><div class="k"><span data-i18n="legacy.aiCode.copy.172">FOUNDER</span></div><div class="title"><span data-i18n="legacy.aiCode.copy.173">Основатели</span></div><p class="text"><span data-i18n="legacy.aiCode.copy.174">Быстрый переход от идеи к демо, лендингу, API, боту, SaaS или внутреннему инструменту.</span></p></div>
+      <div class="card reveal d1"><div class="k"><span data-i18n="legacy.aiCode.copy.175">TEAM</span></div><div class="title"><span data-i18n="legacy.aiCode.copy.176">Команды</span></div><p class="text"><span data-i18n="legacy.aiCode.copy.177">Единый AI‑контекст проекта, стандарты, ревью, LSP, MCP и инструменты внутри одного рабочего процесса.</span></p></div>
+      <div class="card reveal d2"><div class="k"><span data-i18n="legacy.aiCode.copy.178">EDU</span></div><div class="title"><span data-i18n="legacy.aiCode.copy.179">Обучение</span></div><p class="text"><span data-i18n="legacy.aiCode.copy.180">AI‑язык и IDE могут обучать программированию через объяснимый pipeline от идеи к коду.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" style="background:var(--b1)">
+  <div class="wrap">
+    <div class="label reveal"><span data-i18n="legacy.aiCode.copy.181">Turbo inference</span></div>
+    <h2 class="h2 reveal d1"><span data-i18n="legacy.aiCode.copy.182">AI IDE должна быть быстрой.</span><br><em><span data-i18n="legacy.aiCode.copy.183">Медленный агент убивает flow.</span></em></h2>
+    <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.aiCode.copy.184">
+      В архиве есть turbo‑движки: `max_turbo_engine`, `turbo_server`, `native_turbo`,
+      `ollama_turbo`, `qwen3_turbo`, `DeepCompressCache`, KV‑cache pruning и prompt cache.
+      Идея: AI‑coding не должен ждать, пока модель “думает вечность”.
+    </span></p>
+
+    <div class="grid4" style="margin-top:42px">
+      <div class="card reveal"><div class="k"><span data-i18n="legacy.aiCode.copy.185">CACHE</span></div><div class="title"><span data-i18n="legacy.aiCode.copy.186">DeepCompress cache</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.187">сжатие и кэширование ответов/промптов для повторяемых задач</span></p></div>
+      <div class="card reveal d1"><div class="k"><span data-i18n="legacy.aiCode.copy.188">KV</span></div><div class="title"><span data-i18n="legacy.aiCode.copy.189">KV cache pruning</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.190">удержание важного контекста и удаление лишнего</span></p></div>
+      <div class="card reveal d2"><div class="k"><span data-i18n="legacy.aiCode.copy.191">LOCAL</span></div><div class="title"><span data-i18n="legacy.aiCode.copy.192">Local models</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.193">Qwen/GGUF/Ollama‑подходы для независимого coding‑inference</span></p></div>
+      <div class="card g reveal d3"><div class="k"><span data-i18n="legacy.aiCode.copy.194">FLOW</span></div><div class="title"><span data-i18n="legacy.aiCode.copy.195">Developer flow</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.196">меньше ожидания, больше итераций, быстрее проверка идей</span></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="label reveal"><span data-i18n="legacy.aiCode.copy.197">Экономика продукта</span></div>
+    <h2 class="h2 reveal d1"><span data-i18n="legacy.aiCode.copy.198">AI‑разработка продаётся не как IDE.</span><br><em><span data-i18n="legacy.aiCode.copy.199">А как скорость выпуска софта.</span></em></h2>
+
+    <div class="grid4" style="margin-top:42px">
+      <div class="card reveal"><div class="k"><span data-i18n="legacy.aiCode.copy.200">PRO</span></div><div class="title"><span data-i18n="legacy.aiCode.copy.201">Подписка для dev</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.202">AI IDE, VibeCoding, local/remote providers, AI Language compiler</span></p></div>
+      <div class="card reveal d1"><div class="k"><span data-i18n="legacy.aiCode.copy.175">TEAM</span></div><div class="title"><span data-i18n="legacy.aiCode.copy.176">Команды</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.203">сессии, проекты, стандарты, review pipeline, shared context</span></p></div>
+      <div class="card reveal d2"><div class="k"><span data-i18n="legacy.aiCode.copy.204">B2B</span></div><div class="title"><span data-i18n="legacy.aiCode.copy.205">Enterprise</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.206">self-hosted, private models, MCP/LSP integrations, audit, sandbox, security</span></p></div>
+      <div class="card g reveal d3"><div class="k"><span data-i18n="legacy.aiCode.copy.207">API</span></div><div class="title"><span data-i18n="legacy.aiCode.copy.208">Developer platform</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.209">компилятор AI Language, agent API, IDE SDK и marketplace инструментов</span></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" style="background:var(--b1)">
+  <div class="wrap">
+    <div class="label reveal"><span data-i18n="legacy.aiCode.copy.210">Связь с SINERGY</span></div>
+    <h2 class="h2 reveal d1"><span data-i18n="legacy.aiCode.copy.211">SHTENCOCODE — фабрика разработки</span><br><em><span data-i18n="legacy.aiCode.copy.212">для всей экосистемы SINERGY.</span></em></h2>
+    <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.aiCode.copy.213">
+      Все поддомены SINERGY — SMM, Sales, Advert, AGI, MIDAS, Meta Broker, Pay, OS, DeepCompress —
+      требуют быстрой разработки, интеграций, API, ботов, интерфейсов и автоматизации.
+      SHTENCOCODE становится внутренней AI‑фабрикой софта: система, которая строит системы.
+    </span></p>
+
+    <div class="flow reveal d2" style="margin-top:42px">
+      <div class="card"><div class="k"><span data-i18n="legacy.aiCode.copy.053">IDEA</span></div><div class="title"><span data-i18n="legacy.aiCode.copy.214">Продукт</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.215">новая фича, бот, API, сайт, интеграция, сервис</span></p></div>
+      <div class="arrow"><span data-i18n="legacy.aiCode.copy.216">→</span></div>
+      <div class="card"><div class="k"><span data-i18n="legacy.aiCode.copy.004">CODE</span></div><div class="title"><span data-i18n="legacy.aiCode.copy.217">AI pipeline</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.218">AI Language, agents, IDE, sandbox, review, LSP/MCP</span></p></div>
+      <div class="arrow"><span data-i18n="legacy.aiCode.copy.216">→</span></div>
+      <div class="card g"><div class="k"><span data-i18n="legacy.aiCode.copy.061">SHIP</span></div><div class="title"><span data-i18n="legacy.aiCode.copy.219">Экосистема</span></div><p class="small"><span data-i18n="legacy.aiCode.copy.220">SINERGY быстрее выпускает продукты и автоматизацию</span></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="contact">
+  <div class="wrap grid2" style="gap:80px;align-items:start">
+    <div>
+      <div class="label reveal"><span data-i18n="legacy.aiCode.copy.012">Демо</span></div>
+      <h2 class="h2 reveal d1"><span data-i18n="legacy.aiCode.copy.221">Покажем, как идея превращается в софт.</span><br><em><span data-i18n="legacy.aiCode.copy.222">Через AI IDE и машинный язык намерений.</span></em></h2>
+      <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.aiCode.copy.223">
+        SHTENCOCODE — продукт для разработчиков, продактов, founders, агентств и тех‑компаний,
+        которым нужно быстрее писать, проверять, запускать и масштабировать софт.
+      </span></p>
+      <div class="card g reveal d3" style="margin-top:30px">
+        <div class="title"><span data-i18n="legacy.aiCode.copy.224">Что входит в демо</span></div>
+        <div class="list">
+          <div><span data-i18n="legacy.aiCode.copy.225">AI IDE: project tree, chat, compiler, semantic graph</span></div>
+          <div><span data-i18n="legacy.aiCode.copy.226">AI Language: DSL → IR → Python pipeline</span></div>
+          <div><span data-i18n="legacy.aiCode.copy.227">multi‑agent coding: planner/researcher/coder/executor/reviewer</span></div>
+          <div><span data-i18n="legacy.aiCode.copy.228">sandbox, LSP, MCP, tools, browser automation и turbo inference</span></div>
+        </div>
+      </div>
+    </div>
+    <form class="card form reveal d2" onsubmit="event.preventDefault(); alert(window.SynergyPortalLanguage&&window.SynergyPortalLanguage.t('legacy.aiCode.runtime.formSaved')||'Заявка сохранена в демо-форме. Подключите Telegram Bot / CRM webhook перед публикацией.');">
+      <input placeholder="Имя / команда" data-i18n-placeholder="legacy.aiCode.attr.005">
+      <input placeholder="Telegram или email" data-i18n-placeholder="legacy.aiCode.attr.006">
+      <input placeholder="Кто вы: dev, PM, CTO, founder, компания?" data-i18n-placeholder="legacy.aiCode.attr.007">
+      <textarea placeholder="Что хотите делать быстрее: MVP, SaaS, API, боты, IDE, автоматизация разработки, AI Language?" data-i18n-placeholder="legacy.aiCode.attr.008"></textarea>
+      <button class="cta cta-g" type="submit"><span data-i18n="legacy.aiCode.copy.020">Получить демо →</span></button>
+      <p class="small"><span data-i18n="legacy.aiCode.copy.229">Форма демонстрационная. Для боевого сайта подключается Telegram Bot, CRM webhook или почта.</span></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><span data-i18n="legacy.aiCode.copy.230">© 2026 SHTENCOCODE · AI VibeCoding Platform</span></div>
+    <div><span data-i18n="legacy.aiCode.copy.231">AI IDE · AI Language · Multi-Agent Coding · Sandbox · LSP · MCP · Turbo Inference</span></div>
+  </div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); }});
+},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+
+<section class="sinergy-vision" id="sinergy-vision" aria-labelledby="sinergy-vision-title">
+  <h2 id="sinergy-vision-title"><span data-i18n="legacy.aiCode.copy.232">Код, который команда может принять и сопровождать</span></h2>
+  <p class="sinergy-vision-intro"><span data-i18n="legacy.aiCode.copy.233">Разработчик начинает с задачи и получает изменения, которые можно прочитать, проверить и при необходимости откатить.</span></p>
+  <div class="sinergy-story" id="sinergy-story">
+    <h3><span data-i18n="legacy.aiCode.copy.234">Разработка помогает быстрее воплощать полезные идеи</span></h3>
+    <p><span data-i18n="legacy.aiCode.copy.235">Человек с хорошим пониманием задачи может приблизиться к работающему продукту, а опытный разработчик — уделить больше времени архитектуре и качеству. В идеальном процессе идея постепенно становится спецификацией, понятным изменением и проверенным поведением программы.</span></p>
+    <p><span data-i18n="legacy.aiCode.copy.236">Команда сохраняет собственное понимание системы. Обсуждение кода, объяснение решений и воспроизводимые проверки помогают новым людям включаться в работу и поддерживать продукт после первого запуска.</span></p>
+    <p class="sinergy-story-invitation"><span data-i18n="legacy.aiCode.copy.237">Выберите небольшую задачу с понятным результатом и проследите её от описания до принятого изменения.</span></p>
+  </div>
+  <div class="sinergy-vision-grid">
+    <div><h3><span data-i18n="legacy.aiCode.copy.238">Как это работает на практике</span></h3><p><span data-i18n="legacy.aiCode.copy.239">Выберите один дефект с воспроизводимым сценарием. Подготовьте изменение в отдельной ветке, прогоните тесты и передайте коллегам контекст ревью.</span></p></div>
+    <div><h3><span data-i18n="legacy.aiCode.copy.240">Что проверять</span></h3><p><span data-i18n="legacy.aiCode.copy.241">Сопоставьте время до принятого изменения, число повторно открытых дефектов и объём ручной доработки.</span></p></div>
+  </div>
+  <div class="sinergy-vision-depth">
+    <div class="sinergy-vision-outcome"><h3><span data-i18n="legacy.aiCode.copy.242">Как выглядит результат</span></h3><p><span data-i18n="legacy.aiCode.copy.243">Разработчик получает читаемый diff, который коллега может принять после проверки. Через полгода команда понимает, зачем было внесено изменение и как воспроизвести проблемный сценарий.</span></p></div>
+    <div class="sinergy-vision-detail"><h3><span data-i18n="legacy.aiCode.copy.244">Что показать на примере</span></h3><p><span data-i18n="legacy.aiCode.copy.245">В демонстрации начните с обращения пользователя, воспроизведите сбой, проверьте предложенный патч и покажите ход ревью. Для изменений данных отдельно покажите восстановление после частичного сбоя.</span></p></div>
+    <div class="sinergy-vision-detail"><h3><span data-i18n="legacy.aiCode.copy.246">На чём держится доверие</span></h3><p><span data-i18n="legacy.aiCode.copy.247">Оцените объём доработки, время до принятия и качество теста, который ловит исходную ошибку. Публикуйте описание ограничений доступа к коду и способ удаления переданного контекста, если он хранится.</span></p></div>
+  </div>
+  <a class="sinergy-vision-link" href="../sinergy-api/sinergy_api.html"><span data-i18n="legacy.aiCode.copy.248">Посмотреть интеграцию для разработчиков</span></a>
+</section>
+<script src="../../../assets/portal-language.js" defer data-synergy-portal-language></script>
+<script src="../../../assets/portal-theme-switch.js" defer data-synergy-portal-theme-switch></script>
+</body>
+</html>

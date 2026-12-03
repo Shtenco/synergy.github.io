@@ -1,0 +1,43 @@
+/* SYNERGY Wallet SYN26 light palette, independent iframe styles. */
+:root{color-scheme:light;--bg:#f7faf8;--panel:#fff;--panel2:#f2f8f4;--line:#dce9e0;--line2:#cee1d3;--text:#193827;--muted:#647f6e;--green:#16834e;--green-soft:#eaf7ee;--green-line:#b8dbc3;--danger:#b74556}
+html,body{background:#f7faf8!important;color:#1b3b29!important;color-scheme:light}
+.mw-app{width:min(100%,830px);padding:22px clamp(10px,2.6vw,26px) 120px!important;margin:0 auto}
+.mw-head h1{color:#204631}.mw-head p{color:#738a78}.mw-icon-btn{background:#fff;color:#197946;border:1px solid var(--line)}
+.mw-setup{background:linear-gradient(145deg,#edf8f0,#fff)!important;box-shadow:none!important;border-color:#cfe6d6}
+.mw-setup-action{background:#fff;color:#254d35;border-color:#d9e8de;min-width:0}
+.mw-setup-action.primary{background:#e9f7ee!important;border-color:#aad7b8!important}.mw-setup-action.primary>span{background:#16834e!important;color:#fff}
+.mw-setup-action>span{background:#edf7ef;color:#28704a}.mw-setup-action>small,.mw-meta small,.mw-value small{color:#708476!important}
+.mw-network-label{height:auto;min-height:40px;padding:14px 2px 8px;border-color:#e4ece5;gap:12px;justify-content:space-between}
+.mw-network-label span{color:#708576!important}.mw-network-label.mw-synergy-network span:first-child{color:#126e3d!important;font-size:10px;letter-spacing:.07em}
+.mw-status-coming{font-size:8px!important;line-height:1.4;text-align:right;color:#728b77!important}
+.mw-asset{background:#fff!important;color:#1b3b2a!important;border-bottom:1px solid #e4ece6!important;border-radius:0;min-width:0;gap:10px}
+.mw-asset:hover,.mw-asset:active{background:#f2f9f4!important}.mw-asset>i{color:#98ac9c}
+.mw-logo.mw-syna{background:#187849!important;color:#fff!important;border:1px solid #187849;border-radius:13px;font-size:24px}
+.mw-syna-asset{background:linear-gradient(110deg,#eaf6ee,#fff)!important;border:1px solid #cde6d5!important;border-radius:13px!important;padding:13px!important;margin:8px 0 0;box-shadow:0 5px 20px rgba(19,92,47,.045)}
+.mw-syna-hint{color:#6f8275;font-size:10px;line-height:1.65;margin:8px 3px 22px}
+.mw-backdrop{background:rgba(16,44,26,.32)}.mw-sheet{background:#fff!important;color:#1d3a29!important;box-shadow:0 -20px 60px rgba(17,52,28,.17)!important;border:1px solid #d5e8da!important;left:50%!important;width:min(100%,752px)!important}
+.mw-sheet-close,.mw-link-btn,.mw-secondary{color:#35664a!important;background:#f0f7f2!important;border:1px solid #d9e9dd!important}
+.mw-sheet-grip{background:#c4d9ca}.mw-sheet-title h2,.mw-sheet-balance strong{color:#1c442f}.mw-address code{color:#254e36!important}
+.mw-form input,.mw-form textarea,.mw-form select,.mw-seed-field,.mw-seed span{background:#fafdfe!important;color:#264732!important;border:1px solid #d8e8de!important;color-scheme:light!important}
+.mw-form label,.mw-import-intro span,.mw-create-card p{color:#607a68!important}
+.mw-create-card,.mw-import-intro{background:#f1faf3!important;border-color:#d0e6d6!important}
+.mw-primary{background:#16834e!important;color:#fff!important;box-shadow:none!important}.mw-primary:disabled{opacity:.45}
+.mw-toast{background:#fdfefd!important;border:1px solid #d0e3d6!important;color:#235037!important;box-shadow:0 8px 25px rgba(22,58,33,.12)!important}
+.mw-btc,.mw-usdt,.mw-usdc,.mw-trx{color:#fff}
+.mw-network-chips span{background:#f5fbf6!important;color:#55715e!important;border-color:#d7e8dd!important}
+@media(max-width:400px){.mw-network-label.mw-synergy-network{align-items:center}.mw-network-label.mw-synergy-network span:first-child{max-width:56%;line-height:1.5}.mw-status-coming{max-width:44%}.mw-asset{grid-template-columns:42px minmax(0,1fr) minmax(60px,auto) 8px}.mw-value b{font-size:11px!important}}
+
+/* v8.6: no gesture dead-end in the nested Android wallet WebView. */
+html,body{height:auto!important;min-height:100%!important;max-height:none!important;
+  overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;
+  overscroll-behavior-y:auto!important;touch-action:pan-y!important}
+.mw-app{height:auto!important;min-height:100vh!important;overflow:visible!important}
+.mw-logo.mw-syna{padding:0!important;border-radius:50%!important;
+  background:#073a23!important;border:0!important;overflow:hidden!important}
+.mw-syna-brand-img{display:block;width:100%!important;height:100%!important;
+  object-fit:contain!important;border-radius:50%!important;background:#073a23}
+
+/* v8.7: SYNA is a normal wallet row directly after Bitcoin, not a highlighted product. */
+.mw-syna-asset,.mw-syna-asset:hover{background:#fff!important;border:0!important;border-bottom:1px solid #e4ece6!important;border-radius:0!important;padding:11px 2px!important;margin:0!important;box-shadow:none!important}
+.mw-syna-asset .mw-logo{border-radius:50%!important;background:#f1f6f2!important;border:0!important}
+.mw-syna-asset .mw-meta small{color:#708476!important}

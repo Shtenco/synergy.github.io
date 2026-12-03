@@ -1,0 +1,19 @@
+{
+  "smm.busInbox.meta.title": "SYNERGY BUS · Уваходныя для ІІ SMM",
+  "smm.busInbox.meta.description": "Уваходныя задачы ад ІІ Фінансіста і ІІ Вольгі сабраны ў адным спісе.",
+  "smm.busInbox.copy.001": "SYNERGY BUS → ІІ SMM",
+  "smm.busInbox.copy.002": "Задачы па кантэнце, дасланыя з ІІ Фінансіста праз ІІ Вольгу. Допісы публікуюцца асобна; гэтая старонка збірае ідэі ў адным месцы.",
+  "smm.busInbox.placeholder.secret": "Сакрэт доступу да SINERGY BUS",
+  "smm.busInbox.aria.secret": "Сакрэт доступу да SINERGY BUS",
+  "smm.busInbox.copy.003": "Абнавіць",
+  "smm.busInbox.copy.004": "Увядзіце сакрэт доступу і націсніце «Абнавіць».",
+  "smm.busInbox.runtime.state.genericError": "Памылка",
+  "smm.busInbox.runtime.state.httpError": "HTTP {status}",
+  "smm.busInbox.runtime.state.loading": "Загрузка…",
+  "smm.busInbox.runtime.state.empty": "Пакуль няма задач ад ІІ Фінансіста / ІІ Вольгі.",
+  "smm.busInbox.runtime.action.copy": "Скапіяваць тэкст",
+  "smm.busInbox.runtime.action.markDone": "Адзначыць выкананай",
+  "smm.busInbox.runtime.state.done": "Выканана",
+  "smm.busInbox.runtime.state.pending": "Чакае апрацоўкі",
+  "smm.busInbox.runtime.state.new": "Новая задача"
+}

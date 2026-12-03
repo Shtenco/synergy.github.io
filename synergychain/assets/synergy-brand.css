@@ -1,0 +1,9 @@
+/* Shared brand lockup: one spelling and one bilingual hierarchy on every page. */
+.synergy-brand-lockup{display:flex;flex-direction:column;min-width:0;line-height:1.08;white-space:normal}
+.synergy-brand-primary{display:block;font-weight:800;letter-spacing:-.045em;font-size:clamp(15px,1.45vw,21px);color:inherit}
+.synergy-brand-subtitle{display:block;margin-top:5px;font-size:clamp(8px,.68vw,10px);font-weight:800;letter-spacing:.055em;line-height:1.25;color:#168c4e}
+.app-sidebar .synergy-brand-subtitle{color:#9ce5b1}
+.sl-brand .synergy-brand-primary{font-size:inherit;letter-spacing:inherit}
+.sl-brand .synergy-brand-subtitle{font-size:10px;letter-spacing:.08em}
+.synergy-brand-lockup[data-synergy-brand-ready]{overflow-wrap:anywhere}
+@media(max-width:680px){.synergy-brand-primary{font-size:15px}.synergy-brand-subtitle{font-size:8px;letter-spacing:.035em}.sl-brand .synergy-brand-subtitle{font-size:8px}}

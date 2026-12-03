@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru" data-portal-surface="modern" data-top10-shell="true">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Локальный semantic DSL inspector AI LANGUAGE PRO"><meta name="robots" content="noindex,follow">
+  <title>AI LANGUAGE PRO · Semantic Inspector</title>
+  <script>(function(){var r=document.documentElement,t='';try{t=localStorage.getItem('synergy.portal.theme')||''}catch(e){}r.dataset.portalTheme=(t==='dark'||t==='light')?t:'light';r.style.colorScheme=r.dataset.portalTheme})();</script>
+  <link rel="stylesheet" href="../../assets/portal-theme-system.css"><link rel="stylesheet" href="../../assets/top10-product-brand.css"><link rel="stylesheet" href="../../assets/portal-theme-switch.css">
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:var(--sc-canvas);color:var(--sc-text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--sc-accent-strong)}.al-shell{width:min(1120px,calc(100% - 36px));margin:auto}.al-header{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--sc-surface) 93%,transparent);border-bottom:1px solid var(--sc-border);backdrop-filter:blur(14px)}.al-nav{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}.al-brand{font-weight:900;letter-spacing:.06em;text-decoration:none;color:var(--sc-text)}.al-brand span,.al-kicker{color:var(--sc-accent)}.al-links{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}.al-hero{padding:44px 0 20px}.al-kicker{font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}h1{font-size:clamp(32px,5vw,56px);line-height:1.04;letter-spacing:-.04em;margin:10px 0}.al-lead{max-width:800px;color:var(--sc-muted);font-size:17px}.al-note{border-left:4px solid var(--sc-warning);background:var(--sc-warning-soft);padding:13px 15px;border-radius:8px}.al-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:20px 0}.al-card{background:var(--sc-surface);border:1px solid var(--sc-border);border-radius:18px;padding:20px;box-shadow:var(--sc-shadow-card)}h2{font-size:20px;margin:0 0 6px}.al-caption{font-size:13px;color:var(--sc-muted);margin:0 0 14px}.al-source{width:100%;min-height:360px;resize:vertical;border:1px solid var(--sc-border);border-radius:12px;background:var(--sc-raised);color:var(--sc-text);padding:14px;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}.al-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.al-btn{border:0;border-radius:10px;background:var(--sc-accent);color:var(--sc-on-accent);font-weight:750;padding:10px 14px;cursor:pointer}.al-btn.secondary{border:1px solid var(--sc-border);background:var(--sc-raised);color:var(--sc-text)}.al-btn:disabled{opacity:.55;cursor:not-allowed}.al-status{min-height:26px;color:var(--sc-muted);font-size:13px}.al-status[data-kind="error"]{color:var(--sc-danger)}.al-status[data-kind="success"]{color:var(--sc-success)}.al-output{display:grid;gap:10px}.al-node{border:1px solid var(--sc-border);border-radius:10px;padding:10px 12px;background:var(--sc-raised);overflow-wrap:anywhere}.al-node small{display:block;color:var(--sc-muted)}.al-node strong{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px}.al-edge{font-size:12px;color:var(--sc-muted);padding-left:18px}.al-json{width:100%;min-height:165px;resize:vertical;border:1px solid var(--sc-border);border-radius:10px;background:var(--sc-raised);color:var(--sc-text);padding:12px;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}.al-footer{color:var(--sc-muted);font-size:13px;padding:18px 0 36px}@media(max-width:760px){.al-grid{grid-template-columns:1fr}.al-nav{align-items:flex-start;flex-direction:column;padding:14px 0}.al-source{min-height:270px}}
+  </style>
+  <style>.al-diagnostics{margin:0;padding:0 0 0 22px;color:var(--sc-danger);font-size:13px}</style>
+</head>
+<body>
+  <header class="al-header"><div class="al-shell al-nav"><a class="al-brand" href="../../ecosystem/"><span>SYNERGY</span> · AI LANGUAGE PRO</a><nav class="al-links" aria-label="Навигация"><a href="../../ecosystem/">Каталог</a><a href="../ai-coder/">AI CODER</a><a href="../smallworld/">SMALLWORLD</a></nav></div></header>
+  <main class="al-shell">
+    <section class="al-hero"><div class="al-kicker">Line DSL · AST · Semantic graph</div><h1>Semantic Inspector</h1><p class="al-lead">Проверьте структуру .ailang инструкций, constraints и связей semantic graph. Разбор полностью выполняется в браузере; исходный текст не отправляется на сервер.</p></section>
+    <div class="al-note" role="note"><strong>Исследовательский preview.</strong> Это визуализация формата DSL и графа, а не доказательство смысла программы. В этой странице отключены AI-agent, сетевые запросы и генерация исполняемого кода.</div>
+    <div class="al-grid">
+      <section class="al-card"><h2>Источник .ailang</h2><p class="al-caption">Формат: ACTION TARGET | constraint 1; constraint 2. Пустые строки и строки с # пропускаются. Ограничение: 20 000 символов / 200 инструкций; цель и constraint — до 240 символов.</p><label for="source"><strong>Инструкции</strong></label><textarea id="source" class="al-source" maxlength="20000" spellcheck="false" autocomplete="off">generate rest_api | auth; pagination
+validate schema
+emit docs | concise</textarea><div class="al-actions"><button id="parse" class="al-btn" type="button">Построить semantic graph</button><button id="download" class="al-btn secondary" type="button" disabled>Скачать JSON</button></div><p id="status" class="al-status" role="status" aria-live="polite"></p><ul id="diagnostics" class="al-diagnostics" aria-live="polite"></ul></section>
+      <section class="al-card"><h2>AST и semantic graph</h2><p class="al-caption">Каждая инструкция становится узлом, constraints — дочерними узлами с отношением constrained_by.</p><div id="graph" class="al-output" aria-live="polite"></div><label for="json"><strong>Структурированный trace</strong></label><textarea id="json" class="al-json" readonly spellcheck="false" placeholder="Граф появится после разбора."></textarea></section>
+    </div>
+    <section class="al-card"><h2>Смежные продукты</h2><p class="al-caption">Только ручная навигация; DSL и trace не передаются.</p><div class="al-actions"><a href="../ai-coder/">AI CODER · Evidence Workspace</a><a href="../smallworld/">SMALLWORLD / NEXUS</a><a href="../../ai/">AI Workspace</a></div></section>
+    <footer class="al-footer">Парсер не проверяет корректность сгенерированного кода и не запускает compiler/agent. Не вставляйте секреты в публичную веб-страницу.</footer>
+  </main>
+  <script>
+    (() => {
+      'use strict';
+      const source = document.getElementById('source'), graph = document.getElementById('graph'), json = document.getElementById('json'), status = document.getElementById('status'), diagnostics = document.getElementById('diagnostics'), download = document.getElementById('download');
+      let latest = '', parseVersion = 0;
+      function parse(text) {
+        if (text.length > 20000) throw new Error('Превышен лимит 20 000 символов.');
+        const instructions = [], errors = [];
+        for (const [index, raw] of text.split(/\r?\n/).entries()) {
+          const line = raw.trim(); if (!line || line.startsWith('#')) continue;
+          if (/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(raw)) { errors.push(`Строка ${index + 1}: управляющие символы запрещены.`); continue; }
+          const divider = line.indexOf('|'), left = (divider < 0 ? line : line.slice(0, divider)).trim(), right = divider < 0 ? '' : line.slice(divider + 1);
+          const match = left.match(/^([A-Za-z][A-Za-z0-9_-]{0,63})\s+(.+)$/);
+          if (!match) { errors.push(`Строка ${index + 1}: ожидалось ACTION TARGET; ACTION должен начинаться с латинской буквы.`); continue; }
+          const target = match[2].trim(), constraints = right ? right.split(';').map(v => v.trim()).filter(Boolean) : [];
+          if (target.length > 240) errors.push(`Строка ${index + 1}: TARGET длиннее 240 символов.`);
+          if (constraints.length > 32) errors.push(`Строка ${index + 1}: больше 32 constraints.`);
+          if (constraints.some(value => value.length > 240)) errors.push(`Строка ${index + 1}: constraint длиннее 240 символов.`);
+          instructions.push({ source_line: index + 1, action: match[1].toLowerCase(), target, constraints });
+        }
+        if (!instructions.length && !errors.length) errors.push('Нет инструкций для разбора.');
+        if (instructions.length > 200) errors.push('Превышен лимит 200 инструкций.');
+        const nodeCount = 1 + instructions.reduce((total, instruction) => total + 1 + instruction.constraints.length, 0);
+        if (nodeCount > 600) errors.push('Превышен лимит 600 semantic nodes.');
+        if (errors.length) { const error = new Error(`${errors.length} замечание(й) к DSL.`); error.diagnostics = errors; throw error; }
+        const nodes = [{ id: 'program', kind: 'root', value: 'AIProgram' }], edges = [];
+        instructions.forEach((instruction, idx) => {
+          const id = `instr_${idx + 1}`; nodes.push({ id, kind: 'instruction', source_line: instruction.source_line, value: `${instruction.action}:${instruction.target}` }); edges.push({ source: 'program', relation: 'contains', target: id });
+          instruction.constraints.forEach((constraint, ci) => { const cid = `${id}_constraint_${ci + 1}`; nodes.push({ id: cid, kind: 'constraint', source_line: instruction.source_line, value: constraint }); edges.push({ source: id, relation: 'constrained_by', target: cid }); });
+        });
+        return { schema_version: '1.0.0', parser_version: 'portal-dsl-inspector/1.1.0', origin: 'local-browser-preview', generated_at: new Date().toISOString(), source_sha256: '', compiler_execution: false, instructions, ast: { instructions }, semantic_graph: { nodes, edges } };
+      }
+      source.addEventListener('input', () => { parseVersion++; latest = ''; graph.replaceChildren(); diagnostics.replaceChildren(); json.value = ''; download.disabled = true; status.dataset.kind = ''; status.textContent = 'Источник изменён. Постройте новый trace перед экспортом.'; });
+      document.getElementById('parse').addEventListener('click', async () => {
+        const version = ++parseVersion, input = source.value; status.dataset.kind = ''; graph.replaceChildren(); diagnostics.replaceChildren(); download.disabled = true; json.value = ''; latest = '';
+        try {
+          const result = parse(input);
+          if (!globalThis.crypto?.subtle) throw new Error('Для source SHA-256 откройте страницу через HTTPS или localhost.');
+          const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
+          if (version !== parseVersion || input !== source.value) return;
+          result.source_sha256 = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+          latest = JSON.stringify(result, null, 2); json.value = latest;
+          for (const node of result.semantic_graph.nodes) { const card = document.createElement('article'); card.className = 'al-node'; const title = document.createElement('strong'); title.textContent = node.value; const meta = document.createElement('small'); meta.textContent = `${node.id} · ${node.kind}${node.source_line ? ` · строка ${node.source_line}` : ''}`; card.append(title, meta); graph.append(card); }
+          for (const edge of result.semantic_graph.edges) { const item = document.createElement('div'); item.className = 'al-edge'; item.textContent = `${edge.source} —${edge.relation}→ ${edge.target}`; graph.append(item); }
+          download.disabled = false; status.dataset.kind = 'success'; status.textContent = `${result.instructions.length} instruction(s), ${result.semantic_graph.nodes.length} node(s), ${result.semantic_graph.edges.length} edge(s). Локальный SHA-256 источника включён; код не запускается.`;
+        } catch (error) {
+          if (version !== parseVersion) return;
+          status.dataset.kind = 'error'; status.textContent = error.message;
+          const messages = error.diagnostics || [];
+          for (const message of messages.slice(0, 25)) { const item = document.createElement('li'); item.textContent = message; diagnostics.append(item); }
+          if (messages.length > 25) { const item = document.createElement('li'); item.textContent = `Показаны первые 25 из ${messages.length} замечаний.`; diagnostics.append(item); }
+        }
+      });
+      download.addEventListener('click', () => { if (!latest) return; const url = URL.createObjectURL(new Blob([latest], { type: 'application/json' })); const link = document.createElement('a'); link.href = url; link.download = 'ai-language-semantic-trace.json'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); });
+    })();
+  </script>
+  <script src="../../assets/portal-theme-switch.js" defer></script><script src="../../assets/pages-runtime.js" defer></script>
+  <script src="../../assets/product-cross-sell.js" data-product-id="ai-language-pro" defer></script>
+</body>
+</html>

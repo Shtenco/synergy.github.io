@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<link rel="icon" href="https://synergychain.ru/favicon.png?v=20260503" type="image/png">
+<link rel="shortcut icon" href="https://synergychain.ru/favicon.ico?v=20260503" type="image/x-icon">
+<link rel="apple-touch-icon" href="https://synergychain.ru/favicon.png?v=20260503">
+<title data-i18n="legacy.budget.copy.001">Budget — Управление бюджетом | СИНЕРГИЯ</title>
+<meta name="description" content="Budget СИНЕРГИЯ — ИИ-управление бюджетом. Оптимизация расходов." data-i18n-content="legacy.budget.attr.001"/>
+<meta name="keywords" content="Budget, бюджет, финансы" data-i18n-content="legacy.budget.attr.002"/>
+<meta property="og:title" content="Budget — Управление бюджетом | СИНЕРГИЯ" data-i18n-content="legacy.budget.attr.003"/>
+<meta property="og:description" content="Budget СИНЕРГИЯ — ИИ-управление бюджетом. Оптимизация расходов." data-i18n-content="legacy.budget.attr.001"/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://synergychain.ru/budget/"/>
+<title data-i18n="legacy.budget.copy.001">Budget — Управление бюджетом | СИНЕРГИЯ</title>
+<meta name="description" content="Budget СИНЕРГИЯ — ИИ-управление бюджетом. Оптимизация расходов." data-i18n-content="legacy.budget.attr.001"/>
+<meta name="keywords" content="Budget, бюджет, финансы" data-i18n-content="legacy.budget.attr.002"/>
+<meta property="og:title" content="Budget — Управление бюджетом | СИНЕРГИЯ" data-i18n-content="legacy.budget.attr.003"/>
+<meta property="og:description" content="Budget СИНЕРГИЯ — ИИ-управление бюджетом. Оптимизация расходов." data-i18n-content="legacy.budget.attr.001"/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://synergychain.ru/budget/"/>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="legacy.budget.copy.002">SINERGY BLOCKCHAIN BUDGET | AI-юрист, escrow и пост-квантовая система доверия</title>
+<meta name="description" content="SINERGY BLOCKCHAIN BUDGET — пост-квантовый блокчейн бюджет, AI blockchain lawyer, escrow-депонирование активов, юридические договоры + смарт-контракты, клеточные автоматы, DAO, консорциумы, бизнес, люди и государства." data-i18n-content="legacy.budget.attr.004">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<rect width='100' height='100' rx='18' fill='black'/><text x='50' y='66' font-size='32' text-anchor='middle' fill='%2300e664' font-family='Arial' font-weight='900'>LAW</text></svg>">
+<style>
+:root{
+  --g:#00e664;--g2:#00c250;--g3:rgba(0,230,100,.12);--g4:rgba(0,230,100,.06);
+  --blk:#000;--b1:#070707;--b2:#101010;--b3:#171717;--b4:#242424;
+  --w:#fff;--w2:rgba(255,255,255,.86);--w3:rgba(255,255,255,.56);--w4:rgba(255,255,255,.25);
+  --bdr:rgba(0,230,100,.2);--bdr2:rgba(255,255,255,.08);
+  --red:#ff5151;--red2:rgba(255,81,81,.11);--gold:#f2c15b;--gold2:rgba(242,193,91,.1);
+  --serif:'Instrument Serif',Georgia,serif;--display:'Bebas Neue',sans-serif;--mono:'DM Mono',monospace;--body:'Manrope',sans-serif;
+  --r2:10px;--r3:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0} html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--blk);color:var(--w);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit} button,input,textarea{font-family:inherit}
+.wrap{max-width:1220px;margin:0 auto;padding:0 40px}.wide{max-width:1460px;margin:0 auto;padding:0 40px}.sec{padding:105px 0}.divider{height:1px;background:linear-gradient(90deg,transparent,var(--bdr),transparent)}
+nav{position:fixed;top:0;left:0;right:0;height:66px;z-index:999;display:flex;align-items:center;padding:0 36px;background:rgba(0,0,0,.93);border-bottom:1px solid var(--bdr);backdrop-filter:blur(24px)}
+.logo{font-family:var(--display);font-size:22px;letter-spacing:4px;color:var(--g);margin-right:auto}.logo span{color:#fff}
+.nav{display:flex;gap:4px}.nav a{font-size:12px;font-weight:700;color:var(--w3);padding:8px 12px;border-radius:var(--r2);transition:.2s}.nav a:hover{color:var(--g);background:var(--g3)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 30px;border-radius:var(--r2);font-weight:800;font-size:14px;border:1px solid var(--bdr);transition:.25s}
+.cta-g{background:var(--g);color:#000}.cta-g:hover{background:#fff;transform:translateY(-2px);box-shadow:0 15px 45px rgba(0,230,100,.35)}
+.cta-o{color:var(--w2);background:transparent}.cta-o:hover{color:var(--g);background:var(--g3)}
+.label{font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--g);display:flex;align-items:center;gap:10px;margin-bottom:18px}.label:before{content:'';width:32px;height:1px;background:var(--g)}
+.h1{font-family:var(--display);font-size:clamp(60px,11vw,158px);line-height:.86;letter-spacing:2px}.h1 em,.h2 em{color:var(--g);font-style:normal}
+.h2{font-size:clamp(30px,5vw,62px);line-height:1.07;font-weight:900}.lead{font-size:19px;line-height:1.85;color:var(--w2);max-width:960px}.text{font-size:15px;line-height:1.82;color:var(--w3)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:2px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.card{background:var(--b2);border:1px solid var(--bdr2);border-radius:var(--r3);padding:30px;transition:.25s}.card:hover{border-color:var(--bdr);transform:translateY(-4px)}.card.g{background:var(--g3);border-color:var(--bdr)}.card.gold{background:var(--gold2);border-color:rgba(242,193,91,.28)}.card.red{background:var(--red2);border-color:rgba(255,81,81,.28)}
+.k{font-family:var(--display);font-size:clamp(38px,6vw,74px);color:var(--g);line-height:1}.small{font-size:12px;color:var(--w3);line-height:1.65}.title{font-size:17px;font-weight:900;color:#fff;margin:10px 0}
+.hero{min-height:calc(100vh - 66px);padding:145px 0 86px;position:relative;overflow:hidden;display:flex;align-items:center}
+.hero:before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 62% at 50% 35%,black 30%,transparent 78%)}
+.hero:after{content:'';position:absolute;width:880px;height:880px;top:-300px;right:-220px;background:radial-gradient(circle,rgba(0,230,100,.16),transparent 70%)}
+.hero .wrap{position:relative;z-index:1;width:100%}.hero-line{font-family:var(--serif);font-size:clamp(20px,2.7vw,32px);line-height:1.35;color:var(--w2);font-style:italic;max-width:1000px;margin-top:24px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--bdr2);border-radius:var(--r3);overflow:hidden;margin-top:60px}.stat{padding:34px 24px;background:rgba(16,16,16,.78);border-right:1px solid var(--bdr2)}.stat:last-child{border-right:0}
+.mq-w{overflow:hidden;border-top:1px solid var(--bdr2);border-bottom:1px solid var(--bdr2);background:var(--b1);padding:15px 0}.mq{display:flex;gap:70px;width:max-content;animation:mq 30s linear infinite}.mq span{font-family:var(--display);font-size:24px;letter-spacing:4px;color:var(--w4);white-space:nowrap}.mq b{color:var(--g);margin-right:8px}@keyframes mq{to{transform:translateX(-50%)}}
+.steps{display:flex;flex-direction:column}.step{display:grid;grid-template-columns:58px 1fr;gap:22px}.num{width:58px;height:58px;border:1px solid var(--bdr);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);color:var(--g);background:#000;position:relative}.step:not(:last-child) .num:after{content:'';position:absolute;top:58px;bottom:-68px;width:2px;background:linear-gradient(var(--g),var(--bdr2))}.sc{padding:11px 0 42px}
+.list{display:grid;gap:8px;margin-top:18px}.list div{font-size:13px;color:var(--w2);padding:10px 12px;background:rgba(255,255,255,.04);border-left:2px solid var(--g)}
+.matrix{border:1px solid var(--bdr);border-radius:var(--r3);padding:28px;background:radial-gradient(circle at 50% 50%,rgba(0,230,100,.1),rgba(0,0,0,.2) 55%,#050505)}
+.layer{padding:22px;border:1px solid var(--bdr2);border-radius:var(--r2);background:rgba(255,255,255,.035);margin-bottom:14px}.layer:last-child{margin-bottom:0}
+.flow{display:grid;grid-template-columns:1fr 46px 1fr 46px 1fr;gap:10px;align-items:center}.arrow{font-family:var(--display);font-size:42px;color:var(--g);text-align:center}
+.device{border:1px solid var(--bdr);background:linear-gradient(180deg,#111,#050505);border-radius:28px;padding:18px;box-shadow:0 24px 80px rgba(0,230,100,.13)}
+.screen{background:#050505;border:1px solid var(--bdr2);border-radius:20px;padding:22px;min-height:430px;position:relative;overflow:hidden}.screen:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 75% 12%,rgba(0,230,100,.13),transparent 42%);pointer-events:none}
+.bar{height:10px;border-radius:20px;background:rgba(255,255,255,.06);margin:14px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--g);border-radius:20px}
+.form{display:grid;gap:12px} input,textarea{width:100%;background:var(--b3);border:1px solid var(--bdr2);border-radius:var(--r2);padding:15px;color:#fff;outline:none} input:focus,textarea:focus{border-color:var(--g)} textarea{min-height:110px;resize:vertical}
+footer{padding:64px 0;border-top:1px solid var(--bdr2);color:var(--w3)}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;letter-spacing:1px}
+.reveal{opacity:0;transform:translateY(22px);transition:.65s}.reveal.in{opacity:1;transform:none}.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@media(max-width:900px){.wrap,.wide{padding:0 24px}.nav{display:none}.grid2,.grid3,.grid4,.stats,.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}.stat{border-right:0;border-bottom:1px solid var(--bdr2)}.hero{padding-top:116px}.sec{padding:76px 0}.h1{font-size:66px}}
+</style>
+<link rel="stylesheet" href="../assets/vision.css">
+<script data-synergy-portal-theme-preflight>(function(){var r=document.documentElement,p=location.pathname.indexOf("/synergy.github.io/synergychain/themes/legacy-dark/")!==-1,t="";r.dataset.portalSurface=p?"legacy":"modern";try{t=localStorage.getItem("synergy.portal.theme")||""}catch(e){}r.dataset.portalTheme=(t==="light"||t==="dark")?t:"light";r.style.colorScheme=r.dataset.portalTheme;})();</script>
+<link rel="stylesheet" href="../../../assets/portal-theme-system.css" data-synergy-portal-theme-system>
+<link rel="stylesheet" href="../../../assets/portal-theme-switch.css" data-synergy-portal-theme-controls>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#top"><span data-i18n="legacy.budget.copy.003">BLOCKCHAIN</span><span><span data-i18n="legacy.budget.copy.004">BUDGET</span></span></a>
+  <div class="nav">
+    <a href="#pain"><span data-i18n="legacy.budget.copy.005">Боль</span></a><a href="#dream"><span data-i18n="legacy.budget.copy.006">Мечта</span></a><a href="#architecture"><span data-i18n="legacy.budget.copy.007">Архитектура</span></a><a href="#escrow"><span data-i18n="legacy.budget.copy.008">Escrow</span></a><a href="#lawyer"><span data-i18n="legacy.budget.copy.009">AI‑юрист</span></a><a href="#dao"><span data-i18n="legacy.budget.copy.010">DAO</span></a><a href="#state"><span data-i18n="legacy.budget.copy.011">Гос/бизнес</span></a><a href="#contact"><span data-i18n="legacy.budget.copy.012">Демо</span></a>
+  </div>
+<a href="../ai-agro/index.html" style="margin-left:12px;color:#00e664"><span data-i18n="legacy.budget.copy.013">AI AGRO</span></a><a href="../ai-dao-invest/index.html" style="margin-left:12px;color:#f2c15b"><span data-i18n="legacy.budget.copy.014">AI DAO INVEST</span></a></nav>
+
+<div style="padding:10px 40px 0;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap">
+  <a class="cta cta-o" href="../index.html" style="padding:10px 16px;font-size:11px"><span data-i18n="legacy.budget.copy.015">Портал</span></a>
+  <a class="cta cta-o" href="../home/index.html" style="padding:10px 16px;font-size:11px"><span data-i18n="legacy.budget.copy.016">Главный сайт</span></a>
+</div>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="label reveal"><span data-i18n="legacy.budget.copy.017">Post-quantum blockchain budget · escrow · AI lawyer · law ↔ smart contract</span></div>
+    <h1 class="h1 reveal d1"><em><span data-i18n="legacy.budget.copy.003">BLOCKCHAIN</span></em><br><span data-i18n="legacy.budget.copy.004">BUDGET</span></h1><a class="sinergy-vision-jump" href="#sinergy-story"><span data-i18n="legacy.budget.copy.018">Возможности и путь участия</span></a>
+    <p class="hero-line reveal d2"><span data-i18n="legacy.budget.copy.019">
+      Пост‑квантовый блокчейн‑бюджет на базе мета‑платёжной операционной системы SINERGY:
+      юридические договоры дублируются смарт‑контрактами, активы депонируются в escrow,
+      AI‑блокчейн‑юрист и клеточные автоматы следят за исполнением,
+      а стороны больше не могут просто “кинуть” друг друга.
+    </span></p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:42px" class="reveal d3">
+      <a class="cta cta-g" href="#contact"><span data-i18n="legacy.budget.copy.020">Получить демо →</span></a>
+      <a class="cta cta-o" href="#architecture"><span data-i18n="legacy.budget.copy.021">Разобрать архитектуру</span></a>
+    </div>
+    <div class="stats reveal d3">
+      <div class="stat"><div class="k"><span data-i18n="legacy.budget.copy.022">PQ</span></div><div class="small"><span data-i18n="legacy.budget.copy.023">пост‑квантовая криптография как долгосрочный слой цифровой подписи и доверия</span></div></div>
+      <div class="stat"><div class="k"><span data-i18n="legacy.budget.copy.024">ESCROW</span></div><div class="small"><span data-i18n="legacy.budget.copy.025">активы депонируются до выполнения условий: деньги, токены, права, доли, выплаты</span></div></div>
+      <div class="stat"><div class="k"><span data-i18n="legacy.budget.copy.026">LAW↔CODE</span></div><div class="small"><span data-i18n="legacy.budget.copy.027">юридический договор на земле и смарт‑контракт в блокчейне работают синхронно</span></div></div>
+      <div class="stat"><div class="k"><span data-i18n="legacy.budget.copy.028">AI LAWYER</span></div><div class="small"><span data-i18n="legacy.budget.copy.029">ИИ‑юрист проверяет риски, условия, сроки, события и предлагает арбитраж</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="mq-w"><div class="mq">
+  <span><b><span data-i18n="legacy.budget.copy.030">◆</span></b><span data-i18n="legacy.budget.copy.031">POST-QUANTUM BLOCKCHAIN</span></span><span><b><span data-i18n="legacy.budget.copy.030">◆</span></b><span data-i18n="legacy.budget.copy.032">ON-CHAIN ESCROW</span></span><span><b><span data-i18n="legacy.budget.copy.030">◆</span></b><span data-i18n="legacy.budget.copy.033">AI BLOCKCHAIN LAWYER</span></span><span><b><span data-i18n="legacy.budget.copy.030">◆</span></b><span data-i18n="legacy.budget.copy.034">LEGAL CONTRACT ↔ SMART CONTRACT</span></span><span><b><span data-i18n="legacy.budget.copy.030">◆</span></b><span data-i18n="legacy.budget.copy.035">CELLULAR AUTOMATA</span></span><span><b><span data-i18n="legacy.budget.copy.030">◆</span></b><span data-i18n="legacy.budget.copy.036">DAO CONSORTIUM</span></span><span><b><span data-i18n="legacy.budget.copy.030">◆</span></b><span data-i18n="legacy.budget.copy.037">BUDGET TRANSPARENCY</span></span>
+  <span><b><span data-i18n="legacy.budget.copy.030">◆</span></b><span data-i18n="legacy.budget.copy.031">POST-QUANTUM BLOCKCHAIN</span></span><span><b><span data-i18n="legacy.budget.copy.030">◆</span></b><span data-i18n="legacy.budget.copy.032">ON-CHAIN ESCROW</span></span><span><b><span data-i18n="legacy.budget.copy.030">◆</span></b><span data-i18n="legacy.budget.copy.033">AI BLOCKCHAIN LAWYER</span></span><span><b><span data-i18n="legacy.budget.copy.030">◆</span></b><span data-i18n="legacy.budget.copy.034">LEGAL CONTRACT ↔ SMART CONTRACT</span></span><span><b><span data-i18n="legacy.budget.copy.030">◆</span></b><span data-i18n="legacy.budget.copy.035">CELLULAR AUTOMATA</span></span><span><b><span data-i18n="legacy.budget.copy.030">◆</span></b><span data-i18n="legacy.budget.copy.036">DAO CONSORTIUM</span></span><span><b><span data-i18n="legacy.budget.copy.030">◆</span></b><span data-i18n="legacy.budget.copy.037">BUDGET TRANSPARENCY</span></span>
+</div></div>
+
+<section class="sec" id="pain" style="background:var(--b1)">
+  <div class="wrap grid2" style="gap:80px;align-items:start">
+    <div>
+      <div class="label reveal"><span data-i18n="legacy.budget.copy.038">Боль доверия</span></div>
+      <h2 class="h2 reveal d1"><span data-i18n="legacy.budget.copy.039">Люди, компании и государства теряют деньги</span><br><em><span data-i18n="legacy.budget.copy.040">не потому что нет договоров.</span></em></h2>
+      <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.budget.copy.041">
+        Договоры есть. Юристы есть. Суды есть. Но активы всё равно пропадают,
+        подрядчики не выполняют работу, заказчики не платят, бюджеты распиливаются,
+        DAO‑участники нарушают обязательства, а обычный человек остаётся один против бумажной волокиты.
+      </span></p>
+    </div>
+    <div class="card red reveal d2">
+      <div class="title"><span data-i18n="legacy.budget.copy.042">Где ломается старая система</span></div>
+      <div class="list">
+        <div><span data-i18n="legacy.budget.copy.043">договор подписан, но деньги не защищены</span></div>
+        <div><span data-i18n="legacy.budget.copy.044">активы не депонированы, поэтому сторона может исчезнуть</span></div>
+        <div><span data-i18n="legacy.budget.copy.045">суд долго, дорого и не всегда исполнимо</span></div>
+        <div><span data-i18n="legacy.budget.copy.046">человеческий арбитраж можно запутать, затянуть или купить</span></div>
+        <div><span data-i18n="legacy.budget.copy.047">госбюджеты и тендеры непрозрачны до момента скандала</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="dream">
+  <div class="wrap">
+    <div class="label reveal"><span data-i18n="legacy.budget.copy.048">Мечта системы доверия</span></div>
+    <h2 class="h2 reveal d1"><span data-i18n="legacy.budget.copy.049">Договор должен не просто обещать.</span><br><em><span data-i18n="legacy.budget.copy.050">Он должен исполняться.</span></em></h2>
+    <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.budget.copy.051">
+      SINERGY BLOCKCHAIN BUDGET превращает сделку в защищённый контур:
+      стороны подписывают юридический договор, смарт‑контракт дублирует правила,
+      активы блокируются в escrow, условия проверяются AI‑юристом и оракулами,
+      а результат исполняется автоматически или отправляется в арбитраж.
+    </span></p>
+
+    <div class="flow reveal d2" style="margin-top:42px">
+      <div class="card"><div class="k"><span data-i18n="legacy.budget.copy.052">LAW</span></div><div class="title"><span data-i18n="legacy.budget.copy.053">Юридический договор</span></div><p class="small"><span data-i18n="legacy.budget.copy.054">права, обязанности, сроки, условия, ответственность, арбитраж</span></p></div>
+      <div class="arrow"><span data-i18n="legacy.budget.copy.055">→</span></div>
+      <div class="card"><div class="k"><span data-i18n="legacy.budget.copy.024">ESCROW</span></div><div class="title"><span data-i18n="legacy.budget.copy.056">Депонирование</span></div><p class="small"><span data-i18n="legacy.budget.copy.057">активы блокируются до результата или спорного события</span></p></div>
+      <div class="arrow"><span data-i18n="legacy.budget.copy.055">→</span></div>
+      <div class="card g"><div class="k"><span data-i18n="legacy.budget.copy.058">EXEC</span></div><div class="title"><span data-i18n="legacy.budget.copy.059">Исполнение</span></div><p class="small"><span data-i18n="legacy.budget.copy.060">выплата, возврат, штраф, арбитраж или перераспределение</span></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="architecture" style="background:var(--b1)">
+  <div class="wide">
+    <div class="label reveal"><span data-i18n="legacy.budget.copy.061">Архитектура ядра</span></div>
+    <h2 class="h2 reveal d1"><span data-i18n="legacy.budget.copy.062">Это не блокчейн ради блокчейна.</span><br><em><span data-i18n="legacy.budget.copy.063">Это операционная система доверия.</span></em></h2>
+
+    <div class="matrix reveal d2" style="margin-top:44px">
+      <div class="layer">
+        <div class="label"><span data-i18n="legacy.budget.copy.064">Нижний слой · пост‑квантовый блокчейн</span></div>
+        <div class="grid4">
+          <div><div class="title"><span data-i18n="legacy.budget.copy.065">Post‑quantum signatures</span></div><p class="small"><span data-i18n="legacy.budget.copy.066">долгосрочные подписи и идентичность для контрактов, бюджетов и DAO</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.budget.copy.067">Smart contract engine</span></div><p class="small"><span data-i18n="legacy.budget.copy.068">условия, статусы, escrow, milestones, штрафы, возвраты и события</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.budget.copy.069">Immutable ledger</span></div><p class="small"><span data-i18n="legacy.budget.copy.070">неизменяемый журнал решений, транзакций, голосов и арбитража</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.budget.copy.071">Oracle layer</span></div><p class="small"><span data-i18n="legacy.budget.copy.072">внешние факты: документы, API, банки, CRM, поставки, госреестры, датчики</span></p></div>
+        </div>
+      </div>
+
+      <div class="layer">
+        <div class="label"><span data-i18n="legacy.budget.copy.073">Средний слой · мета‑платёжная OS</span></div>
+        <div class="grid4">
+          <div><div class="title"><span data-i18n="legacy.budget.copy.074">SINERGY PAY</span></div><p class="small"><span data-i18n="legacy.budget.copy.075">фиат, крипта, стейблкоины, мерчанты, выплаты, подписки и статусы</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.budget.copy.076">Escrow vaults</span></div><p class="small"><span data-i18n="legacy.budget.copy.077">депонирование активов: деньги, токены, доли, права, резервы, бюджеты</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.budget.copy.078">Conversion engine</span></div><p class="small"><span data-i18n="legacy.budget.copy.079">фиат↔крипто↔стейбл↔токен↔внутренний баланс</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.budget.copy.080">Budget ledger</span></div><p class="small"><span data-i18n="legacy.budget.copy.081">учёт фондов, DAO‑бюджетов, тендеров, субсидий, выплат и резервов</span></p></div>
+        </div>
+      </div>
+
+      <div class="layer">
+        <div class="label"><span data-i18n="legacy.budget.copy.082">Верхний слой · AI‑юрист + автоматы</span></div>
+        <div class="grid4">
+          <div><div class="title"><span data-i18n="legacy.budget.copy.083">AI Blockchain Lawyer</span></div><p class="small"><span data-i18n="legacy.budget.copy.084">проверка договора, рисков, противоречий, сроков, доказательств и событий</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.budget.copy.085">Cellular automata</span></div><p class="small"><span data-i18n="legacy.budget.copy.086">правила поведения контрактов, DAO, бюджетов, штрафов и доверия</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.budget.copy.087">Arbitration cockpit</span></div><p class="small"><span data-i18n="legacy.budget.copy.088">спорные кейсы, доказательства, решения, голосования и human review</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.budget.copy.089">Trust score</span></div><p class="small"><span data-i18n="legacy.budget.copy.090">репутация людей, компаний, DAO и участников на основе истории исполнения</span></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="escrow">
+  <div class="wrap grid2" style="gap:80px;align-items:center">
+    <div>
+      <div class="label reveal"><span data-i18n="legacy.budget.copy.091">Escrow‑депонирование</span></div>
+      <h2 class="h2 reveal d1"><span data-i18n="legacy.budget.copy.092">Главная защита — активы уже внутри системы.</span><br><em><span data-i18n="legacy.budget.copy.093">Кинуть становится технически сложно.</span></em></h2>
+      <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.budget.copy.094">
+        Пока деньги, токены или права не депонированы, договор остаётся обещанием.
+        В Blockchain Budget актив сначала блокируется в escrow‑контуре, потом стороны выполняют условия,
+        и только после подтверждения система распределяет средства.
+      </span></p>
+      <div class="list reveal d3" style="max-width:680px">
+        <div><span data-i18n="legacy.budget.copy.095">деньги депонируются до начала работ или сделки</span></div>
+        <div><span data-i18n="legacy.budget.copy.096">milestone‑выплаты идут по этапам исполнения</span></div>
+        <div><span data-i18n="legacy.budget.copy.097">если условие не выполнено — возврат, штраф или арбитраж</span></div>
+        <div><span data-i18n="legacy.budget.copy.098">все действия фиксируются в ledger и юридическом контуре</span></div>
+        <div><span data-i18n="legacy.budget.copy.099">спорные моменты не скрываются, а переходят в доказательный workflow</span></div>
+      </div>
+    </div>
+    <div class="device reveal d2">
+      <div class="screen">
+        <div class="label"><span data-i18n="legacy.budget.copy.100">Escrow cockpit</span></div>
+        <div class="title"><span data-i18n="legacy.budget.copy.101">Сделка: разработка продукта</span></div>
+        <div class="bar"><i style="width:100%"></i></div><div class="small"><span data-i18n="legacy.budget.copy.102">Активы депонированы · 1 500 000 ₽</span></div>
+        <div class="bar"><i style="width:72%"></i></div><div class="small"><span data-i18n="legacy.budget.copy.103">Milestone 1 · принят AI‑ревью</span></div>
+        <div class="bar"><i style="width:48%"></i></div><div class="small"><span data-i18n="legacy.budget.copy.104">Milestone 2 · ожидает доказательства</span></div>
+        <div class="bar"><i style="width:21%"></i></div><div class="small"><span data-i18n="legacy.budget.copy.105">Risk score · умеренный</span></div>
+        <div class="card g" style="margin-top:28px">
+          <div class="title"><span data-i18n="legacy.budget.copy.106">AI lawyer note</span></div>
+          <p class="small"><span data-i18n="legacy.budget.copy.107">Рекомендуется удержать 20% до подтверждения acceptance criteria заказчиком и независимым ревью.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="lawyer" style="background:var(--b1)">
+  <div class="wrap">
+    <div class="label reveal"><span data-i18n="legacy.budget.copy.083">AI Blockchain Lawyer</span></div>
+    <h2 class="h2 reveal d1"><span data-i18n="legacy.budget.copy.108">Юрист будущего не “уговаривает”.</span><br><em><span data-i18n="legacy.budget.copy.109">Он проверяет, фиксирует и предотвращает конфликт.</span></em></h2>
+    <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.budget.copy.110">
+      AI‑юрист не заменяет суд полностью и не принимает опасные решения без контроля.
+      Его задача — сделать договор машиночитаемым, найти риски до подписания,
+      следить за условиями, собирать доказательства и запускать правильный сценарий:
+      выплата, возврат, штраф, пауза, арбитраж или человеческое подтверждение.
+    </span></p>
+
+    <div class="grid4" style="margin-top:42px">
+      <div class="card reveal"><div class="k"><span data-i18n="legacy.budget.copy.111">SCAN</span></div><div class="title"><span data-i18n="legacy.budget.copy.112">Проверка договора</span></div><p class="small"><span data-i18n="legacy.budget.copy.113">противоречия, лазейки, риски, неясные формулировки, конфликт условий</span></p></div>
+      <div class="card reveal d1"><div class="k"><span data-i18n="legacy.budget.copy.114">WATCH</span></div><div class="title"><span data-i18n="legacy.budget.copy.115">Мониторинг</span></div><p class="small"><span data-i18n="legacy.budget.copy.116">сроки, платежи, документы, события, статусы и evidence log</span></p></div>
+      <div class="card reveal d2"><div class="k"><span data-i18n="legacy.budget.copy.117">RULE</span></div><div class="title"><span data-i18n="legacy.budget.copy.118">Правила автомата</span></div><p class="small"><span data-i18n="legacy.budget.copy.119">если событие X и доказательство Y — запускается сценарий Z</span></p></div>
+      <div class="card g reveal d3"><div class="k"><span data-i18n="legacy.budget.copy.120">ARB</span></div><div class="title"><span data-i18n="legacy.budget.copy.121">Арбитраж</span></div><p class="small"><span data-i18n="legacy.budget.copy.122">подготовка кейса, фактов, таймлайна и предложения решения</span></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec">
+  <div class="wrap grid2" style="gap:80px;align-items:start">
+    <div>
+      <div class="label reveal"><span data-i18n="legacy.budget.copy.123">Клеточные автоматы контрактов</span></div>
+      <h2 class="h2 reveal d1"><span data-i18n="legacy.budget.copy.124">Каждый договор — клетка.</span><br><em><span data-i18n="legacy.budget.copy.125">Каждый бюджет — живой автомат.</span></em></h2>
+      <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.budget.copy.126">
+        Контракт имеет состояние: стороны, сумма, риск, сроки, evidence, репутация, просрочки,
+        escrow, milestones и степень доверия. Клеточный автомат меняет состояние по правилам,
+        которые нельзя “уговорить”, подкупить или ввести в заблуждение эмоциями.
+      </span></p>
+    </div>
+    <div class="steps reveal d2">
+      <div class="step"><div class="num"><span data-i18n="legacy.budget.copy.127">01</span></div><div class="sc"><div class="title"><span data-i18n="legacy.budget.copy.128">Если риск высокий</span></div><p class="small"><span data-i18n="legacy.budget.copy.129">увеличивается escrow, требуется поручительство DAO или усиленный KYC</span></p></div></div>
+      <div class="step"><div class="num"><span data-i18n="legacy.budget.copy.130">02</span></div><div class="sc"><div class="title"><span data-i18n="legacy.budget.copy.131">Если этап выполнен</span></div><p class="small"><span data-i18n="legacy.budget.copy.132">AI‑юрист проверяет доказательства, затем smart contract выпускает milestone‑платёж</span></p></div></div>
+      <div class="step"><div class="num"><span data-i18n="legacy.budget.copy.133">03</span></div><div class="sc"><div class="title"><span data-i18n="legacy.budget.copy.134">Если есть нарушение</span></div><p class="small"><span data-i18n="legacy.budget.copy.135">контракт ставится на паузу, включается штраф, возврат или арбитражный сценарий</span></p></div></div>
+      <div class="step"><div class="num"><span data-i18n="legacy.budget.copy.136">04</span></div><div class="sc"><div class="title"><span data-i18n="legacy.budget.copy.137">Если токсичность повторяется</span></div><p class="small"><span data-i18n="legacy.budget.copy.138">репутация падает, лимиты снижаются, доступ к dao/escrow‑сделкам ограничивается</span></p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="dao" style="background:var(--b1)">
+  <div class="wrap">
+    <div class="label reveal"><span data-i18n="legacy.budget.copy.139">Применение в DAO и консорциумах</span></div>
+    <h2 class="h2 reveal d1"><span data-i18n="legacy.budget.copy.140">DAO без escrow — это доверие на словах.</span><br><em><span data-i18n="legacy.budget.copy.141">DAO с Blockchain Budget — это защищённая экономика.</span></em></h2>
+    <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.budget.copy.142">
+      В DAO SINERGY каждая ячейка может работать как юридический консорциум на земле и блокчейн‑DAO в сети:
+      взаимопомощь, взаимное страхование, инвестиции, дочерние DAO, ликвидация, фонды, выплаты и арбитраж
+      проходят через контрактный и бюджетный слой.
+    </span></p>
+
+    <div class="grid3" style="margin-top:42px">
+      <div class="card reveal"><div class="k"><span data-i18n="legacy.budget.copy.010">DAO</span></div><div class="title"><span data-i18n="legacy.budget.copy.143">Внутри ячейки</span></div><p class="text"><span data-i18n="legacy.budget.copy.144">займы, взносы, такафул, инвестиции, выплаты и помощь фиксируются через escrow и smart contract.</span></p></div>
+      <div class="card reveal d1"><div class="k"><span data-i18n="legacy.budget.copy.145">DAO↔DAO</span></div><div class="title"><span data-i18n="legacy.budget.copy.146">Между ячейками</span></div><p class="text"><span data-i18n="legacy.budget.copy.147">одна DAO инвестирует в другую, но средства выпускаются только по условиям договора.</span></p></div>
+      <div class="card g reveal d2"><div class="k"><span data-i18n="legacy.budget.copy.148">CHILD</span></div><div class="title"><span data-i18n="legacy.budget.copy.149">Дочерние DAO</span></div><p class="text"><span data-i18n="legacy.budget.copy.150">материнская DAO депонирует стартовый фонд, а дочерняя ячейка получает правила и лимиты роста.</span></p></div>
+      <div class="card reveal"><div class="k"><span data-i18n="legacy.budget.copy.151">TAKAFUL</span></div><div class="title"><span data-i18n="legacy.budget.copy.152">Взаимное страхование</span></div><p class="text"><span data-i18n="legacy.budget.copy.153">страховые фонды выплачиваются не по эмоциям, а по правилам, доказательствам и голосованию.</span></p></div>
+      <div class="card reveal d1"><div class="k"><span data-i18n="legacy.budget.copy.154">CFA</span></div><div class="title"><span data-i18n="legacy.budget.copy.155">Токенизированные бизнесы</span></div><p class="text"><span data-i18n="legacy.budget.copy.156">доли, права и доходы могут быть зафиксированы в юридическом договоре и on‑chain контуре.</span></p></div>
+      <div class="card reveal d2"><div class="k"><span data-i18n="legacy.budget.copy.157">AGI</span></div><div class="title"><span data-i18n="legacy.budget.copy.158">Надзор сети</span></div><p class="text"><span data-i18n="legacy.budget.copy.159">SINERGY AGI видит риски, аномалии, конфликты и предлагает сценарии до кризиса.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="state">
+  <div class="wrap">
+    <div class="label reveal"><span data-i18n="legacy.budget.copy.160">Применение на земле</span></div>
+    <h2 class="h2 reveal d1"><span data-i18n="legacy.budget.copy.161">От фриланса до бюджета города.</span><br><em><span data-i18n="legacy.budget.copy.162">Одна логика: деньги защищены до результата.</span></em></h2>
+
+    <div class="grid4" style="margin-top:42px">
+      <div class="card reveal"><div class="k"><span data-i18n="legacy.budget.copy.163">P2P</span></div><div class="title"><span data-i18n="legacy.budget.copy.164">Люди</span></div><p class="small"><span data-i18n="legacy.budget.copy.165">аренда, займы, совместные покупки, фриланс, семейные соглашения, взаимопомощь</span></p></div>
+      <div class="card reveal d1"><div class="k"><span data-i18n="legacy.budget.copy.166">SMB</span></div><div class="title"><span data-i18n="legacy.budget.copy.167">ООО / ИП / эксперты</span></div><p class="small"><span data-i18n="legacy.budget.copy.168">подрядчики, услуги, рассрочки, поставки, маркетинг, разработка, консалтинг</span></p></div>
+      <div class="card reveal d2"><div class="k"><span data-i18n="legacy.budget.copy.169">CORP</span></div><div class="title"><span data-i18n="legacy.budget.copy.170">АО / компании</span></div><p class="small"><span data-i18n="legacy.budget.copy.171">контракты, закупки, KPI, supply chain, escrow‑этапы и юридический контроль</span></p></div>
+      <div class="card g reveal d3"><div class="k"><span data-i18n="legacy.budget.copy.172">GOV</span></div><div class="title"><span data-i18n="legacy.budget.copy.173">Власти и бюджеты</span></div><p class="small"><span data-i18n="legacy.budget.copy.174">тендеры, субсидии, гранты, госзакупки, муниципальные бюджеты и прозрачность</span></p></div>
+    </div>
+
+    <div class="card gold reveal d2" style="margin-top:28px">
+      <div class="title"><span data-i18n="legacy.budget.copy.175">Главная идея для госуровня</span></div>
+      <p class="lead"><span data-i18n="legacy.budget.copy.176">Бюджет становится не строкой в таблице, а исполняемым контрактом: деньги выделены, условия понятны, этапы видны, доказательства прикреплены, отклонения фиксируются, а выплаты идут только после подтверждения.</span></p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" style="background:var(--b1)">
+  <div class="wrap">
+    <div class="label reveal"><span data-i18n="legacy.budget.copy.177">Сценарии сделок</span></div>
+    <h2 class="h2 reveal d1"><span data-i18n="legacy.budget.copy.178">Любой договор можно превратить</span><br><em><span data-i18n="legacy.budget.copy.179">в защищённый бюджетный поток.</span></em></h2>
+
+    <div class="grid3" style="margin-top:42px">
+      <div class="card reveal"><div class="k"><span data-i18n="legacy.budget.copy.180">DEV</span></div><div class="title"><span data-i18n="legacy.budget.copy.181">Разработка ПО</span></div><p class="text"><span data-i18n="legacy.budget.copy.182">Заказчик депонирует оплату, исполнитель сдаёт milestones, AI‑ревью проверяет код, смарт‑контракт выпускает деньги.</span></p></div>
+      <div class="card reveal d1"><div class="k"><span data-i18n="legacy.budget.copy.183">BUILD</span></div><div class="title"><span data-i18n="legacy.budget.copy.184">Строительство / поставки</span></div><p class="text"><span data-i18n="legacy.budget.copy.185">Материалы, этапы, акты, фото, IoT/документы, сроки и штрафы связываются с on‑chain budget.</span></p></div>
+      <div class="card g reveal d2"><div class="k"><span data-i18n="legacy.budget.copy.010">DAO</span></div><div class="title"><span data-i18n="legacy.budget.copy.186">Взаимопомощь</span></div><p class="text"><span data-i18n="legacy.budget.copy.187">Фонд такафул выплачивает помощь по правилам DAO, доказательствам и голосованию участников.</span></p></div>
+      <div class="card reveal"><div class="k"><span data-i18n="legacy.budget.copy.188">ADS</span></div><div class="title"><span data-i18n="legacy.budget.copy.189">Маркетинг</span></div><p class="text"><span data-i18n="legacy.budget.copy.190">Бюджет рекламы депонируется, KPI фиксируются, отчёты и лиды подтверждают этапы оплаты.</span></p></div>
+      <div class="card reveal d1"><div class="k"><span data-i18n="legacy.budget.copy.154">CFA</span></div><div class="title"><span data-i18n="legacy.budget.copy.191">Инвест‑сделки</span></div><p class="text"><span data-i18n="legacy.budget.copy.192">Доли, выплаты, revenue share, buyback и права фиксируются юридически и on‑chain.</span></p></div>
+      <div class="card reveal d2"><div class="k"><span data-i18n="legacy.budget.copy.172">GOV</span></div><div class="title"><span data-i18n="legacy.budget.copy.193">Гранты / субсидии</span></div><p class="text"><span data-i18n="legacy.budget.copy.194">Средства выдаются частями по milestone, proof-of-work и открытой бюджетной трассировке.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec">
+  <div class="wrap grid2" style="gap:80px;align-items:center">
+    <div>
+      <div class="label reveal"><span data-i18n="legacy.budget.copy.195">Budget cockpit</span></div>
+      <h2 class="h2 reveal d1"><span data-i18n="legacy.budget.copy.196">Все бюджеты видны.</span><br><em><span data-i18n="legacy.budget.copy.197">Все условия трассируются.</span></em></h2>
+      <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.budget.copy.198">
+        У системы есть единый кабинет: контракты, стороны, escrow, milestones, документы,
+        доказательства, статусы, риски, споры, выплаты, возвраты и репутация.
+        Для человека — просто. Для системы — строго. Для юриста — проверяемо.
+      </span></p>
+    </div>
+    <div class="device reveal d2">
+      <div class="screen">
+        <div class="label"><span data-i18n="legacy.budget.copy.199">Blockchain Budget Monitor</span></div>
+        <div class="title"><span data-i18n="legacy.budget.copy.200">Сводка бюджетов</span></div>
+        <div class="bar"><i style="width:91%"></i></div><div class="small"><span data-i18n="legacy.budget.copy.201">Escrow активы · защищены</span></div>
+        <div class="bar"><i style="width:74%"></i></div><div class="small"><span data-i18n="legacy.budget.copy.202">Milestones · 74% подтверждено</span></div>
+        <div class="bar"><i style="width:42%"></i></div><div class="small"><span data-i18n="legacy.budget.copy.203">Споры · 4 требуют human review</span></div>
+        <div class="bar"><i style="width:86%"></i></div><div class="small"><span data-i18n="legacy.budget.copy.204">Репутация сети · стабильна</span></div>
+        <div class="card g" style="margin-top:28px">
+          <div class="title"><span data-i18n="legacy.budget.copy.205">AI lawyer recommendation</span></div>
+          <p class="small"><span data-i18n="legacy.budget.copy.206">По контракту #A17 обнаружена задержка 6 дней. Предложить extension с удержанием 7% escrow до следующего этапа.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" style="background:var(--b1)">
+  <div class="wrap">
+    <div class="label reveal"><span data-i18n="legacy.budget.copy.207">Связь с экосистемой SINERGY</span></div>
+    <h2 class="h2 reveal d1"><span data-i18n="legacy.budget.copy.208">Blockchain Budget — это юридическое сердце</span><br><em><span data-i18n="legacy.budget.copy.209">всей SINERGY.</span></em></h2>
+    <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.budget.copy.210">
+      DAO создаёт социальную сеть доверия. SINERGY PAY двигает деньги. AUTOPILOT исполняет задачи.
+      SHTENCOCODE пишет код и смарт‑контракты. MIDAS управляет капиталом. AGI анализирует риски.
+      Blockchain Budget фиксирует, защищает и исполняет обязательства.
+    </span></p>
+
+    <div class="flow reveal d2" style="margin-top:42px">
+      <div class="card"><div class="k"><span data-i18n="legacy.budget.copy.211">PAY</span></div><div class="title"><span data-i18n="legacy.budget.copy.212">Деньги</span></div><p class="small"><span data-i18n="legacy.budget.copy.213">фиат, крипта, стейбл, внутренние балансы и выплаты</span></p></div>
+      <div class="arrow"><span data-i18n="legacy.budget.copy.055">→</span></div>
+      <div class="card"><div class="k"><span data-i18n="legacy.budget.copy.052">LAW</span></div><div class="title"><span data-i18n="legacy.budget.copy.214">Обязательства</span></div><p class="small"><span data-i18n="legacy.budget.copy.215">договор, escrow, smart contract, доказательства, арбитраж</span></p></div>
+      <div class="arrow"><span data-i18n="legacy.budget.copy.055">→</span></div>
+      <div class="card g"><div class="k"><span data-i18n="legacy.budget.copy.010">DAO</span></div><div class="title"><span data-i18n="legacy.budget.copy.216">Экономика</span></div><p class="small"><span data-i18n="legacy.budget.copy.217">консорциумы, взаимопомощь, инвестиции, бюджеты и доверие</span></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="label reveal"><span data-i18n="legacy.budget.copy.218">Экономика продукта</span></div>
+    <h2 class="h2 reveal d1"><span data-i18n="legacy.budget.copy.219">Система доверия зарабатывает</span><br><em><span data-i18n="legacy.budget.copy.220">на защищённом движении обязательств.</span></em></h2>
+
+    <div class="grid4" style="margin-top:42px">
+      <div class="card reveal"><div class="k"><span data-i18n="legacy.budget.copy.221">%</span></div><div class="title"><span data-i18n="legacy.budget.copy.222">Escrow fee</span></div><p class="small"><span data-i18n="legacy.budget.copy.223">комиссия за депонирование, хранение, выпуск и возврат активов</span></p></div>
+      <div class="card reveal d1"><div class="k"><span data-i18n="legacy.budget.copy.224">SaaS</span></div><div class="title"><span data-i18n="legacy.budget.copy.225">Кабинет и API</span></div><p class="small"><span data-i18n="legacy.budget.copy.226">подписка для компаний, DAO, юристов, фондов и госструктур</span></p></div>
+      <div class="card reveal d2"><div class="k"><span data-i18n="legacy.budget.copy.052">LAW</span></div><div class="title"><span data-i18n="legacy.budget.copy.009">AI‑юрист</span></div><p class="small"><span data-i18n="legacy.budget.copy.227">проверка договоров, risk scoring, evidence workflow, арбитражные пакеты</span></p></div>
+      <div class="card g reveal d3"><div class="k"><span data-i18n="legacy.budget.copy.228">B2G/B2B</span></div><div class="title"><span data-i18n="legacy.budget.copy.229">Инфраструктура</span></div><p class="small"><span data-i18n="legacy.budget.copy.230">white‑label блокчейн‑бюджет для корпораций, платформ, DAO и региональных проектов</span></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="contact" style="background:var(--b1)">
+  <div class="wrap grid2" style="gap:80px;align-items:start">
+    <div>
+      <div class="label reveal"><span data-i18n="legacy.budget.copy.012">Демо</span></div>
+      <h2 class="h2 reveal d1"><span data-i18n="legacy.budget.copy.231">Покажем, как превратить договор</span><br><em><span data-i18n="legacy.budget.copy.232">в исполняемый бюджет.</span></em></h2>
+      <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.budget.copy.233">
+        SINERGY BLOCKCHAIN BUDGET подходит для DAO, консорциумов, компаний, экспертов,
+        подрядчиков, юристов, инвест‑сделок, госзакупок, субсидий, грантов и любых случаев,
+        где нельзя полагаться только на обещание.
+      </span></p>
+      <div class="card g reveal d3" style="margin-top:30px">
+        <div class="title"><span data-i18n="legacy.budget.copy.234">Что входит в демо</span></div>
+        <div class="list">
+          <div><span data-i18n="legacy.budget.copy.235">law ↔ smart contract структура договора</span></div>
+          <div><span data-i18n="legacy.budget.copy.236">escrow‑flow депонирования и milestone‑выплат</span></div>
+          <div><span data-i18n="legacy.budget.copy.237">AI‑юрист: risk scan, monitoring, evidence, arbitration</span></div>
+          <div><span data-i18n="legacy.budget.copy.238">клеточные автоматы: правила исполнения, штрафов и доверия</span></div>
+        </div>
+      </div>
+    </div>
+    <form class="card form reveal d2" onsubmit="event.preventDefault(); alert(window.SynergyPortalLanguage&&window.SynergyPortalLanguage.t('legacy.budget.runtime.formSaved')||'Заявка сохранена в демо-форме. Подключите Telegram Bot / CRM webhook перед публикацией.');">
+      <input placeholder="Имя / компания / DAO" data-i18n-placeholder="legacy.budget.attr.005">
+      <input placeholder="Telegram или email" data-i18n-placeholder="legacy.budget.attr.006">
+      <input placeholder="Сценарий: DAO, бизнес, P2P, госбюджет, юрист?" data-i18n-placeholder="legacy.budget.attr.007">
+      <textarea placeholder="Опишите задачу: какие активы депонировать, какие условия, какие риски, кто стороны сделки?" data-i18n-placeholder="legacy.budget.attr.008"></textarea>
+      <button class="cta cta-g" type="submit"><span data-i18n="legacy.budget.copy.239">Получить модель договора →</span></button>
+      <p class="small"><span data-i18n="legacy.budget.copy.240">Форма демонстрационная. Для боевого сайта подключается Telegram Bot, CRM webhook или почта.</span></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><span data-i18n="legacy.budget.copy.241">© 2026 SINERGY BLOCKCHAIN BUDGET · AI Law & Escrow Infrastructure</span></div>
+    <div><span data-i18n="legacy.budget.copy.242">post-quantum blockchain · escrow · AI lawyer · legal contract ↔ smart contract · cellular automata</span></div>
+  </div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); }});
+},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+
+<section class="sinergy-vision" id="sinergy-vision" aria-labelledby="sinergy-vision-title">
+  <h2 id="sinergy-vision-title"><span data-i18n="legacy.budget.copy.243">Бюджет, которым можно управлять до закрытия месяца</span></h2>
+  <p class="sinergy-vision-intro"><span data-i18n="legacy.budget.copy.244">Руководитель заранее видит разницу между планом и фактом и понимает, какие расходы требуют решения.</span></p>
+  <div class="sinergy-story" id="sinergy-story">
+    <h3><span data-i18n="legacy.budget.copy.245">Спокойствие начинается с ясной картины обязательств</span></h3>
+    <p><span data-i18n="legacy.budget.copy.246">Идеальный бюджет помогает заранее увидеть последствия решения. Руководитель может обсуждать найм, закупку или новый проект, понимая, как это повлияет на ближайшие платежи и возможности команды. Сотрудники знают пределы своих полномочий и быстрее получают ответ по необходимому расходу.</span></p>
+    <p><span data-i18n="legacy.budget.copy.247">Общая финансовая картина улучшает качество разговора внутри организации. Продажи, исполнение и финансы связывают свои планы, а изменение одного предположения становится поводом согласовать действия заранее.</span></p>
+    <p class="sinergy-story-invitation"><span data-i18n="legacy.budget.copy.248">Выберите ближайшее важное решение и посмотрите, какие обязательства и поступления нужно учесть перед ним.</span></p>
+  </div>
+  <div class="sinergy-vision-grid">
+    <div><h3><span data-i18n="legacy.budget.copy.249">Как это работает на практике</span></h3><p><span data-i18n="legacy.budget.copy.250">Возьмите одну статью, внесите обязательства и платежи, назначьте ответственного и проследите согласование отклонения.</span></p></div>
+    <div><h3><span data-i18n="legacy.budget.copy.251">Что проверять</span></h3><p><span data-i18n="legacy.budget.copy.252">Проверьте точность прогноза, время согласования и наличие первичных данных у каждой суммы.</span></p></div>
+  </div>
+  <div class="sinergy-vision-depth">
+    <div class="sinergy-vision-outcome"><h3><span data-i18n="legacy.budget.copy.253">Как выглядит результат</span></h3><p><span data-i18n="legacy.budget.copy.254">Руководитель понимает, хватит ли средств на обязательства в следующем месяце, и видит, как новый заказ меняет прогноз. Финансист может объяснить расхождение по конкретной операции.</span></p></div>
+    <div class="sinergy-vision-detail"><h3><span data-i18n="legacy.budget.copy.255">Что показать на примере</span></h3><p><span data-i18n="legacy.budget.copy.256">Проведите заявку на расход через согласование, обязательство, оплату и закрытие. Добавьте изменение даты поступления денег и покажите, как меняются ближайшие платежи.</span></p></div>
+    <div class="sinergy-vision-detail"><h3><span data-i18n="legacy.budget.copy.257">На чём держится доверие</span></h3><p><span data-i18n="legacy.budget.copy.258">Сверьте план с банковскими данными и документами за выбранный период. Покажите, кто обновил прогноз, какие допущения изменились и как рассматривалось отклонение.</span></p></div>
+  </div>
+  <a class="sinergy-vision-link" href="../economy/index.html"><span data-i18n="legacy.budget.copy.259">Связать бюджет с экономикой проекта</span></a>
+</section>
+<script src="../../../assets/portal-language.js" defer data-synergy-portal-language></script>
+<script src="../../../assets/portal-theme-switch.js" defer data-synergy-portal-theme-switch></script>
+</body>
+</html>

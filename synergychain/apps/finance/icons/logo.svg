@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="SINERGY">
+  <rect width="128" height="128" rx="28" fill="#020403"/>
+  <g fill="none" stroke="#00ef73" stroke-width="5">
+    <circle cx="64" cy="64" r="42" opacity=".32"/>
+    <circle cx="64" cy="64" r="25" opacity=".6"/>
+    <path d="M20 64h88M64 20v88M34 34l60 60M94 34L34 94" opacity=".25"/>
+  </g>
+  <path d="M64 26 74 52 102 54 80 72 86 100 64 84 42 100 48 72 26 54 54 52Z" fill="#fff"/>
+  <circle cx="64" cy="64" r="10" fill="#00ef73"/>
+</svg>

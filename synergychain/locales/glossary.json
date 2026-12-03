@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "sourceLocale": "ru",
+  "rules": {
+    "productNames": "Keep approved product names consistent; do not invent new feature promises.",
+    "brand": "Preserve registered brand spellings unless an approved localized form is listed."
+  },
+  "terms": []
+}

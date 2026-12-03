@@ -1,0 +1,42 @@
+/* Единая карта сайта SYNERGY — общий нижний блок для всех поверхностей. */
+#synergy-global-sitemap {
+  position: relative;
+  z-index: 2;
+  margin-top: 60px;
+  border-top: 1px solid var(--sc-border, #d5e2d8);
+  background: color-mix(in srgb, var(--sc-raised, #edf4ef) 72%, var(--sc-surface, #fff));
+  color: var(--sc-text, #15251b);
+  font-family: var(--px-font-display, 'Manrope', system-ui, sans-serif);
+}
+.sitemap-inner { width: min(1320px, calc(100% - 48px)); margin: 0 auto; padding: 34px 0 40px; }
+.sitemap-head { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 22px; }
+.sitemap-head h2 { margin: 0; font-size: clamp(20px, 2vw, 28px); letter-spacing: -.04em; }
+.sitemap-head h2 small { display: block; margin-top: 5px; color: var(--sc-muted, #536b5b); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.sitemap-search {
+  flex: 1 1 240px; max-width: 360px; min-height: 42px; padding: 0 14px;
+  border: 1px solid var(--sc-border, #d5e2d8); border-radius: 999px;
+  background: var(--sc-surface, #fff); color: var(--sc-text, #15251b); font: inherit; font-size: 13px;
+}
+.sitemap-search::placeholder { color: var(--sc-muted, #536b5b); }
+.sitemap-toggle {
+  min-height: 42px; padding: 0 18px; border: 1px solid var(--sc-border, #d5e2d8);
+  border-radius: 999px; background: var(--sc-surface, #fff); color: var(--sc-text, #15251b);
+  font: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
+}
+.sitemap-toggle:hover { border-color: var(--sc-accent, #087e40); color: var(--sc-accent, #087e40); }
+.sitemap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 22px 26px; }
+#synergy-global-sitemap[data-collapsed="true"] .sitemap-grid { display: none; }
+.sitemap-group h3 { margin: 0 0 10px; color: var(--sc-accent-strong, var(--sc-accent, #087e40)); font-size: 10px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+.sitemap-group ul { margin: 0; padding: 0; list-style: none; }
+.sitemap-group li + li { margin-top: 2px; }
+.sitemap-group a {
+  display: block; padding: 5px 8px; margin-left: -8px; border-radius: 8px;
+  color: var(--sc-muted, #536b5b); font-size: 12px; text-decoration: none; line-height: 1.4;
+}
+.sitemap-group a:hover { background: var(--sc-accent-soft, color-mix(in srgb, var(--sc-accent, #087e40) 10%, transparent)); color: var(--sc-text, #15251b); }
+.sitemap-group a[hidden] { display: none; }
+.sitemap-foot { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--sc-border, #d5e2d8); color: var(--sc-muted, #536b5b); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+@media (max-width: 640px) {
+  .sitemap-inner { width: calc(100% - 28px); padding: 24px 0 30px; }
+  .sitemap-search { max-width: none; }
+}

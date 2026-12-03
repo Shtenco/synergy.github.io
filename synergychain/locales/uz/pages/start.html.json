@@ -1,0 +1,20 @@
+{
+  "start.meta.title": "SYNERGY · Tizimni to‘g‘ri ochish",
+  "start.meta.description": "SYNERGY portalini mahalliy ko‘rib chiqish uchun ochish yoki Python API bilan ishlaydigan saytni ishga tushirish yo‘li.",
+  "start.hero.kicker": "SYNERGY / BIRINCHI ISHGA TUSHIRISH / TASDIQLANGAN REJIM",
+  "start.hero.line1": "Bitta loyiha.",
+  "start.hero.line2": "Ochishning ikki usuli.",
+  "start.design.heading": "01 · Serversiz dizayn",
+  "start.design.body": "Ochish",
+  "start.design.or": "yoki",
+  "start.design.body2": "to‘g‘ridan-to‘g‘ri diskdan oching. Uslublar va navigatsiya nisbiy yo‘llar orqali yuklanishi kerak. Tizimga kirish va ma’lumotlar mavjud bo‘lmaydi.",
+  "start.design.portal": "Portalni ko‘rib chiqish ↗",
+  "start.design.smm": "SMMni ochish ↗",
+  "start.api.heading": "02 · Python API bilan ishlaydigan sayt",
+  "start.api.body": "Arxivdan chiqarilgan loyiha ildiz papkasida bog‘liqliklarni o‘rnating va serverni ishga tushiring. Zarur bo‘lsa, fon worker uchun ikkinchi konsoldan foydalaning.",
+  "start.api.powershell": "PowerShell’da o‘zgaruvchilarni quyidagi buyruqlar bilan belgilang",
+  "start.api.and": "va",
+  "start.api.address": ". Manzil:",
+  "start.empty.heading": "03 · Nega bo‘sh?",
+  "start.empty.body": "8 ta himoyalangan sahifada CaseFlow Team tizimiga kirmaguningizcha ma’lumotlar va ishchi shakllar yashirin turishi mumkin. Kirish huquqi rol va tashkilotga bog‘liq. Mahalliy ko‘rib chiqishda bu CSS xatosi emas, balki server seansining yo‘qligi. VK/Telegram va Gemini uchun alohida avtorizatsiyalangan integratsiya talab qilinadi."
+}

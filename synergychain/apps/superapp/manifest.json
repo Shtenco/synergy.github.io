@@ -1,0 +1,23 @@
+{
+  "name": "SINERGY Node",
+  "short_name": "SINERGY",
+  "description": "Demonstration client; payment, blockchain, AI and network services are not configured.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6faf6",
+  "theme_color": "#18ad65",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='32' fill='%23f6faf6'/><text x='96' y='120' text-anchor='middle' fill='%2318ad65' font-size='80' font-family='sans-serif' font-weight='bold'>S</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ],
+  "categories": [
+    "finance",
+    "utilities"
+  ],
+  "lang": "ru",
+  "scope": "./"
+}
