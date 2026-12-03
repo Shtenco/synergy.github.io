@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<link rel="icon" href="https://synergychain.ru/favicon.png?v=20260503" type="image/png">
+<link rel="shortcut icon" href="https://synergychain.ru/favicon.ico?v=20260503" type="image/x-icon">
+<link rel="apple-touch-icon" href="https://synergychain.ru/favicon.png?v=20260503">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="legacy.postQuantum.copy.001">SINERGY L1 — Постквантовый ИИ-Блокчейн · 16D · 2^4096 · SEAL · DEEPCOMPRESS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#00e664;--g2:#00c250;--g3:rgba(0,230,100,.12);--g4:rgba(0,230,100,.05);
+  --a:#00cfff;--a2:rgba(0,207,255,.11);--a3:rgba(0,207,255,.05);
+  --p:#c084fc;--p2:rgba(192,132,252,.12);
+  --y:#ffe566;--y2:rgba(255,229,102,.09);
+  --o:#ff8c00;--o2:rgba(255,140,0,.11);
+  --r:#ff4f4f;--r2:rgba(255,79,79,.10);
+  --blk:#000;--b1:#040404;--b2:#0b0b0b;--b3:#121212;--b4:#191919;
+  --w:#fff;--w2:rgba(255,255,255,.88);--w3:rgba(255,255,255,.52);--w4:rgba(255,255,255,.18);
+  --bdr:rgba(0,230,100,.2);--bdr2:rgba(255,255,255,.07);--bdr3:rgba(0,207,255,.18);
+  --bdrp:rgba(192,132,252,.2);
+  --serif:'Instrument Serif',Georgia,serif;
+  --display:'Bebas Neue',sans-serif;
+  --mono:'DM Mono',monospace;
+  --body:'Manrope',sans-serif;
+  --r2:10px;--r3:18px;--r4:28px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--blk);color:var(--w);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:#000}::-webkit-scrollbar-thumb{background:var(--p)}
+
+/* LAYOUT */
+.wrap{max-width:1280px;margin:0 auto;padding:0 44px}
+.sec{padding:110px 0}.sec-sm{padding:68px 0}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--bdrp),transparent)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;height:64px;z-index:999;display:flex;align-items:center;padding:0 36px;background:rgba(0,0,0,.96);border-bottom:1px solid var(--bdr2);backdrop-filter:blur(28px)}
+.logo{font-family:var(--display);font-size:20px;letter-spacing:4px;color:var(--p);margin-right:auto}
+.logo span{color:var(--g)}
+.nav-links{display:flex;gap:2px}
+.nav-links a{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--w3);padding:7px 12px;border-radius:var(--r2);transition:.2s}
+.nav-links a:hover{color:var(--p);background:var(--p2)}
+.nav-btn{display:inline-flex;align-items:center;padding:10px 22px;border-radius:var(--r2);font-size:12px;font-weight:800;background:var(--p);color:#000;transition:.22s;margin-left:14px}
+.nav-btn:hover{background:#fff}
+
+/* HERO */
+.hero{min-height:100vh;padding:140px 0 100px;position:relative;overflow:hidden;display:flex;align-items:center}
+.hg{position:absolute;inset:0;background-image:linear-gradient(rgba(192,132,252,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(192,132,252,.02) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 90% 70% at 50% 40%,black 15%,transparent 72%)}
+.gl1{position:absolute;width:900px;height:900px;top:-250px;right:-200px;background:radial-gradient(circle,rgba(192,132,252,.10),transparent 65%)}
+.gl2{position:absolute;width:700px;height:700px;bottom:-200px;left:-150px;background:radial-gradient(circle,rgba(0,230,100,.08),transparent 65%)}
+.gl3{position:absolute;width:500px;height:500px;top:35%;left:40%;background:radial-gradient(circle,rgba(0,207,255,.05),transparent 65%)}
+.hz{position:relative;z-index:2;width:100%}
+
+/* TYPOGRAPHY */
+.badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;border:1px solid;padding:7px 16px;border-radius:100px;margin-bottom:32px}
+.badge.p{color:var(--p);border-color:var(--bdrp)}.badge.p .dot{background:var(--p)}
+.badge.g{color:var(--g);border-color:var(--bdr)}.badge.g .dot{background:var(--g)}
+.badge.a{color:var(--a);border-color:var(--bdr3)}.badge.a .dot{background:var(--a)}
+.dot{width:6px;height:6px;border-radius:50%;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.6)}}
+
+.h1{font-family:var(--display);font-size:clamp(64px,11vw,155px);line-height:.86;letter-spacing:2px;margin-bottom:28px}
+.h1 .p{color:var(--p)}.h1 .g{color:var(--g)}.h1 .a{color:var(--a)}.h1 .y{color:var(--y)}
+.h2{font-size:clamp(28px,4.5vw,56px);line-height:1.06;font-weight:900}
+.h2 .p{color:var(--p)}.h2 .g{color:var(--g)}.h2 .a{color:var(--a)}.h2 .y{color:var(--y)}
+.lead{font-size:18px;line-height:1.9;color:var(--w2);max-width:840px}
+.body-txt{font-size:14px;line-height:1.85;color:var(--w3)}
+.lbl{font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.lbl:before{content:'';width:36px;height:1px}
+.lbl.p{color:var(--p)}.lbl.p:before{background:var(--p)}
+.lbl.g{color:var(--g)}.lbl.g:before{background:var(--g)}
+.lbl.a{color:var(--a)}.lbl.a:before{background:var(--a)}
+.lbl.y{color:var(--y)}.lbl.y:before{background:var(--y)}
+.lbl.o{color:var(--o)}.lbl.o:before{background:var(--o)}
+
+/* STATS BAND */
+.sband{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--bdr2);border-radius:var(--r3);overflow:hidden;margin-top:64px}
+.sb{padding:28px 20px;background:var(--b2);border-right:1px solid var(--bdr2);position:relative}
+.sb:last-child{border-right:0}
+.sb:before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.sb.p:before{background:linear-gradient(90deg,var(--p),transparent)}
+.sb.g:before{background:linear-gradient(90deg,var(--g),transparent)}
+.sb.a:before{background:linear-gradient(90deg,var(--a),transparent)}
+.sb.y:before{background:linear-gradient(90deg,var(--y),transparent)}
+.sn{font-family:var(--display);font-size:clamp(28px,3.5vw,48px);line-height:1}
+.sn.p{color:var(--p)}.sn.g{color:var(--g)}.sn.a{color:var(--a)}.sn.y{color:var(--y)}
+.sd{font-size:11px;color:var(--w3);margin-top:6px;line-height:1.6}
+
+/* TICKER */
+.ticker-wrap{overflow:hidden;border-top:1px solid var(--bdr2);border-bottom:1px solid var(--bdr2);background:var(--b1);padding:11px 0}
+.ticker{display:flex;gap:52px;width:max-content;animation:tick 40s linear infinite}
+.ticker span{font-family:var(--display);font-size:20px;letter-spacing:4px;color:var(--w4);white-space:nowrap}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* CARDS */
+.card{background:var(--b2);border:1px solid var(--bdr2);border-radius:var(--r3);padding:30px;transition:.25s}
+.card:hover{border-color:rgba(255,255,255,.12);transform:translateY(-3px)}
+.card.p{background:var(--p2);border-color:var(--bdrp)}
+.card.g{background:var(--g3);border-color:var(--bdr)}
+.card.a{background:var(--a2);border-color:var(--bdr3)}
+.card.y{background:var(--y2);border-color:rgba(255,229,102,.2)}
+
+/* TABLES */
+.tbl{overflow-x:auto;border-radius:var(--r3);border:1px solid var(--bdr2)}
+table{width:100%;border-collapse:collapse}
+th{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--w3);padding:13px 16px;text-align:left;background:var(--b3);border-bottom:1px solid var(--bdr2)}
+td{padding:12px 16px;font-size:12px;color:var(--w2);border-bottom:1px solid rgba(255,255,255,.04)}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:rgba(255,255,255,.02)}
+td.p{color:var(--p);font-family:var(--mono);font-weight:700}
+td.g{color:var(--g);font-family:var(--mono);font-weight:700}
+td.a{color:var(--a);font-family:var(--mono);font-weight:700}
+td.y{color:var(--y);font-family:var(--mono);font-weight:700}
+td.o{color:var(--o);font-family:var(--mono);font-weight:700}
+td.r{color:var(--r);font-family:var(--mono);font-weight:700}
+td.w{font-weight:800;color:var(--w)}
+td.dim{color:var(--w4);font-size:11px}
+
+/* CODE BLOCK */
+.code{background:#000;border:1px solid var(--bdrp);border-radius:var(--r2);padding:24px 28px;font-family:var(--mono);font-size:12px;line-height:2.1;position:relative;overflow:hidden}
+.code:before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--p),var(--a),var(--g))}
+.code .cm{color:var(--w3)}.code .g{color:var(--g)}.code .a{color:var(--a)}.code .p{color:var(--p)}.code .y{color:var(--y)}.code .o{color:var(--o)}.code .r{color:var(--r)}
+
+/* 16D GRID */
+.dim-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:2px}
+.dim-cell{padding:18px 14px;background:var(--b2);text-align:center;cursor:default;transition:.2s;border:1px solid var(--bdr2)}
+.dim-cell:hover{background:var(--p2);border-color:var(--bdrp);transform:scale(1.04)}
+.dim-n{font-family:var(--display);font-size:32px;line-height:1;margin-bottom:6px}
+.dim-n.a{color:var(--p)}.dim-n.b{color:var(--a)}
+.dim-name{font-size:10px;font-weight:900;margin-bottom:3px;line-height:1.3}
+.dim-algo{font-family:var(--mono);font-size:9px;color:var(--w3)}
+.dim-nist{display:inline-block;font-family:var(--mono);font-size:8px;padding:2px 6px;border-radius:3px;margin-top:5px}
+.dim-nist.win{background:var(--g3);color:var(--g);border:1px solid var(--bdr)}
+.dim-nist.fin{background:var(--a2);color:var(--a);border:1px solid var(--bdr3)}
+.dim-nist.std{background:var(--p2);color:var(--p);border:1px solid var(--bdrp)}
+.dim-nist.alt{background:var(--y2);color:var(--y);border:1px solid rgba(255,229,102,.2)}
+
+/* SECURITY COMPARISON */
+.sec-bars{display:flex;flex-direction:column;gap:16px}
+.sec-bar-row{display:flex;align-items:center;gap:14px}
+.sec-bar-label{font-size:13px;font-weight:700;width:160px;flex-shrink:0}
+.sec-bar-track{flex:1;height:36px;background:var(--b4);border-radius:4px;overflow:hidden;position:relative}
+.sec-bar-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:14px;font-family:var(--mono);font-size:11px;font-weight:700;color:#000;position:relative;overflow:hidden}
+.sec-bar-fill:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.15),transparent)}
+.sec-bar-note{font-family:var(--mono);font-size:11px;width:130px;text-align:right;flex-shrink:0}
+
+/* BLOCK STRUCTURE */
+.block-vis{background:var(--b2);border:1px solid var(--bdrp);border-radius:var(--r3);padding:32px;position:relative;overflow:hidden}
+.block-vis:before{content:'BLOCK';position:absolute;font-family:var(--display);font-size:180px;color:rgba(192,132,252,.04);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.block-dims{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.block-dim{background:var(--b3);border-radius:var(--r2);padding:14px 16px;border-left:3px solid}
+.block-dim.p{border-color:var(--p)}.block-dim.g{border-color:var(--g)}.block-dim.a{border-color:var(--a)}.block-dim.y{border-color:var(--y)}.block-dim.o{border-color:var(--o)}
+.block-dim-name{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--w3);margin-bottom:4px}
+.block-dim-desc{font-size:12px;font-weight:700}
+
+/* NODE TYPES */
+.node-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.node-cell{background:var(--b2);padding:28px 24px;border-top:3px solid}
+.node-cell.full{border-color:var(--g)}.node-cell.light{border-color:var(--a)}.node-cell.mobile{border-color:var(--p)}
+
+/* METRICS */
+.metric-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.metric{background:var(--b3);border-radius:var(--r2);padding:18px 20px;border-left:3px solid}
+.metric.p{border-color:var(--p)}.metric.g{border-color:var(--g)}.metric.a{border-color:var(--a)}.metric.y{border-color:var(--y)}
+.mval{font-family:var(--display);font-size:clamp(20px,2.8vw,36px);line-height:1;margin-bottom:4px}
+.mval.p{color:var(--p)}.mval.g{color:var(--g)}.mval.a{color:var(--a)}.mval.y{color:var(--y)}
+.mlbl{font-size:10px;color:var(--w3);line-height:1.5}
+
+/* LAYERS */
+.layer-stack{display:flex;flex-direction:column;gap:3px}
+.layer{display:grid;grid-template-columns:140px 1fr;overflow:hidden;border-radius:var(--r2);border:1px solid var(--bdr2)}
+.layer-n{display:flex;flex-direction:column;justify-content:center;padding:24px 20px;font-family:var(--display);font-size:42px;line-height:1;text-align:center}
+.layer-n.p{background:var(--p2);color:var(--p)}.layer-n.g{background:var(--g3);color:var(--g)}.layer-n.a{background:var(--a2);color:var(--a)}.layer-n.y{background:var(--y2);color:var(--y)}.layer-n.o{background:var(--o2);color:var(--o)}
+.layer-n small{font-family:var(--mono);font-size:8px;letter-spacing:2px;display:block;margin-top:4px;opacity:.7}
+.layer-body{padding:24px 28px;background:var(--b2)}
+.layer-title{font-size:16px;font-weight:900;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.chip{font-family:var(--mono);font-size:9px;letter-spacing:1px;padding:3px 9px;border-radius:100px;border:1px solid}
+.chip.p{background:var(--p2);color:var(--p);border-color:var(--bdrp)}
+.chip.g{background:var(--g3);color:var(--g);border-color:var(--bdr)}
+.chip.a{background:var(--a2);color:var(--a);border-color:var(--bdr3)}
+.chip.y{background:var(--y2);color:var(--y);border-color:rgba(255,229,102,.2)}
+.chip.o{background:var(--o2);color:var(--o);border-color:rgba(255,140,0,.2)}
+
+/* SEAL */
+.seal-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.seal-step{background:var(--b2);padding:24px 18px;text-align:center;border-bottom:2px solid}
+.seal-step.p{border-color:var(--p)}.seal-step.g{border-color:var(--g)}.seal-step.a{border-color:var(--a)}.seal-step.y{border-color:var(--y)}
+.seal-ico{font-size:28px;margin-bottom:10px}
+.seal-n{font-family:var(--display);font-size:40px;line-height:1;margin-bottom:6px}
+.seal-n.p{color:var(--p)}.seal-n.g{color:var(--g)}.seal-n.a{color:var(--a)}.seal-n.y{color:var(--y)}
+
+/* PUBLICATIONS */
+.pub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.pub-card{background:var(--b2);border:1px solid var(--bdr2);border-radius:var(--r2);padding:22px;transition:.2s}
+.pub-card:hover{border-color:var(--bdrp);transform:translateY(-2px)}
+.pub-conf{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--p);margin-bottom:8px}
+.pub-title{font-size:13px;font-weight:800;margin-bottom:6px;line-height:1.4}
+.pub-body{font-size:12px;color:var(--w3)}
+
+/* CANVAS */
+.chart-wrap{background:var(--b3);border-radius:var(--r2);padding:20px;margin-top:20px}
+canvas{width:100% !important}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:.7s ease}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* FOOTER */
+footer{padding:60px 0;border-top:1px solid var(--bdr2)}
+
+@media(max-width:1024px){.wrap{padding:0 28px}.sband{grid-template-columns:1fr 1fr 1fr}.dim-grid{grid-template-columns:repeat(4,1fr)}.layer{grid-template-columns:1fr}}
+@media(max-width:768px){.wrap{padding:0 20px}.nav-links{display:none}.sec{padding:64px 0}.sband{grid-template-columns:1fr 1fr}.dim-grid{grid-template-columns:repeat(4,1fr)}.node-grid{grid-template-columns:1fr}.seal-flow{grid-template-columns:1fr 1fr}.block-dims{grid-template-columns:1fr 1fr};nav{padding:0 20px}}
+@media(max-width:540px){.h1{font-size:52px}.h2{font-size:26px}.sband{grid-template-columns:1fr}.dim-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+<link rel="stylesheet" href="../assets/vision.css">
+<script data-synergy-portal-theme-preflight>(function(){var r=document.documentElement,p=location.pathname.indexOf("/synergy.github.io/themes/legacy-dark/")!==-1,t="";r.dataset.portalSurface=p?"legacy":"modern";try{t=localStorage.getItem("synergy.portal.theme")||""}catch(e){}r.dataset.portalTheme=(t==="light"||t==="dark")?t:"light";r.style.colorScheme=r.dataset.portalTheme;})();</script>
+<link rel="stylesheet" href="../../../assets/portal-theme-system.css" data-synergy-portal-theme-system>
+<link rel="stylesheet" href="../../../assets/portal-theme-switch.css" data-synergy-portal-theme-controls>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#top"><span data-i18n="legacy.postQuantum.copy.002">SINERGY </span><span><span data-i18n="legacy.postQuantum.copy.003">L1</span></span></a>
+  <div class="nav-links">
+    <a href="#16d"><span data-i18n="legacy.postQuantum.copy.004">16D Крипто</span></a>
+    <a href="#block"><span data-i18n="legacy.postQuantum.copy.005">Блок</span></a>
+    <a href="#seal"><span data-i18n="legacy.postQuantum.copy.006">SEAL ИИ</span></a>
+    <a href="#nodes"><span data-i18n="legacy.postQuantum.copy.007">Узлы</span></a>
+    <a href="#turbo"><span data-i18n="legacy.postQuantum.copy.008">TURBO OS</span></a>
+    <a href="#road"><span data-i18n="legacy.postQuantum.copy.009">Роадмап</span></a>
+    <a href="#sinergy"><span data-i18n="legacy.postQuantum.copy.010">SINERGY</span></a>
+  </div>
+  <a class="nav-btn" href="#16d"><span data-i18n="legacy.postQuantum.copy.011">Изучить 16D →</span></a>
+<a href="../ai-agro/index.html" style="margin-left:12px;color:#00e664"><span data-i18n="legacy.postQuantum.copy.012">AI AGRO</span></a><a href="../ai-dao-invest/index.html" style="margin-left:12px;color:#f2c15b"><span data-i18n="legacy.postQuantum.copy.013">AI DAO INVEST</span></a></nav>
+<div style="padding:10px 40px 0;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap">
+  <a class="nav-btn" href="../index.html" style="padding:10px 16px;font-size:11px"><span data-i18n="legacy.postQuantum.copy.014">Портал</span></a>
+  <a class="nav-btn" href="../home/index.html" style="padding:10px 16px;font-size:11px"><span data-i18n="legacy.postQuantum.copy.015">Главный сайт</span></a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hg"></div>
+  <div class="gl1"></div><div class="gl2"></div><div class="gl3"></div>
+  <div class="wrap hz">
+    <div class="badge p reveal"><span class="dot"></span><span data-i18n="legacy.postQuantum.copy.016">SHTENCO AI · ПОСТКВАНТОВЫЙ ИИ-БЛОКЧЕЙН · 16D · 2^4096 · 2026</span></div>
+    <h1 class="h1 reveal d1">
+      <span class="p"><span data-i18n="legacy.postQuantum.copy.017">ПОСТ</span></span><br>
+      <span class="g"><span data-i18n="legacy.postQuantum.copy.018">КВАН</span></span><br>
+      <span class="a"><span data-i18n="legacy.postQuantum.copy.019">ТОВЫЙ</span></span>
+    </h1><a class="sinergy-vision-jump" href="#sinergy-story"><span data-i18n="legacy.postQuantum.copy.020">Возможности и путь участия</span></a>
+    <p class="lead reveal d2" style="margin-bottom:48px"><span data-i18n="legacy.postQuantum.copy.021">
+      Первый в мире блокчейн с 16-мерной постквантовой криптографией:
+      2^4096 операций на взлом — больше атомов во вселенной.
+      Каждый узел — ИИ-модель SEAL с общей RAG-памятью.
+      Консенсус Proof-of-Learning. Работает без интернета через mesh-сети.
+    </span></p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap" class="reveal d3">
+      <a class="nav-btn" style="padding:16px 36px;font-size:14px" href="#16d"><span data-i18n="legacy.postQuantum.copy.022">16D Архитектура →</span></a>
+      <a style="display:inline-flex;align-items:center;padding:15px 28px;border-radius:var(--r2);font-size:14px;font-weight:700;border:1px solid var(--bdrp);color:var(--w2)" href="#seal"><span data-i18n="legacy.postQuantum.copy.023">SEAL ИИ-узлы</span></a>
+    </div>
+    <div class="sband reveal d4">
+      <div class="sb p"><div class="sn p"><span data-i18n="legacy.postQuantum.copy.024">2^4096</span></div><div class="sd"><span data-i18n="legacy.postQuantum.copy.025">операций для взлома — НИКОГДА. 10^1234 лет даже на квантовом ПК.</span></div></div>
+      <div class="sb g"><div class="sn g"><span data-i18n="legacy.postQuantum.copy.026">16D</span></div><div class="sd"><span data-i18n="legacy.postQuantum.copy.027">измерений: 8 Alpha + 8 Beta + мета-голограмма 1000 раундов</span></div></div>
+      <div class="sb a"><div class="sn a"><span data-i18n="legacy.postQuantum.copy.028">192×</span></div><div class="sd"><span data-i18n="legacy.postQuantum.copy.029">DEEPCOMPRESS сжатие весов нейросетей: 10 МБ → 52 КБ для P2P</span></div></div>
+      <div class="sb y"><div class="sn y"><span data-i18n="legacy.postQuantum.copy.030">16</span></div><div class="sd"><span data-i18n="legacy.postQuantum.copy.031">криптографических примитивов в хэше (D01–D16): SHA3, BLAKE2, NTRU, CSIDH…</span></div></div>
+      <div class="sb p"><div class="sn p"><span data-i18n="legacy.postQuantum.copy.032">PoL</span></div><div class="sd"><span data-i18n="legacy.postQuantum.copy.033">Proof-of-Learning консенсус — полезная работа вместо бесполезного PoW</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span style="color:var(--p)"><span data-i18n="legacy.postQuantum.copy.034">◆</span></span><span style="color:var(--w4)"><span data-i18n="legacy.postQuantum.copy.035">NTRU РЕШЁТКИ </span><b style="color:var(--p)"><span data-i18n="legacy.postQuantum.copy.036">n=512, q=12289</span></b></span>
+    <span style="color:var(--g)"><span data-i18n="legacy.postQuantum.copy.037">◆</span></span><span style="color:var(--w4)"><span data-i18n="legacy.postQuantum.copy.038">CSIDH ИЗОГЕНИИ </span><b style="color:var(--g)"><span data-i18n="legacy.postQuantum.copy.039">p=512 бит</span></b></span>
+    <span style="color:var(--a)"><span data-i18n="legacy.postQuantum.copy.040">◆</span></span><span style="color:var(--w4)"><span data-i18n="legacy.postQuantum.copy.041">McELIECE КОДЫ </span><b style="color:var(--a)"><span data-i18n="legacy.postQuantum.copy.042">256×32 МАТРИЦА</span></b></span>
+    <span style="color:var(--y)"><span data-i18n="legacy.postQuantum.copy.043">◆</span></span><span style="color:var(--w4)"><span data-i18n="legacy.postQuantum.copy.044">FALCON ПОДПИСИ </span><b style="color:var(--y)"><span data-i18n="legacy.postQuantum.copy.045">666 БАЙТ · NIST 2022</span></b></span>
+    <span style="color:var(--g)"><span data-i18n="legacy.postQuantum.copy.046">◆</span></span><span style="color:var(--w4)"><span data-i18n="legacy.postQuantum.copy.047">SPHINCS+ ХЭШ-ДЕРЕВО </span><b style="color:var(--g)"><span data-i18n="legacy.postQuantum.copy.048">HEIGHT 16 · NIST WIN</span></b></span>
+    <span style="color:var(--a)"><span data-i18n="legacy.postQuantum.copy.049">◆</span></span><span style="color:var(--w4)"><span data-i18n="legacy.postQuantum.copy.050">KYBER KEM </span><b style="color:var(--a)"><span data-i18n="legacy.postQuantum.copy.051">NIST WINNER 2024</span></b></span>
+    <span style="color:var(--p)"><span data-i18n="legacy.postQuantum.copy.052">◆</span></span><span style="color:var(--w4)"><span data-i18n="legacy.postQuantum.copy.053">SEAL FEDERATED LEARNING </span><b style="color:var(--p)"><span data-i18n="legacy.postQuantum.copy.054">192× DEEPCOMPRESS</span></b></span>
+    <span style="color:var(--y)"><span data-i18n="legacy.postQuantum.copy.055">◆</span></span><span style="color:var(--w4)"><span data-i18n="legacy.postQuantum.copy.056">PROOF-OF-LEARNING </span><b style="color:var(--y)"><span data-i18n="legacy.postQuantum.copy.057">КОНСЕНСУС</span></b></span>
+    <span style="color:var(--p)"><span data-i18n="legacy.postQuantum.copy.058">◆</span></span><span style="color:var(--w4)"><span data-i18n="legacy.postQuantum.copy.059">NTRU РЕШЁТКИ </span><b style="color:var(--p)"><span data-i18n="legacy.postQuantum.copy.060">n=512, q=12289</span></b></span>
+    <span style="color:var(--g)"><span data-i18n="legacy.postQuantum.copy.061">◆</span></span><span style="color:var(--w4)"><span data-i18n="legacy.postQuantum.copy.062">CSIDH ИЗОГЕНИИ </span><b style="color:var(--g)"><span data-i18n="legacy.postQuantum.copy.063">p=512 бит</span></b></span>
+    <span style="color:var(--a)"><span data-i18n="legacy.postQuantum.copy.064">◆</span></span><span style="color:var(--w4)"><span data-i18n="legacy.postQuantum.copy.065">McELIECE КОДЫ </span><b style="color:var(--a)"><span data-i18n="legacy.postQuantum.copy.066">256×32 МАТРИЦА</span></b></span>
+    <span style="color:var(--y)"><span data-i18n="legacy.postQuantum.copy.067">◆</span></span><span style="color:var(--w4)"><span data-i18n="legacy.postQuantum.copy.068">FALCON ПОДПИСИ </span><b style="color:var(--y)"><span data-i18n="legacy.postQuantum.copy.069">666 БАЙТ · NIST 2022</span></b></span>
+    <span style="color:var(--g)"><span data-i18n="legacy.postQuantum.copy.070">◆</span></span><span style="color:var(--w4)"><span data-i18n="legacy.postQuantum.copy.071">SPHINCS+ ХЭШ-ДЕРЕВО </span><b style="color:var(--g)"><span data-i18n="legacy.postQuantum.copy.072">HEIGHT 16 · NIST WIN</span></b></span>
+    <span style="color:var(--a)"><span data-i18n="legacy.postQuantum.copy.073">◆</span></span><span style="color:var(--w4)"><span data-i18n="legacy.postQuantum.copy.074">KYBER KEM </span><b style="color:var(--a)"><span data-i18n="legacy.postQuantum.copy.075">NIST WINNER 2024</span></b></span>
+    <span style="color:var(--p)"><span data-i18n="legacy.postQuantum.copy.076">◆</span></span><span style="color:var(--w4)"><span data-i18n="legacy.postQuantum.copy.077">SEAL FEDERATED LEARNING </span><b style="color:var(--p)"><span data-i18n="legacy.postQuantum.copy.078">192× DEEPCOMPRESS</span></b></span>
+    <span style="color:var(--y)"><span data-i18n="legacy.postQuantum.copy.079">◆</span></span><span style="color:var(--w4)"><span data-i18n="legacy.postQuantum.copy.080">PROOF-OF-LEARNING </span><b style="color:var(--y)"><span data-i18n="legacy.postQuantum.copy.081">КОНСЕНСУС</span></b></span>
+  </div>
+</div>
+
+<!-- 16D CRYPTO -->
+<section class="sec" id="16d">
+  <div class="wrap">
+    <div class="lbl p reveal"><span data-i18n="legacy.postQuantum.copy.082">Криптографическая архитектура</span></div>
+    <h2 class="h2 reveal d1" style="margin-bottom:12px"><span data-i18n="legacy.postQuantum.copy.083">16D постквантовый</span><br><span class="p"><span data-i18n="legacy.postQuantum.copy.084">ключ и хэш</span></span></h2>
+    <p class="lead reveal d2" style="margin-bottom:56px"><span data-i18n="legacy.postQuantum.copy.085">Двойная независимая 8D система (Alpha + Beta) + мета-голограмма. Если взломан один алгоритм — остальные 15 держат. Атаковать нужно все 16 измерений одновременно: это физически невозможно.</span></p>
+
+    <!-- SYSTEM ALPHA -->
+    <div class="lbl p reveal" style="margin-bottom:14px"><span data-i18n="legacy.postQuantum.copy.086">Система ALPHA · Измерения 1–8</span></div>
+    <div class="dim-grid reveal d1" style="margin-bottom:3px">
+      <div class="dim-cell">
+        <div class="dim-n a"><span data-i18n="legacy.postQuantum.copy.087">1</span></div>
+        <div class="dim-name"><span data-i18n="legacy.postQuantum.copy.088">NTRU Решётки</span></div>
+        <div class="dim-algo"><span data-i18n="legacy.postQuantum.copy.089">n=512, q=12289</span><br><span data-i18n="legacy.postQuantum.copy.090">Ring-LWE</span></div>
+        <div class="dim-nist fin"><span data-i18n="legacy.postQuantum.copy.091">Финалист</span></div>
+      </div>
+      <div class="dim-cell">
+        <div class="dim-n a"><span data-i18n="legacy.postQuantum.copy.092">2</span></div>
+        <div class="dim-name"><span data-i18n="legacy.postQuantum.copy.093">CSIDH Изогении</span></div>
+        <div class="dim-algo"><span data-i18n="legacy.postQuantum.copy.094">p=512 бит</span><br><span data-i18n="legacy.postQuantum.copy.095">Замена SIDH*</span></div>
+        <div class="dim-nist alt"><span data-i18n="legacy.postQuantum.copy.096">Альтернатива</span></div>
+      </div>
+      <div class="dim-cell">
+        <div class="dim-n a"><span data-i18n="legacy.postQuantum.copy.097">3</span></div>
+        <div class="dim-name"><span data-i18n="legacy.postQuantum.copy.098">McEliece Коды</span></div>
+        <div class="dim-algo"><span data-i18n="legacy.postQuantum.copy.099">256×32 матрица</span><br><span data-i18n="legacy.postQuantum.copy.100">С 1978 года</span></div>
+        <div class="dim-nist fin"><span data-i18n="legacy.postQuantum.copy.101">Классика</span></div>
+      </div>
+      <div class="dim-cell">
+        <div class="dim-n a"><span data-i18n="legacy.postQuantum.copy.102">4</span></div>
+        <div class="dim-name"><span data-i18n="legacy.postQuantum.copy.103">Falcon Подписи</span></div>
+        <div class="dim-algo"><span data-i18n="legacy.postQuantum.copy.104">degree=512</span><br><span data-i18n="legacy.postQuantum.copy.105">666 байт</span></div>
+        <div class="dim-nist win"><span data-i18n="legacy.postQuantum.copy.106">NIST 2022</span></div>
+      </div>
+      <div class="dim-cell">
+        <div class="dim-n a"><span data-i18n="legacy.postQuantum.copy.107">5</span></div>
+        <div class="dim-name"><span data-i18n="legacy.postQuantum.copy.108">SPHINCS+</span></div>
+        <div class="dim-algo"><span data-i18n="legacy.postQuantum.copy.109">height=16</span><br><span data-i18n="legacy.postQuantum.copy.110">Хэш-дерево</span></div>
+        <div class="dim-nist win"><span data-i18n="legacy.postQuantum.copy.111">NIST 2022</span></div>
+      </div>
+      <div class="dim-cell">
+        <div class="dim-n a"><span data-i18n="legacy.postQuantum.copy.112">6</span></div>
+        <div class="dim-name"><span data-i18n="legacy.postQuantum.copy.113">AES-256 + ChaCha20</span></div>
+        <div class="dim-algo"><span data-i18n="legacy.postQuantum.copy.114">Симметрика</span><br><span data-i18n="legacy.postQuantum.copy.115">128-бит блоки</span></div>
+        <div class="dim-nist std"><span data-i18n="legacy.postQuantum.copy.116">Стандарт</span></div>
+      </div>
+      <div class="dim-cell">
+        <div class="dim-n a"><span data-i18n="legacy.postQuantum.copy.117">7</span></div>
+        <div class="dim-name"><span data-i18n="legacy.postQuantum.copy.118">Квантовая Энтропия</span></div>
+        <div class="dim-algo"><span data-i18n="legacy.postQuantum.copy.119">1024-байт пул</span><br><span data-i18n="legacy.postQuantum.copy.120">Обн. каждые 100 оп</span></div>
+        <div class="dim-nist std"><span data-i18n="legacy.postQuantum.copy.121">Уникально</span></div>
+      </div>
+      <div class="dim-cell" style="background:var(--p2);border-color:var(--bdrp)">
+        <div class="dim-n a"><span data-i18n="legacy.postQuantum.copy.122">8</span></div>
+        <div class="dim-name"><span data-i18n="legacy.postQuantum.copy.123">Голограф Alpha</span></div>
+        <div class="dim-algo"><span data-i18n="legacy.postQuantum.copy.124">SHAKE-256</span><br><span data-i18n="legacy.postQuantum.copy.125">Связь 1–7</span></div>
+        <div class="dim-nist std"><span data-i18n="legacy.postQuantum.copy.126">Мета</span></div>
+      </div>
+    </div>
+
+    <!-- SYSTEM BETA -->
+    <div class="lbl a reveal" style="margin-bottom:14px;margin-top:32px"><span data-i18n="legacy.postQuantum.copy.127">Система BETA · Измерения 9–16 · Независимые параметры</span></div>
+    <div class="dim-grid reveal d1" style="margin-bottom:40px">
+      <div class="dim-cell" style="background:rgba(0,207,255,.04)">
+        <div class="dim-n b"><span data-i18n="legacy.postQuantum.copy.128">9</span></div>
+        <div class="dim-name"><span data-i18n="legacy.postQuantum.copy.129">NTRU β</span></div>
+        <div class="dim-algo"><span data-i18n="legacy.postQuantum.copy.130">Независимые</span><br><span data-i18n="legacy.postQuantum.copy.131">параметры</span></div>
+        <div class="dim-nist fin"><span data-i18n="legacy.postQuantum.copy.132">Решётки</span></div>
+      </div>
+      <div class="dim-cell" style="background:rgba(0,207,255,.04)">
+        <div class="dim-n b"><span data-i18n="legacy.postQuantum.copy.133">10</span></div>
+        <div class="dim-name"><span data-i18n="legacy.postQuantum.copy.134">Kyber KEM</span></div>
+        <div class="dim-algo"><span data-i18n="legacy.postQuantum.copy.135">CRYSTALS-Kyber</span><br><span data-i18n="legacy.postQuantum.copy.136">NIST 2024</span></div>
+        <div class="dim-nist win"><span data-i18n="legacy.postQuantum.copy.137">NIST 2024</span></div>
+      </div>
+      <div class="dim-cell" style="background:rgba(0,207,255,.04)">
+        <div class="dim-n b"><span data-i18n="legacy.postQuantum.copy.138">11</span></div>
+        <div class="dim-name"><span data-i18n="legacy.postQuantum.copy.139">McEliece β</span></div>
+        <div class="dim-algo"><span data-i18n="legacy.postQuantum.copy.140">Независимая</span><br><span data-i18n="legacy.postQuantum.copy.141">матрица</span></div>
+        <div class="dim-nist fin"><span data-i18n="legacy.postQuantum.copy.142">Коды</span></div>
+      </div>
+      <div class="dim-cell" style="background:rgba(0,207,255,.04)">
+        <div class="dim-n b"><span data-i18n="legacy.postQuantum.copy.143">12</span></div>
+        <div class="dim-name"><span data-i18n="legacy.postQuantum.copy.144">Dilithium</span></div>
+        <div class="dim-algo"><span data-i18n="legacy.postQuantum.copy.145">CRYSTALS</span><br><span data-i18n="legacy.postQuantum.copy.146">NIST 2024</span></div>
+        <div class="dim-nist win"><span data-i18n="legacy.postQuantum.copy.147">NIST 2024</span></div>
+      </div>
+      <div class="dim-cell" style="background:rgba(0,207,255,.04)">
+        <div class="dim-n b"><span data-i18n="legacy.postQuantum.copy.148">13</span></div>
+        <div class="dim-name"><span data-i18n="legacy.postQuantum.copy.149">SPHINCS+ β</span></div>
+        <div class="dim-algo"><span data-i18n="legacy.postQuantum.copy.150">Независимое</span><br><span data-i18n="legacy.postQuantum.copy.151">хэш-дерево</span></div>
+        <div class="dim-nist win"><span data-i18n="legacy.postQuantum.copy.152">NIST 2022</span></div>
+      </div>
+      <div class="dim-cell" style="background:rgba(0,207,255,.04)">
+        <div class="dim-n b"><span data-i18n="legacy.postQuantum.copy.153">14</span></div>
+        <div class="dim-name"><span data-i18n="legacy.postQuantum.copy.154">AES+ChaCha β</span></div>
+        <div class="dim-algo"><span data-i18n="legacy.postQuantum.copy.155">Независимые</span><br><span data-i18n="legacy.postQuantum.copy.156">ключи</span></div>
+        <div class="dim-nist std"><span data-i18n="legacy.postQuantum.copy.157">Стандарт</span></div>
+      </div>
+      <div class="dim-cell" style="background:rgba(0,207,255,.04)">
+        <div class="dim-n b"><span data-i18n="legacy.postQuantum.copy.158">15</span></div>
+        <div class="dim-name"><span data-i18n="legacy.postQuantum.copy.159">Энтропия β</span></div>
+        <div class="dim-algo"><span data-i18n="legacy.postQuantum.copy.160">Независимый</span><br><span data-i18n="legacy.postQuantum.copy.161">QRNG пул</span></div>
+        <div class="dim-nist std"><span data-i18n="legacy.postQuantum.copy.162">Уникально</span></div>
+      </div>
+      <div class="dim-cell" style="background:var(--a2);border-color:var(--bdr3)">
+        <div class="dim-n b"><span data-i18n="legacy.postQuantum.copy.163">16</span></div>
+        <div class="dim-name"><span data-i18n="legacy.postQuantum.copy.164">Голограф Beta</span></div>
+        <div class="dim-algo"><span data-i18n="legacy.postQuantum.copy.165">SHAKE-256</span><br><span data-i18n="legacy.postQuantum.copy.166">Связь 9–15</span></div>
+        <div class="dim-nist std"><span data-i18n="legacy.postQuantum.copy.167">Мета</span></div>
+      </div>
+    </div>
+
+    <!-- META HOLOGRAM -->
+    <div style="background:linear-gradient(135deg,var(--p2),var(--a2));border:1px solid var(--bdrp);border-radius:var(--r3);padding:40px;text-align:center;margin-bottom:48px" class="reveal d2">
+      <div style="font-family:var(--mono);font-size:10px;color:var(--p);letter-spacing:4px;margin-bottom:12px"><span data-i18n="legacy.postQuantum.copy.168">МЕТА-ГОЛОГРАФИЧЕСКОЕ СВЯЗЫВАНИЕ</span></div>
+      <div style="font-family:var(--display);font-size:clamp(28px,4vw,52px);color:var(--p);line-height:1;margin-bottom:16px"><span data-i18n="legacy.postQuantum.copy.169">Alpha ⊕ Beta → Мета-Голограмма</span></div>
+      <div class="body-txt" style="max-width:640px;margin:0 auto"><span data-i18n="legacy.postQuantum.copy.170">1000 раундов квантового запутывания объединяют обе системы. SHAKE-256 мета-хэширование. 128-байтовая мета-голограмма. Финальный 32-байтовый XOR-свёрток 16 измерений = невзламываемый отпечаток.</span></div>
+    </div>
+
+    <!-- SECURITY COMPARISON -->
+    <div class="lbl p reveal" style="margin-bottom:20px"><span data-i18n="legacy.postQuantum.copy.171">Сравнение сложности взлома</span></div>
+    <div class="sec-bars reveal d1">
+      <div class="sec-bar-row">
+        <div class="sec-bar-label"><span data-i18n="legacy.postQuantum.copy.172">Bitcoin ECDSA</span></div>
+        <div class="sec-bar-track"><div class="sec-bar-fill" style="width:5%;background:linear-gradient(90deg,#ff4f4f,#ff8c00);color:#000"><span data-i18n="legacy.postQuantum.copy.173">2^128</span></div></div>
+        <div class="sec-bar-note" style="color:var(--r)"><span data-i18n="legacy.postQuantum.copy.174">Доступно сейчас</span></div>
+      </div>
+      <div class="sec-bar-row">
+        <div class="sec-bar-label"><span data-i18n="legacy.postQuantum.copy.175">2D PQC</span></div>
+        <div class="sec-bar-track"><div class="sec-bar-fill" style="width:12%;background:linear-gradient(90deg,var(--o),var(--y));color:#000"><span data-i18n="legacy.postQuantum.copy.176">2^512</span></div></div>
+        <div class="sec-bar-note" style="color:var(--o)"><span data-i18n="legacy.postQuantum.copy.177">~2030 квант. ПК</span></div>
+      </div>
+      <div class="sec-bar-row">
+        <div class="sec-bar-label"><span data-i18n="legacy.postQuantum.copy.178">8D PQC</span></div>
+        <div class="sec-bar-track"><div class="sec-bar-fill" style="width:45%;background:linear-gradient(90deg,var(--y),var(--g));color:#000"><span data-i18n="legacy.postQuantum.copy.179">2^2048</span></div></div>
+        <div class="sec-bar-note" style="color:var(--y)"><span data-i18n="legacy.postQuantum.copy.180">~2100</span></div>
+      </div>
+      <div class="sec-bar-row">
+        <div class="sec-bar-label" style="color:var(--p);font-weight:900"><span data-i18n="legacy.postQuantum.copy.181">SINERGY 16D</span></div>
+        <div class="sec-bar-track"><div class="sec-bar-fill" style="width:100%;background:linear-gradient(90deg,var(--p),var(--a));color:#000;font-weight:900"><span data-i18n="legacy.postQuantum.copy.182">2^4096 = 10^1234 лет</span></div></div>
+        <div class="sec-bar-note" style="color:var(--g)"><span data-i18n="legacy.postQuantum.copy.183">НИКОГДА ✓</span></div>
+      </div>
+    </div>
+
+    <!-- HASH CODE -->
+    <div class="code reveal d2" style="margin-top:40px">
+      <span class="cm"><span data-i18n="legacy.postQuantum.copy.184">// Hash16D — 16-мерный постквантовый хэш SINERGY (из sinergy_blockchain_l1.py)</span></span><br>
+      <span class="cm"><span data-i18n="legacy.postQuantum.copy.185">// Параметры RLWE: N=256, Q=3329, K=3 (уровень Kyber-768)</span></span><br>
+      <span class="cm"><span data-i18n="legacy.postQuantum.copy.186">// ISO: p = 2^127 - 1 (простое Мерсенна)</span></span><br><span data-i18n="legacy.postQuantum.copy.187">
+      SINERGY_PERSONA = </span><span class="y"><span data-i18n="legacy.postQuantum.copy.188">b"SINERGY_16D_HASH_v2.0_postquantum_2026"</span></span><br><br><span data-i18n="legacy.postQuantum.copy.189">
+      D01: </span><span class="g"><span data-i18n="legacy.postQuantum.copy.190">SHA3-256(data)</span></span><span data-i18n="legacy.postQuantum.copy.191">             D02: </span><span class="g"><span data-i18n="legacy.postQuantum.copy.192">SHA3-512(data)[:32]</span></span><br><span data-i18n="legacy.postQuantum.copy.193">
+      D03: </span><span class="a"><span data-i18n="legacy.postQuantum.copy.194">BLAKE2b-512(data)[:32]</span></span><span data-i18n="legacy.postQuantum.copy.195">     D04: </span><span class="a"><span data-i18n="legacy.postQuantum.copy.196">BLAKE2s-256(data)</span></span><br><span data-i18n="legacy.postQuantum.copy.197">
+      D05: </span><span class="p"><span data-i18n="legacy.postQuantum.copy.198">SHAKE-256(data, 32B)</span></span><span data-i18n="legacy.postQuantum.copy.199">       D06: </span><span class="p"><span data-i18n="legacy.postQuantum.copy.200">SHA-512/256(data)</span></span><br><span data-i18n="legacy.postQuantum.copy.201">
+      D07: </span><span class="y"><span data-i18n="legacy.postQuantum.copy.202">HMAC-SHA256(PERSONA, data)</span></span><span data-i18n="legacy.postQuantum.copy.203"> D08: </span><span class="y"><span data-i18n="legacy.postQuantum.copy.204">scrypt(n=2¹⁴, r=8)</span></span><br><span data-i18n="legacy.postQuantum.copy.205">
+      D09: </span><span class="g"><span data-i18n="legacy.postQuantum.copy.206">Ring-LWE poly Z_q[x]</span></span><span data-i18n="legacy.postQuantum.copy.207">       D10: </span><span class="g"><span data-i18n="legacy.postQuantum.copy.208">Isogeny Montgomery x³</span></span><br><span data-i18n="legacy.postQuantum.copy.209">
+      D11: </span><span class="a"><span data-i18n="legacy.postQuantum.copy.210">Merkle-tree(chunks)</span></span><span data-i18n="legacy.postQuantum.copy.211">        D12: </span><span class="a"><span data-i18n="legacy.postQuantum.copy.212">SPHINCS-leaf FORS</span></span><br><span data-i18n="legacy.postQuantum.copy.213">
+      D13: </span><span class="p"><span data-i18n="legacy.postQuantum.copy.214">Lattice-hash(NTRU n=512)</span></span><span data-i18n="legacy.postQuantum.copy.215">   D14: </span><span class="p"><span data-i18n="legacy.postQuantum.copy.216">XOR-fold(512→256→128→32)</span></span><br><span data-i18n="legacy.postQuantum.copy.217">
+      D15: </span><span class="o"><span data-i18n="legacy.postQuantum.copy.218">FNV1a-128</span></span><span data-i18n="legacy.postQuantum.copy.219">                   D16: </span><span class="o"><span data-i18n="legacy.postQuantum.copy.220">Commitment(mask+hash)</span></span><br><br>
+      <span class="cm"><span data-i18n="legacy.postQuantum.copy.221">// Финальный хэш: XOR-свёртка D01⊕D02⊕…⊕D16 → 32 байта</span></span><br><span data-i18n="legacy.postQuantum.copy.222">
+      final_hash = </span><span class="p"><span data-i18n="legacy.postQuantum.copy.223">reduce(xor, [D01,D02,...,D16])</span></span>
+    </div>
+
+    <!-- NIST TABLE -->
+    <div style="margin-top:48px">
+      <div class="lbl p reveal" style="margin-bottom:16px"><span data-i18n="legacy.postQuantum.copy.224">Все алгоритмы · NIST статус</span></div>
+      <div class="tbl reveal d1">
+        <table>
+          <thead><tr><th><span data-i18n="legacy.postQuantum.copy.225">Измерение</span></th><th><span data-i18n="legacy.postQuantum.copy.226">Алгоритм</span></th><th><span data-i18n="legacy.postQuantum.copy.227">Тип PQC</span></th><th><span data-i18n="legacy.postQuantum.copy.228">Назначение</span></th><th><span data-i18n="legacy.postQuantum.copy.229">Безопасность</span></th><th><span data-i18n="legacy.postQuantum.copy.230">NIST статус</span></th></tr></thead>
+          <tbody>
+            <tr><td class="p"><span data-i18n="legacy.postQuantum.copy.231">D01-D08 Alpha</span></td><td class="w"><span data-i18n="legacy.postQuantum.copy.232">NTRU-решётки</span></td><td><span data-i18n="legacy.postQuantum.copy.233">Lattice-based</span></td><td><span data-i18n="legacy.postQuantum.copy.234">Ключевой обмен</span></td><td class="g"><span data-i18n="legacy.postQuantum.copy.235">2^256 /измерение</span></td><td class="g"><span data-i18n="legacy.postQuantum.copy.236">Финалист</span></td></tr>
+            <tr><td class="p"><span data-i18n="legacy.postQuantum.copy.237">D02</span></td><td class="w"><span data-i18n="legacy.postQuantum.copy.238">CSIDH-изогении</span></td><td><span data-i18n="legacy.postQuantum.copy.239">Isogeny-based</span></td><td><span data-i18n="legacy.postQuantum.copy.240">Замена ECDH</span></td><td class="g"><span data-i18n="legacy.postQuantum.copy.241">2^256</span></td><td class="y"><span data-i18n="legacy.postQuantum.copy.242">Альтернатива (SIDH сломан 2022→CSIDH)</span></td></tr>
+            <tr><td class="p"><span data-i18n="legacy.postQuantum.copy.243">D03</span></td><td class="w"><span data-i18n="legacy.postQuantum.copy.244">McEliece коды</span></td><td><span data-i18n="legacy.postQuantum.copy.245">Code-based</span></td><td><span data-i18n="legacy.postQuantum.copy.246">Шифрование</span></td><td class="g"><span data-i18n="legacy.postQuantum.copy.247">2^128</span></td><td class="a"><span data-i18n="legacy.postQuantum.copy.248">Классика с 1978</span></td></tr>
+            <tr><td class="p"><span data-i18n="legacy.postQuantum.copy.249">D04</span></td><td class="w"><span data-i18n="legacy.postQuantum.copy.250">Falcon (NTRU+FFT)</span></td><td><span data-i18n="legacy.postQuantum.copy.251">Lattice-based</span></td><td><span data-i18n="legacy.postQuantum.copy.252">Цифровые подписи</span></td><td class="g"><span data-i18n="legacy.postQuantum.copy.253">2^256</span></td><td class="g"><span data-i18n="legacy.postQuantum.copy.254">NIST победитель 2022</span></td></tr>
+            <tr><td class="p"><span data-i18n="legacy.postQuantum.copy.255">D05</span></td><td class="w"><span data-i18n="legacy.postQuantum.copy.256">SPHINCS+</span></td><td><span data-i18n="legacy.postQuantum.copy.257">Hash-based</span></td><td><span data-i18n="legacy.postQuantum.copy.258">Долгосрочные подписи</span></td><td class="g"><span data-i18n="legacy.postQuantum.copy.259">2^256</span></td><td class="g"><span data-i18n="legacy.postQuantum.copy.260">NIST победитель 2022</span></td></tr>
+            <tr><td class="a"><span data-i18n="legacy.postQuantum.copy.261">D10 Beta</span></td><td class="w"><span data-i18n="legacy.postQuantum.copy.262">Kyber (CRYSTALS)</span></td><td><span data-i18n="legacy.postQuantum.copy.263">Module-LWE</span></td><td><span data-i18n="legacy.postQuantum.copy.264">KEM ключевой обмен</span></td><td class="g"><span data-i18n="legacy.postQuantum.copy.265">2^256</span></td><td class="g"><span data-i18n="legacy.postQuantum.copy.266">NIST победитель 2024</span></td></tr>
+            <tr><td class="a"><span data-i18n="legacy.postQuantum.copy.267">D12 Beta</span></td><td class="w"><span data-i18n="legacy.postQuantum.copy.268">Dilithium (CRYSTALS)</span></td><td><span data-i18n="legacy.postQuantum.copy.269">Module-LWE</span></td><td><span data-i18n="legacy.postQuantum.copy.270">Подписи транзакций</span></td><td class="g"><span data-i18n="legacy.postQuantum.copy.271">2^256</span></td><td class="g"><span data-i18n="legacy.postQuantum.copy.272">NIST победитель 2024</span></td></tr>
+            <tr><td class="p" colspan="2" style="font-weight:900"><span data-i18n="legacy.postQuantum.copy.273">ИТОГО 16D</span></td><td colspan="2"><span data-i18n="legacy.postQuantum.copy.274">Все типы PQC охвачены</span></td><td class="p" colspan="2"><span data-i18n="legacy.postQuantum.copy.275">2^4096 — НИКОГДА не взломают</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-family:var(--mono);font-size:10px;color:var(--w4);margin-top:8px;padding-left:4px"><span data-i18n="legacy.postQuantum.copy.276">* SIDH сломан атакой Castryck-Decru 2022 → заменён на CSIDH (более безопасная конструкция на коммутативных изогениях)</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BLOCK STRUCTURE -->
+<section class="sec" id="block" style="background:var(--b1)">
+  <div class="wrap">
+    <div class="lbl g reveal"><span data-i18n="legacy.postQuantum.copy.277">Структура блока</span></div>
+    <h2 class="h2 reveal d1" style="margin-bottom:12px"><span data-i18n="legacy.postQuantum.copy.278">8D тензор</span><br><span class="g"><span data-i18n="legacy.postQuantum.copy.279">вместо плоской цепочки</span></span></h2>
+    <p class="lead reveal d2" style="margin-bottom:48px"><span data-i18n="legacy.postQuantum.copy.280">Bitcoin = 1D массив. Ethereum = 2D матрица. SINERGY = 8D тензор-гиперпространство. Каждое измерение блока — независимый слой данных с собственным Merkle-деревом.</span></p>
+
+    <div class="block-vis reveal d2" style="margin-bottom:40px">
+      <div style="font-family:var(--mono);font-size:10px;color:var(--p);letter-spacing:3px;margin-bottom:20px"><span data-i18n="legacy.postQuantum.copy.281">Block8D · dataclass</span></div>
+      <div class="block-dims">
+        <div class="block-dim p">
+          <div class="block-dim-name"><span data-i18n="legacy.postQuantum.copy.282">dim_consensus</span></div>
+          <div class="block-dim-desc"><span data-i18n="legacy.postQuantum.copy.283">PoL + PoS стейк</span></div>
+        </div>
+        <div class="block-dim g">
+          <div class="block-dim-name"><span data-i18n="legacy.postQuantum.copy.284">dim_transactions</span></div>
+          <div class="block-dim-desc"><span data-i18n="legacy.postQuantum.copy.285">TX + смарт-контракты</span></div>
+        </div>
+        <div class="block-dim a">
+          <div class="block-dim-name"><span data-i18n="legacy.postQuantum.copy.286">dim_contracts</span></div>
+          <div class="block-dim-desc"><span data-i18n="legacy.postQuantum.copy.287">Python VM изолиров.</span></div>
+        </div>
+        <div class="block-dim y">
+          <div class="block-dim-name"><span data-i18n="legacy.postQuantum.copy.288">dim_crosschain</span></div>
+          <div class="block-dim-desc"><span data-i18n="legacy.postQuantum.copy.289">Мосты всех сетей</span></div>
+        </div>
+        <div class="block-dim o">
+          <div class="block-dim-name"><span data-i18n="legacy.postQuantum.copy.290">dim_defi</span></div>
+          <div class="block-dim-desc"><span data-i18n="legacy.postQuantum.copy.291">SinDEX протоколы</span></div>
+        </div>
+        <div class="block-dim p">
+          <div class="block-dim-name"><span data-i18n="legacy.postQuantum.copy.292">dim_oracles</span></div>
+          <div class="block-dim-desc"><span data-i18n="legacy.postQuantum.copy.293">Ценовые оракулы</span></div>
+        </div>
+        <div class="block-dim g">
+          <div class="block-dim-name"><span data-i18n="legacy.postQuantum.copy.294">dim_ai</span></div>
+          <div class="block-dim-desc"><span data-i18n="legacy.postQuantum.copy.295">SEAL веса + PoL</span></div>
+        </div>
+        <div class="block-dim a">
+          <div class="block-dim-name"><span data-i18n="legacy.postQuantum.copy.296">dim_quantum</span></div>
+          <div class="block-dim-desc"><span data-i18n="legacy.postQuantum.copy.297">16D хэши + ключи</span></div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin-top:20px;padding-top:20px;border-top:1px solid var(--bdr2)">
+        <div style="text-align:center;padding:12px"><div style="font-family:var(--mono);font-size:9px;color:var(--w3)"><span data-i18n="legacy.postQuantum.copy.298">height</span></div><div style="font-family:var(--display);font-size:18px;color:var(--p)"><span data-i18n="legacy.postQuantum.copy.299">uint64</span></div></div>
+        <div style="text-align:center;padding:12px"><div style="font-family:var(--mono);font-size:9px;color:var(--w3)"><span data-i18n="legacy.postQuantum.copy.300">timestamp</span></div><div style="font-family:var(--display);font-size:18px;color:var(--p)"><span data-i18n="legacy.postQuantum.copy.301">int</span></div></div>
+        <div style="text-align:center;padding:12px"><div style="font-family:var(--mono);font-size:9px;color:var(--w3)"><span data-i18n="legacy.postQuantum.copy.302">previous_hash</span></div><div style="font-family:var(--display);font-size:18px;color:var(--p)"><span data-i18n="legacy.postQuantum.copy.303">16D</span></div></div>
+        <div style="text-align:center;padding:12px"><div style="font-family:var(--mono);font-size:9px;color:var(--w3)"><span data-i18n="legacy.postQuantum.copy.304">merkle_root</span></div><div style="font-family:var(--display);font-size:18px;color:var(--p)"><span data-i18n="legacy.postQuantum.copy.305">32B</span></div></div>
+        <div style="text-align:center;padding:12px"><div style="font-family:var(--mono);font-size:9px;color:var(--w3)"><span data-i18n="legacy.postQuantum.copy.306">state_root</span></div><div style="font-family:var(--display);font-size:18px;color:var(--p)"><span data-i18n="legacy.postQuantum.copy.307">32B</span></div></div>
+      </div>
+    </div>
+
+    <!-- CONSENSUS -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+      <div>
+        <div class="lbl g reveal" style="margin-bottom:16px"><span data-i18n="legacy.postQuantum.copy.308">Proof-of-Learning консенсус</span></div>
+        <div class="card g reveal d1">
+          <div style="font-size:24px;margin-bottom:12px"><span data-i18n="legacy.postQuantum.copy.309">🧠</span></div>
+          <div style="font-weight:900;font-size:15px;margin-bottom:10px"><span data-i18n="legacy.postQuantum.copy.310">Полезная работа = обучение ИИ</span></div>
+          <div class="body-txt" style="margin-bottom:20px"><span data-i18n="legacy.postQuantum.copy.311">Валидаторы несут AI-стейк. Транзакции = обучающие примеры на блокчейне. Блок = версия AI-модели. Можно откатить к любой версии, аудит всех изменений. Federated averaging без центрального сервера.</span></div>
+          <div class="tbl">
+            <table>
+              <tr><td><span data-i18n="legacy.postQuantum.copy.312">PoW (Bitcoin)</span></td><td style="color:var(--r);font-family:var(--mono)"><span data-i18n="legacy.postQuantum.copy.313">Бесполезные вычисления</span></td></tr>
+              <tr><td><span data-i18n="legacy.postQuantum.copy.314">PoS (Ethereum)</span></td><td style="color:var(--o);font-family:var(--mono)"><span data-i18n="legacy.postQuantum.copy.315">Стейк токенов</span></td></tr>
+              <tr><td class="w"><span data-i18n="legacy.postQuantum.copy.316">PoL (SINERGY)</span></td><td class="g"><span data-i18n="legacy.postQuantum.copy.317">AI-обучение = работа</span></td></tr>
+              <tr><td><span data-i18n="legacy.postQuantum.copy.318">PoI (Proof of Isogeny)</span></td><td class="p"><span data-i18n="legacy.postQuantum.copy.319">Математика изогений</span></td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="lbl a reveal" style="margin-bottom:16px"><span data-i18n="legacy.postQuantum.copy.320">Шардинг и масштабирование</span></div>
+        <div class="metric-row reveal d1">
+          <div class="metric g">
+            <div class="mval g"><span data-i18n="legacy.postQuantum.copy.321">4</span></div>
+            <div class="mlbl"><span data-i18n="legacy.postQuantum.copy.322">динамических шарда с балансировкой нагрузки</span></div>
+          </div>
+          <div class="metric p">
+            <div class="mval p"><span data-i18n="legacy.postQuantum.copy.323">10K+</span></div>
+            <div class="mlbl"><span data-i18n="legacy.postQuantum.copy.324">TPS целевой показатель (L1 mainnet)</span></div>
+          </div>
+          <div class="metric a">
+            <div class="mval a"><span data-i18n="legacy.postQuantum.copy.325">Python</span></div>
+            <div class="mlbl"><span data-i18n="legacy.postQuantum.copy.326">VM для смарт-контрактов (sandbox)</span></div>
+          </div>
+          <div class="metric y">
+            <div class="mval y"><span data-i18n="legacy.postQuantum.copy.327">~200с</span></div>
+            <div class="mlbl"><span data-i18n="legacy.postQuantum.copy.328">проверка инвариантов каждые 100 блоков</span></div>
+          </div>
+        </div>
+        <div class="card a reveal d2" style="margin-top:12px">
+          <div style="font-weight:900;margin-bottom:10px"><span data-i18n="legacy.postQuantum.copy.329">Транзакции как обучающие примеры</span></div>
+          <div class="code" style="font-size:11px;padding:16px">
+            <span class="cm"><span data-i18n="legacy.postQuantum.copy.330">// AI Blockchain TX структура</span></span><br><span data-i18n="legacy.postQuantum.copy.331">
+            TX = {</span><br><span data-i18n="legacy.postQuantum.copy.332">
+            &nbsp;&nbsp;type: </span><span class="g"><span data-i18n="legacy.postQuantum.copy.333">TRAINING</span></span><span data-i18n="legacy.postQuantum.copy.334">,</span><br><span data-i18n="legacy.postQuantum.copy.335">
+            &nbsp;&nbsp;features: {...},</span><br><span data-i18n="legacy.postQuantum.copy.336">
+            &nbsp;&nbsp;prediction: </span><span class="a"><span data-i18n="legacy.postQuantum.copy.337">0.42</span></span><span data-i18n="legacy.postQuantum.copy.338">,</span><br><span data-i18n="legacy.postQuantum.copy.339">
+            &nbsp;&nbsp;actual: </span><span class="a"><span data-i18n="legacy.postQuantum.copy.340">0.45</span></span><span data-i18n="legacy.postQuantum.copy.341">,</span><br><span data-i18n="legacy.postQuantum.copy.342">
+            &nbsp;&nbsp;error: </span><span class="y"><span data-i18n="legacy.postQuantum.copy.343">0.03</span></span><span data-i18n="legacy.postQuantum.copy.344">,</span><br><span data-i18n="legacy.postQuantum.copy.345">
+            &nbsp;&nbsp;signature: </span><span class="p"><span data-i18n="legacy.postQuantum.copy.346">16D_hash</span></span><br><span data-i18n="legacy.postQuantum.copy.347">
+            }
+          </span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SEAL AI -->
+<section class="sec" id="seal">
+  <div class="wrap">
+    <div class="lbl a reveal"><span data-i18n="legacy.postQuantum.copy.348">SEAL · Self-Evolving Adaptive Learning</span></div>
+    <h2 class="h2 reveal d1" style="margin-bottom:12px"><span data-i18n="legacy.postQuantum.copy.349">Каждый узел —</span><br><span class="a"><span data-i18n="legacy.postQuantum.copy.350">ИИ-модель</span></span></h2>
+    <p class="lead reveal d2" style="margin-bottom:56px"><span data-i18n="legacy.postQuantum.copy.351">SEAL (Self-Evolving Adaptive Learning) — это НЕ Microsoft SEAL. Это собственная технология Евгения Коштенко. Самообучающаяся система с автотриггерами, инкрементальным обучением и федеративным усреднением без центрального сервера.</span></p>
+
+    <div class="seal-flow reveal d2" style="margin-bottom:40px">
+      <div class="seal-step p">
+        <div class="seal-ico"><span data-i18n="legacy.postQuantum.copy.352">📥</span></div>
+        <div class="seal-n p"><span data-i18n="legacy.postQuantum.copy.353">1</span></div>
+        <div style="font-weight:900;margin-bottom:6px"><span data-i18n="legacy.postQuantum.copy.354">Накопление</span></div>
+        <div class="body-txt"><span data-i18n="legacy.postQuantum.copy.355">learning_buffer = []</span><br><span data-i18n="legacy.postQuantum.copy.356">Сохранение обучающих примеров из TX-потока</span></div>
+      </div>
+      <div class="seal-step g">
+        <div class="seal-ico"><span data-i18n="legacy.postQuantum.copy.357">⚡</span></div>
+        <div class="seal-n g"><span data-i18n="legacy.postQuantum.copy.358">2</span></div>
+        <div style="font-weight:900;margin-bottom:6px"><span data-i18n="legacy.postQuantum.copy.359">Триггеры</span></div>
+        <div class="body-txt"><span data-i18n="legacy.postQuantum.copy.360">avg_error &gt; 0.1</span><br><span data-i18n="legacy.postQuantum.copy.361">OR len(buffer) ≥ 50</span><br><span data-i18n="legacy.postQuantum.copy.362">→ запуск обучения</span></div>
+      </div>
+      <div class="seal-step a">
+        <div class="seal-ico"><span data-i18n="legacy.postQuantum.copy.363">🧠</span></div>
+        <div class="seal-n a"><span data-i18n="legacy.postQuantum.copy.364">3</span></div>
+        <div style="font-weight:900;margin-bottom:6px"><span data-i18n="legacy.postQuantum.copy.365">Инкрементальное</span></div>
+        <div class="body-txt"><span data-i18n="legacy.postQuantum.copy.366">w += lr × err × grad</span><br><span data-i18n="legacy.postQuantum.copy.367">Без полного переобучения.</span><br><span data-i18n="legacy.postQuantum.copy.368">Без raw данных наружу.</span></div>
+      </div>
+      <div class="seal-step y">
+        <div class="seal-ico"><span data-i18n="legacy.postQuantum.copy.369">🔄</span></div>
+        <div class="seal-n y"><span data-i18n="legacy.postQuantum.copy.370">4</span></div>
+        <div style="font-weight:900;margin-bottom:6px"><span data-i18n="legacy.postQuantum.copy.371">Федеративное</span></div>
+        <div class="body-txt"><span data-i18n="legacy.postQuantum.copy.372">w_local = (1-0.3)×local</span><br><span data-i18n="legacy.postQuantum.copy.373">+ 0.3×remote</span><br><span data-i18n="legacy.postQuantum.copy.374">Доверие 30% к соседям</span></div>
+      </div>
+    </div>
+
+    <!-- DEEPCOMPRESS -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:48px">
+      <div>
+        <div class="lbl a reveal" style="margin-bottom:16px"><span data-i18n="legacy.postQuantum.copy.375">DEEPCOMPRESS PRO · 192× сжатие весов</span></div>
+        <div class="card a reveal d1">
+          <div class="body-txt" style="margin-bottom:20px"><span data-i18n="legacy.postQuantum.copy.376">Передача весов ИИ-моделей между узлами в реальном времени. 10 МБ модели → 52 КБ сжатых весов → P2P отправка → распаковка у получателя.</span></div>
+          <div class="tbl">
+            <table>
+              <tr><td><span data-i18n="legacy.postQuantum.copy.377">Размер до сжатия</span></td><td class="a"><span data-i18n="legacy.postQuantum.copy.378">10 МБ (10,000,000 байт)</span></td></tr>
+              <tr><td><span data-i18n="legacy.postQuantum.copy.379">Размер после</span></td><td class="g"><span data-i18n="legacy.postQuantum.copy.380">52 КБ (52,083 байт)</span></td></tr>
+              <tr><td class="w"><span data-i18n="legacy.postQuantum.copy.381">Коэффициент сжатия</span></td><td class="g"><span data-i18n="legacy.postQuantum.copy.382">192× (!)</span></td></tr>
+              <tr><td><span data-i18n="legacy.postQuantum.copy.383">Метод</span></td><td><span data-i18n="legacy.postQuantum.copy.384">LZMA×3 + sha256 дедупл.</span></td></tr>
+              <tr><td><span data-i18n="legacy.postQuantum.copy.385">Словарь</span></td><td class="p"><span data-i18n="legacy.postQuantum.copy.386">196,608 блоков (HPC MAX)</span></td></tr>
+              <tr><td><span data-i18n="legacy.postQuantum.copy.387">Защита</span></td><td class="p"><span data-i18n="legacy.postQuantum.copy.388">HMAC + nonce + 16D</span></td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="lbl g reveal" style="margin-bottom:16px"><span data-i18n="legacy.postQuantum.copy.389">Общая RAG-память сети</span></div>
+        <div class="card g reveal d2">
+          <div style="font-size:24px;margin-bottom:12px"><span data-i18n="legacy.postQuantum.copy.390">🌐</span></div>
+          <div style="font-weight:900;font-size:15px;margin-bottom:10px"><span data-i18n="legacy.postQuantum.copy.391">Децентрализованная база знаний</span></div>
+          <div class="body-txt" style="margin-bottom:16px"><span data-i18n="legacy.postQuantum.copy.392">Каждый узел знает ВСЁ что знает сеть. RAG (Retrieval-Augmented Generation) реализована через DHT Kademlia. Знания распределены, нет единой точки отказа. Запрос к любому узлу = доступ ко всей коллективной памяти.</span></div>
+          <div class="tbl">
+            <table>
+              <tr><td><span data-i18n="legacy.postQuantum.copy.393">Традиционный</span></td><td class="r"><span data-i18n="legacy.postQuantum.copy.394">Центральный сервер</span></td></tr>
+              <tr><td><span data-i18n="legacy.postQuantum.copy.395">Google Federated</span></td><td class="o"><span data-i18n="legacy.postQuantum.copy.396">Единая точка отказа</span></td></tr>
+              <tr><td class="w"><span data-i18n="legacy.postQuantum.copy.397">SINERGY SEAL</span></td><td class="g"><span data-i18n="legacy.postQuantum.copy.398">P2P узел = всё знает</span></td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEDERATED vs CENTRALIZED -->
+    <div class="code reveal d2">
+      <span class="cm"><span data-i18n="legacy.postQuantum.copy.399">// Сравнение: традиционный federated vs SINERGY P2P</span></span><br><br>
+      <span class="cm"><span data-i18n="legacy.postQuantum.copy.400">// GOOGLE (центральный сервер — единая точка отказа):</span></span><br>
+      <span class="r"><span data-i18n="legacy.postQuantum.copy.401">CENTRAL_SERVER ← Client1, Client2, Client3, Client4</span></span><br><br>
+      <span class="cm"><span data-i18n="legacy.postQuantum.copy.402">// SINERGY (полностью децентрализованный):</span></span><br>
+      <span class="g"><span data-i18n="legacy.postQuantum.copy.403">Node1 ↔ Node2 ↔ Node3 ↔ Node4</span></span><br>
+      <span class="g"><span data-i18n="legacy.postQuantum.copy.404">  ↕       ↕       ↕       ↕</span></span><br>
+      <span class="g"><span data-i18n="legacy.postQuantum.copy.405">Node5 ↔ Node6 ↔ Node7 ↔ Node8</span></span><br><br>
+      <span class="cm"><span data-i18n="legacy.postQuantum.copy.406">// Обмен весами (192× DEEPCOMPRESS):</span></span><br>
+      <span class="a"><span data-i18n="legacy.postQuantum.copy.407">weights_raw = 10_000_000 байт  # 10 МБ</span></span><br>
+      <span class="g"><span data-i18n="legacy.postQuantum.copy.408">weights_cmp = deepcompress(weights_raw)  # 52 КБ</span></span><br>
+      <span class="p"><span data-i18n="legacy.postQuantum.copy.409">signed = sign_16D(weights_cmp, key)  # 16D подпись</span></span><br>
+      <span class="y"><span data-i18n="legacy.postQuantum.copy.410">broadcast(signed)  # P2P рассылка всем узлам</span></span><br><br>
+      <span class="cm"><span data-i18n="legacy.postQuantum.copy.411">// Получение и federated averaging:</span></span><br>
+      <span class="g"><span data-i18n="legacy.postQuantum.copy.412">w_local = (1 - trust) * w_local + trust * w_remote  # trust=0.3</span></span>
+    </div>
+
+    <!-- PATENTS -->
+    <div style="margin-top:48px">
+      <div class="lbl p reveal" style="margin-bottom:20px"><span data-i18n="legacy.postQuantum.copy.413">Потенциальные патенты и публикации</span></div>
+      <div class="pub-grid reveal d1">
+        <div class="pub-card">
+          <div class="pub-conf"><span data-i18n="legacy.postQuantum.copy.414">NeurIPS</span></div>
+          <div class="pub-title"><span data-i18n="legacy.postQuantum.copy.415">Decentralized Federated Learning via Blockchain</span></div>
+          <div class="pub-body"><span data-i18n="legacy.postQuantum.copy.416">P2P federated learning без центрального сервера на блокчейн-инфраструктуре</span></div>
+        </div>
+        <div class="pub-card">
+          <div class="pub-conf"><span data-i18n="legacy.postQuantum.copy.417">ICML</span></div>
+          <div class="pub-title"><span data-i18n="legacy.postQuantum.copy.418">SEAL: Self-Evolving Adaptive Learning in Distributed Systems</span></div>
+          <div class="pub-body"><span data-i18n="legacy.postQuantum.copy.419">Алгоритм самообучения с автотриггерами и инкрементальным обновлением весов</span></div>
+        </div>
+        <div class="pub-card">
+          <div class="pub-conf"><span data-i18n="legacy.postQuantum.copy.420">ICLR</span></div>
+          <div class="pub-title"><span data-i18n="legacy.postQuantum.copy.421">Post-Quantum Secure Federated Learning</span></div>
+          <div class="pub-body"><span data-i18n="legacy.postQuantum.copy.422">16D криптография для защиты весов ИИ-моделей при P2P передаче</span></div>
+        </div>
+        <div class="pub-card">
+          <div class="pub-conf"><span data-i18n="legacy.postQuantum.copy.423">IEEE Blockchain</span></div>
+          <div class="pub-title"><span data-i18n="legacy.postQuantum.copy.424">AI Blockchain: Versioning ML Models On-Chain</span></div>
+          <div class="pub-body"><span data-i18n="legacy.postQuantum.copy.425">Версионирование и аудит AI-моделей через неизменяемую блокчейн-историю</span></div>
+        </div>
+        <div class="pub-card">
+          <div class="pub-conf"><span data-i18n="legacy.postQuantum.copy.426">Патент US</span></div>
+          <div class="pub-title"><span data-i18n="legacy.postQuantum.copy.427">SEAL Algorithm — Autonomous AI Training Triggers</span></div>
+          <div class="pub-body"><span data-i18n="legacy.postQuantum.copy.428">Метод самообучения AI с автоматическими триггерами на основе ошибки и буфера</span></div>
+        </div>
+        <div class="pub-card">
+          <div class="pub-conf"><span data-i18n="legacy.postQuantum.copy.429">Патент US</span></div>
+          <div class="pub-title"><span data-i18n="legacy.postQuantum.copy.430">16D PQC Hash Function</span></div>
+          <div class="pub-body"><span data-i18n="legacy.postQuantum.copy.431">Мета-голографическое XOR-связывание 16 независимых криптографических примитивов</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- NODE TYPES -->
+<section class="sec" id="nodes" style="background:var(--b1)">
+  <div class="wrap">
+    <div class="lbl g reveal"><span data-i18n="legacy.postQuantum.copy.432">Типы узлов · Инфраструктура</span></div>
+    <h2 class="h2 reveal d1" style="margin-bottom:12px"><span data-i18n="legacy.postQuantum.copy.433">Скачал приложение —</span><br><span class="g"><span data-i18n="legacy.postQuantum.copy.434">ты уже нода</span></span></h2>
+    <p class="lead reveal d2" style="margin-bottom:56px"><span data-i18n="legacy.postQuantum.copy.435">Одно приложение = L1-нода + ИИ-модель SEAL + мессенджер 16D + NFC-кошелёк + файловая система + mesh-узел. Три режима для разных устройств.</span></p>
+
+    <div class="node-grid reveal d2" style="margin-bottom:40px">
+      <div class="node-cell full">
+        <div style="font-size:28px;margin-bottom:14px"><span data-i18n="legacy.postQuantum.copy.436">🖥️</span></div>
+        <div style="font-family:var(--display);font-size:36px;color:var(--g);margin-bottom:6px"><span data-i18n="legacy.postQuantum.copy.437">FULL NODE</span></div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--g);margin-bottom:14px"><span data-i18n="legacy.postQuantum.copy.438">Сервер / Hetzner AX102</span></div>
+        <div class="body-txt" style="margin-bottom:20px"><span data-i18n="legacy.postQuantum.copy.439">Полный блокчейн. Все 8 измерений блока. SEAL + DEEPCOMPRESS + RAG. Sqcore.ko Linux kernel. Участие в консенсусе PoL. Хранение архива сети.</span></div>
+        <div class="chips">
+          <span class="chip g"><span data-i18n="legacy.postQuantum.copy.440">PoL консенсус</span></span><span class="chip g"><span data-i18n="legacy.postQuantum.copy.441">sqcore.ko</span></span><span class="chip g"><span data-i18n="legacy.postQuantum.copy.442">RAG полная</span></span><span class="chip g"><span data-i18n="legacy.postQuantum.copy.443">SEAL full</span></span><span class="chip g"><span data-i18n="legacy.postQuantum.copy.444">DHT архив</span></span>
+        </div>
+      </div>
+      <div class="node-cell light">
+        <div style="font-size:28px;margin-bottom:14px"><span data-i18n="legacy.postQuantum.copy.445">💻</span></div>
+        <div style="font-family:var(--display);font-size:36px;color:var(--a);margin-bottom:6px"><span data-i18n="legacy.postQuantum.copy.446">LIGHT NODE</span></div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--a);margin-bottom:14px"><span data-i18n="legacy.postQuantum.copy.447">Ноутбук / Десктоп</span></div>
+        <div class="body-txt" style="margin-bottom:20px"><span data-i18n="legacy.postQuantum.copy.448">SPV верификация. SEAL light (меньший буфер). DEEPCOMPRESS для обмена. Частичная RAG-память. Может быть валидатором при достаточном стейке.</span></div>
+        <div class="chips">
+          <span class="chip a"><span data-i18n="legacy.postQuantum.copy.449">SPV верификация</span></span><span class="chip a"><span data-i18n="legacy.postQuantum.copy.450">SEAL light</span></span><span class="chip a"><span data-i18n="legacy.postQuantum.copy.451">RAG частичная</span></span><span class="chip a"><span data-i18n="legacy.postQuantum.copy.452">NFC платежи</span></span>
+        </div>
+      </div>
+      <div class="node-cell mobile">
+        <div style="font-size:28px;margin-bottom:14px"><span data-i18n="legacy.postQuantum.copy.453">📱</span></div>
+        <div style="font-family:var(--display);font-size:36px;color:var(--p);margin-bottom:6px"><span data-i18n="legacy.postQuantum.copy.454">MOBILE NODE</span></div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--p);margin-bottom:14px"><span data-i18n="legacy.postQuantum.copy.455">Смартфон Android/iOS</span></div>
+        <div class="body-txt" style="margin-bottom:20px"><span data-i18n="legacy.postQuantum.copy.456">Мессенджер 16D E2E. NFC платежи (Rain/OxaPay). Крипто + фиат кошелёк. Mesh-узел (LoRa/BT). Транзакции TX 500 байт через LoRa.</span></div>
+        <div class="chips">
+          <span class="chip p"><span data-i18n="legacy.postQuantum.copy.457">Мессенджер 16D</span></span><span class="chip p"><span data-i18n="legacy.postQuantum.copy.458">NFC tap-to-pay</span></span><span class="chip p"><span data-i18n="legacy.postQuantum.copy.459">Mesh LoRa</span></span><span class="chip p"><span data-i18n="legacy.postQuantum.copy.460">Fiat+Crypto</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 SERVICES -->
+    <div class="lbl p reveal" style="margin-bottom:20px"><span data-i18n="legacy.postQuantum.copy.461">8 сервисов одного приложения</span></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2px" class="reveal d1">
+      <div style="background:var(--b2);padding:22px 18px;border-top:3px solid var(--p)">
+        <div style="font-size:22px;margin-bottom:8px"><span data-i18n="legacy.postQuantum.copy.462">⛓️</span></div>
+        <div style="font-weight:900;font-size:13px;margin-bottom:4px"><span data-i18n="legacy.postQuantum.copy.463">L1 Нода</span></div>
+        <div class="body-txt"><span data-i18n="legacy.postQuantum.copy.464">Участие в блокчейне. Хранение блоков. Верификация TX.</span></div>
+      </div>
+      <div style="background:var(--b2);padding:22px 18px;border-top:3px solid var(--a)">
+        <div style="font-size:22px;margin-bottom:8px"><span data-i18n="legacy.postQuantum.copy.465">🧠</span></div>
+        <div style="font-weight:900;font-size:13px;margin-bottom:4px"><span data-i18n="legacy.postQuantum.copy.466">ИИ-модель SEAL</span></div>
+        <div class="body-txt"><span data-i18n="legacy.postQuantum.copy.467">Самообучение. Federated learning. Proof-of-Learning.</span></div>
+      </div>
+      <div style="background:var(--b2);padding:22px 18px;border-top:3px solid var(--g)">
+        <div style="font-size:22px;margin-bottom:8px"><span data-i18n="legacy.postQuantum.copy.468">💬</span></div>
+        <div style="font-weight:900;font-size:13px;margin-bottom:4px"><span data-i18n="legacy.postQuantum.copy.469">Мессенджер 16D</span></div>
+        <div class="body-txt"><span data-i18n="legacy.postQuantum.copy.470">E2E шифрование. Награды в SYNG за общение.</span></div>
+      </div>
+      <div style="background:var(--b2);padding:22px 18px;border-top:3px solid var(--y)">
+        <div style="font-size:22px;margin-bottom:8px"><span data-i18n="legacy.postQuantum.copy.471">📡</span></div>
+        <div style="font-weight:900;font-size:13px;margin-bottom:4px"><span data-i18n="legacy.postQuantum.copy.472">Mesh-узел</span></div>
+        <div class="body-txt"><span data-i18n="legacy.postQuantum.copy.473">LoRa $5-15. WiFi Direct. Bluetooth. Без интернета.</span></div>
+      </div>
+      <div style="background:var(--b2);padding:22px 18px;border-top:3px solid var(--o)">
+        <div style="font-size:22px;margin-bottom:8px"><span data-i18n="legacy.postQuantum.copy.474">💳</span></div>
+        <div style="font-weight:900;font-size:13px;margin-bottom:4px"><span data-i18n="legacy.postQuantum.copy.475">NFC-платежи</span></div>
+        <div class="body-txt"><span data-i18n="legacy.postQuantum.copy.476">Apple/Google Pay. Rain карта. 150M+ терминалов.</span></div>
+      </div>
+      <div style="background:var(--b2);padding:22px 18px;border-top:3px solid var(--a)">
+        <div style="font-size:22px;margin-bottom:8px"><span data-i18n="legacy.postQuantum.copy.477">🗜️</span></div>
+        <div style="font-weight:900;font-size:13px;margin-bottom:4px"><span data-i18n="legacy.postQuantum.copy.478">Файловая система</span></div>
+        <div class="body-txt"><span data-i18n="legacy.postQuantum.copy.479">DEEPCOMPRESS P2P 192×. DHT Kademlia. 16D шифрование.</span></div>
+      </div>
+      <div style="background:var(--b2);padding:22px 18px;border-top:3px solid var(--g)">
+        <div style="font-size:22px;margin-bottom:8px"><span data-i18n="legacy.postQuantum.copy.480">💰</span></div>
+        <div style="font-weight:900;font-size:13px;margin-bottom:4px"><span data-i18n="legacy.postQuantum.copy.481">Фиат+Крипто</span></div>
+        <div class="body-txt"><span data-i18n="legacy.postQuantum.copy.482">SYNG + USDT + A7A5 рубль. Bitbanker. OxaPay.</span></div>
+      </div>
+      <div style="background:var(--b2);padding:22px 18px;border-top:3px solid var(--p)">
+        <div style="font-size:22px;margin-bottom:8px"><span data-i18n="legacy.postQuantum.copy.483">🌐</span></div>
+        <div style="font-weight:900;font-size:13px;margin-bottom:4px"><span data-i18n="legacy.postQuantum.copy.484">Интернет-точка</span></div>
+        <div class="body-txt"><span data-i18n="legacy.postQuantum.copy.485">Mesh gateway. Starlink опц. Yggdrasil overlay.</span></div>
+      </div>
+    </div>
+
+    <!-- MESH NETWORK -->
+    <div style="margin-top:48px">
+      <div class="lbl y reveal" style="margin-bottom:20px"><span data-i18n="legacy.postQuantum.copy.486">Mesh-сеть · Работает без интернета</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px" class="reveal d1">
+        <div class="card y">
+          <div style="font-size:24px;margin-bottom:12px"><span data-i18n="legacy.postQuantum.copy.487">📡</span></div>
+          <div style="font-weight:900;font-size:15px;margin-bottom:10px"><span data-i18n="legacy.postQuantum.copy.488">Стандарт NATO MANET</span></div>
+          <div class="body-txt" style="margin-bottom:16px"><span data-i18n="legacy.postQuantum.copy.489">Транзакция = 500 байт — проходит через LoRa. Starlink как опциональный gateway. Заблокировать невозможно — нет единой точки.</span></div>
+          <div class="tbl">
+            <table>
+              <tr><td><span data-i18n="legacy.postQuantum.copy.490">LoRa модуль</span></td><td class="y"><span data-i18n="legacy.postQuantum.copy.491">$5–15 / узел</span></td></tr>
+              <tr><td><span data-i18n="legacy.postQuantum.copy.492">WiFi Direct</span></td><td class="g"><span data-i18n="legacy.postQuantum.copy.493">до 200м прямой</span></td></tr>
+              <tr><td><span data-i18n="legacy.postQuantum.copy.494">Bluetooth Mesh</span></td><td class="g"><span data-i18n="legacy.postQuantum.copy.495">Multi-hop сеть</span></td></tr>
+              <tr><td><span data-i18n="legacy.postQuantum.copy.496">Yggdrasil</span></td><td class="a"><span data-i18n="legacy.postQuantum.copy.497">Overlay сеть</span></td></tr>
+              <tr><td><span data-i18n="legacy.postQuantum.copy.498">TX размер</span></td><td class="g"><span data-i18n="legacy.postQuantum.copy.499">500 байт</span></td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div style="font-weight:900;font-size:15px;margin-bottom:10px"><span data-i18n="legacy.postQuantum.copy.500">Сравнение с конкурентами</span></div>
+          <div class="tbl">
+            <table>
+              <thead><tr><th><span data-i18n="legacy.postQuantum.copy.501">Сеть</span></th><th><span data-i18n="legacy.postQuantum.copy.502">Без интернета?</span></th><th><span data-i18n="legacy.postQuantum.copy.503">PQC?</span></th><th><span data-i18n="legacy.postQuantum.copy.504">ИИ-узлы?</span></th></tr></thead>
+              <tbody>
+                <tr><td><span data-i18n="legacy.postQuantum.copy.505">Bitcoin</span></td><td class="r"><span data-i18n="legacy.postQuantum.copy.506">Нет</span></td><td class="r"><span data-i18n="legacy.postQuantum.copy.507">Нет</span></td><td class="r"><span data-i18n="legacy.postQuantum.copy.508">Нет</span></td></tr>
+                <tr><td><span data-i18n="legacy.postQuantum.copy.509">Ethereum</span></td><td class="r"><span data-i18n="legacy.postQuantum.copy.510">Нет</span></td><td class="r"><span data-i18n="legacy.postQuantum.copy.511">Нет</span></td><td class="r"><span data-i18n="legacy.postQuantum.copy.512">Нет</span></td></tr>
+                <tr><td><span data-i18n="legacy.postQuantum.copy.513">Helium LoRa</span></td><td class="y"><span data-i18n="legacy.postQuantum.copy.514">Частично</span></td><td class="r"><span data-i18n="legacy.postQuantum.copy.515">Нет</span></td><td class="r"><span data-i18n="legacy.postQuantum.copy.516">Нет</span></td></tr>
+                <tr><td class="w" style="font-weight:900"><span data-i18n="legacy.postQuantum.copy.517">SINERGY L1</span></td><td class="g"><span data-i18n="legacy.postQuantum.copy.518">Да (LoRa)</span></td><td class="g"><span data-i18n="legacy.postQuantum.copy.519">16D</span></td><td class="g"><span data-i18n="legacy.postQuantum.copy.520">SEAL</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TURBO OS -->
+<section class="sec" id="turbo">
+  <div class="wrap">
+    <div class="lbl p reveal"><span data-i18n="legacy.postQuantum.copy.521">SHTENCO TURBO HPC · Ядро</span></div>
+    <h2 class="h2 reveal d1" style="margin-bottom:12px"><span data-i18n="legacy.postQuantum.copy.522">sqcore.ko</span><br><span class="p"><span data-i18n="legacy.postQuantum.copy.523">Linux Kernel Module</span></span></h2>
+    <p class="lead reveal d2" style="margin-bottom:48px"><span data-i18n="legacy.postQuantum.copy.524">Собственный Linux-модуль ядра для ускорения постквантовых операций. Ring 0. FWHT, Grover, амплитудное кодирование — в 8–15× быстрее Python. SQ-язык программирования с LLVM JIT-компилятором.</span></p>
+
+    <div class="layer-stack reveal d2">
+      <div class="layer">
+        <div class="layer-n p"><span><span data-i18n="legacy.postQuantum.copy.525">Ring 0</span></span><small><span data-i18n="legacy.postQuantum.copy.526">ЯДРО</span></small></div>
+        <div class="layer-body">
+          <div class="layer-title"><span data-i18n="legacy.postQuantum.copy.527">sqcore.ko · Linux Kernel Module v1.2</span></div>
+          <div class="body-txt"><span data-i18n="legacy.postQuantum.copy.528">QENC / FWHT / GROV / MEAS в Ring 0. 8–15× быстрее Python. ioctl /dev/sqcore. Автоматический userspace fallback через sqcore_sim.py (точная копия ABI).</span></div>
+          <div class="chips"><span class="chip p"><span data-i18n="legacy.postQuantum.copy.529">Ring 0</span></span><span class="chip p"><span data-i18n="legacy.postQuantum.copy.530">FWHT</span></span><span class="chip p"><span data-i18n="legacy.postQuantum.copy.531">Grover</span></span><span class="chip p"><span data-i18n="legacy.postQuantum.copy.532">ioctl ABI</span></span><span class="chip p"><span data-i18n="legacy.postQuantum.copy.533">8–15× скорость</span></span></div>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-n g"><span><span data-i18n="legacy.postQuantum.copy.534">L1-L5</span></span><small><span data-i18n="legacy.postQuantum.copy.535">RUNTIME</span></small></div>
+        <div class="layer-body">
+          <div class="layer-title"><span data-i18n="legacy.postQuantum.copy.536">shtenco_core.py · Python Runtime</span></div>
+          <div class="body-txt"><span data-i18n="legacy.postQuantum.copy.537">L1: DeepCompress (64K блоков + zstd + lz4). L2: VirtualVRAM (L1 hot → L2 mmap 128MB → L3 cold). L3: QubitCore (256-state amplitude). L4: HPCEngine (Numba JIT). L5: CyberShield (CDR + entropy + Grover anomaly).</span></div>
+          <div class="chips"><span class="chip g"><span data-i18n="legacy.postQuantum.copy.538">DEEPCOMPRESS</span></span><span class="chip g"><span data-i18n="legacy.postQuantum.copy.539">VirtualVRAM</span></span><span class="chip g"><span data-i18n="legacy.postQuantum.copy.540">QubitCore</span></span><span class="chip g"><span data-i18n="legacy.postQuantum.copy.541">Numba JIT</span></span><span class="chip g"><span data-i18n="legacy.postQuantum.copy.542">CyberShield</span></span></div>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-n a"><span><span data-i18n="legacy.postQuantum.copy.543">SQ v2</span></span><small><span data-i18n="legacy.postQuantum.copy.544">ЯЗЫК</span></small></div>
+        <div class="layer-body">
+          <div class="layer-title"><span data-i18n="legacy.postQuantum.copy.545">SQ Language v2.0 + SQASM VM · 1586 строк</span></div>
+          <div class="body-txt"><span data-i18n="legacy.postQuantum.copy.546">Высокоуровневый язык: Lexer → Parser → AST → SQASM. Массивы, словари, пайплайн |&gt;, match, import, f-строки. stdlib: sq.quantum / sq.finance / sq.compress / sq.cyber. LLVM IR backend → нативный ELF без Python VM.</span></div>
+          <div class="chips"><span class="chip a"><span data-i18n="legacy.postQuantum.copy.547">sq.quantum</span></span><span class="chip a"><span data-i18n="legacy.postQuantum.copy.548">sq.finance</span></span><span class="chip a"><span data-i18n="legacy.postQuantum.copy.549">sq.compress</span></span><span class="chip a"><span data-i18n="legacy.postQuantum.copy.550">LLVM JIT</span></span><span class="chip a"><span data-i18n="legacy.postQuantum.copy.551">|&gt; pipeline</span></span></div>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-n y"><span><span data-i18n="legacy.postQuantum.copy.552">HPC MAX</span></span><small><span data-i18n="legacy.postQuantum.copy.553">COMP.</span></small></div>
+        <div class="layer-body">
+          <div class="layer-title"><span data-i18n="legacy.postQuantum.copy.554">DeepCompressMAX · 196,608 блоков</span></div>
+          <div class="body-txt"><span data-i18n="legacy.postQuantum.copy.555">3-уровневый словарь. LZMA×3 + SHA-256 дедупликация. HMAC + nonce + replay-protection. Максимальный HPC режим. Основа для SEAL 192× сжатия весов нейросетей.</span></div>
+          <div class="chips"><span class="chip y"><span data-i18n="legacy.postQuantum.copy.556">196K блоков</span></span><span class="chip y"><span data-i18n="legacy.postQuantum.copy.557">LZMA×3</span></span><span class="chip y"><span data-i18n="legacy.postQuantum.copy.558">HMAC</span></span><span class="chip y"><span data-i18n="legacy.postQuantum.copy.559">Replay protect</span></span><span class="chip y"><span data-i18n="legacy.postQuantum.copy.560">192× ratio</span></span></div>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-n o"><span><span data-i18n="legacy.postQuantum.copy.561">MIDAS</span></span><small><span data-i18n="legacy.postQuantum.copy.562">BRIDGE</span></small></div>
+        <div class="layer-body">
+          <div class="layer-title"><span data-i18n="legacy.postQuantum.copy.563">SQ-MIDAS Bridge · MT5 ↔ SQ Language</span></div>
+          <div class="body-txt"><span data-i18n="legacy.postQuantum.copy.564">MT5 → WebSocket → SQInterpreterV2 → sq.finance → сигнал → WebSocket → MT5. Режимы: LIVE / REPLAY / PAPER / BACKTEST. Интеграция с 35 советниками EA MIDAS.</span></div>
+          <div class="chips"><span class="chip o"><span data-i18n="legacy.postQuantum.copy.565">WebSocket</span></span><span class="chip o"><span data-i18n="legacy.postQuantum.copy.566">LIVE</span></span><span class="chip o"><span data-i18n="legacy.postQuantum.copy.567">BACKTEST</span></span><span class="chip o"><span data-i18n="legacy.postQuantum.copy.568">sq.finance</span></span><span class="chip o"><span data-i18n="legacy.postQuantum.copy.569">35 EA</span></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CODE TURBO -->
+    <div class="code reveal d2" style="margin-top:40px">
+      <span class="cm"><span data-i18n="legacy.postQuantum.copy.570">// SQ Language v2.0 — программа для блокчейн-операции</span></span><br>
+      <span class="cm"><span data-i18n="legacy.postQuantum.copy.571">// .sq → Lexer → Parser → AST → SQASM → LLVM IR → ELF native</span></span><br><br>
+      <span class="y"><span data-i18n="legacy.postQuantum.copy.572">import</span></span><span data-i18n="legacy.postQuantum.copy.573"> sq.quantum</span><br>
+      <span class="y"><span data-i18n="legacy.postQuantum.copy.574">import</span></span><span data-i18n="legacy.postQuantum.copy.575"> sq.compress</span><br>
+      <span class="y"><span data-i18n="legacy.postQuantum.copy.576">import</span></span><span data-i18n="legacy.postQuantum.copy.577"> sq.finance</span><br><br>
+      <span class="cm"><span data-i18n="legacy.postQuantum.copy.578">// Пайплайн сжатия весов SEAL:</span></span><br><span data-i18n="legacy.postQuantum.copy.579">
+      weights_raw </span><span class="p"><span data-i18n="legacy.postQuantum.copy.580">|&gt;</span></span><span data-i18n="legacy.postQuantum.copy.581"> deepcompress </span><span class="p"><span data-i18n="legacy.postQuantum.copy.582">|&gt;</span></span><span data-i18n="legacy.postQuantum.copy.583"> sign_16D </span><span class="p"><span data-i18n="legacy.postQuantum.copy.584">|&gt;</span></span><span data-i18n="legacy.postQuantum.copy.585"> broadcast</span><br><br>
+      <span class="cm"><span data-i18n="legacy.postQuantum.copy.586">// Квантовый хэш блока:</span></span><br><span data-i18n="legacy.postQuantum.copy.587">
+      block_hash = </span><span class="g"><span data-i18n="legacy.postQuantum.copy.588">Hash16D.compute(block.serialize())</span></span><br><span class="cm"><span data-i18n="legacy.postQuantum.copy.589">  // D01–D16 → XOR-свёртка → 32 байта</span></span><br><br>
+      <span class="cm"><span data-i18n="legacy.postQuantum.copy.590">// sqcore.ko ioctl (Ring 0, 8-15× быстрее Python):</span></span><br>
+      <span class="a"><span data-i18n="legacy.postQuantum.copy.591">ioctl(fd, SQCORE_FWHT, &amp;args)   </span></span><span class="cm"><span data-i18n="legacy.postQuantum.copy.592">// Fast Walsh-Hadamard Transform</span></span><br>
+      <span class="a"><span data-i18n="legacy.postQuantum.copy.593">ioctl(fd, SQCORE_GROV, &amp;args)   </span></span><span class="cm"><span data-i18n="legacy.postQuantum.copy.594">// Grover amplitude amplification</span></span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ROADMAP -->
+<section class="sec" id="road" style="background:var(--b1)">
+  <div class="wrap">
+    <div class="lbl g reveal"><span data-i18n="legacy.postQuantum.copy.595">Роадмап</span></div>
+    <h2 class="h2 reveal d1" style="margin-bottom:48px"><span data-i18n="legacy.postQuantum.copy.596">От Polygon</span><br><em><span data-i18n="legacy.postQuantum.copy.597">к L1 Mainnet</span></em></h2>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:48px" class="reveal d1">
+      <div style="background:var(--b2);padding:36px 28px;border-top:3px solid var(--g)">
+        <div style="font-family:var(--mono);font-size:10px;color:var(--g);letter-spacing:3px;margin-bottom:12px"><span data-i18n="legacy.postQuantum.copy.598">СЕЙЧАС · 2026</span></div>
+        <div style="font-family:var(--display);font-size:36px;color:var(--g);margin-bottom:14px"><span data-i18n="legacy.postQuantum.copy.599">Polygon</span></div>
+        <div class="body-txt"><span data-i18n="legacy.postQuantum.copy.600">14 контрактов Polygon Mainnet (Chain ID 137). SYNG + SYNR + DAOSinergia_v2 + SinDEX + SynergyBridge. Deploy 2026-04-02. L1 код готов — тестнет.</span></div>
+        <div class="chips" style="margin-top:16px"><span class="chip g"><span data-i18n="legacy.postQuantum.copy.601">14 контрактов ✓</span></span><span class="chip g"><span data-i18n="legacy.postQuantum.copy.602">SYNG/SYNR ✓</span></span><span class="chip g"><span data-i18n="legacy.postQuantum.copy.603">SinDEX ✓</span></span></div>
+      </div>
+      <div style="background:var(--b2);padding:36px 28px;border-top:3px solid var(--a)">
+        <div style="font-family:var(--mono);font-size:10px;color:var(--a);letter-spacing:3px;margin-bottom:12px"><span data-i18n="legacy.postQuantum.copy.604">Q4 2026 · Base L2</span></div>
+        <div style="font-family:var(--display);font-size:36px;color:var(--a);margin-bottom:14px"><span data-i18n="legacy.postQuantum.copy.605">L2 Expand</span></div>
+        <div class="body-txt"><span data-i18n="legacy.postQuantum.copy.606">Base Network первый. Gas $0.05–0.20. LayerZero OFT для всех EVM. Wormhole TRON. A7A5 интеграция. Engine A/B переезжают на Base. 16D тестнет публичный.</span></div>
+        <div class="chips" style="margin-top:16px"><span class="chip a"><span data-i18n="legacy.postQuantum.copy.607">Base →</span></span><span class="chip a"><span data-i18n="legacy.postQuantum.copy.608">LayerZero OFT</span></span><span class="chip a"><span data-i18n="legacy.postQuantum.copy.609">16D тестнет</span></span></div>
+      </div>
+      <div style="background:var(--b2);padding:36px 28px;border-top:3px solid var(--p)">
+        <div style="font-family:var(--mono);font-size:10px;color:var(--p);letter-spacing:3px;margin-bottom:12px"><span data-i18n="legacy.postQuantum.copy.610">2028+ · Mainnet</span></div>
+        <div style="font-family:var(--display);font-size:36px;color:var(--p);margin-bottom:14px"><span data-i18n="legacy.postQuantum.copy.611">L1 Mainnet</span></div>
+        <div class="body-txt"><span data-i18n="legacy.postQuantum.copy.612">SEAL + DEEPCOMPRESS в каждом узле (prod). Mesh-сети (LoRa радио). TPS &gt;10,000. Proof-of-Learning mainnet. 100,000M+ узлов ($25B капитализация цель).</span></div>
+        <div class="chips" style="margin-top:16px"><span class="chip p"><span data-i18n="legacy.postQuantum.copy.613">SEAL prod</span></span><span class="chip p"><span data-i18n="legacy.postQuantum.copy.614">Mesh radio</span></span><span class="chip p"><span data-i18n="legacy.postQuantum.copy.615">&gt;10K TPS</span></span></div>
+      </div>
+    </div>
+
+    <!-- VALUATION -->
+    <div style="background:linear-gradient(135deg,var(--p2),var(--g3));border:1px solid var(--bdrp);border-radius:var(--r4);padding:60px;text-align:center;position:relative;overflow:hidden" class="reveal">
+      <div style="position:absolute;inset:0;font-family:var(--display);font-size:200px;color:rgba(192,132,252,.04);display:flex;align-items:center;justify-content:center;pointer-events:none"><span data-i18n="legacy.postQuantum.copy.616">AI</span></div>
+      <div style="position:relative;z-index:1">
+        <div style="font-family:var(--mono);font-size:10px;color:var(--p);letter-spacing:4px;margin-bottom:16px"><span data-i18n="legacy.postQuantum.copy.617">ОЦЕНКА ПОРТФЕЛЯ · ЗРЕЛАЯ ФАЗА</span></div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:32px">
+          <div>
+            <div style="font-family:var(--display);font-size:clamp(32px,4vw,56px);color:var(--p)"><span data-i18n="legacy.postQuantum.copy.618">$25B</span></div>
+            <div class="sd"><span data-i18n="legacy.postQuantum.copy.619">AI Blockchain стандарт de-facto для federated learning (1M+ узлов)</span></div>
+          </div>
+          <div>
+            <div style="font-family:var(--display);font-size:clamp(32px,4vw,56px);color:var(--g)"><span data-i18n="legacy.postQuantum.copy.620">$50B+</span></div>
+            <div class="sd"><span data-i18n="legacy.postQuantum.copy.621">Капитализация в фазе доминирования (2031–2035)</span></div>
+          </div>
+          <div>
+            <div style="font-family:var(--display);font-size:clamp(32px,4vw,56px);color:var(--a)"><span data-i18n="legacy.postQuantum.copy.622">16</span></div>
+            <div class="sd"><span data-i18n="legacy.postQuantum.copy.623">криптографических примитивов — мировой рекорд в одном хэше</span></div>
+          </div>
+          <div>
+            <div style="font-family:var(--display);font-size:clamp(32px,4vw,56px);color:var(--y)"><span data-i18n="legacy.postQuantum.copy.624">∞</span></div>
+            <div class="sd"><span data-i18n="legacy.postQuantum.copy.625">лет защиты: 2^4096 операций даже для квантового компьютера</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SINERGY LINK -->
+<section class="sec" id="sinergy">
+  <div class="wrap">
+    <div class="lbl p reveal"><span data-i18n="legacy.postQuantum.copy.626">SINERGY META-BLOCKCHAIN</span></div>
+    <h2 class="h2 reveal d1" style="margin-bottom:48px"><span data-i18n="legacy.postQuantum.copy.627">Войти</span><br><em><span data-i18n="legacy.postQuantum.copy.628">в экосистему</span></em></h2>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:48px">
+      <div class="card p reveal d1">
+        <div style="font-size:28px;margin-bottom:12px"><span data-i18n="legacy.postQuantum.copy.629">🔐</span></div>
+        <div style="font-weight:900;font-size:15px;margin-bottom:8px"><span data-i18n="legacy.postQuantum.copy.630">SYNG Token</span></div>
+        <div class="body-txt"><span data-i18n="legacy.postQuantum.copy.631">Deflationary utility token. Стоимость обеспечена IP LENR ($500M+) + DEEPCOMPRESS + L1 PQC. Burn 0.5%/transfer.</span></div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--p);margin-top:14px;border-top:1px solid var(--bdr2);padding-top:10px"><span data-i18n="legacy.postQuantum.copy.632">0x989A94...92cf · Polygon 137</span></div>
+      </div>
+      <div class="card g reveal d2">
+        <div style="font-size:28px;margin-bottom:12px"><span data-i18n="legacy.postQuantum.copy.633">🏛️</span></div>
+        <div style="font-weight:900;font-size:15px;margin-bottom:8px"><span data-i18n="legacy.postQuantum.copy.634">DAO SINERGY</span></div>
+        <div class="body-txt"><span data-i18n="legacy.postQuantum.copy.635">Conway CA клеточный автомат. 10 участников, 50% кворум. Голосует за параметры L1, SEAL параметры, мосты.</span></div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--g);margin-top:14px;border-top:1px solid var(--bdr2);padding-top:10px"><span data-i18n="legacy.postQuantum.copy.636">0x8182eB...299A3 · DAOSinergia_v2</span></div>
+      </div>
+      <div class="card a reveal d3">
+        <div style="font-size:28px;margin-bottom:12px"><span data-i18n="legacy.postQuantum.copy.637">💎</span></div>
+        <div style="font-weight:900;font-size:15px;margin-bottom:8px"><span data-i18n="legacy.postQuantum.copy.638">SHTENCO TURBO HPC</span></div>
+        <div class="body-txt"><span data-i18n="legacy.postQuantum.copy.639">sqcore.ko (Ring 0). SQ Language v2 LLVM. SEAL AI система. DEEPCOMPRESS 192×. Вся инфраструктура L1.</span></div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--a);margin-top:14px;border-top:1px solid var(--bdr2);padding-top:10px"><span data-i18n="legacy.postQuantum.copy.640">Linux kernel module · LLVM JIT</span></div>
+      </div>
+    </div>
+
+    <div style="text-align:center">
+      <a class="nav-btn" style="padding:17px 44px;font-size:14px" href="https://t.me/Shtenco"><span data-i18n="legacy.postQuantum.copy.641">Telegram: @Shtenco →</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
+      <div>
+        <div style="font-family:var(--display);font-size:18px;letter-spacing:4px;color:var(--p)"><span data-i18n="legacy.postQuantum.copy.642">SINERGY L1</span></div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--w4);margin-top:6px"><span data-i18n="legacy.postQuantum.copy.643">© 2026 SHTENCO AI · Костанай, Казахстан · Polygon 137</span></div>
+      </div>
+      <div style="display:flex;gap:14px;font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--w4)">
+        <a href="#16d" style="color:inherit"><span data-i18n="legacy.postQuantum.copy.644">16D</span></a><a href="#block" style="color:inherit"><span data-i18n="legacy.postQuantum.copy.645">Блок</span></a>
+        <a href="#seal" style="color:inherit"><span data-i18n="legacy.postQuantum.copy.646">SEAL</span></a><a href="#nodes" style="color:inherit"><span data-i18n="legacy.postQuantum.copy.647">Узлы</span></a>
+        <a href="#turbo" style="color:inherit"><span data-i18n="legacy.postQuantum.copy.648">TURBO OS</span></a>
+        <a href="https://t.me/Shtenco" style="color:var(--p)"><span data-i18n="legacy.postQuantum.copy.649">@Shtenco</span></a>
+      </div>
+      <div style="font-family:var(--mono);font-size:10px;color:var(--w4);text-align:right;line-height:2"><span data-i18n="legacy.postQuantum.copy.650">
+        16D · 2^4096 · NTRU · CSIDH</span><br><span data-i18n="legacy.postQuantum.copy.651">SEAL · DEEPCOMPRESS 192× · PoL
+      </span></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');obs.unobserve(x.target);}});},{threshold:.05,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Nav
+window.addEventListener('scroll',()=>{document.querySelector('nav').style.borderBottomColor=window.scrollY>40?'rgba(192,132,252,.2)':'rgba(255,255,255,.07)';});
+
+// Hero particles
+(function(){
+  const c=document.createElement('canvas');
+  c.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.25;z-index:1';
+  document.querySelector('.hero').appendChild(c);
+  const ctx=c.getContext('2d');
+  let W,H,pts;
+  const cols=['#c084fc','#00e664','#00cfff','#ffe566'];
+  function init(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;pts=Array.from({length:65},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*2+.4,c:cols[Math.floor(Math.random()*4)],o:Math.random()*.4+.1}));}
+  function draw(){ctx.clearRect(0,0,W,H);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=p.c;ctx.globalAlpha=p.o;ctx.fill();});ctx.globalAlpha=1;requestAnimationFrame(draw);}
+  init();draw();window.addEventListener('resize',init);
+})();
+
+// Animate security bars on scroll
+const secBars = document.querySelectorAll('.sec-bar-fill');
+const barObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target;
+      const w=el.style.width;
+      el.style.width='0';
+      setTimeout(()=>{el.style.width=w;el.style.transition='width 1.5s ease';},100);
+      barObs.unobserve(el);
+    }
+  });
+},{threshold:.5});
+secBars.forEach(b=>barObs.observe(b));
+</script>
+
+<section class="sinergy-vision" id="sinergy-vision" aria-labelledby="sinergy-vision-title">
+  <h2 id="sinergy-vision-title"><span data-i18n="legacy.postQuantum.copy.652">Инфраструктура доверия с публичными критериями</span></h2>
+  <p class="sinergy-vision-intro"><span data-i18n="legacy.postQuantum.copy.653">Инженер может проверить, как сеть подтверждает операции, где хранится история и какие криптографические допущения применяются.</span></p>
+  <div class="sinergy-story" id="sinergy-story">
+    <h3><span data-i18n="legacy.postQuantum.copy.654">Цифровая инфраструктура поддерживает долгие отношения</span></h3>
+    <p><span data-i18n="legacy.postQuantum.copy.655">Образ будущего этого направления — сеть, в которой участники могут проверять записи, понимать правила подтверждения и планировать обновления на длительном горизонте. Такая основа важна для цифровых прав, совместных проектов и приложений, которые связывают множество независимых сторон.</span></p>
+    <p><span data-i18n="legacy.postQuantum.copy.656">Развитие инфраструктуры требует сообщества операторов, разработчиков и исследователей. Понятные условия участия помогают этим ролям совместно улучшать устойчивость и проверяемость системы.</span></p>
+    <p class="sinergy-story-invitation"><span data-i18n="legacy.postQuantum.copy.657">Начните с пути одной записи: создание, подтверждение, чтение другим участником и проверка истории.</span></p>
+  </div>
+  <div class="sinergy-vision-grid">
+    <div><h3><span data-i18n="legacy.postQuantum.copy.658">Как это работает на практике</span></h3><p><span data-i18n="legacy.postQuantum.copy.659">В тестовой среде проведите запись, подтвердите её состояние на другом узле и смоделируйте отказ части сети.</span></p></div>
+    <div><h3><span data-i18n="legacy.postQuantum.copy.660">Что проверять</span></h3><p><span data-i18n="legacy.postQuantum.copy.661">Измерьте время подтверждения, поведение при разделении сети, воспроизводимость сборки и покрытие независимого аудита.</span></p></div>
+  </div>
+  <div class="sinergy-vision-depth">
+    <div class="sinergy-vision-outcome"><h3><span data-i18n="legacy.postQuantum.copy.662">Как выглядит результат</span></h3><p><span data-i18n="legacy.postQuantum.copy.663">Два независимых оператора получают один результат проверки транзакции и понимают требования к оборудованию и обновлению. Участник может восстановить историю по доступным данным.</span></p></div>
+    <div class="sinergy-vision-detail"><h3><span data-i18n="legacy.postQuantum.copy.664">Что показать на примере</span></h3><p><span data-i18n="legacy.postQuantum.copy.665">Проверьте транзакцию на нескольких узлах, затем разделите сеть и восстановите соединение. Для криптографии опишите параметры, модель угроз и процедуру замены ключей.</span></p></div>
+    <div class="sinergy-vision-detail"><h3><span data-i18n="legacy.postQuantum.copy.666">На чём держится доверие</span></h3><p><span data-i18n="legacy.postQuantum.copy.667">Предъявите журналы согласования, задержку подтверждения и результаты независимого аудита. Отдельно укажите, какие функции доступны в тестовой сети и какие ещё исследуются.</span></p></div>
+  </div>
+  <a class="sinergy-vision-link" href="../smart-contracts/index.html"><span data-i18n="legacy.postQuantum.copy.668">Посмотреть правила на уровне контрактов</span></a>
+</section>
+<script src="../../../assets/portal-theme-switch.js" defer data-synergy-portal-theme-switch></script>
+</body>
+</html>

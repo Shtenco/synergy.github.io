@@ -127,7 +127,7 @@
 .syn26-pro .panel-top{display:flex;align-items:start;justify-content:space-between;gap:15px;margin-bottom:18px}.syn26-pro .panel-top h3{font:800 19px Manrope,sans-serif;letter-spacing:-.055em;margin:8px 0}.syn26-pro .panel-top p{font-size:12px;color:#718777;line-height:1.7;margin:0}.syn26-pro .tag{white-space:nowrap;border-radius:99px;color:#0a8449;border:1px solid #d2e8d8;background:#eaf8ee;padding:7px 10px;font-size:9px;font-weight:800}.syn26-pro .tag.amber{color:#936d34;background:#faf6e9;border-color:#eadcbd}
 .syn26-pro .label{display:block;color:#416d50;font-size:11px;font-weight:800;margin:15px 0 7px}.syn26-pro .field{display:block;width:100%;border:1px solid #cfe2d5;border-radius:10px;padding:12px;background:#fff;color:#1b3e28;min-width:0}.syn26-pro .textarea{min-height:128px;resize:vertical}.syn26-pro .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .syn26-pro .button-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:15px}
-.syn26-pro .btn.secondary,.syn26-pro .btn.tertiary{background:#fff;color:#236b41}
+.syn26-pro .btn.secondary,.syn26-pro .btn.tertiary{background:var(--sc-surface);color:var(--sc-text)}
 .syn26-pro .helper{font-size:11px;color:#768b79;line-height:1.7}
 .syn26-pro .out{border:1px solid #dfebe2;background:#f7fbf8;border-radius:12px;padding:16px;color:#587363;overflow-wrap:anywhere;min-height:65px;margin-top:15px}
 .syn26-pro .out.error{color:#af4654;background:#fff4f3}.syn26-pro .out.ready{background:#f7fbf8}

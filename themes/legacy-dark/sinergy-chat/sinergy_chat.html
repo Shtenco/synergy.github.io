@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="legacy.sinergyChat.copy.title">SINERGY CHAT · OLGA AGI</title>
+  <meta name="description" content="Диалог с интеллектуальным ассистентом Ольгой в экосистеме СИНЕРГИЯ." data-i18n-content="legacy.sinergyChat.attr.description">
+  <meta property="og:title" content="Чат Ольги — ИИ-ассистент СИНЕРГИЯ" data-i18n-content="legacy.sinergyChat.attr.ogTitle">
+  <meta property="og:description" content="Задавайте вопросы и работайте с ИИ-ассистентом в экосистеме СИНЕРГИЯ." data-i18n-content="legacy.sinergyChat.attr.ogDescription">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --sidebar-width: 300px;
+      --header-height: 52px;
+
+      --g: #00e664;
+      --g2: #37ff98;
+      --g3: rgba(0,230,100,.13);
+      --cyan: #00d7ff;
+      --cyan2: rgba(0,215,255,.12);
+      --gold: #f2c15b;
+      --gold2: rgba(242,193,91,.10);
+
+      --bg: #000000;
+      --bg-secondary: rgba(10,10,10,.92);
+      --bg-tertiary: rgba(255,255,255,.055);
+      --panel: rgba(16,16,16,.88);
+      --panel2: rgba(22,22,22,.94);
+      --border: rgba(255,255,255,.08);
+      --border-green: rgba(0,230,100,.25);
+
+      --text-primary: rgba(255,255,255,.94);
+      --text-secondary: rgba(255,255,255,.68);
+      --text-muted: rgba(255,255,255,.36);
+      --accent: #00e664;
+      --radius: 14px;
+
+      --display:'Bebas Neue',sans-serif;
+      --mono:'DM Mono',monospace;
+      --serif:'Instrument Serif',serif;
+      --body:'Manrope',sans-serif;
+    }
+
+    *::-webkit-scrollbar { width: 4px; }
+    *::-webkit-scrollbar-track { background: transparent; }
+    *::-webkit-scrollbar-thumb { background: linear-gradient(var(--g), var(--cyan)); border-radius: 999px; }
+
+    body {
+      font-family: var(--body);
+      background:
+        radial-gradient(circle at 80% 10%, rgba(0,230,100,.16), transparent 30%),
+        radial-gradient(circle at 12% 72%, rgba(0,215,255,.10), transparent 34%),
+        radial-gradient(circle at 60% 50%, rgba(242,193,91,.045), transparent 38%),
+        #000;
+      color: var(--text-primary);
+      height: 100vh;
+      display: flex;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.032) 1px, transparent 1px);
+      background-size: 58px 58px;
+      mask-image: radial-gradient(ellipse 80% 62% at 55% 38%, black 30%, transparent 82%);
+      z-index: -1;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: linear-gradient(180deg, rgba(9,9,9,.97), rgba(2,2,2,.94));
+      border-right: 1px solid var(--border-green);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      flex-shrink: 0;
+      box-shadow: 18px 0 70px rgba(0,230,100,.06);
+      backdrop-filter: blur(24px);
+    }
+
+    .sidebar-header {
+      padding: 22px 22px 18px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .sidebar-header::after {
+      content: none;
+      display: block;
+      margin-top: 6px;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: var(--g);
+      opacity: .75;
+    }
+
+    .sidebar-header h1 {
+      font-family: var(--display);
+      font-size: 30px;
+      letter-spacing: 3px;
+      line-height: 1;
+      font-weight: 400;
+      color: var(--g);
+      text-shadow: 0 0 22px rgba(0,230,100,.18);
+    }
+
+    .new-chat-btn {
+      margin: 18px;
+      padding: 13px 16px;
+      background: linear-gradient(180deg, var(--g), #00c454);
+      color: #000;
+      border: 1px solid rgba(0,230,100,.55);
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all .22s;
+      box-shadow: 0 16px 42px rgba(0,230,100,.18);
+    }
+
+    .new-chat-btn:hover {
+      transform: translateY(-2px);
+      background: #fff;
+      box-shadow: 0 18px 50px rgba(0,230,100,.28);
+    }
+
+    .chat-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px 12px 14px;
+    }
+
+    .chat-item {
+      padding: 12px 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-bottom: 6px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      transition: all .18s;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border: 1px solid transparent;
+      background: transparent;
+    }
+
+    .chat-item:hover {
+      background: rgba(255,255,255,.045);
+      border-color: var(--border);
+      color: var(--text-primary);
+      transform: translateX(2px);
+    }
+
+    .chat-item.active {
+      background: var(--g3);
+      border-color: var(--border-green);
+      color: #fff;
+      box-shadow: inset 3px 0 0 var(--g);
+    }
+
+    .sidebar-footer {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+      font-size: 11px;
+    }
+
+    .sidebar-footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all .15s;
+      font-family: var(--mono);
+      letter-spacing: 1px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 10px;
+      background: rgba(255,255,255,.025);
+    }
+
+    .sidebar-footer a:hover {
+      color: #000;
+      background: var(--g);
+      border-color: var(--g);
+    }
+
+    /* Main */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .main::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.15), transparent 30%, rgba(0,0,0,.45)),
+        radial-gradient(ellipse at 50% 0%, rgba(0,230,100,.07), transparent 48%);
+      z-index: 0;
+    }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 34px 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .messages-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .message {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 18px;
+      animation: msgIn .26s ease both;
+    }
+
+    @keyframes msgIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .message-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      flex-shrink: 0;
+      font-family: var(--mono);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+
+    .message.user .message-avatar {
+      background: linear-gradient(180deg, var(--g), #00b94e);
+      color: #000;
+      border-color: rgba(0,230,100,.7);
+    }
+
+    .message.assistant .message-avatar {
+      background: linear-gradient(180deg, rgba(0,215,255,.14), rgba(255,255,255,.04));
+      color: var(--cyan);
+      border-color: rgba(0,215,255,.26);
+    }
+
+    .message-content {
+      flex: 1;
+      line-height: 1.72;
+      font-size: 15px;
+      padding: 14px 16px;
+      background: rgba(10,10,10,.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      color: var(--text-primary);
+      box-shadow: 0 18px 48px rgba(0,0,0,.18);
+      backdrop-filter: blur(18px);
+    }
+
+    .message.user .message-content {
+      background: linear-gradient(180deg, rgba(0,230,100,.12), rgba(10,10,10,.78));
+      border-color: rgba(0,230,100,.22);
+    }
+
+    .message.assistant .message-content {
+      background: linear-gradient(180deg, rgba(0,215,255,.08), rgba(10,10,10,.78));
+      border-color: rgba(0,215,255,.16);
+    }
+
+    .typing {
+      display: flex;
+      gap: 5px;
+      padding: 4px 0;
+    }
+
+    .typing span {
+      width: 7px;
+      height: 7px;
+      background: var(--g);
+      border-radius: 50%;
+      animation: typing 1.4s infinite;
+      box-shadow: 0 0 12px rgba(0,230,100,.45);
+    }
+
+    .typing span:nth-child(2) { animation-delay: 0.2s; background: var(--cyan); }
+    .typing span:nth-child(3) { animation-delay: 0.4s; background: var(--gold); }
+
+    @keyframes typing {
+      0%, 100% { transform: translateY(0); opacity: 0.35; }
+      50% { transform: translateY(-5px); opacity: 1; }
+    }
+
+    /* Input */
+    .input-area {
+      padding: 16px 24px 26px;
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,.72));
+    }
+
+    .input-container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .input-wrapper {
+      display: flex;
+      background: rgba(12,12,12,.92);
+      border: 1px solid rgba(0,230,100,.20);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: all .22s;
+      box-shadow: 0 18px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.02) inset;
+      backdrop-filter: blur(22px);
+    }
+
+    .input-wrapper:focus-within {
+      border-color: rgba(0,230,100,.55);
+      box-shadow: 0 0 0 3px rgba(0,230,100,.12), 0 24px 80px rgba(0,230,100,.10);
+    }
+
+    .input-field {
+      flex: 1;
+      padding: 16px 18px;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text-primary);
+      resize: none;
+      max-height: 160px;
+      min-height: 26px;
+      line-height: 1.55;
+    }
+
+    .input-field::placeholder {
+      color: var(--text-muted);
+    }
+
+    .send-btn {
+      padding: 11px 20px;
+      background: var(--g);
+      color: #000;
+      border: none;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 900;
+      margin: 7px;
+      border-radius: 13px;
+      transition: all .2s;
+      box-shadow: 0 12px 32px rgba(0,230,100,.18);
+    }
+
+    .send-btn:hover {
+      background: #fff;
+      transform: translateY(-1px);
+    }
+
+    .send-btn:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+      transform: none;
+      background: rgba(255,255,255,.18);
+      color: rgba(255,255,255,.5);
+      box-shadow: none;
+    }
+
+    /* Welcome */
+    .welcome {
+      text-align: center;
+      padding: 76px 24px;
+    }
+
+    .welcome-icon {
+      width: 74px;
+      height: 74px;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(255,255,255,.36), transparent 32%),
+        linear-gradient(180deg, var(--g), #00b94e);
+      color: #000;
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 30px;
+      box-shadow: 0 24px 70px rgba(0,230,100,.24);
+      border: 1px solid rgba(0,230,100,.7);
+    }
+
+    .welcome h2 {
+      font-family: var(--display);
+      font-size: clamp(42px, 7vw, 78px);
+      line-height: .9;
+      letter-spacing: 3px;
+      font-weight: 400;
+      margin-bottom: 12px;
+      color: var(--g);
+      text-shadow: 0 0 30px rgba(0,230,100,.16);
+    }
+
+    .welcome p {
+      font-family: var(--serif);
+      font-size: 24px;
+      color: var(--text-secondary);
+      margin-bottom: 34px;
+      font-style: italic;
+    }
+
+    .examples {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      text-align: left;
+    }
+
+    .example {
+      padding: 18px;
+      background: linear-gradient(180deg, rgba(18,18,18,.96), rgba(7,7,7,.92));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all .22s;
+      position: relative;
+      overflow: hidden;
+      min-height: 96px;
+    }
+
+    .example::before {
+      content: "";
+      position: absolute;
+      inset: auto -40% -75% -40%;
+      height: 120px;
+      background: radial-gradient(ellipse at center, rgba(0,230,100,.11), transparent 65%);
+      opacity: 0;
+      transition: .22s;
+    }
+
+    .example:hover {
+      background: rgba(0,230,100,.06);
+      border-color: var(--border-green);
+      transform: translateY(-4px);
+      box-shadow: 0 18px 46px rgba(0,230,100,.10);
+    }
+
+    .example:hover::before { opacity: 1; }
+
+    .example-title {
+      font-size: 14px;
+      font-weight: 900;
+      margin-bottom: 7px;
+      color: #fff;
+      position: relative;
+      z-index: 1;
+    }
+
+    .example-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 900px) {
+      body { display: block; height: auto; min-height: 100vh; overflow-y: auto; }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        min-height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border-green);
+      }
+      .chat-list { display: none; }
+      .sidebar-footer { display: none; }
+      .main { height: calc(100vh - 138px); }
+      .examples { grid-template-columns: 1fr; }
+      .messages { padding: 24px 14px; }
+      .input-area { padding: 12px 14px 18px; }
+    }
+
+  
+    .neural-bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:.9}
+    .neuron{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--g);box-shadow:0 0 10px rgba(0,230,100,.8),0 0 20px rgba(0,230,100,.45);animation:pulseNeuron 4s infinite ease-in-out}
+    .neuron.cyan{background:var(--cyan);box-shadow:0 0 10px rgba(0,215,255,.8),0 0 20px rgba(0,215,255,.45)}
+    .neuron.gold{background:var(--gold);box-shadow:0 0 10px rgba(242,193,91,.8),0 0 20px rgba(242,193,91,.45)}
+    .line{position:absolute;height:1px;background:linear-gradient(90deg,rgba(0,230,100,0),rgba(0,230,100,.35),rgba(0,215,255,.28),rgba(0,230,100,0));transform-origin:left center;animation:flowLine 6s linear infinite;opacity:.45}
+    @keyframes pulseNeuron{0%,100%{transform:scale(1);opacity:.45}50%{transform:scale(1.8);opacity:1}}
+    @keyframes flowLine{0%{opacity:.12}50%{opacity:.8}100%{opacity:.12}}
+    .welcome-icon{animation:neuralFloat 5s ease-in-out infinite}
+    @keyframes neuralFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px) rotate(2deg)}}
+
+</style>
+<link rel="stylesheet" href="../assets/vision.css">
+<script data-synergy-portal-theme-preflight>(function(){var r=document.documentElement,p=location.pathname.indexOf("/synergy.github.io/themes/legacy-dark/")!==-1,t="";r.dataset.portalSurface=p?"legacy":"modern";try{t=localStorage.getItem("synergy.portal.theme")||""}catch(e){}r.dataset.portalTheme=(t==="light"||t==="dark")?t:"light";r.style.colorScheme=r.dataset.portalTheme;})();</script>
+<link rel="stylesheet" href="../../../assets/portal-theme-system.css" data-synergy-portal-theme-system>
+<link rel="stylesheet" href="../../../assets/portal-theme-switch.css" data-synergy-portal-theme-controls>
+</head>
+<body>
+
+<div class="neural-bg">
+<div class="neuron" style="top:8%;left:12%"></div>
+<div class="neuron cyan" style="top:18%;left:32%"></div>
+<div class="neuron gold" style="top:12%;left:58%"></div>
+<div class="neuron" style="top:26%;left:78%"></div>
+<div class="neuron cyan" style="top:42%;left:16%"></div>
+<div class="neuron" style="top:52%;left:46%"></div>
+<div class="neuron gold" style="top:62%;left:72%"></div>
+<div class="neuron cyan" style="top:78%;left:22%"></div>
+
+<div class="line" style="top:9%;left:12%;width:22%;transform:rotate(12deg)"></div>
+<div class="line" style="top:18%;left:32%;width:28%;transform:rotate(-6deg)"></div>
+<div class="line" style="top:43%;left:16%;width:35%;transform:rotate(8deg)"></div>
+<div class="line" style="top:58%;left:42%;width:30%;transform:rotate(-12deg)"></div>
+</div>
+
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h1>OLGA AGI</h1>
+      <div class="sidebar-subtitle" data-i18n="legacy.sinergyChat.copy.chatSystem">ЧАТ-СИСТЕМА СИНЕРГИЯ</div>
+    </div>
+    
+    <button class="new-chat-btn" onclick="newChat()" aria-label="Начать новый чат" data-i18n-aria-label="legacy.sinergyChat.attr.newChatAriaLabel">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+      <span data-i18n="legacy.sinergyChat.copy.newChat">Новый чат</span>
+    </button>
+    
+    <div class="chat-list" id="chatList"></div>
+    
+    <details class="sinergy-vision-chat">
+<summary data-i18n="legacy.sinergyChat.copy.verifySummary">Как проверить ответы ассистента</summary>
+<section class="sinergy-vision" id="sinergy-vision" aria-labelledby="sinergy-vision-title">
+  <h2 id="sinergy-vision-title" data-i18n="legacy.sinergyChat.copy.visionTitle">Ассистент, чьи ответы можно проверять</h2>
+  <p class="sinergy-vision-intro" data-i18n="legacy.sinergyChat.copy.visionIntro">Пользователь может уточнить задачу, проверить ответ и увидеть, где для решения нужны дополнительные данные.</p>
+  <div class="sinergy-story" id="sinergy-story">
+    <h3 data-i18n="legacy.sinergyChat.copy.dialogHelps">Диалог помогает человеку яснее мыслить и действовать</h3>
+    <p data-i18n="legacy.sinergyChat.copy.assistantValue">Хороший ассистент помогает разобрать вопрос, увидеть варианты и подготовить следующий шаг. Человек может уточнить контекст, сравнить объяснения и вернуться к основаниям ответа. Такой разговор поддерживает самостоятельность и уверенность в собственном решении.</p>
+    <p data-i18n="legacy.sinergyChat.copy.realTask">Ценность диалога растёт, когда он связан с реальной задачей. Подготовить письмо, разобраться в продукте, составить план работы — понятные результаты позволяют оценить пользу и сформулировать новое уточнение.</p>
+    <p class="sinergy-story-invitation" data-i18n="legacy.sinergyChat.copy.invitation">Начните с конкретной задачи, добавьте условия и попросите объяснить основания предложенного ответа.</p>
+  </div>
+  <div class="sinergy-vision-grid">
+    <div><h3 data-i18n="legacy.sinergyChat.copy.practical">Как это работает на практике</h3><p data-i18n="legacy.sinergyChat.copy.practicalText">Задайте ассистенту конкретный вопрос о продукте. Попросите указать основания ответа, затем измените одно условие и сравните выводы.</p></div>
+    <div><h3 data-i18n="legacy.sinergyChat.copy.whatToVerify">Что проверять</h3><p data-i18n="legacy.sinergyChat.copy.whatToVerifyText">Проверьте точность, соответствие ответа источникам и то, как ассистент сообщает о неизвестном.</p></div>
+  </div>
+  <div class="sinergy-vision-depth">
+    <div class="sinergy-vision-outcome"><h3 data-i18n="legacy.sinergyChat.copy.result">Как выглядит результат</h3><p data-i18n="legacy.sinergyChat.copy.resultText">Человек формулирует задачу своими словами и получает ответ, который может проверить перед действием. Когда данных мало, он видит, что уточнить и на чём основан вывод.</p></div>
+    <div class="sinergy-vision-detail"><h3 data-i18n="legacy.sinergyChat.copy.example">Что показать на примере</h3><p data-i18n="legacy.sinergyChat.copy.exampleText">Попросите составить краткое объяснение по двум известным страницам портала, затем запросите ссылки на основания и задайте уточнение с изменённым условием.</p></div>
+    <div class="sinergy-vision-detail"><h3 data-i18n="legacy.sinergyChat.copy.trust">На чём держится доверие</h3><p data-i18n="legacy.sinergyChat.copy.trustText">Сверьте ответ с исходными текстами и проверьте, что изменение условия учтено. Для важных решений отдавайте предпочтение подтверждённым данным и сохраняйте вывод вместе с его основаниями.</p></div>
+  </div>
+  <a class="sinergy-vision-link" href="../sinergy-api/sinergy_api.html" data-i18n="legacy.sinergyChat.copy.integrationLink">Посмотреть возможности интеграции</a>
+</section>
+</details>
+    <div class="sidebar-footer">
+      <a href="../index.html" data-i18n="legacy.sinergyChat.copy.modules">Модули</a>
+      <a href="/api">API</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="messages" id="messages">
+      <div class="messages-inner">
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon">🤖</div>
+          <h2>OLGA AGI</h2>
+          <p data-i18n="legacy.sinergyChat.copy.welcome">Ваш ИИ-ассистент в экосистеме СИНЕРГИЯ. Задавайте вопросы.</p>
+          
+          <div class="examples">
+            <div class="example" onclick="sendSuggestion(tr('runtime.promptApi','Объясни простыми словами, что такое API'))">
+              <div class="example-title" data-i18n="legacy.sinergyChat.copy.exampleApi">Что такое API?</div>
+              <div class="example-desc" data-i18n="legacy.sinergyChat.copy.simpleExplanation">Простое объяснение</div>
+            </div>
+            <div class="example" onclick="sendSuggestion(tr('runtime.promptCode','Напиши функцию на Python для обработки данных'))">
+              <div class="example-title" data-i18n="legacy.sinergyChat.copy.writeCode">Напиши код</div>
+              <div class="example-desc">Python, JS</div>
+            </div>
+            <div class="example" onclick="sendSuggestion(tr('runtime.promptBrainstorm','Помоги придумать название для стартапа'))">
+              <div class="example-title" data-i18n="legacy.sinergyChat.copy.brainstorm">Брейншторм</div>
+              <div class="example-desc" data-i18n="legacy.sinergyChat.copy.ideasNames">Идеи и названия</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-area">
+      <div class="input-container">
+        <div class="input-wrapper">
+          <textarea 
+            class="input-field" 
+            id="userInput" 
+            placeholder="Напишите сообщение для OLGA AGI..." data-i18n-placeholder="legacy.sinergyChat.attr.inputPlaceholder" aria-label="Сообщение для OLGA AGI" data-i18n-aria-label="legacy.sinergyChat.attr.inputAriaLabel"
+            rows="1"
+            onkeydown="handleKeyDown(event)"
+            oninput="autoResize(this)"
+          ></textarea>
+          <button class="send-btn" id="sendBtn" onclick="sendMessage()" data-i18n="legacy.sinergyChat.copy.send">Отправить</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function tr(key, fallback, params = {}) {
+      const full = key.startsWith('legacy.') ? key : `legacy.sinergyChat.${key}`;
+      const translated = window.SynergyPortalLanguage?.t?.(full, params);
+      const text = translated && translated !== full ? translated : fallback;
+      return String(text).replace(/\{([A-Za-z0-9_.-]+)\}/g, (_, name) => String(params[name] ?? `{${name}}`));
+    }
+
+    function welcomeMarkup() {
+      return `<div class="welcome" id="welcome"><div class="welcome-icon">🤖</div><h2>OLGA AGI</h2>
+        <p>${escapeHtml(tr('legacy.sinergyChat.copy.welcome', 'Ваш ИИ-ассистент в экосистеме СИНЕРГИЯ. Задавайте вопросы.'))}</p>
+        <div class="examples">
+          <div class="example" onclick="sendSuggestion(tr('runtime.promptApi','Объясни простыми словами, что такое API'))"><div class="example-title">${escapeHtml(tr('legacy.sinergyChat.copy.exampleApi','Что такое API?'))}</div><div class="example-desc">${escapeHtml(tr('legacy.sinergyChat.copy.simpleExplanation','Простое объяснение'))}</div></div>
+          <div class="example" onclick="sendSuggestion(tr('runtime.promptCode','Напиши функцию на Python для обработки данных'))"><div class="example-title">${escapeHtml(tr('legacy.sinergyChat.copy.writeCode','Напиши код'))}</div><div class="example-desc">Python, JS</div></div>
+          <div class="example" onclick="sendSuggestion(tr('runtime.promptBrainstorm','Помоги придумать название для стартапа'))"><div class="example-title">${escapeHtml(tr('legacy.sinergyChat.copy.brainstorm','Брейншторм'))}</div><div class="example-desc">${escapeHtml(tr('legacy.sinergyChat.copy.ideasNames','Идеи и названия'))}</div></div>
+        </div></div>`;
+    }
+
+    let chats = JSON.parse(localStorage.getItem('olga_chats') || '[]');
+    let currentChat = null;
+    let isGenerating = false;
+
+    function saveChats() {
+      localStorage.setItem('olga_chats', JSON.stringify(chats.slice(0, 50)));
+    }
+
+    function newChat() {
+      const id = Date.now();
+      chats.unshift({ id, messages: [], created: Date.now() });
+      currentChat = id;
+      saveChats();
+      renderChatList();
+      clearMessages();
+      document.getElementById('userInput').focus();
+    }
+
+    function selectChat(index) {
+      currentChat = chats[index].id;
+      renderChatList();
+      loadChat(chats[index]);
+    }
+
+    function renderChatList() {
+      const list = document.getElementById('chatList');
+      list.innerHTML = chats.map((chat, i) => {
+        const title = chat.messages.length > 0 
+          ? chat.messages[0].content.substring(0, 30) + '...'
+          : tr('runtime.newChat', 'Новый чат');
+        return `<div class="chat-item ${chat.id === currentChat ? 'active' : ''}" onclick="selectChat(${i})">${title}</div>`;
+      }).join('');
+    }
+
+    function loadChat(chat) {
+      const container = document.getElementById('messages');
+      container.innerHTML = '<div class="messages-inner">' + 
+        chat.messages.map(msg => `
+          <div class="message ${msg.role}">
+            <div class="message-avatar">${msg.role === 'user' ? 'U' : 'A'}</div>
+            <div class="message-content">${escapeHtml(msg.content)}</div>
+          </div>
+        `).join('') + '</div>';
+      scrollToBottom();
+    }
+
+    function clearMessages() {
+      const container = document.getElementById('messages');
+      container.innerHTML = `<div class="messages-inner">${welcomeMarkup()}</div>`;
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML.replace(/\n/g, '<br>');
+    }
+
+    function handleKeyDown(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    }
+
+    function autoResize(el) {
+      el.style.height = 'auto';
+      el.style.height = Math.min(el.scrollHeight, 150) + 'px';
+    }
+
+    function scrollToBottom() {
+      document.getElementById('messages').scrollTop = document.getElementById('messages').scrollHeight;
+    }
+
+    function sendSuggestion(text) {
+      document.getElementById('userInput').value = text;
+      sendMessage();
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById('userInput');
+      const content = input.value.trim();
+      if (!content || isGenerating) return;
+
+      if (currentChat === null) {
+        const id = Date.now();
+        chats.unshift({ id, messages: [], created: Date.now() });
+        currentChat = id;
+        saveChats();
+        renderChatList();
+      }
+
+      const chat = chats.find(c => c.id === currentChat);
+      if (!chat) return;
+
+      chat.messages.push({ role: 'user', content });
+      saveChats();
+      
+      const container = document.getElementById('messages');
+      container.innerHTML = '<div class="messages-inner">' + 
+        chat.messages.map(msg => `
+          <div class="message ${msg.role}">
+            <div class="message-avatar">${msg.role === 'user' ? 'U' : 'A'}</div>
+            <div class="message-content">${escapeHtml(msg.content)}</div>
+          </div>
+        `).join('') +
+        `<div class="message assistant">
+          <div class="message-avatar">A</div>
+          <div class="message-content"><div class="typing"><span></span><span></span><span></span></div></div>
+        </div>
+      </div>`;
+
+      input.value = '';
+      input.style.height = 'auto';
+      scrollToBottom();
+      renderChatList();
+
+      isGenerating = true;
+      document.getElementById('sendBtn').disabled = true;
+
+      try {
+        const response = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ messages: [{ role: 'user', content }] })
+        });
+        const data = await response.json();
+        
+        chat.messages.push({ role: 'assistant', content: data.response || tr('runtime.noAnswer', 'Нет ответа') });
+        saveChats();
+        
+        container.innerHTML = '<div class="messages-inner">' + 
+          chat.messages.map(msg => `
+            <div class="message ${msg.role}">
+              <div class="message-avatar">${msg.role === 'user' ? 'U' : 'A'}</div>
+              <div class="message-content">${escapeHtml(msg.content)}</div>
+            </div>
+          `).join('') + '</div>';
+      } catch (e) {
+        chat.messages.push({ role: 'assistant', content: tr('runtime.error', 'Ошибка: {error}', { error: e.message }) });
+        saveChats();
+        container.innerHTML = '<div class="messages-inner">' + 
+          chat.messages.map(msg => `
+            <div class="message ${msg.role}">
+              <div class="message-avatar">${msg.role === 'user' ? 'U' : 'A'}</div>
+              <div class="message-content">${escapeHtml(msg.content)}</div>
+            </div>
+          `).join('') + '</div>';
+      }
+
+      isGenerating = false;
+      document.getElementById('sendBtn').disabled = false;
+      scrollToBottom();
+      renderChatList();
+    }
+
+    renderChatList();
+  </script>
+
+<script>
+document.addEventListener('mousemove',(e)=>{
+ const neurons=document.querySelectorAll('.neuron');
+ neurons.forEach((n,i)=>{
+  const s=(i%5+1)*0.003;
+  const x=(window.innerWidth/2-e.clientX)*s;
+  const y=(window.innerHeight/2-e.clientY)*s;
+  n.style.transform=`translate(${x}px,${y}px)`;
+ });
+});
+</script>
+
+<script src="../../../assets/portal-language.js" defer data-synergy-portal-language></script>
+<script src="../../../assets/portal-theme-switch.js" defer data-synergy-portal-theme-switch></script>
+</body>
+</html>

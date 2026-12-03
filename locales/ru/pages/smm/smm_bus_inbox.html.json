@@ -1,0 +1,19 @@
+{
+  "smm.busInbox.meta.title": "SYNERGY BUS · Входящие для ИИ СММ",
+  "smm.busInbox.meta.description": "Входящие задачи из ИИ Финансиста и ИИ Ольги собраны в одном списке.",
+  "smm.busInbox.copy.001": "SYNERGY BUS → ИИ СММ",
+  "smm.busInbox.copy.002": "Контент-задачи, присланные из ИИ Финансиста через ИИ Ольгу. Публикация постов выполняется отдельно; эта страница собирает идеи в одном месте.",
+  "smm.busInbox.placeholder.secret": "Секрет доступа к SINERGY BUS",
+  "smm.busInbox.aria.secret": "Секрет доступа к SINERGY BUS",
+  "smm.busInbox.copy.003": "Обновить",
+  "smm.busInbox.copy.004": "Введите секрет доступа и нажмите «Обновить».",
+  "smm.busInbox.runtime.state.genericError": "Ошибка",
+  "smm.busInbox.runtime.state.httpError": "HTTP {status}",
+  "smm.busInbox.runtime.state.loading": "Загрузка…",
+  "smm.busInbox.runtime.state.empty": "Пока нет задач от ИИ Финансиста / ИИ Ольги.",
+  "smm.busInbox.runtime.action.copy": "Копировать текст",
+  "smm.busInbox.runtime.action.markDone": "Отметить выполненным",
+  "smm.busInbox.runtime.state.done": "Выполнено",
+  "smm.busInbox.runtime.state.pending": "Ожидает обработки",
+  "smm.busInbox.runtime.state.new": "Новая задача"
+}

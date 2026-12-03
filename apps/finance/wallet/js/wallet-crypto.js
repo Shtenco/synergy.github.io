@@ -1,0 +1,76 @@
+(() => {
+'use strict';
+const G=window;
+const te=typeof TextEncoder!=='undefined'?new TextEncoder():null;
+const MASK64=(1n<<64n)-1n;
+const U8=x=>x instanceof Uint8Array?x:new Uint8Array(x||[]);
+const cat=(...parts)=>{const n=parts.reduce((s,p)=>s+U8(p).length,0),o=new Uint8Array(n);let k=0;for(const p0 of parts){const p=U8(p0);o.set(p,k);k+=p.length}return o};
+const utf8=s=>{if(!te)throw Error('Android WebView не поддерживает TextEncoder');return te.encode(String(s))};
+const random=n=>{if(!G.crypto?.getRandomValues)throw Error('Нет криптографического генератора случайных чисел. Обновите Android System WebView.');const o=new Uint8Array(n);G.crypto.getRandomValues(o);return o};
+const wipe=b=>{try{U8(b).fill(0)}catch{}};
+const eq=(a,b)=>{a=U8(a);b=U8(b);if(a.length!==b.length)return false;let d=0;for(let i=0;i<a.length;i++)d|=a[i]^b[i];return d===0};
+const hex=b=>[...U8(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const unhex=s=>{s=String(s).replace(/^0x/,'');if(s.length%2)throw Error('hex length');const o=new Uint8Array(s.length/2);for(let i=0;i<o.length;i++)o[i]=parseInt(s.slice(i*2,i*2+2),16);return o};
+const b64=b=>{let s='';b=U8(b);for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(s)};
+const unb64=s=>Uint8Array.from(atob(String(s)),c=>c.charCodeAt(0));
+
+// FIPS 180-4 SHA-256, pure JavaScript. No WebCrypto dependency.
+const K256=Uint32Array.from([
+0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+const r32=(x,n)=>(x>>>n)|(x<<(32-n));
+function sha256(m){m=U8(m);const bit=BigInt(m.length)*8n,pad=((56-(m.length+1)%64)+64)%64,p=new Uint8Array(m.length+1+pad+8);p.set(m);p[m.length]=0x80;let bl=bit;for(let i=0;i<8;i++){p[p.length-1-i]=Number(bl&255n);bl>>=8n}let h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a,h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;const w=new Uint32Array(64);for(let off=0;off<p.length;off+=64){for(let i=0;i<16;i++){const j=off+i*4;w[i]=((p[j]<<24)|(p[j+1]<<16)|(p[j+2]<<8)|p[j+3])>>>0}for(let i=16;i<64;i++){const a=w[i-15],b=w[i-2],s0=(r32(a,7)^r32(a,18)^(a>>>3))>>>0,s1=(r32(b,17)^r32(b,19)^(b>>>10))>>>0;w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0}let a=h0,b=h1,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7;for(let i=0;i<64;i++){const S1=(r32(e,6)^r32(e,11)^r32(e,25))>>>0,ch=((e&f)^((~e)&g))>>>0,t1=(h+S1+ch+K256[i]+w[i])>>>0,S0=(r32(a,2)^r32(a,13)^r32(a,22))>>>0,maj=((a&b)^(a&c)^(b&c))>>>0,t2=(S0+maj)>>>0;h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0}h0=(h0+a)>>>0;h1=(h1+b)>>>0;h2=(h2+c)>>>0;h3=(h3+d)>>>0;h4=(h4+e)>>>0;h5=(h5+f)>>>0;h6=(h6+g)>>>0;h7=(h7+h)>>>0}const out=new Uint8Array(32),hs=[h0,h1,h2,h3,h4,h5,h6,h7];for(let i=0;i<8;i++){out[i*4]=hs[i]>>>24;out[i*4+1]=(hs[i]>>>16)&255;out[i*4+2]=(hs[i]>>>8)&255;out[i*4+3]=hs[i]&255}return out}
+
+// FIPS 180-4 SHA-512 using BigInt 64-bit lanes.
+const K512=[
+0x428a2f98d728ae22n,0x7137449123ef65cdn,0xb5c0fbcfec4d3b2fn,0xe9b5dba58189dbbcn,0x3956c25bf348b538n,0x59f111f1b605d019n,0x923f82a4af194f9bn,0xab1c5ed5da6d8118n,0xd807aa98a3030242n,0x12835b0145706fben,0x243185be4ee4b28cn,0x550c7dc3d5ffb4e2n,0x72be5d74f27b896fn,0x80deb1fe3b1696b1n,0x9bdc06a725c71235n,0xc19bf174cf692694n,0xe49b69c19ef14ad2n,0xefbe4786384f25e3n,0x0fc19dc68b8cd5b5n,0x240ca1cc77ac9c65n,0x2de92c6f592b0275n,0x4a7484aa6ea6e483n,0x5cb0a9dcbd41fbd4n,0x76f988da831153b5n,0x983e5152ee66dfabn,0xa831c66d2db43210n,0xb00327c898fb213fn,0xbf597fc7beef0ee4n,0xc6e00bf33da88fc2n,0xd5a79147930aa725n,0x06ca6351e003826fn,0x142929670a0e6e70n,0x27b70a8546d22ffcn,0x2e1b21385c26c926n,0x4d2c6dfc5ac42aedn,0x53380d139d95b3dfn,0x650a73548baf63den,0x766a0abb3c77b2a8n,0x81c2c92e47edaee6n,0x92722c851482353bn,0xa2bfe8a14cf10364n,0xa81a664bbc423001n,0xc24b8b70d0f89791n,0xc76c51a30654be30n,0xd192e819d6ef5218n,0xd69906245565a910n,0xf40e35855771202an,0x106aa07032bbd1b8n,0x19a4c116b8d2d0c8n,0x1e376c085141ab53n,0x2748774cdf8eeb99n,0x34b0bcb5e19b48a8n,0x391c0cb3c5c95a63n,0x4ed8aa4ae3418acbn,0x5b9cca4f7763e373n,0x682e6ff3d6b2b8a3n,0x748f82ee5defb2fcn,0x78a5636f43172f60n,0x84c87814a1f0ab72n,0x8cc702081a6439ecn,0x90befffa23631e28n,0xa4506cebde82bde9n,0xbef9a3f7b2c67915n,0xc67178f2e372532bn,0xca273eceea26619cn,0xd186b8c721c0c207n,0xeada7dd6cde0eb1en,0xf57d4f7fee6ed178n,0x06f067aa72176fban,0x0a637dc5a2c898a6n,0x113f9804bef90daen,0x1b710b35131c471bn,0x28db77f523047d84n,0x32caab7b40c72493n,0x3c9ebe0a15c9bebcn,0x431d67c49c100d4cn,0x4cc5d4becb3e42b6n,0x597f299cfc657e2an,0x5fcb6fab3ad6faecn,0x6c44198c4a475817n];
+const rr64=(x,n)=>((x>>BigInt(n))|(x<<BigInt(64-n)))&MASK64;
+function sha512(m){m=U8(m);const bit=BigInt(m.length)*8n,pad=((112-(m.length+1)%128)+128)%128,p=new Uint8Array(m.length+1+pad+16);p.set(m);p[m.length]=0x80;let bl=bit;for(let i=0;i<16;i++){p[p.length-1-i]=Number(bl&255n);bl>>=8n}let H=[0x6a09e667f3bcc908n,0xbb67ae8584caa73bn,0x3c6ef372fe94f82bn,0xa54ff53a5f1d36f1n,0x510e527fade682d1n,0x9b05688c2b3e6c1fn,0x1f83d9abfb41bd6bn,0x5be0cd19137e2179n];const w=new Array(80).fill(0n);for(let off=0;off<p.length;off+=128){for(let i=0;i<16;i++){let v=0n;for(let j=0;j<8;j++)v=(v<<8n)|BigInt(p[off+i*8+j]);w[i]=v}for(let i=16;i<80;i++){const a=w[i-15],b=w[i-2],s0=rr64(a,1)^rr64(a,8)^(a>>7n),s1=rr64(b,19)^rr64(b,61)^(b>>6n);w[i]=(w[i-16]+s0+w[i-7]+s1)&MASK64}let [a,b,c,d,e,f,g,h]=H;for(let i=0;i<80;i++){const S1=rr64(e,14)^rr64(e,18)^rr64(e,41),ch=(e&f)^((~e)&g),t1=(h+S1+ch+K512[i]+w[i])&MASK64,S0=rr64(a,28)^rr64(a,34)^rr64(a,39),maj=(a&b)^(a&c)^(b&c),t2=(S0+maj)&MASK64;h=g;g=f;f=e;e=(d+t1)&MASK64;d=c;c=b;b=a;a=(t1+t2)&MASK64}H=H.map((x,i)=>(x+[a,b,c,d,e,f,g,h][i])&MASK64)}const out=new Uint8Array(64);for(let i=0;i<8;i++){let v=H[i];for(let j=7;j>=0;j--){out[i*8+j]=Number(v&255n);v>>=8n}}return out}
+
+function hmac(hash,block,key,msg){key=U8(key);msg=U8(msg);if(key.length>block)key=hash(key);const k=new Uint8Array(block);k.set(key);const ip=new Uint8Array(block),op=new Uint8Array(block);for(let i=0;i<block;i++){ip[i]=k[i]^0x36;op[i]=k[i]^0x5c}return hash(cat(op,hash(cat(ip,msg))))}
+const hmacSha256=(k,m)=>hmac(sha256,64,k,m);
+const hmacSha512=(k,m)=>hmac(sha512,128,k,m);
+async function pbkdf2(hashFn,hmacFn,password,salt,iterations,dkLen,yieldEvery=0){password=U8(password);salt=U8(salt);iterations=Math.max(1,Number(iterations)|0);const hLen=hashFn(new Uint8Array()).length,blocks=Math.ceil(dkLen/hLen),out=new Uint8Array(blocks*hLen);let cycles=0;for(let bi=1;bi<=blocks;bi++){const ctr=Uint8Array.of((bi>>>24)&255,(bi>>>16)&255,(bi>>>8)&255,bi&255);let u=hmacFn(password,cat(salt,ctr)),t=u.slice();for(let j=1;j<iterations;j++){u=hmacFn(password,u);for(let k=0;k<hLen;k++)t[k]^=u[k];if(yieldEvery&&++cycles%yieldEvery===0)await new Promise(r=>setTimeout(r,0))}out.set(t,(bi-1)*hLen);wipe(u);wipe(t)}return out.slice(0,dkLen)}
+const pbkdf2Sha256=(p,s,i,n,y=1000)=>pbkdf2(sha256,hmacSha256,p,s,i,n,y);
+const pbkdf2Sha512=(p,s,i,n,y=0)=>pbkdf2(sha512,hmacSha512,p,s,i,n,y);
+
+// RFC 8439 ChaCha20-Poly1305 AEAD.
+const rotl=(v,n)=>((v<<n)|(v>>>(32-n)))>>>0;
+function qr(x,a,b,c,d){x[a]=(x[a]+x[b])>>>0;x[d]^=x[a];x[d]=rotl(x[d],16);x[c]=(x[c]+x[d])>>>0;x[b]^=x[c];x[b]=rotl(x[b],12);x[a]=(x[a]+x[b])>>>0;x[d]^=x[a];x[d]=rotl(x[d],8);x[c]=(x[c]+x[d])>>>0;x[b]^=x[c];x[b]=rotl(x[b],7)}
+function u32le(b,o){return (b[o]|(b[o+1]<<8)|(b[o+2]<<16)|(b[o+3]<<24))>>>0}
+function put32le(b,o,v){b[o]=v&255;b[o+1]=(v>>>8)&255;b[o+2]=(v>>>16)&255;b[o+3]=(v>>>24)&255}
+function chachaBlock(key,counter,nonce){key=U8(key);nonce=U8(nonce);if(key.length!==32||nonce.length!==12)throw Error('ChaCha20 key/nonce');const st=new Uint32Array(16);st.set([0x61707865,0x3320646e,0x79622d32,0x6b206574]);for(let i=0;i<8;i++)st[4+i]=u32le(key,i*4);st[12]=counter>>>0;st[13]=u32le(nonce,0);st[14]=u32le(nonce,4);st[15]=u32le(nonce,8);const x=new Uint32Array(st);for(let i=0;i<10;i++){qr(x,0,4,8,12);qr(x,1,5,9,13);qr(x,2,6,10,14);qr(x,3,7,11,15);qr(x,0,5,10,15);qr(x,1,6,11,12);qr(x,2,7,8,13);qr(x,3,4,9,14)}const out=new Uint8Array(64);for(let i=0;i<16;i++)put32le(out,i*4,(x[i]+st[i])>>>0);return out}
+function chachaXor(key,nonce,counter,msg){msg=U8(msg);const out=new Uint8Array(msg.length);let c=counter>>>0;for(let off=0;off<msg.length;off+=64){const block=chachaBlock(key,c++,nonce),n=Math.min(64,msg.length-off);for(let i=0;i<n;i++)out[off+i]=msg[off+i]^block[i];wipe(block)}return out}
+const leInt=b=>{let n=0n;b=U8(b);for(let i=b.length-1;i>=0;i--)n=(n<<8n)|BigInt(b[i]);return n};
+const intLe=(n,len)=>{const o=new Uint8Array(len);for(let i=0;i<len;i++){o[i]=Number(n&255n);n>>=8n}return o};
+function poly1305(msg,key){msg=U8(msg);key=U8(key);if(key.length!==32)throw Error('Poly1305 key');let r=leInt(key.slice(0,16))&0x0ffffffc0ffffffc0ffffffc0fffffffn,s=leInt(key.slice(16,32)),a=0n,p=(1n<<130n)-5n;for(let off=0;off<msg.length;off+=16){const block=msg.slice(off,Math.min(off+16,msg.length)),n=leInt(block)+(1n<<BigInt(8*block.length));a=((a+n)*r)%p}return intLe((a+s)&((1n<<128n)-1n),16)}
+const pad16=b=>new Uint8Array((16-(U8(b).length%16))%16);
+const len64le=n=>intLe(BigInt(n),8);
+function aeadTag(key,nonce,cipher,aad=new Uint8Array()){const polyKey=chachaBlock(key,0,nonce).slice(0,32),mac=cat(aad,pad16(aad),cipher,pad16(cipher),len64le(U8(aad).length),len64le(U8(cipher).length)),tag=poly1305(mac,polyKey);wipe(polyKey);return tag}
+function chachaSeal(key,nonce,plain,aad=new Uint8Array()){const cipher=chachaXor(key,nonce,1,plain),tag=aeadTag(key,nonce,cipher,aad);return{cipher,tag}}
+function chachaOpen(key,nonce,cipher,tag,aad=new Uint8Array()){const want=aeadTag(key,nonce,cipher,aad);if(!eq(want,tag)){wipe(want);throw Error('Неверный PIN кошелька или vault повреждён')}wipe(want);return chachaXor(key,nonce,1,cipher)}
+
+// RFC 8032 Ed25519. Used for Solana/TON without WebCrypto Ed25519.
+const ED_P=(1n<<255n)-19n,ED_L=(1n<<252n)+27742317777372353535851937790883648493n;
+const emod=(a,m=ED_P)=>{const r=a%m;return r>=0n?r:r+m};
+function epow(a,e){let r=1n;a=emod(a);while(e){if(e&1n)r=emod(r*a);a=emod(a*a);e>>=1n}return r}
+const einv=a=>epow(a,ED_P-2n);
+const ED_D=emod(-121665n*einv(121666n));
+const ED_BX=15112221349535400772501151409588531511454012693041857206046113283949847762202n;
+const ED_BY=46316835694926478169428394003475163141307993866256225615783033603165251855960n;
+const EID={X:0n,Y:1n,Z:1n,T:0n};
+const EBASE={X:ED_BX,Y:ED_BY,Z:1n,T:emod(ED_BX*ED_BY)};
+function eadd(P,Q){const A=emod((P.Y-P.X)*(Q.Y-Q.X)),B=emod((P.Y+P.X)*(Q.Y+Q.X)),C=emod(2n*ED_D*P.T*Q.T),D=emod(2n*P.Z*Q.Z),E=emod(B-A),F=emod(D-C),GG=emod(D+C),H=emod(B+A);return{X:emod(E*F),Y:emod(GG*H),T:emod(E*H),Z:emod(F*GG)}}
+function emul(P,n){let Q=EID,A=P;n=BigInt(n);while(n){if(n&1n)Q=eadd(Q,A);A=eadd(A,A);n>>=1n}return Q}
+function eencode(P){const z=einv(P.Z),x=emod(P.X*z),y=emod(P.Y*z),o=intLe(y,32);o[31]=(o[31]&0x7f)|Number((x&1n)<<7n);return o}
+function edKeyPair(seed){seed=U8(seed);if(seed.length!==32)throw Error('Ed25519 seed must be 32 bytes');const h=sha512(seed),aBytes=h.slice(0,32);aBytes[0]&=248;aBytes[31]&=63;aBytes[31]|=64;const a=leInt(aBytes),publicKey=eencode(emul(EBASE,a));wipe(aBytes);return{seed:seed.slice(),publicKey}}
+function edSign(message,seed){message=U8(message);seed=U8(seed);if(seed.length!==32)throw Error('Ed25519 seed must be 32 bytes');const h=sha512(seed),aBytes=h.slice(0,32);aBytes[0]&=248;aBytes[31]&=63;aBytes[31]|=64;const a=leInt(aBytes),prefix=h.slice(32),A=eencode(emul(EBASE,a)),r=leInt(sha512(cat(prefix,message)))%ED_L,R=eencode(emul(EBASE,r)),k=leInt(sha512(cat(R,A,message)))%ED_L,S=emod(r+k*a,ED_L),sig=cat(R,intLe(S,32));wipe(h);wipe(aBytes);wipe(prefix);return sig}
+
+const VAULT_AAD=utf8('SINERGY-FINANS PORTABLE WALLET VAULT v4');
+const VAULT_ITERATIONS=120000;
+async function encryptVault(pin,plain){pin=String(pin||'');if(pin.length<6)throw Error('PIN кошелька должен содержать минимум 6 символов');plain=U8(plain);const salt=random(16),nonce=random(12),key=await pbkdf2Sha256(utf8(pin),salt,VAULT_ITERATIONS,32,750),sealed=chachaSeal(key,nonce,plain,VAULT_AAD),rec={v:4,kdf:'PBKDF2-HMAC-SHA256',iterations:VAULT_ITERATIONS,cipherSuite:'CHACHA20-POLY1305',salt:b64(salt),nonce:b64(nonce),cipher:b64(sealed.cipher),tag:b64(sealed.tag),createdAt:new Date().toISOString()};wipe(key);return rec}
+async function decryptVault(pin,rec){pin=String(pin||'');if(!rec||Number(rec.v)!==4)throw Error('Неподдерживаемый portable vault');const key=await pbkdf2Sha256(utf8(pin),unb64(rec.salt),Number(rec.iterations||VAULT_ITERATIONS),32,750);try{return chachaOpen(key,unb64(rec.nonce),unb64(rec.cipher),unb64(rec.tag),VAULT_AAD)}finally{wipe(key)}}
+
+async function selfTest(){const problems=[];const check=(name,got,want)=>{if(got!==want)problems.push(`${name}: ${got} != ${want}`)};check('sha256',hex(sha256(utf8('abc'))),'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');check('sha512',hex(sha512(utf8('abc'))),'ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a2192992a274fc1a836ba3c23a3feebbd454d4423643ce80e2a9ac94fa54ca49f');const seed=unhex('9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60'),kp=edKeyPair(seed);check('ed25519-pub',hex(kp.publicKey),'d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a');check('ed25519-sig',hex(edSign(new Uint8Array(),seed)),'e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e065224901555fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b');const k=unhex('808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9f'),n=unhex('070000004041424344454647'),aad=unhex('50515253c0c1c2c3c4c5c6c7'),pt=unhex('4c616469657320616e642047656e746c656d656e206f662074686520636c617373206f66202739393a204966204920636f756c64206f6666657220796f75206f6e6c79206f6e652074697020666f7220746865206675747572652c2073756e73637265656e20776f756c642062652069742e'),sealed=chachaSeal(k,n,pt,aad);check('chacha-cipher',hex(sealed.cipher),'d31a8d34648e60db7b86afbc53ef7ec2a4aded51296e08fea9e2b5a736ee62d63dbea45e8ca9671282fafb69da92728b1a71de0a9e060b2905d6a5b67ecd3b3692ddbd7f2d778b8c9803aee328091b58fab324e4fad675945585808b4831d7bc3ff4def08e4b7a9de576d26586cec64b6116');check('chacha-tag',hex(sealed.tag),'1ae10b594f09e26a7e902ecbd0600691');const record=await encryptVault('12345678',utf8('test vault'));const opened=await decryptVault('12345678',record);check('vault',new TextDecoder().decode(opened),'test vault');let wrong=false;try{await decryptVault('87654321',record)}catch{wrong=true}if(!wrong)problems.push('vault wrong PIN accepted');if(problems.length)throw Error(problems.join('; '));return true}
+
+G.SinergyWalletCrypto={random,sha256,sha512,hmacSha256,hmacSha512,pbkdf2Sha256,pbkdf2Sha512,encryptVault,decryptVault,ed25519KeyPairFromSeed:edKeyPair,ed25519Sign:edSign,hex,unhex,b64,unb64,concat:cat,wipe,selfTest,version:'4.0-portable'};
+})();

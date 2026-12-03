@@ -11,7 +11,7 @@
   const base = new URL('../manifests/product-catalog.v1.json', script.src);
   const scriptPath = new URL(script.src).pathname;
   const assetsSegment = scriptPath.lastIndexOf('/assets/');
-  const allowedPrefix = assetsSegment >= 0 ? scriptPath.slice(0, assetsSegment + 1) : '/';
+  const allowedPrefix = assetsSegment >= 0 ? scriptPath.slice(0, assetsSegment + 1) : '/synergy.github.io/';
   const isPortalUrl = (value) => {
     try {
       const url = new URL(value, base);

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<link rel="icon" href="https://synergychain.ru/favicon.png?v=20260503" type="image/png">
+<link rel="shortcut icon" href="https://synergychain.ru/favicon.ico?v=20260503" type="image/x-icon">
+<link rel="apple-touch-icon" href="https://synergychain.ru/favicon.png?v=20260503">
+<title data-i18n="legacy.dao.copy.001">DAO — Децентрализованная автономная организация | СИНЕРГИЯ</title>
+<meta name="description" content="DAO СИНЕРГИЯ — децентрализованная автономная организация с клеточными автоматами. Управление без центра, голосование участников, смарт-контракты." data-i18n-content="legacy.dao.attr.001"/>
+<meta name="keywords" content="DAO, децентрализованная организация, смарт-контракты, блокчейн, клеточные автоматы, голование" data-i18n-content="legacy.dao.attr.002"/>
+<meta property="og:title" content="DAO — Децентрализованная автономная организация | СИНЕРГИЯ" data-i18n-content="legacy.dao.attr.003"/>
+<meta property="og:description" content="DAO СИНЕРГИЯ — децентрализованная автономная организация с клеточными автоматами. Управление без центра, голосование участников, смарт-контракты." data-i18n-content="legacy.dao.attr.001"/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://synergychain.ru/dao/"/>
+<title data-i18n="legacy.dao.copy.001">DAO — Децентрализованная автономная организация | СИНЕРГИЯ</title>
+<meta name="description" content="DAO СИНЕРГИЯ — децентрализованная автономная организация с клеточными автоматами. Управление без центра, голосование участников, смарт-контракты." data-i18n-content="legacy.dao.attr.001"/>
+<meta name="keywords" content="DAO, децентрализованная организация, смарт-контракты, блокчейн, клеточные автоматы, голование" data-i18n-content="legacy.dao.attr.002"/>
+<meta property="og:title" content="DAO — Децентрализованная автономная организация | СИНЕРГИЯ" data-i18n-content="legacy.dao.attr.003"/>
+<meta property="og:description" content="DAO СИНЕРГИЯ — децентрализованная автономная организация с клеточными автоматами. Управление без центра, голосование участников, смарт-контракты." data-i18n-content="legacy.dao.attr.001"/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://synergychain.ru/dao/"/>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="legacy.dao.copy.002">SINERGY DAO SYSTEM | Коллективное страхование, инвестиции и взаимопомощь DAO</title>
+<meta name="description" content="SINERGY DAO SYSTEM — сеть DAO-консорциумов: взаимное страхование, взаимные инвестиции, взаимопомощь, такафул, клеточные автоматы, юридические договоры + смарт-контракты, дочерние DAO и коллективная экономика SINERGY." data-i18n-content="legacy.dao.attr.004">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<rect width='100' height='100' rx='18' fill='black'/><text x='50' y='66' font-size='34' text-anchor='middle' fill='%2300e664' font-family='Arial' font-weight='900'>DAO</text></svg>">
+<style>
+:root{
+  --g:#00e664;--g2:#00c250;--g3:rgba(0,230,100,.12);--g4:rgba(0,230,100,.06);
+  --blk:#000;--b1:#070707;--b2:#101010;--b3:#171717;--b4:#242424;
+  --w:#fff;--w2:rgba(255,255,255,.86);--w3:rgba(255,255,255,.56);--w4:rgba(255,255,255,.25);
+  --bdr:rgba(0,230,100,.2);--bdr2:rgba(255,255,255,.08);
+  --red:#ff5151;--red2:rgba(255,81,81,.11);--gold:#f2c15b;--gold2:rgba(242,193,91,.1);
+  --serif:'Instrument Serif',Georgia,serif;--display:'Bebas Neue',sans-serif;--mono:'DM Mono',monospace;--body:'Manrope',sans-serif;
+  --r2:10px;--r3:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0} html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--blk);color:var(--w);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit} button,input,textarea{font-family:inherit}
+.wrap{max-width:1220px;margin:0 auto;padding:0 40px}.wide{max-width:1460px;margin:0 auto;padding:0 40px}.sec{padding:105px 0}.divider{height:1px;background:linear-gradient(90deg,transparent,var(--bdr),transparent)}
+nav{position:fixed;top:0;left:0;right:0;height:66px;z-index:999;display:flex;align-items:center;padding:0 36px;background:rgba(0,0,0,.93);border-bottom:1px solid var(--bdr);backdrop-filter:blur(24px)}
+.logo{font-family:var(--display);font-size:22px;letter-spacing:4px;color:var(--g);margin-right:auto}.logo span{color:#fff}
+.nav{display:flex;gap:4px}.nav a{font-size:12px;font-weight:700;color:var(--w3);padding:8px 12px;border-radius:var(--r2);transition:.2s}.nav a:hover{color:var(--g);background:var(--g3)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 30px;border-radius:var(--r2);font-weight:800;font-size:14px;border:1px solid var(--bdr);transition:.25s}
+.cta-g{background:var(--g);color:#000}.cta-g:hover{background:#fff;transform:translateY(-2px);box-shadow:0 15px 45px rgba(0,230,100,.35)}
+.cta-o{color:var(--w2);background:transparent}.cta-o:hover{color:var(--g);background:var(--g3)}
+.label{font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--g);display:flex;align-items:center;gap:10px;margin-bottom:18px}.label:before{content:'';width:32px;height:1px;background:var(--g)}
+.h1{font-family:var(--display);font-size:clamp(64px,12vw,168px);line-height:.86;letter-spacing:2px}.h1 em,.h2 em{color:var(--g);font-style:normal}
+.h2{font-size:clamp(30px,5vw,62px);line-height:1.07;font-weight:900}.lead{font-size:19px;line-height:1.85;color:var(--w2);max-width:930px}.text{font-size:15px;line-height:1.82;color:var(--w3)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:2px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.card{background:var(--b2);border:1px solid var(--bdr2);border-radius:var(--r3);padding:30px;transition:.25s}.card:hover{border-color:var(--bdr);transform:translateY(-4px)}.card.g{background:var(--g3);border-color:var(--bdr)}.card.gold{background:var(--gold2);border-color:rgba(242,193,91,.28)}.card.red{background:var(--red2);border-color:rgba(255,81,81,.28)}
+.k{font-family:var(--display);font-size:clamp(38px,6vw,74px);color:var(--g);line-height:1}.small{font-size:12px;color:var(--w3);line-height:1.65}.title{font-size:17px;font-weight:900;color:#fff;margin:10px 0}
+.hero{min-height:calc(100vh - 66px);padding:145px 0 86px;position:relative;overflow:hidden;display:flex;align-items:center}
+.hero:before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 62% at 50% 35%,black 30%,transparent 78%)}
+.hero:after{content:'';position:absolute;width:880px;height:880px;top:-300px;right:-220px;background:radial-gradient(circle,rgba(0,230,100,.16),transparent 70%)}
+.hero .wrap{position:relative;z-index:1;width:100%}.hero-line{font-family:var(--serif);font-size:clamp(20px,2.7vw,32px);line-height:1.35;color:var(--w2);font-style:italic;max-width:980px;margin-top:24px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--bdr2);border-radius:var(--r3);overflow:hidden;margin-top:60px}.stat{padding:34px 24px;background:rgba(16,16,16,.78);border-right:1px solid var(--bdr2)}.stat:last-child{border-right:0}
+.mq-w{overflow:hidden;border-top:1px solid var(--bdr2);border-bottom:1px solid var(--bdr2);background:var(--b1);padding:15px 0}.mq{display:flex;gap:70px;width:max-content;animation:mq 30s linear infinite}.mq span{font-family:var(--display);font-size:24px;letter-spacing:4px;color:var(--w4);white-space:nowrap}.mq b{color:var(--g);margin-right:8px}@keyframes mq{to{transform:translateX(-50%)}}
+.steps{display:flex;flex-direction:column}.step{display:grid;grid-template-columns:58px 1fr;gap:22px}.num{width:58px;height:58px;border:1px solid var(--bdr);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);color:var(--g);background:#000;position:relative}.step:not(:last-child) .num:after{content:'';position:absolute;top:58px;bottom:-68px;width:2px;background:linear-gradient(var(--g),var(--bdr2))}.sc{padding:11px 0 42px}
+.list{display:grid;gap:8px;margin-top:18px}.list div{font-size:13px;color:var(--w2);padding:10px 12px;background:rgba(255,255,255,.04);border-left:2px solid var(--g)}
+.matrix{border:1px solid var(--bdr);border-radius:var(--r3);padding:28px;background:radial-gradient(circle at 50% 50%,rgba(0,230,100,.1),rgba(0,0,0,.2) 55%,#050505)}
+.layer{padding:22px;border:1px solid var(--bdr2);border-radius:var(--r2);background:rgba(255,255,255,.035);margin-bottom:14px}.layer:last-child{margin-bottom:0}
+.flow{display:grid;grid-template-columns:1fr 46px 1fr 46px 1fr;gap:10px;align-items:center}.arrow{font-family:var(--display);font-size:42px;color:var(--g);text-align:center}
+.device{border:1px solid var(--bdr);background:linear-gradient(180deg,#111,#050505);border-radius:28px;padding:18px;box-shadow:0 24px 80px rgba(0,230,100,.13)}
+.screen{background:#050505;border:1px solid var(--bdr2);border-radius:20px;padding:22px;min-height:430px;position:relative;overflow:hidden}.screen:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 75% 12%,rgba(0,230,100,.13),transparent 42%);pointer-events:none}
+.bar{height:10px;border-radius:20px;background:rgba(255,255,255,.06);margin:14px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--g);border-radius:20px}
+.form{display:grid;gap:12px} input,textarea{width:100%;background:var(--b3);border:1px solid var(--bdr2);border-radius:var(--r2);padding:15px;color:#fff;outline:none} input:focus,textarea:focus{border-color:var(--g)} textarea{min-height:110px;resize:vertical}
+footer{padding:64px 0;border-top:1px solid var(--bdr2);color:var(--w3)}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;letter-spacing:1px}
+.reveal{opacity:0;transform:translateY(22px);transition:.65s}.reveal.in{opacity:1;transform:none}.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@media(max-width:900px){.wrap,.wide{padding:0 24px}.nav{display:none}.grid2,.grid3,.grid4,.stats,.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}.stat{border-right:0;border-bottom:1px solid var(--bdr2)}.hero{padding-top:116px}.sec{padding:76px 0}.h1{font-size:72px}}
+</style>
+<link rel="stylesheet" href="../assets/vision.css">
+<script data-synergy-portal-theme-preflight>(function(){var r=document.documentElement,p=location.pathname.indexOf("/synergy.github.io/themes/legacy-dark/")!==-1,t="";r.dataset.portalSurface=p?"legacy":"modern";try{t=localStorage.getItem("synergy.portal.theme")||""}catch(e){}r.dataset.portalTheme=(t==="light"||t==="dark")?t:"light";r.style.colorScheme=r.dataset.portalTheme;})();</script>
+<link rel="stylesheet" href="../../../assets/portal-theme-system.css" data-synergy-portal-theme-system>
+<link rel="stylesheet" href="../../../assets/portal-theme-switch.css" data-synergy-portal-theme-controls>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#top"><span data-i18n="legacy.dao.copy.003">SINERGY</span><span><span data-i18n="legacy.dao.copy.004">DAO SYSTEM</span></span></a>
+  <div class="nav">
+    <a href="#idea"><span data-i18n="legacy.dao.copy.005">Идея</span></a><a href="#cell"><span data-i18n="legacy.dao.copy.006">DAO‑клетка</span></a><a href="#funds"><span data-i18n="legacy.dao.copy.007">Фонды</span></a><a href="#automata"><span data-i18n="legacy.dao.copy.008">Автоматы</span></a><a href="#legal"><span data-i18n="legacy.dao.copy.009">Юр+Chain</span></a><a href="#network"><span data-i18n="legacy.dao.copy.010">Сеть</span></a><a href="#economy"><span data-i18n="legacy.dao.copy.011">Экономика</span></a><a href="#contact"><span data-i18n="legacy.dao.copy.012">Демо</span></a>
+  </div>
+<a href="../ai-agro/index.html" style="margin-left:12px;color:#00e664"><span data-i18n="legacy.dao.copy.013">AI AGRO</span></a><a href="../ai-dao-invest/index.html" style="margin-left:12px;color:#f2c15b"><span data-i18n="legacy.dao.copy.014">AI DAO INVEST</span></a></nav>
+
+<div style="padding:10px 40px 0;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap">
+  <a class="cta cta-o" href="../index.html" style="padding:10px 16px;font-size:11px"><span data-i18n="legacy.dao.copy.015">Портал</span></a>
+  <a class="cta cta-o" href="../home/index.html" style="padding:10px 16px;font-size:11px"><span data-i18n="legacy.dao.copy.016">Главный сайт</span></a>
+</div>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="label reveal"><span data-i18n="legacy.dao.copy.017">DAO consortium · mutual insurance · mutual investments · cellular automata</span></div>
+    <h1 class="h1 reveal d1"><em><span data-i18n="legacy.dao.copy.018">DAO</span></em><br><span data-i18n="legacy.dao.copy.019">SYSTEM</span></h1><a class="sinergy-vision-jump" href="#sinergy-story"><span data-i18n="legacy.dao.copy.020">Возможности и путь участия</span></a>
+    <p class="hero-line reveal d2"><span data-i18n="legacy.dao.copy.021">
+      Система коллективного взаимного страхования, взаимных инвестиций и взаимной помощи всех участников DAO SINERGY.
+      DAO — это консорциум на земле и DAO в блокчейне. Юридический договор фиксирует обязательства,
+      смарт‑контракт дублирует правила on‑chain, а клеточные автоматы управляют живой экономической сетью.
+    </span></p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:42px" class="reveal d3">
+      <a class="cta cta-g" href="#contact"><span data-i18n="legacy.dao.copy.022">Собрать DAO‑ячейку →</span></a>
+      <a class="cta cta-o" href="#cell"><span data-i18n="legacy.dao.copy.023">Разобрать модель</span></a>
+    </div>
+    <div class="stats reveal d3">
+      <div class="stat"><div class="k"><span data-i18n="legacy.dao.copy.024">10+1</span></div><div class="small"><span data-i18n="legacy.dao.copy.025">каждая DAO‑ячейка: 10 участников и один лидер‑координатор</span></div></div>
+      <div class="stat"><div class="k"><span data-i18n="legacy.dao.copy.026">3 FUNDS</span></div><div class="small"><span data-i18n="legacy.dao.copy.027">ликвидность, инвестиции и взаимное страхование / такафул</span></div></div>
+      <div class="stat"><div class="k"><span data-i18n="legacy.dao.copy.028">LAW+CODE</span></div><div class="small"><span data-i18n="legacy.dao.copy.029">юридический консорциум на земле + смарт‑контракт в блокчейне</span></div></div>
+      <div class="stat"><div class="k"><span data-i18n="legacy.dao.copy.030">FRACTAL</span></div><div class="small"><span data-i18n="legacy.dao.copy.031">DAO может создавать дочерние DAO, сливаться, делиться или ликвидироваться</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="mq-w"><div class="mq">
+  <span><b><span data-i18n="legacy.dao.copy.032">◆</span></b><span data-i18n="legacy.dao.copy.033">DAO-КОНСОРЦИУМ</span></span><span><b><span data-i18n="legacy.dao.copy.032">◆</span></b><span data-i18n="legacy.dao.copy.034">ВЗАИМНОЕ СТРАХОВАНИЕ</span></span><span><b><span data-i18n="legacy.dao.copy.032">◆</span></b><span data-i18n="legacy.dao.copy.035">ВЗАИМНЫЕ ИНВЕСТИЦИИ</span></span><span><b><span data-i18n="legacy.dao.copy.032">◆</span></b><span data-i18n="legacy.dao.copy.036">ТАКАФУЛ</span></span><span><b><span data-i18n="legacy.dao.copy.032">◆</span></b><span data-i18n="legacy.dao.copy.037">МУШАРАКА</span></span><span><b><span data-i18n="legacy.dao.copy.032">◆</span></b><span data-i18n="legacy.dao.copy.038">МУДАРАБА</span></span><span><b><span data-i18n="legacy.dao.copy.032">◆</span></b><span data-i18n="legacy.dao.copy.039">КЛЕТОЧНЫЕ АВТОМАТЫ</span></span><span><b><span data-i18n="legacy.dao.copy.032">◆</span></b><span data-i18n="legacy.dao.copy.040">ЮРДОГОВОР + SMART CONTRACT</span></span>
+  <span><b><span data-i18n="legacy.dao.copy.032">◆</span></b><span data-i18n="legacy.dao.copy.033">DAO-КОНСОРЦИУМ</span></span><span><b><span data-i18n="legacy.dao.copy.032">◆</span></b><span data-i18n="legacy.dao.copy.034">ВЗАИМНОЕ СТРАХОВАНИЕ</span></span><span><b><span data-i18n="legacy.dao.copy.032">◆</span></b><span data-i18n="legacy.dao.copy.035">ВЗАИМНЫЕ ИНВЕСТИЦИИ</span></span><span><b><span data-i18n="legacy.dao.copy.032">◆</span></b><span data-i18n="legacy.dao.copy.036">ТАКАФУЛ</span></span><span><b><span data-i18n="legacy.dao.copy.032">◆</span></b><span data-i18n="legacy.dao.copy.037">МУШАРАКА</span></span><span><b><span data-i18n="legacy.dao.copy.032">◆</span></b><span data-i18n="legacy.dao.copy.038">МУДАРАБА</span></span><span><b><span data-i18n="legacy.dao.copy.032">◆</span></b><span data-i18n="legacy.dao.copy.039">КЛЕТОЧНЫЕ АВТОМАТЫ</span></span><span><b><span data-i18n="legacy.dao.copy.032">◆</span></b><span data-i18n="legacy.dao.copy.040">ЮРДОГОВОР + SMART CONTRACT</span></span>
+</div></div>
+
+<section class="sec" id="idea" style="background:var(--b1)">
+  <div class="wrap grid2" style="gap:80px;align-items:start">
+    <div>
+      <div class="label reveal"><span data-i18n="legacy.dao.copy.041">Главная идея</span></div>
+      <h2 class="h2 reveal d1"><span data-i18n="legacy.dao.copy.042">DAO — это не чат инвесторов.</span><br><em><span data-i18n="legacy.dao.copy.043">Это экономическая клетка.</span></em></h2>
+      <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.dao.copy.044">
+        В старой системе человек один против банков, страховых, фондов и кризисов.
+        В SINERGY DAO SYSTEM участник входит в живую клетку из 10 человек,
+        где деньги, риски, инвестиции, помощь и ответственность распределяются между людьми,
+        юридическим консорциумом и блокчейн‑правилами.
+      </span></p>
+    </div>
+    <div class="card g reveal d2">
+      <div class="title"><span data-i18n="legacy.dao.copy.045">Формула системы</span></div>
+      <div class="list">
+        <div><span data-i18n="legacy.dao.copy.046">DAO на земле = консорциум, договор, роли, ответственность, арбитраж</span></div>
+        <div><span data-i18n="legacy.dao.copy.047">DAO в блокчейне = смарт‑контракт, фонды, голоса, лимиты, выплаты</span></div>
+        <div><span data-i18n="legacy.dao.copy.048">10 участников + 1 лидер = минимальная устойчивая экономическая клетка</span></div>
+        <div><span data-i18n="legacy.dao.copy.049">клеточные автоматы = правила рождения, роста, помощи, изоляции и ликвидации DAO</span></div>
+        <div><span data-i18n="legacy.dao.copy.050">SINERGY AGI = надзорный мозг, который считает риски и предлагает решения</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="cell">
+  <div class="wrap">
+    <div class="label reveal"><span data-i18n="legacy.dao.copy.051">DAO‑клетка 10+1</span></div>
+    <h2 class="h2 reveal d1"><span data-i18n="legacy.dao.copy.052">Каждая DAO — как нейрон.</span><br><em><span data-i18n="legacy.dao.copy.053">Маленькая, но связанная со всей сетью.</span></em></h2>
+    <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.dao.copy.054">
+      Одна DAO‑ячейка — это 10 участников и лидер. Лидер не “начальник”, а координатор:
+      следит за процессом, запускает голосования, помогает арбитражу и отвечает за дисциплину.
+      Участники вносят паи, получают помощь, инвестируют, страхуют друг друга и участвуют в росте всей сети.
+    </span></p>
+
+    <div class="grid4" style="margin-top:42px">
+      <div class="card reveal"><div class="k"><span data-i18n="legacy.dao.copy.055">8</span></div><div class="title"><span data-i18n="legacy.dao.copy.056">Активные участники</span></div><p class="small"><span data-i18n="legacy.dao.copy.057">вклады, работа, проекты, помощь, репутация, поручительство</span></p></div>
+      <div class="card reveal d1"><div class="k"><span data-i18n="legacy.dao.copy.058">2</span></div><div class="title"><span data-i18n="legacy.dao.copy.059">Контрольные роли</span></div><p class="small"><span data-i18n="legacy.dao.copy.060">казначей / аудитор / арбитр могут ротироваться внутри DAO</span></p></div>
+      <div class="card reveal d2"><div class="k"><span data-i18n="legacy.dao.copy.061">1</span></div><div class="title"><span data-i18n="legacy.dao.copy.062">Лидер‑координатор</span></div><p class="small"><span data-i18n="legacy.dao.copy.063">координация, дисциплина, связь с соседними DAO и AGI‑отчётность</span></p></div>
+      <div class="card g reveal d3"><div class="k"><span data-i18n="legacy.dao.copy.064">AGI</span></div><div class="title"><span data-i18n="legacy.dao.copy.065">Системный надзор</span></div><p class="small"><span data-i18n="legacy.dao.copy.066">риск‑скоринг, аномалии, рекомендации, прогноз кризисов</span></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="funds" style="background:var(--b1)">
+  <div class="wide">
+    <div class="label reveal"><span data-i18n="legacy.dao.copy.067">Три фонда внутри DAO</span></div>
+    <h2 class="h2 reveal d1"><span data-i18n="legacy.dao.copy.068">Одна ячейка.</span><br><em><span data-i18n="legacy.dao.copy.069">Три кровеносных контура.</span></em></h2>
+
+    <div class="matrix reveal d2" style="margin-top:44px">
+      <div class="layer">
+        <div class="label"><span data-i18n="legacy.dao.copy.070">Фонд 1 · ликвидность</span></div>
+        <div class="grid3">
+          <div><div class="title"><span data-i18n="legacy.dao.copy.071">Кассовая помощь</span></div><p class="small"><span data-i18n="legacy.dao.copy.072">быстрые беспроцентные займы участникам при кассовом разрыве</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.dao.copy.073">Ротационная поддержка</span></div><p class="small"><span data-i18n="legacy.dao.copy.074">приоритет помощи считается по нужде, репутации и времени ожидания</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.dao.copy.075">Лимиты</span></div><p class="small"><span data-i18n="legacy.dao.copy.076">лимит выдачи зависит от пая, репутации, поручителей и состояния DAO</span></p></div>
+        </div>
+      </div>
+
+      <div class="layer">
+        <div class="label"><span data-i18n="legacy.dao.copy.077">Фонд 2 · взаимные инвестиции</span></div>
+        <div class="grid3">
+          <div><div class="title"><span data-i18n="legacy.dao.copy.078">Мушарака</span></div><p class="small"><span data-i18n="legacy.dao.copy.079">долевое участие DAO в проекте участника с разделением прибыли и риска</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.dao.copy.080">Мудараба</span></div><p class="small"><span data-i18n="legacy.dao.copy.081">одни участники дают капитал, другие работают, прибыль делится заранее</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.dao.copy.082">DAO‑портфель</span></div><p class="small"><span data-i18n="legacy.dao.copy.083">часть денег идёт в проекты соседних DAO и технологии SINERGY</span></p></div>
+        </div>
+      </div>
+
+      <div class="layer">
+        <div class="label"><span data-i18n="legacy.dao.copy.084">Фонд 3 · взаимное страхование / такафул</span></div>
+        <div class="grid3">
+          <div><div class="title"><span data-i18n="legacy.dao.copy.085">Форс‑мажор</span></div><p class="small"><span data-i18n="legacy.dao.copy.086">болезнь, потеря дохода, провал проекта, семейный кризис, авария</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.dao.copy.087">Коллективная защита</span></div><p class="small"><span data-i18n="legacy.dao.copy.088">часть покрывает своя DAO, часть соседние DAO, часть глобальный фонд</span></p></div>
+          <div><div class="title"><span data-i18n="legacy.dao.copy.089">Не страховая прибыль</span></div><p class="small"><span data-i18n="legacy.dao.copy.090">логика mutual/takaful: участники помогают друг другу, а не покупают страх перед корпорацией</span></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="automata">
+  <div class="wrap grid2" style="gap:80px;align-items:start">
+    <div>
+      <div class="label reveal"><span data-i18n="legacy.dao.copy.091">Клеточные автоматы</span></div>
+      <h2 class="h2 reveal d1"><span data-i18n="legacy.dao.copy.092">DAO не управляется вручную.</span><br><em><span data-i18n="legacy.dao.copy.093">Она живёт по правилам.</span></em></h2>
+      <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.dao.copy.094">
+        Каждая DAO имеет состояние: капитал, ликвидность, риск, доверие, активность, доходность,
+        просрочки, взаимопомощь, репутация. Клеточный автомат смотрит на состояние самой DAO
+        и соседних DAO, после чего предлагает переход: рост, помощь, изоляция, деление, слияние или ликвидация.
+      </span></p>
+    </div>
+    <div class="steps reveal d2">
+      <div class="step"><div class="num"><span data-i18n="legacy.dao.copy.095">01</span></div><div class="sc"><div class="title"><span data-i18n="legacy.dao.copy.096">Рост</span></div><p class="small"><span data-i18n="legacy.dao.copy.097">если капитал, доверие и доходность растут — DAO создаёт дочернюю ячейку</span></p></div></div>
+      <div class="step"><div class="num"><span data-i18n="legacy.dao.copy.098">02</span></div><div class="sc"><div class="title"><span data-i18n="legacy.dao.copy.099">Помощь</span></div><p class="small"><span data-i18n="legacy.dao.copy.100">если ликвидность падает, соседние DAO подключают такафул и bridge‑финансирование</span></p></div></div>
+      <div class="step"><div class="num"><span data-i18n="legacy.dao.copy.101">03</span></div><div class="sc"><div class="title"><span data-i18n="legacy.dao.copy.102">Изоляция</span></div><p class="small"><span data-i18n="legacy.dao.copy.103">если растёт токсичность, мошенничество или просрочки — DAO временно изолируется</span></p></div></div>
+      <div class="step"><div class="num"><span data-i18n="legacy.dao.copy.104">04</span></div><div class="sc"><div class="title"><span data-i18n="legacy.dao.copy.105">Ликвидация / перезапуск</span></div><p class="small"><span data-i18n="legacy.dao.copy.106">если ячейка не восстанавливается — активы закрываются, участники перераспределяются</span></p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="legal" style="background:var(--b1)">
+  <div class="wrap">
+    <div class="label reveal"><span data-i18n="legacy.dao.copy.107">Юридический слой + блокчейн</span></div>
+    <h2 class="h2 reveal d1"><span data-i18n="legacy.dao.copy.108">Смарт‑контракт не заменяет договор.</span><br><em><span data-i18n="legacy.dao.copy.109">Он дублирует и исполняет его.</span></em></h2>
+    <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.dao.copy.110">
+      DAO SINERGY существует в двух реальностях: на земле — как юридический консорциум,
+      в блокчейне — как смарт‑контракт. Договор определяет права, обязанности, арбитраж, ответственность.
+      Смарт‑контракт фиксирует фонды, голоса, лимиты, выплаты, репутацию и автоматические правила.
+    </span></p>
+
+    <div class="flow reveal d2" style="margin-top:42px">
+      <div class="card"><div class="k"><span data-i18n="legacy.dao.copy.111">LAW</span></div><div class="title"><span data-i18n="legacy.dao.copy.112">Договор консорциума</span></div><p class="small"><span data-i18n="legacy.dao.copy.113">роли, паи, ответственность, арбитраж, выход, ликвидация</span></p></div>
+      <div class="arrow"><span data-i18n="legacy.dao.copy.114">→</span></div>
+      <div class="card"><div class="k"><span data-i18n="legacy.dao.copy.115">CODE</span></div><div class="title"><span data-i18n="legacy.dao.copy.116">Смарт‑контракт</span></div><p class="small"><span data-i18n="legacy.dao.copy.117">фонды, голоса, лимиты, выплаты, репутация, события</span></p></div>
+      <div class="arrow"><span data-i18n="legacy.dao.copy.114">→</span></div>
+      <div class="card g"><div class="k"><span data-i18n="legacy.dao.copy.018">DAO</span></div><div class="title"><span data-i18n="legacy.dao.copy.118">Живая ячейка</span></div><p class="small"><span data-i18n="legacy.dao.copy.119">люди, капитал, помощь, инвестиции и автоматические правила</span></p></div>
+    </div>
+
+    <div class="grid3" style="margin-top:30px">
+      <div class="card reveal"><div class="title"><span data-i18n="legacy.dao.copy.120">Создание DAO</span></div><p class="text"><span data-i18n="legacy.dao.copy.121">10 участников подписывают договор, проходят верификацию, вносят паи, получают роли и запускают смарт‑контракт.</span></p></div>
+      <div class="card reveal d1"><div class="title"><span data-i18n="legacy.dao.copy.122">Дочерние DAO</span></div><p class="text"><span data-i18n="legacy.dao.copy.123">сильная ячейка может создать дочернюю: новый лидер, часть участников, отдельные фонды, связь с материнской DAO.</span></p></div>
+      <div class="card reveal d2"><div class="title"><span data-i18n="legacy.dao.copy.124">Ликвидация</span></div><p class="text"><span data-i18n="legacy.dao.copy.125">при нарушениях или провале ячейки автомат запускает аудит, закрытие обязательств и распределение остатков.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="network">
+  <div class="wrap grid2" style="gap:80px;align-items:center">
+    <div>
+      <div class="label reveal"><span data-i18n="legacy.dao.copy.126">DAO‑нейросеть</span></div>
+      <h2 class="h2 reveal d1"><span data-i18n="legacy.dao.copy.127">Одна DAO — клетка.</span><br><em><span data-i18n="legacy.dao.copy.128">Тысячи DAO — организм.</span></em></h2>
+      <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.dao.copy.129">
+        DAO соединяются в кластеры: по региону, профессии, бизнес‑сфере, уровню доверия,
+        капиталу, технологическому направлению. Так появляется сеть взаимной защиты:
+        если одна клетка проседает — соседние помогают; если одна растёт — она усиливает сеть.
+      </span></p>
+      <div class="list reveal d3" style="max-width:680px">
+        <div><span data-i18n="legacy.dao.copy.130">локальные DAO: семья, друзья, бизнес‑команды, города, цеха</span></div>
+        <div><span data-i18n="legacy.dao.copy.131">профессиональные DAO: разработчики, SMM, продажи, юристы, строители, трейдеры</span></div>
+        <div><span data-i18n="legacy.dao.copy.132">технологические DAO: AGI, MIDAS, SHTENCOCODE, PAY, OS, DEEPCOMPRESS</span></div>
+        <div><span data-i18n="legacy.dao.copy.133">региональные кластеры: города, области, страны, международные ячейки</span></div>
+      </div>
+    </div>
+    <div class="device reveal d2">
+      <div class="screen">
+        <div class="label"><span data-i18n="legacy.dao.copy.134">DAO network monitor</span></div>
+        <div class="title"><span data-i18n="legacy.dao.copy.135">Состояние сети</span></div>
+        <div class="bar"><i style="width:88%"></i></div><div class="small"><span data-i18n="legacy.dao.copy.136">Среднее доверие · 0.88</span></div>
+        <div class="bar"><i style="width:76%"></i></div><div class="small"><span data-i18n="legacy.dao.copy.137">Ликвидность фондов · стабильна</span></div>
+        <div class="bar"><i style="width:69%"></i></div><div class="small"><span data-i18n="legacy.dao.copy.138">Инвестиционные проекты · 42 активны</span></div>
+        <div class="bar"><i style="width:54%"></i></div><div class="small"><span data-i18n="legacy.dao.copy.139">Риск‑события · 3 требуют арбитража</span></div>
+        <div class="card g" style="margin-top:28px">
+          <div class="title"><span data-i18n="legacy.dao.copy.140">AGI recommendation</span></div>
+          <p class="small"><span data-i18n="legacy.dao.copy.141">DAO‑17 готова создать дочернюю ячейку. DAO‑04 требуется мост ликвидности от соседнего кластера.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" style="background:var(--b1)">
+  <div class="wrap">
+    <div class="label reveal"><span data-i18n="legacy.dao.copy.142">Механика взаимной помощи</span></div>
+    <h2 class="h2 reveal d1"><span data-i18n="legacy.dao.copy.143">Помощь не должна быть хаотичной.</span><br><em><span data-i18n="legacy.dao.copy.144">Она должна быть просчитанной.</span></em></h2>
+
+    <div class="grid4" style="margin-top:42px">
+      <div class="card reveal"><div class="k"><span data-i18n="legacy.dao.copy.145">50%</span></div><div class="title"><span data-i18n="legacy.dao.copy.146">Своя DAO</span></div><p class="small"><span data-i18n="legacy.dao.copy.147">первая линия помощи: ближний круг знает участника лучше всего</span></p></div>
+      <div class="card reveal d1"><div class="k"><span data-i18n="legacy.dao.copy.148">30%</span></div><div class="title"><span data-i18n="legacy.dao.copy.149">Соседние DAO</span></div><p class="small"><span data-i18n="legacy.dao.copy.150">вторая линия: кластер подключается, если проблема больше одной ячейки</span></p></div>
+      <div class="card reveal d2"><div class="k"><span data-i18n="legacy.dao.copy.151">20%</span></div><div class="title"><span data-i18n="legacy.dao.copy.152">Глобальный фонд</span></div><p class="small"><span data-i18n="legacy.dao.copy.153">третья линия: системный резерв SINERGY для тяжёлых случаев</span></p></div>
+      <div class="card g reveal d3"><div class="k"><span data-i18n="legacy.dao.copy.064">AGI</span></div><div class="title"><span data-i18n="legacy.dao.copy.154">Проверка</span></div><p class="small"><span data-i18n="legacy.dao.copy.155">система анализирует факт нужды, риск мошенничества и формат помощи</span></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="economy">
+  <div class="wrap">
+    <div class="label reveal"><span data-i18n="legacy.dao.copy.156">Экономика DAO SYSTEM</span></div>
+    <h2 class="h2 reveal d1"><span data-i18n="legacy.dao.copy.157">Банки берут проценты.</span><br><em><span data-i18n="legacy.dao.copy.158">DAO делит риск и прибыль.</span></em></h2>
+    <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.dao.copy.159">
+      Внутри SINERGY DAO SYSTEM деньги не “выдаются под процент”.
+      Они работают через долевое участие, взаимную помощь, такафул, сервисные комиссии,
+      инвестиционные проекты и рост всей экосистемы. Участник не клиент банка — он совладелец ячейки.
+    </span></p>
+
+    <div class="grid3" style="margin-top:42px">
+      <div class="card reveal"><div class="k"><span data-i18n="legacy.dao.copy.160">0%</span></div><div class="title"><span data-i18n="legacy.dao.copy.161">Без ростовщичества</span></div><p class="text"><span data-i18n="legacy.dao.copy.162">помощь и займы идут без процентов, с прозрачной сервисной комиссией за администрирование.</span></p></div>
+      <div class="card reveal d1"><div class="k"><span data-i18n="legacy.dao.copy.163">P/L</span></div><div class="title"><span data-i18n="legacy.dao.copy.164">Разделение прибыли и риска</span></div><p class="text"><span data-i18n="legacy.dao.copy.165">инвестиции работают через заранее прописанную долю прибыли и понятный риск.</span></p></div>
+      <div class="card g reveal d2"><div class="k"><span data-i18n="legacy.dao.copy.166">TVL</span></div><div class="title"><span data-i18n="legacy.dao.copy.167">Капитал сети</span></div><p class="text"><span data-i18n="legacy.dao.copy.168">чем больше DAO‑ячеек, тем больше ликвидность, страховой резерв и инвестиционная мощность.</span></p></div>
+      <div class="card reveal"><div class="k"><span data-i18n="legacy.dao.copy.169">CFA</span></div><div class="title"><span data-i18n="legacy.dao.copy.170">Токенизированные бизнесы</span></div><p class="text"><span data-i18n="legacy.dao.copy.171">DAO может запускать проекты как ЦФА/токенизированные потоки коллективного дохода.</span></p></div>
+      <div class="card reveal d1"><div class="k"><span data-i18n="legacy.dao.copy.172">SaaS</span></div><div class="title"><span data-i18n="legacy.dao.copy.173">Инструменты SINERGY</span></div><p class="text"><span data-i18n="legacy.dao.copy.174">SMM, Sales, CFO, Advert, Pay, Autopilot увеличивают дельту участников.</span></p></div>
+      <div class="card reveal d2"><div class="k"><span data-i18n="legacy.dao.copy.175">MIDAS</span></div><div class="title"><span data-i18n="legacy.dao.copy.176">Инвест‑контур</span></div><p class="text"><span data-i18n="legacy.dao.copy.177">часть капитала может работать через строгий риск‑контур MIDAS / Meta Broker.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" style="background:var(--b1)">
+  <div class="wrap">
+    <div class="label reveal"><span data-i18n="legacy.dao.copy.178">Связь с экосистемой SINERGY</span></div>
+    <h2 class="h2 reveal d1"><span data-i18n="legacy.dao.copy.179">DAO SYSTEM — это социальный слой.</span><br><em><span data-i18n="legacy.dao.copy.180">Все продукты SINERGY становятся органами сети.</span></em></h2>
+
+    <div class="flow reveal d2" style="margin-top:42px">
+      <div class="card"><div class="k"><span data-i18n="legacy.dao.copy.018">DAO</span></div><div class="title"><span data-i18n="legacy.dao.copy.181">Люди и капитал</span></div><p class="small"><span data-i18n="legacy.dao.copy.182">ячейки, фонды, доверие, помощь, инвестиции</span></p></div>
+      <div class="arrow"><span data-i18n="legacy.dao.copy.114">→</span></div>
+      <div class="card"><div class="k"><span data-i18n="legacy.dao.copy.183">AI</span></div><div class="title"><span data-i18n="legacy.dao.copy.184">Инструменты</span></div><p class="small"><span data-i18n="legacy.dao.copy.185">AGI, Autopilot, SMM, Sales, CFO, Advert, Code, Pay</span></p></div>
+      <div class="arrow"><span data-i18n="legacy.dao.copy.114">→</span></div>
+      <div class="card g"><div class="k"><span data-i18n="legacy.dao.copy.186">FLOW</span></div><div class="title"><span data-i18n="legacy.dao.copy.187">Рост сети</span></div><p class="small"><span data-i18n="legacy.dao.copy.188">дельта, проекты, дивиденды, токены, взаимная защита</span></p></div>
+    </div>
+
+    <div class="grid4" style="margin-top:30px">
+      <div class="card reveal"><div class="title"><span data-i18n="legacy.dao.copy.189">AUTOPILOT</span></div><p class="small"><span data-i18n="legacy.dao.copy.190">автоматизирует задачи каждой DAO и каждого участника</span></p></div>
+      <div class="card reveal d1"><div class="title"><span data-i18n="legacy.dao.copy.191">SINERGY PAY</span></div><p class="small"><span data-i18n="legacy.dao.copy.192">принимает взносы, выплаты, платежи, дивиденды и внутренние расчёты</span></p></div>
+      <div class="card reveal d2"><div class="title"><span data-i18n="legacy.dao.copy.193">SHTENCOCODE</span></div><p class="small"><span data-i18n="legacy.dao.copy.194">создаёт софт, смарт‑контракты, кабинеты, API и инструменты DAO</span></p></div>
+      <div class="card g reveal d3"><div class="title"><span data-i18n="legacy.dao.copy.195">SINERGY AGI</span></div><p class="small"><span data-i18n="legacy.dao.copy.196">считает риски, координирует сеть и предлагает стратегию</span></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="contact">
+  <div class="wrap grid2" style="gap:80px;align-items:start">
+    <div>
+      <div class="label reveal"><span data-i18n="legacy.dao.copy.197">Запуск DAO</span></div>
+      <h2 class="h2 reveal d1"><span data-i18n="legacy.dao.copy.198">Собери 10 человек.</span><br><em><span data-i18n="legacy.dao.copy.199">И запусти свою экономическую клетку.</span></em></h2>
+      <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.dao.copy.200">
+        SINERGY DAO SYSTEM можно запускать поэтапно:
+        сначала юридический договор и таблица учёта, затем смарт‑контракт, фонды,
+        AGI‑скоринг, платежный шлюз, личный кабинет и связь с соседними DAO.
+      </span></p>
+      <div class="card g reveal d3" style="margin-top:30px">
+        <div class="title"><span data-i18n="legacy.dao.copy.201">Что входит в демо DAO‑ячейки</span></div>
+        <div class="list">
+          <div><span data-i18n="legacy.dao.copy.202">структура 10 участников + лидер</span></div>
+          <div><span data-i18n="legacy.dao.copy.203">модель фондов: ликвидность / инвестиции / такафул</span></div>
+          <div><span data-i18n="legacy.dao.copy.204">юридический договор + on-chain логика</span></div>
+          <div><span data-i18n="legacy.dao.copy.205">клеточные правила: рост, помощь, изоляция, ликвидация</span></div>
+        </div>
+      </div>
+    </div>
+    <form class="card form reveal d2" onsubmit="event.preventDefault(); alert(window.SynergyPortalLanguage&&window.SynergyPortalLanguage.t('legacy.dao.runtime.formSaved')||'Заявка сохранена в демо-форме. Подключите Telegram Bot / CRM webhook перед публикацией.');">
+      <input placeholder="Имя / DAO / команда" data-i18n-placeholder="legacy.dao.attr.005">
+      <input placeholder="Telegram или email" data-i18n-placeholder="legacy.dao.attr.006">
+      <input placeholder="Сколько участников уже есть?" data-i18n-placeholder="legacy.dao.attr.007">
+      <textarea placeholder="Что хотите создать: взаимопомощь, инвестиции, страховой фонд, бизнес-DAO, дочерние ячейки?" data-i18n-placeholder="legacy.dao.attr.008"></textarea>
+      <button class="cta cta-g" type="submit"><span data-i18n="legacy.dao.copy.206">Получить модель DAO →</span></button>
+      <p class="small"><span data-i18n="legacy.dao.copy.207">Форма демонстрационная. Для боевого сайта подключается Telegram Bot, CRM webhook или почта.</span></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><span data-i18n="legacy.dao.copy.208">© 2026 SINERGY DAO SYSTEM · mutual economy layer</span></div>
+    <div><span data-i18n="legacy.dao.copy.209">DAO consortium · mutual insurance · investments · takaful · cellular automata · law + smart contracts</span></div>
+  </div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); }});
+},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+
+<section class="sinergy-vision" id="sinergy-vision" aria-labelledby="sinergy-vision-title">
+  <h2 id="sinergy-vision-title"><span data-i18n="legacy.dao.copy.210">Право участвовать в решениях и видеть последствия</span></h2>
+  <p class="sinergy-vision-intro"><span data-i18n="legacy.dao.copy.211">Участник может внести предложение, узнать правила голосования и увидеть отчёт об исполнении.</span></p>
+  <div class="sinergy-story" id="sinergy-story">
+    <h3><span data-i18n="legacy.dao.copy.212">Общее дело становится пространством участия</span></h3>
+    <p><span data-i18n="legacy.dao.copy.213">Представьте команду, в которой можно предложить улучшение, обсудить его с другими и увидеть, что произошло после решения. Человек получает опыт влияния на общее дело, а сообщество — возможность соединять разные знания и интересы вокруг конкретной задачи.</span></p>
+    <p><span data-i18n="legacy.dao.copy.214">Сила DAO проявляется в повседневной культуре. Новичку помогают разобраться, автору возражения отвечают по существу, исполнителю дают ясный мандат. Общие правила создают место и для инициативы, и для ответственности.</span></p>
+    <p class="sinergy-story-invitation"><span data-i18n="legacy.dao.copy.215">Выберите вопрос, который вы готовы обсуждать и помогать довести до результата.</span></p>
+  </div>
+  <div class="sinergy-vision-grid">
+    <div><h3><span data-i18n="legacy.dao.copy.216">Как это работает на практике</span></h3><p><span data-i18n="legacy.dao.copy.217">Проведите одно предложение о финансировании общего инструмента. Опубликуйте смету, критерии, аргументы и итог обсуждения.</span></p></div>
+    <div><h3><span data-i18n="legacy.dao.copy.218">Что проверять</span></h3><p><span data-i18n="legacy.dao.copy.219">Проверьте доступность материалов, соблюдение кворума и связь итогового отчёта с принятым решением.</span></p></div>
+  </div>
+  <div class="sinergy-vision-depth">
+    <div class="sinergy-vision-outcome"><h3><span data-i18n="legacy.dao.copy.220">Как выглядит результат</span></h3><p><span data-i18n="legacy.dao.copy.221">Предложение новичка проходит по тем же опубликованным правилам, что и предложение основателя. До голосования сторонники и критики видят одинаковую смету и могут задать вопросы.</span></p></div>
+    <div class="sinergy-vision-detail"><h3><span data-i18n="legacy.dao.copy.222">Что показать на примере</span></h3><p><span data-i18n="legacy.dao.copy.223">Для закупки общего инструмента опубликуйте варианты, критерии выбора и интересы исполнителей. Дайте время на поправки и сохраните доводы, по которым приняли итоговую редакцию.</span></p></div>
+    <div class="sinergy-vision-detail"><h3><span data-i18n="legacy.dao.copy.224">На чём держится доверие</span></h3><p><span data-i18n="legacy.dao.copy.225">После решения опубликуйте протокол, договорённые сроки и отчёт о результате. Укажите, как обжаловать ошибку в подсчёте или сообщить об отклонении от утверждённой сметы.</span></p></div>
+  </div>
+  <a class="sinergy-vision-link" href="../dao-economy/index.html"><span data-i18n="legacy.dao.copy.226">Разобрать финансирование DAO</span></a>
+</section>
+<script src="../../../assets/portal-language.js" defer data-synergy-portal-language></script>
+<script src="../../../assets/portal-theme-switch.js" defer data-synergy-portal-theme-switch></script>
+</body>
+</html>

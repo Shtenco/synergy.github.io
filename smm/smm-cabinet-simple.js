@@ -1,4 +1,5 @@
-/* SYNERGY SMM — HUMAN-FIRST EXPERIENCE v4
+Promise.resolve(window.SynergyPortalLanguage?.ready()).then(()=>{
+/* ИИ СММ Синергия — HUMAN-FIRST EXPERIENCE v4
  * Task-first discovery and progressive disclosure. Original business handlers
  * and all form nodes remain in the document, unchanged. No simulated API states.
  */
@@ -11,49 +12,49 @@ const views=$$('.smm-view[data-view]');
 const side=$('#sideNav'), catalogButton=$('#catalogToggle');
 const status=$('#simpleStatus');
 const lookup={
- crosspost_publish:["Создать публикацию","Один текст для нескольких выбранных площадок."],
- hot_lead_vk_scan:["Найти потенциальных клиентов","Найдите публичные сигналы интереса к вашему предложению."],
- vk_search_groups:["Найти сообщества","Введите тему и получите доступные тематические сообщества."],
- inbox_list:["Просмотреть обращения","Откройте очередь обращений, когда сервер подключён."],
- generate_content:["Подготовить текст с ИИ","Опишите задачу и получите черновик для проверки."],
- vk_post_analytics:["Узнать, что работает","Посмотрите статистику материалов и время активности."],
- telegram_post:["Опубликовать в Telegram","Подготовьте текст для канала с проверенными правами."],
- vk_collect_users:["Исследовать аудиторию","Соберите доступные данные для анализа и разрешённой рекламы."],
- vk_audience_intersection:["Сравнить аудитории","Найдите пересечения между разрешёнными источниками."],
- vk_mailing:["Подготовить сообщения","Только для аудитории с действительным согласием."],
- ai_post_series:["Сделать серию публикаций","Создайте несколько согласованных черновиков."]
+ crosspost_publish:[window.SmmCabinetT("smm.cabinet.runtime.simple.lookup.crosspost.title","Create a post"),window.SmmCabinetT("smm.cabinet.runtime.simple.lookup.crosspost.summary","One text for several selected platforms.")],
+ hot_lead_vk_scan:[window.SmmCabinetT("smm.cabinet.runtime.simple.lookup.leads.title","Find potential customers"),window.SmmCabinetT("smm.cabinet.runtime.simple.lookup.leads.summary","Find public signs of interest in your offer.")],
+ vk_search_groups:[window.SmmCabinetT("smm.cabinet.runtime.simple.lookup.groups.title","Find communities"),window.SmmCabinetT("smm.cabinet.runtime.simple.lookup.groups.summary","Enter a topic to find relevant communities.")],
+ inbox_list:[window.SmmCabinetT("smm.cabinet.runtime.simple.lookup.inbox.title","View inquiries"),window.SmmCabinetT("smm.cabinet.runtime.simple.lookup.inbox.summary","Open the inquiry queue when the server is connected.")],
+ generate_content:[window.SmmCabinetT("smm.cabinet.runtime.simple.lookup.ai.title","Draft text with AI"),window.SmmCabinetT("smm.cabinet.runtime.simple.lookup.ai.summary","Describe the task and get a draft to review.")],
+ vk_post_analytics:[window.SmmCabinetT("smm.cabinet.runtime.simple.lookup.analytics.title","See what works"),window.SmmCabinetT("smm.cabinet.runtime.simple.lookup.analytics.summary","Review post statistics and active times.")],
+ telegram_post:[window.SmmCabinetT("smm.cabinet.runtime.simple.lookup.telegram.title","Publish to Telegram"),window.SmmCabinetT("smm.cabinet.runtime.simple.lookup.telegram.summary","Prepare a post for a channel with verified permissions.")],
+ vk_collect_users:[window.SmmCabinetT("smm.cabinet.runtime.simple.lookup.audience.title","Research the audience"),window.SmmCabinetT("smm.cabinet.runtime.simple.lookup.audience.summary","Collect available data for analysis and permitted advertising.")],
+ vk_audience_intersection:[window.SmmCabinetT("smm.cabinet.runtime.simple.lookup.overlap.title","Compare audiences"),window.SmmCabinetT("smm.cabinet.runtime.simple.lookup.overlap.summary","Find overlaps across permitted sources.")],
+ vk_mailing:[window.SmmCabinetT("smm.cabinet.runtime.simple.lookup.messages.title","Prepare messages"),window.SmmCabinetT("smm.cabinet.runtime.simple.lookup.messages.summary","Only for audiences with valid consent.")],
+ ai_post_series:[window.SmmCabinetT("smm.cabinet.runtime.simple.lookup.series.title","Create a post series"),window.SmmCabinetT("smm.cabinet.runtime.simple.lookup.series.summary","Create several coordinated drafts.")]
 };
 const kinds=[
- [/search_groups|chat_search/,["Поиск сообществ","Найдите группы или каналы по теме."]],
- [/collect_users|audience_intersection|friends_graph|parse_users/,["Исследование аудитории","Проанализируйте доступные данные аудитории."]],
- [/lead|crm|inbox/,["Работа с клиентами","Оцените обращения и подготовьте следующий шаг."]],
- [/analytics|activity|stat|insight/,["Статистика","Посмотрите показатели и сравнения."]],
- [/post|publish|wall|content|calendar/,["Контент","Подготовьте, проверьте или опубликуйте материал."]],
- [/mail|message|reply|send|invite/,["Сообщения","Проверяйте согласие, права и получателей."]],
- [/stories|story|moment|reactions/,["Истории и реакции","Просмотрите доступные данные о публикациях."]],
- [/group|chat|member|moder|ban/,["Управление сообществом","Используйте только там, где вы администратор."]],
- [/token|auth|session|login|check/,["Подключение","Проверьте доступ к вашему аккаунту."]],
- [/file|export|import/,["Файлы","Используйте сохранённые результаты."]],
- [/./,["Инструмент","Укажите данные и проверьте результат."]]
+ [/search_groups|chat_search/,[window.SmmCabinetT("smm.cabinet.runtime.simple.kind.search.title","Community search"),window.SmmCabinetT("smm.cabinet.runtime.simple.kind.search.summary","Find groups or channels by topic.")]],
+ [/collect_users|audience_intersection|friends_graph|parse_users/,["Исследование аудитории",window.SmmCabinetT("smm.cabinet.runtime.simple.kind.audience.summary","Analyze available audience data.")]],
+ [/lead|crm|inbox/,[window.SmmCabinetT("smm.cabinet.runtime.simple.kind.clients.title","Customer management"),window.SmmCabinetT("smm.cabinet.runtime.simple.kind.clients.summary","Review inquiries and prepare a next step.")]],
+ [/analytics|activity|stat|insight/,[window.SmmCabinetT("smm.cabinet.runtime.simple.kind.analytics.title","Statistics"),window.SmmCabinetT("smm.cabinet.runtime.simple.kind.analytics.summary","Review metrics and comparisons.")]],
+ [/post|publish|wall|content|calendar/,[window.SmmCabinetT("smm.cabinet.runtime.simple.kind.content.title","Content"),window.SmmCabinetT("smm.cabinet.runtime.simple.kind.content.summary","Prepare, review or publish content.")]],
+ [/mail|message|reply|send|invite/,[window.SmmCabinetT("smm.cabinet.runtime.simple.kind.messages.title","Messages"),window.SmmCabinetT("smm.cabinet.runtime.simple.kind.messages.summary","Check consent, permissions and recipients.")]],
+ [/stories|story|moment|reactions/,[window.SmmCabinetT("smm.cabinet.runtime.simple.kind.stories.title","Stories and reactions"),window.SmmCabinetT("smm.cabinet.runtime.simple.kind.stories.summary","Review available post data.")]],
+ [/group|chat|member|moder|ban/,[window.SmmCabinetT("smm.cabinet.runtime.simple.kind.community.title","Community management"),window.SmmCabinetT("smm.cabinet.runtime.simple.kind.community.summary","Use only where you have administrator access.")]],
+ [/token|auth|session|login|check/,[window.SmmCabinetT("smm.cabinet.runtime.simple.kind.connection.title","Connection"),window.SmmCabinetT("smm.cabinet.runtime.simple.kind.connection.summary","Check access to your account.")]],
+ [/file|export|import/,[window.SmmCabinetT("smm.cabinet.runtime.simple.kind.files.title","Files"),window.SmmCabinetT("smm.cabinet.runtime.simple.kind.files.summary","Use saved results.")]],
+ [/./,[window.SmmCabinetT("smm.cabinet.runtime.simple.fallback.tool","Tool"),"Укажите данные и проверьте результат."]]
 ];
 const sectionLabel=(s)=>{
  const h=$(".sec-head h2",s)||$("h2",s);
  const copy=h?.cloneNode(true);
  copy?.querySelectorAll(".badge,.badge-sm").forEach(e=>e.remove());
- let str=(copy?.textContent||"Инструменты").replace(/\s+/g," ").trim();
+ let str=(copy?.textContent||window.SmmCabinetT("smm.cabinet.runtime.simple.fallback.tools","Tools")).replace(/\s+/g," ").trim();
  return str.replace(/^(SINERGY|SYNERGY)\s*[—–:-]?\s*/i,"").replace(/\bofficial API\b/gi,"").slice(0,67);
 };
 const titleText=(tool)=>{
  const h=$("h3",tool);
- if(!h)return "Инструмент";
+ if(!h)return window.SmmCabinetT("smm.cabinet.runtime.simple.fallback.tool","Tool");
  const clone=h.cloneNode(true);
  clone.querySelectorAll(".badge-sm,.badge,.code").forEach(e=>e.remove());
  const raw=clone.textContent.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,"").replace(/\b[a-z]+(?:_[a-z0-9]+){1,}\b/gi,"").replace(/\s+/g," ").trim();
- return raw||"Рабочая операция";
+ return raw||window.SmmCabinetT("smm.cabinet.runtime.simple.fallback.action","Action");
 };
 function labelFor(tool){
  const code=$("form[data-t]",tool)?.dataset.t||"";
- return lookup[code]||kinds.find(([r])=>r.test(code))?.[1]||["Инструмент","Укажите необходимые данные, затем проверьте результат."];
+ return lookup[code]||kinds.find(([r])=>r.test(code))?.[1]||[window.SmmCabinetT("smm.cabinet.runtime.simple.fallback.tool","Tool"),window.SmmCabinetT("smm.cabinet.runtime.simple.fallback.actionSummary","Enter the required details, then review the result.")];
 }
 function actualTab(group){
  return tabs.find(t=>t.dataset.view===group);
@@ -64,7 +65,7 @@ function displayView(group){
  tab.click(); // delegates to the existing navigation engine
  for(const [btn] of $$("#goalNav button[data-view]").map(b=>[b])) btn.classList.toggle("is-active",btn.dataset.view===group);
  const label=tab.textContent.replace(/^\s*\d+\s*/,"").trim();
- document.title="SYNERGY SMM — "+label;
+ document.title=window.SmmCabinetT("smm.cabinet.runtime.simple.meta.title","SYNERGY SMM AI — {label}",{label});
 }
 const sectionIndex=new Map();
 const toolIndex=new Map();
@@ -76,7 +77,7 @@ for(const view of views){
   // Do not alter complex custom widgets without .tool cards.
   if(cards.length){
    const list=document.createElement("div");
-   list.className="simple-tool-list";list.setAttribute("role","group");list.setAttribute("aria-label","Выбор задачи");
+   list.className="simple-tool-list";list.setAttribute("role","group");list.setAttribute("aria-label",window.SmmCabinetT("smm.cabinet.runtime.simple.aria.taskPicker","Choose a task"));
    const container=document.createElement("div");container.className="simple-tool-content";
    const originalParent=new Map(cards.map(card=>[card,card.parentElement]));
    cards.forEach((card,i)=>{
@@ -96,13 +97,13 @@ for(const view of views){
     const explanation=$(".desc",card);
     if(explanation){
       const details=document.createElement("details");details.className="simple-explanation";
-      const summaryNode=document.createElement("summary");summaryNode.textContent="Описание и ограничения";
+      const summaryNode=document.createElement("summary");summaryNode.textContent=window.SmmCabinetT("smm.cabinet.runtime.simple.details.explanation","Description and limitations");
       details.append(summaryNode,explanation);const heading=$("h3",card);
       if(heading)heading.after(details);else card.prepend(details);
     }
-    const tag=$(".badge-sm",card);if(tag){const codeDetails=document.createElement("details");codeDetails.className="simple-technical";const summ=document.createElement("summary");summ.textContent="Техническое название";codeDetails.append(summ,tag);card.append(codeDetails);}
+    const tag=$(".badge-sm",card);if(tag){const codeDetails=document.createElement("details");codeDetails.className="simple-technical";const summ=document.createElement("summary");summ.textContent=window.SmmCabinetT("smm.cabinet.runtime.simple.details.technicalName","Technical name");codeDetails.append(summ,tag);card.append(codeDetails);}
     if(form){
-      const kicker=document.createElement("div");kicker.className="simple-form-intro";kicker.innerHTML='<span>Шаг 1</span><strong>Заполните данные</strong><p>Проверьте поля и выбранный аккаунт. Изменения будут выполнены только после явного запуска.</p>';
+      const kicker=document.createElement("div");kicker.className="simple-form-intro";kicker.innerHTML='<span>'+window.SmmCabinetT("smm.cabinet.runtime.simple.form.step","Step 1")+'</span><strong>'+window.SmmCabinetT("smm.cabinet.runtime.simple.form.fillDetails","Enter the details")+'</strong><p>'+window.SmmCabinetT("smm.cabinet.runtime.simple.form.confirmNote","Review the fields and selected account. Changes take effect only after you explicitly start the action.")+'</p>';
       form.before(kicker);
       for(const labelEl of $$("label",form)){
        // Inputs remain untouched; group optional knobs into expandable advanced section.
@@ -116,7 +117,7 @@ for(const view of views){
       const opt=$$(".simple-optional",form);
       if(opt.length>0){
        const details=document.createElement("details");details.className="simple-advanced";
-       const summ=document.createElement("summary");summ.textContent="Дополнительные настройки ("+opt.length+")";
+       const summ=document.createElement("summary");summ.textContent=window.SmmCabinetT("smm.cabinet.runtime.simple.details.advanced","Advanced settings ({count})",{count:opt.length});
        details.append(summ);const grid=document.createElement("div");grid.className="simple-advanced-grid";details.append(grid);
        opt.forEach(e=>grid.append(e));form.append(details);
       }
@@ -133,8 +134,8 @@ for(const view of views){
       if(method&&!toolIndex.has(method))toolIndex.set(method,{view,section,card,form:f});
     }
    });
-   const header=document.createElement("div");header.className="simple-tools-header";header.innerHTML='<div><span>ВЫБЕРИТЕ ДЕЙСТВИЕ</span><h3></h3></div><p>Сначала одна задача — затем её настройки.</p>';
-   $("h3",header).textContent=cards.length===1?"Доступный инструмент":cards.length+" действий";
+   const header=document.createElement("div");header.className="simple-tools-header";header.innerHTML='<div><span>'+window.SmmCabinetT("smm.cabinet.runtime.simple.picker.chooseAction","CHOOSE AN ACTION")+'</span><h3></h3></div><p>'+window.SmmCabinetT("smm.cabinet.runtime.simple.picker.subtitle","Start with one task, then set it up.")+'</p>';
+   $("h3",header).textContent=cards.length===1?window.SmmCabinetT("smm.cabinet.runtime.simple.picker.oneTool","Available tool"):window.SmmCabinetT("smm.cabinet.runtime.simple.picker.toolCount","{count} actions",{count:cards.length});
    const panel=document.createElement("div");panel.className="simple-tool-layout";panel.append(list,container);
    const insert=section.querySelector(".section-desc,.sec-head")||section.firstElementChild;
    insert?.after(header,panel);
@@ -144,7 +145,7 @@ for(const view of views){
  }
  const picker=document.createElement("div");
  picker.className="simple-sections";
- picker.setAttribute("aria-label","Подразделы");
+ picker.setAttribute("aria-label",window.SmmCabinetT("smm.cabinet.runtime.simple.aria.subsections","Subsections"));
  if(secs.length>1){
    secs.forEach((s,i)=>{
     const button=document.createElement("button");button.type="button";
@@ -200,7 +201,7 @@ if(catalogButton){
  catalogButton.addEventListener("click",()=>{
   const now=!side.classList.contains("show-catalog");side.classList.toggle("show-catalog",now);
   catalogButton.setAttribute("aria-expanded",String(now));
-  catalogButton.textContent=now?"Скрыть полный каталог ↑":"Все инструменты и настройки ↓";
+  catalogButton.textContent=now?window.SmmCabinetT("smm.cabinet.runtime.simple.catalog.hide","Hide full catalog ↑"):window.SmmCabinetT("smm.cabinet.runtime.simple.catalog.show","All tools and settings ↓");
   if(now)$("#sideSearch")?.focus();
  });
 }
@@ -218,6 +219,7 @@ window.addEventListener("hashchange",()=>{
  const id=decodeURIComponent(location.hash.slice(1));
  if(id&&!id.startsWith("view-"))open(id);
 });
-if(status)status.textContent="Подключение проверяется при входе — здесь нет имитации успешной авторизации.";
+if(status)status.textContent=window.SmmCabinetT("smm.cabinet.runtime.simple.status.noAuthSimulation","Connection is checked at sign-in; this page does not simulate successful authentication.");
 document.documentElement.dataset.simpleSmm="ready";
 })();
+});

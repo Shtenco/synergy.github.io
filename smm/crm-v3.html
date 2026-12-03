@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru" data-syn-path="smm/control-center.html"><head><meta charset="utf-8"><script src="../assets/synergy-metrika.js"></script><script src="../assets/portal-language.js" defer data-synergy-portal-language></script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#103422"><meta name="description" content="AI CRM V3 — интеллектуальное управление SMM: диалог, план, выполнение и проверка." data-i18n-content="smm.control.meta.description"><title data-i18n="smm.control.meta.title">AI CRM V3 · SYNERGY</title><link rel="stylesheet" href="../assets/syn26.css"><link rel="stylesheet" href="agent-chat-v3-restore.css?v=20261126-vk-smm-guard"><link rel="stylesheet" href="agent-countdown.css?v=20261109-restore1"><script data-synergy-portal-theme-preflight>(function(){var r=document.documentElement,p=location.pathname.indexOf("/themes/legacy-dark/")!==-1,t="";r.dataset.portalSurface=p?"legacy":"modern";try{t=localStorage.getItem("synergy.portal.theme")||""}catch(e){}r.dataset.portalTheme=(t==="light"||t==="dark")?t:"light";r.style.colorScheme=r.dataset.portalTheme;})();</script>
+<link rel="stylesheet" href="../assets/portal-theme-system.css" data-synergy-portal-theme-system>
+<link rel="stylesheet" href="../assets/portal-theme-switch.css" data-synergy-portal-theme-controls>
+<meta name="robots" content="noindex,follow">
+<style>
+/* CRM внутри родного чата V3: только карточки лидов, скин не меняем */
+.crm-leads{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.crm-lead{border:1px solid #d8e5dc;border-radius:12px;padding:10px 12px;background:#f8fcf9}
+.crm-lead .cl-head{display:flex;gap:8px;align-items:center;font-size:12px}
+.crm-lead .cl-score{font-weight:800;color:#0b9b51}
+.crm-lead .cl-verdict{font-size:10px;color:#a9791c}
+.crm-lead .cl-text{font-size:11.5px;color:#52705e;line-height:1.45;margin-top:5px}
+.crm-lead a{font-size:11px;color:#0b7a43}
+</style>
+</head>
+<body>
+<noscript><div><img src="https://mc.yandex.ru/watch/114129748" style="position:absolute;left:-9999px" alt=""></div></noscript>
+<div class="shell" data-layout="chatgpt">
+  <aside class="sidebar" id="sidebar" aria-label="История чатов" data-i18n-aria-label="smm.control.sidebar.aria">
+    <a class="brand" href="../" aria-label="SYNERGY — главная" data-i18n-aria-label="smm.control.brand.aria"><img class="brand-logo" src="../assets/synergy-logo.webp" alt="" width="44" height="44"><span class="brand-word"><strong>SYNERGY</strong><small data-i18n="smm.control.brand">ИИ БЛОКЧЕЙН СИНЕРГИЯ</small></span></a>
+    <button type="button" id="newChatSide" class="new-chat"><span aria-hidden="true">＋</span> <span data-i18n="smm.control.newChat">Новый чат</span> <span class="shortcut">⌘ K</span></button>
+    <div class="section-label" data-i18n="smm.control.chats.label">ВАШИ ДИАЛОГИ</div><nav id="chatList" class="chat-list" aria-label="Диалоги" data-i18n-aria-label="smm.control.chats.aria"><p class="side-muted" data-i18n="smm.control.loading">Загрузка…</p></nav>
+    <div class="sidebar-bottom"><div class="side-metric"><span class="metric-dot"></span><span id="sidebarMode" data-i18n="smm.control.serverChecking">Проверка сервера</span></div><a href="p14.html" class="legacy-link"><span data-i18n="smm.control.methodsCatalog">Каталог методов и статусы</span> <span>↗</span></a><button class="social-settings-link" id="socialConnectionsBtn" type="button"><span>⚙</span> <span data-i18n="smm.control.socialSettings">Настройки соцсетей</span></button>
+<button class="social-settings-link" id="antibanBtn" type="button"><span>🛡</span> <span data-i18n="smm.control.antiBan">Защита от блокировок VK/TG</span></button><p data-i18n="smm.control.privacyNote">Ключи соцсетей хранятся только в памяти вкладки. Действия выполняются из браузера пользователя.</p><div class="system-dock" data-syn-system-dock aria-label="Состояние сервиса" data-i18n-aria-label="smm.control.serviceStatus"></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="topbar-left"><button id="menuBtn" class="menu-btn" aria-label="Показать меню" data-i18n-aria-label="smm.control.menu" type="button">☰</button><div class="assistant-avatar"><img src="../assets/synergy-logo.webp" alt="" width="28" height="28"></div><div><div class="agent-title">AI <span class="agent-v3">SMM</span></div><div class="agent-description" id="agentDescription" data-i18n="crmv3.control.agentDescription">AI CRM V3: лиды, оценки, экспорт и чат с ИИ</div></div></div><div class="topbar-right"><button class="vk-connect" id="socialConnectionsTop" type="button"><span class="dot"></span><span data-i18n="smm.control.socialSettings">Настройки соцсетей</span></button><span class="top-chip" id="connectionChip"><span class="dot"></span> <span data-i18n="smm.control.connectionChecking">Проверка подключения</span></span><button class="icon-button" id="newChatTop" type="button" title="Новый чат" aria-label="Новый чат" data-i18n-title="smm.control.newChat" data-i18n-aria-label="smm.control.newChat">＋</button></div></header>
+    <section class="thread-wrap" id="threadWrap" aria-label="Разговор с агентом" data-i18n-aria-label="smm.control.thread.aria"><div class="thread" id="thread" aria-live="polite" aria-relevant="additions text"></div></section>
+    <div class="bottom-zone"><div class="quick-prompts" id="quickPrompts"><button type="button" data-prompt-fallback="Покажи топ HOT лидов с ссылками на сообщения"><span>Топ лидов</span> <span>↗</span></button><button type="button" data-prompt-fallback="Покажи лиды из Lead Radar и объясни оценку"><span>Из Lead Radar</span> <span>↗</span></button><button type="button" data-prompt-fallback="Подготовь экспорт лидов в Excel"><span>Экспорт Excel</span> <span>↗</span></button></div>
+    <form class="composer" id="composer"><label for="prompt" class="sr-only" data-i18n="smm.control.prompt.label">Опишите задачу обычными словами</label><textarea id="prompt" rows="1" minlength="5" maxlength="2000" placeholder="Напишите задачу обычными словами…" data-i18n-placeholder="smm.control.prompt.placeholder" required></textarea><div class="composer-bottom"><div class="composer-caption"><span class="caption-icon">✳</span> <span data-i18n="smm.control.composer.caption">ИИ сам подберёт действия. Запуск — только после одобрения.</span></div><button type="submit" id="sendBtn" title="Отправить" aria-label="Отправить задачу" data-i18n-title="smm.control.send" data-i18n-aria-label="smm.control.sendTask"><span class="arrow-icon">↑</span></button></div></form><p class="bottom-footnote" data-i18n="smm.control.footnote">Не нужно знать названия методов или API. Просто опишите желаемый результат обычными словами.</p></div>
+  </main>
+</div>
+<dialog class="connect-dialog social-connect-dialog" id="socialConnectionsDialog"><div class="connect-card"><button class="dialog-close" id="socialConnectionsClose" aria-label="Закрыть" data-i18n-aria-label="smm.control.close" type="button">×</button><img src="../assets/synergy-logo.webp" alt="" width="48" height="48"><span class="eyebrow" data-i18n="smm.control.socialDialog.eyebrow">SYNERGY / ПОДКЛЮЧЕНИЯ В БРАУЗЕРЕ</span><h2 data-i18n="smm.control.socialDialog.title">Настройки социальных сетей</h2><div id="socialConnectionsBody"></div></div></dialog>
+<dialog class="connect-dialog social-connect-dialog" id="antibanDialog"><div class="connect-card"><button class="dialog-close" id="antibanClose" aria-label="Закрыть" data-i18n-aria-label="smm.control.close" type="button">×</button><img src="../assets/synergy-logo.webp" alt="" width="48" height="48"><span class="eyebrow" data-i18n="smm.control.antiBanDialog.eyebrow">SYNERGY / ЗАЩИТА ОТ БЛОКИРОВОК</span><h2 data-i18n="smm.control.antiBanDialog.title">Защита от блокировок VK и Telegram</h2><div id="antibanBody" data-i18n="smm.control.loading">Загрузка…</div></div></dialog>
+<div class="toast" id="toast" role="status" hidden></div><script>
+(function(){
+  var btn=document.getElementById('antibanBtn');
+  var dlg=document.getElementById('antibanDialog');
+  var close=document.getElementById('antibanClose');
+  var body=document.getElementById('antibanBody');
+  if(!btn||!dlg) return;
+  function tr(key,fallback,params){var full='smm.control.runtime.antiBan.'+key,value=window.SynergyPortalLanguage&&window.SynergyPortalLanguage.t?window.SynergyPortalLanguage.t(full,params||{}):null;return String(value&&value!==full?value:fallback).replace(/\{([A-Za-z0-9_.-]+)\}/g,function(_,name){return String(params&&params[name]!==undefined?params[name]:'{'+name+'}')});}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c];});}
+  function loadStatus(){
+    var c=window.SYNERGY_BROWSER_CONNECTORS;
+    if(!c){body.textContent=tr('moduleLoading','Модуль подключений ещё загружается. Закройте окно и откройте его снова.');return;}
+    var state=c.protectionSnapshot();
+    var html='<p>'+tr('queuePolicy','Все VK-запросы проходят через общую последовательную очередь с паузой не менее 1 секунды. Telegram-запросы также сериализованы; каждому чату сообщения отправляются не чаще одного раза в секунду.')+'</p>';
+    html+='<p>'+tr('queueStop','При лимите, flood control, капче, проверке безопасности или Telegram 429 очередь останавливается. Ошибочный запрос автоматически не повторяется. После указанной платформой паузы проверьте аккаунт и возобновите очередь вручную.')+'</p>';
+    ['vk','telegram'].forEach(function(p){var s=state[p];html+='<section style="margin:10px 0;padding:10px;border:1px solid #d7e6da;border-radius:8px"><b>'+p.toUpperCase()+': '+(s.paused?tr('paused','ОСТАНОВЛЕНО'):tr('ready','готово'))+'</b>'+(s.reason?'<div>'+esc(s.reason)+'</div>':'')+(s.until>Date.now()?'<div>'+tr('pause','Пауза: {seconds} сек.',{seconds:Math.ceil((s.until-Date.now())/1000)})+'</div>':'')+'<button type="button" data-resume="'+p+'" style="margin-top:8px">'+tr('resume','Возобновить {platform} вручную',{platform:p.toUpperCase()})+'</button></section>'});
+    html+='<h3>'+tr('logTitle','Журнал защиты')+'</h3><p>'+tr('logPrivacy','Записываются только время, платформа, метод, тип события и код ответа. Токены, тексты, имена и ID получателей не записываются.')+'</p>';
+    var log=[].concat(state.vk.log||[],state.telegram.log||[]).sort(function(a,b){return b.at.localeCompare(a.at)}).slice(0,30);
+    html+='<pre style="white-space:pre-wrap;max-height:220px;overflow:auto">'+esc(log.map(function(x){return [x.at,x.platform,x.method,x.event,x.code,x.wait_seconds?'wait='+x.wait_seconds+'s':''].filter(Boolean).join(' · ')}).join('\n')||tr('noEvents','Событий пока нет'))+'</pre>';
+    html+='<button type="button" id="safetyExport">'+tr('download','Скачать журнал защиты')+'</button>';
+    body.innerHTML=html;
+    body.querySelectorAll('[data-resume]').forEach(function(b){b.addEventListener('click',function(){try{c.resumePlatform(b.dataset.resume)}catch(e){alert(e.message)}loadStatus()})});
+    body.querySelector('#safetyExport').addEventListener('click',function(){var blob=new Blob([c.exportSafetyLog()],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='synergy-social-safety-log.json';a.click();URL.revokeObjectURL(url)});
+  }
+  window.addEventListener('synergy-social-safety',function(){if(dlg.open)loadStatus()});
+  btn.addEventListener('click', function(){ dlg.showModal(); loadStatus(); });
+  if(close) close.addEventListener('click', function(){ dlg.close(); });
+})();
+</script><script src="../assets/portal-theme-switch.js" defer data-synergy-portal-theme-switch></script>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const thread = $('#thread'), wrap = $('#threadWrap'), form = $('#composer'), input = $('#prompt');
+  const esc = v => String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const avatar = '<span class="msg-avatar"><img src="../assets/synergy-logo.webp" alt="" width="22" height="22"></span>';
+  let LEADS = [];
+  fetch('./leads-v3.json').then(r=>r.ok?r.json():null).then(d=>{ if(d&&Array.isArray(d.leads)) LEADS=d.leads; }).catch(()=>{});
+  function assistant(text, inner){
+    const a=document.createElement('article'); a.className='message assistant';
+    a.innerHTML = avatar + '<div class="message-main"><div class="speaker">AI CRM V3</div>' +
+      (text?'<div class="msg-text">'+esc(text)+'</div>':'') + '</div>';
+    if(inner){ const main=a.querySelector('.message-main'); if(typeof inner==='string') main.insertAdjacentHTML('beforeend',inner); else main.appendChild(inner); }
+    thread.appendChild(a); wrap.scrollTop=wrap.scrollHeight;
+  }
+  function user(text){
+    const a=document.createElement('article'); a.className='message user';
+    a.innerHTML='<div class="message-main">'+esc(text)+'</div>';
+    thread.appendChild(a); wrap.scrollTop=wrap.scrollHeight;
+  }
+  function cards(rows){
+    const d=document.createElement('div'); d.className='crm-leads';
+    rows.forEach(l=>{
+      const c=document.createElement('div'); c.className='crm-lead';
+      c.innerHTML='<div class="cl-head"><span class="cl-score">'+esc(l.score)+'</span><b>'+esc(l.author_name||l.author_id)+'</b>'+
+        '<span class="cl-verdict">'+esc(l.verdict)+'</span></div>'+
+        '<div class="cl-text">'+esc(String(l.text||'').slice(0,240))+'</div>'+
+        (l.source||l.message_url?'<a href="'+esc(l.source||l.message_url)+'" target="_blank" rel="noopener">публичное сообщение ↗</a>':'');
+      d.appendChild(c);
+    });
+    return d;
+  }
+  assistant('Привет! Я AI CRM V3. Лиды, оценки и ссылки на публичные сообщения — прямо в диалоге. Спросите «топ лидов» или «экспорт Excel».');
+  function reply(text){
+    const q=text.toLowerCase();
+    if(/топ|hot|лиды|найди|покажи/.test(q)){
+      const rows=LEADS.filter(l=>l.verdict==='HOT'||l.verdict==='WARM').sort((a,b)=>(b.score||0)-(a.score||0)).slice(0,10);
+      assistant('Вот '+rows.length+' приоритетных лидов из CRM. Каждая карточка содержит скор, автора и ссылку на публичное сообщение.');
+      assistant('', cards(rows));
+      return;
+    }
+    if(/экспорт|excel|csv|выгруз/.test(q)){
+      const head=['Лид','Ссылка','Сообщение','Ссылка на сообщение','Скоринг'];
+      const lines=[head.join(',')].concat(LEADS.slice(0,200).map(l=>[l.author_name||l.author_id,l.source||'',String(l.text||'').replace(/,/g,' ').slice(0,180),l.source||'',l.score||0].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')));
+      const blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8'});
+      const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='synergy_leads_v3.csv';a.click();URL.revokeObjectURL(a.href);
+      assistant('Экспорт подготовлен: '+Math.min(200,LEADS.length)+' лидов в CSV (совместимо с Excel).');
+      return;
+    }
+    if(/lead radar|импорт|radar/.test(q)){
+      assistant('Lead Radar уже передал '+LEADS.length+' лидов в CRM. Откройте «Топ лидов», чтобы увидеть HOT/WARM с доказательствами намерения.');
+      return;
+    }
+    assistant('Могу показать топ лидов, объяснить скор, подготовить экспорт Excel/CSV. Все данные — публичные сообщения с проверяемыми ссылками.');
+  }
+  form.addEventListener('submit',e=>{e.preventDefault();const t=input.value.trim();if(!t)return;input.value='';user(t);setTimeout(()=>reply(t),220)});
+  $('#quickPrompts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;input.value=b.dataset.promptFallback||b.textContent.trim();form.requestSubmit()});
+  function reset(){thread.innerHTML='';assistant('Новый диалог. Чем помочь?');}
+  ['#newChatTop','#newChatSide'].forEach(id=>{const b=$(id);if(b)b.addEventListener('click',reset)});
+})();
+</script>
+</body></html>

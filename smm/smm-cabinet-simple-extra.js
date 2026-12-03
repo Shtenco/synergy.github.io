@@ -1,3 +1,4 @@
+Promise.resolve(window.SynergyPortalLanguage?.ready()).then(()=>{
 /* SYNERGY · human-first navigation utilities */
 (()=>{
 "use strict";
@@ -19,7 +20,7 @@ for(const form of $$('form[data-t]')){
  const name=(heading?.textContent||t).replace(/\b[a-z]+(?:_[a-z0-9]+){1,}\b/gi,"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,"").replace(/\s+/g," ").trim();
  const section=card.closest("section.sec");
  const sectionName=section?.querySelector(".sec-head h2")?.textContent.replace(/\s+/g," ").trim()||"";
- entries.push({name:name||"Инструмент",code:t,sectionName});
+ entries.push({name:name||window.SmmCabinetT("smm.cabinet.runtime.simple.fallback.tool","Tool"),code:t,sectionName});
 }
 let first=null;
 function find(){
@@ -27,7 +28,7 @@ function find(){
  if(!val){box.hidden=true;box.replaceChildren();first=null;return}
  const m=entries.map(e=>({...e,score:(e.name.toLocaleLowerCase("ru-RU").includes(val)?3:0)+(e.sectionName.toLocaleLowerCase("ru-RU").includes(val)?1:0)+(e.code.toLowerCase().includes(val)?1:0)})).filter(e=>e.score>0).sort((a,b)=>b.score-a.score).slice(0,18);
  box.replaceChildren();box.hidden=false;first=null;
- const label=document.createElement("p");label.className="search-caption";label.textContent=m.length?("Подходящие действия · "+m.length):"Ничего не найдено — попробуйте другие слова";
+ const label=document.createElement("p");label.className="search-caption";label.textContent=m.length?window.SmmCabinetT("smm.cabinet.runtime.extra.matchCount","Matching actions · {count}",{count:m.length}):window.SmmCabinetT("smm.cabinet.runtime.extra.noMatches","No matches found — try different words");
  box.append(label);
  for(const e of m){
    const b=document.createElement("button");b.type="button";b.className="search-result";
@@ -45,3 +46,5 @@ search.addEventListener("keydown",e=>{
  if(e.key==="Escape"){box.hidden=true;box.replaceChildren();search.value="";first=null}
 },true);
 })();
+
+});

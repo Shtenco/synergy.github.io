@@ -1,0 +1,19 @@
+{
+  "smm.busInbox.meta.title": "SYNERGY BUS · Вхідні для ШІ SMM",
+  "smm.busInbox.meta.description": "Вхідні завдання від ШІ Фінансиста та ШІ Ольги зібрані в одному списку.",
+  "smm.busInbox.copy.001": "SYNERGY BUS → ШІ SMM",
+  "smm.busInbox.copy.002": "Контент-завдання, надіслані від ШІ Фінансиста через ШІ Ольгу. Дописи публікуються окремо; ця сторінка збирає ідеї в одному місці.",
+  "smm.busInbox.placeholder.secret": "Секрет доступу до SINERGY BUS",
+  "smm.busInbox.aria.secret": "Секрет доступу до SINERGY BUS",
+  "smm.busInbox.copy.003": "Оновити",
+  "smm.busInbox.copy.004": "Введіть секрет доступу та натисніть «Оновити».",
+  "smm.busInbox.runtime.state.genericError": "Помилка",
+  "smm.busInbox.runtime.state.httpError": "HTTP {status}",
+  "smm.busInbox.runtime.state.loading": "Завантаження…",
+  "smm.busInbox.runtime.state.empty": "Поки немає завдань від ШІ Фінансиста / ШІ Ольги.",
+  "smm.busInbox.runtime.action.copy": "Копіювати текст",
+  "smm.busInbox.runtime.action.markDone": "Позначити виконаним",
+  "smm.busInbox.runtime.state.done": "Виконано",
+  "smm.busInbox.runtime.state.pending": "Очікує обробки",
+  "smm.busInbox.runtime.state.new": "Нове завдання"
+}

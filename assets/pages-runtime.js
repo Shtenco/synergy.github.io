@@ -3,18 +3,22 @@
   'use strict';
   const siteBase='/synergy.github.io/';
   const backend=''; /* Set only to an authorized HTTPS FastAPI origin after deployment */
-  window.SYNERGY_PAGES={base:siteBase,backend:backend||null,staticHosting:true};
+  // The deployed origin serves /api/* itself; only GitHub Pages is truly backend-less.
+  const staticHosting=/(?:^|\.)github\.io$/i.test(location.hostname);
+  window.SYNERGY_PAGES={base:siteBase,backend:backend||null,staticHosting:staticHosting};
   const oldFetch=window.fetch.bind(window);
   function isApiPath(p){return /^\/(?:api\/|video\/api\/|advert\/api\/|market\/api\/|auth\/)/.test(p);}
   window.fetch=function(input,init){
     const raw=typeof input==='string'?input:(input instanceof URL?input.href:(input&&input.url)||'');
     let u;try{u=new URL(raw,location.href);}catch(e){return oldFetch(input,init);}
     if(u.origin!==location.origin || !isApiPath(u.pathname))return oldFetch(input,init);
+    if(!backend && !staticHosting)return oldFetch(input,init);
     if(!backend){return Promise.resolve(new Response(JSON.stringify({detail:'Защищённый Python API ещё не развёрнут. GitHub Pages предоставляет только веб-интерфейс.',status:'backend_not_configured'}),{status:503,headers:{'content-type':'application/json; charset=utf-8'}}));}
     if(!/^https:\/\//i.test(backend))return Promise.reject(new Error('Backend requires HTTPS'));
     return oldFetch(backend.replace(/\/$/,'')+u.pathname+u.search,{...(init||{}),credentials:'include'});
   };
   document.addEventListener('DOMContentLoaded',function(){
+    if(!staticHosting)return;
     const el=document.createElement('div');
     el.id='syn-pages-status';
     el.setAttribute('role','status');

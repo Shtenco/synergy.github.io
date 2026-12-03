@@ -1,0 +1,723 @@
+{
+  "schemaVersion": 1,
+  "defaultLocale": "ru",
+  "locales": [
+    {
+      "id": "ru",
+      "nativeName": "Русский",
+      "htmlLang": "ru",
+      "direction": "ltr"
+    },
+    {
+      "id": "en",
+      "nativeName": "English",
+      "htmlLang": "en",
+      "direction": "ltr"
+    },
+    {
+      "id": "kk",
+      "nativeName": "Қазақша",
+      "htmlLang": "kk",
+      "direction": "ltr"
+    },
+    {
+      "id": "be",
+      "nativeName": "Беларуская",
+      "htmlLang": "be",
+      "direction": "ltr"
+    },
+    {
+      "id": "uk",
+      "nativeName": "Українська",
+      "htmlLang": "uk",
+      "direction": "ltr"
+    },
+    {
+      "id": "hy",
+      "nativeName": "Հայերեն",
+      "htmlLang": "hy",
+      "direction": "ltr"
+    },
+    {
+      "id": "ky",
+      "nativeName": "Кыргызча",
+      "htmlLang": "ky",
+      "direction": "ltr"
+    },
+    {
+      "id": "uz",
+      "nativeName": "O‘zbekcha",
+      "htmlLang": "uz",
+      "direction": "ltr"
+    },
+    {
+      "id": "tg",
+      "nativeName": "Тоҷикӣ",
+      "htmlLang": "tg",
+      "direction": "ltr"
+    }
+  ],
+  "routeSource": "manifests/unified-theme-routes.json",
+  "routes": [
+    {
+      "path": "advert/index.html",
+      "surface": "modern",
+      "catalog": "pages/advert/index.html.json"
+    },
+    {
+      "path": "advert/platform.html",
+      "surface": "modern",
+      "catalog": "pages/advert/platform.html.json"
+    },
+    {
+      "path": "ai/index.html",
+      "surface": "modern",
+      "catalog": "pages/ai/index.html.json"
+    },
+    {
+      "path": "ai/settings.html",
+      "surface": "modern",
+      "catalog": "pages/ai/settings.html.json"
+    },
+    {
+      "path": "archiver.html",
+      "surface": "modern",
+      "catalog": "pages/archiver.html.json"
+    },
+    {
+      "path": "atelier/index.html",
+      "surface": "modern",
+      "catalog": "pages/atelier/index.html.json"
+    },
+    {
+      "path": "auth/index.html",
+      "surface": "modern",
+      "catalog": "pages/auth/index.html.json"
+    },
+    {
+      "path": "avito/index.html",
+      "surface": "modern",
+      "catalog": "pages/avito/index.html.json"
+    },
+    {
+      "path": "broker-mesh/index.html",
+      "surface": "modern",
+      "catalog": "pages/broker-mesh/index.html.json"
+    },
+    {
+      "path": "cfo/index.html",
+      "surface": "modern",
+      "catalog": "pages/cfo/index.html.json"
+    },
+    {
+      "path": "ecosystem/architecture.html",
+      "surface": "modern",
+      "catalog": "pages/ecosystem/architecture.html.json"
+    },
+    {
+      "path": "ecosystem/index.html",
+      "surface": "modern",
+      "catalog": "pages/ecosystem/index.html.json"
+    },
+    {
+      "path": "index.html",
+      "surface": "modern",
+      "catalog": "pages/index.html.json"
+    },
+    {
+      "path": "investor-folio/index.html",
+      "surface": "modern",
+      "catalog": "pages/investor-folio/index.html.json"
+    },
+    {
+      "path": "investor/index.html",
+      "surface": "modern",
+      "catalog": "pages/investor/index.html.json"
+    },
+    {
+      "path": "market/index.html",
+      "surface": "modern",
+      "catalog": "pages/market/index.html.json"
+    },
+    {
+      "path": "meta-api/index.html",
+      "surface": "modern",
+      "catalog": "pages/meta-api/index.html.json"
+    },
+    {
+      "path": "mvp.html",
+      "surface": "modern",
+      "catalog": "pages/mvp.html.json"
+    },
+    {
+      "path": "nexus/index.html",
+      "surface": "modern",
+      "catalog": "pages/nexus/index.html.json"
+    },
+    {
+      "path": "pay/index.html",
+      "surface": "modern",
+      "catalog": "pages/pay/index.html.json"
+    },
+    {
+      "path": "portal/autopilot/index.html",
+      "surface": "modern",
+      "catalog": "pages/portal/autopilot/index.html.json"
+    },
+    {
+      "path": "portal/autopilot_backup_original/index.html",
+      "surface": "modern",
+      "catalog": "pages/portal/autopilot_backup_original/index.html.json"
+    },
+    {
+      "path": "portal/index.html",
+      "surface": "modern",
+      "catalog": "pages/portal/index.html.json"
+    },
+    {
+      "path": "pricing/index.html",
+      "surface": "modern",
+      "catalog": "pages/pricing/index.html.json"
+    },
+    {
+      "path": "riskguard/index.html",
+      "surface": "modern",
+      "catalog": "pages/riskguard/index.html.json"
+    },
+    {
+      "path": "riskguard/institutional/index.html",
+      "surface": "modern",
+      "catalog": "pages/riskguard/institutional/index.html.json"
+    },
+    {
+      "path": "smm/SMMV2/SMMV2_index.html",
+      "surface": "modern",
+      "catalog": "pages/smm/SMMV2/SMMV2_index.html.json"
+    },
+    {
+      "path": "smm/SMMV2/cabinet.html",
+      "surface": "modern",
+      "catalog": "pages/smm/SMMV2/cabinet.html.json"
+    },
+    {
+      "path": "smm/SMMV2/index.html",
+      "surface": "modern",
+      "catalog": "pages/smm/SMMV2/index.html.json"
+    },
+    {
+      "path": "smm/ai-studio.html",
+      "surface": "modern",
+      "catalog": "pages/smm/ai-studio.html.json"
+    },
+    {
+      "path": "smm/audiences-team.html",
+      "surface": "modern",
+      "catalog": "pages/smm/audiences-team.html.json"
+    },
+    {
+      "path": "smm/auth.html",
+      "surface": "modern",
+      "catalog": "pages/smm/auth.html.json"
+    },
+    {
+      "path": "smm/cabinet.html",
+      "surface": "modern",
+      "catalog": "pages/smm/cabinet.html.json"
+    },
+    {
+      "path": "smm/caseflow-team.html",
+      "surface": "modern",
+      "catalog": "pages/smm/caseflow-team.html.json"
+    },
+    {
+      "path": "smm/caseflow.html",
+      "surface": "modern",
+      "catalog": "pages/smm/caseflow.html.json"
+    },
+    {
+      "path": "smm/control-center-legacy.html",
+      "surface": "modern",
+      "catalog": "pages/smm/control-center-legacy.html.json"
+    },
+    {
+      "path": "smm/control-center.html",
+      "surface": "modern",
+      "catalog": "pages/smm/control-center.html.json"
+    },
+    {
+      "path": "smm/engagement-legacy.html",
+      "surface": "modern",
+      "catalog": "pages/smm/engagement-legacy.html.json"
+    },
+    {
+      "path": "smm/engagement.html",
+      "surface": "modern",
+      "catalog": "pages/smm/engagement.html.json"
+    },
+    {
+      "path": "smm/facebook.html",
+      "surface": "modern",
+      "catalog": "pages/smm/facebook.html.json"
+    },
+    {
+      "path": "smm/index.html",
+      "surface": "modern",
+      "catalog": "pages/smm/index.html.json"
+    },
+    {
+      "path": "smm/instagram.html",
+      "surface": "modern",
+      "catalog": "pages/smm/instagram.html.json"
+    },
+    {
+      "path": "smm/jobs.html",
+      "surface": "modern",
+      "catalog": "pages/smm/jobs.html.json"
+    },
+    {
+      "path": "smm/lead-agent.html",
+      "surface": "modern",
+      "catalog": "pages/smm/lead-agent.html.json"
+    },
+    {
+      "path": "smm/lead-radar.html",
+      "surface": "modern",
+      "catalog": "pages/smm/lead-radar.html.json"
+    },
+    {
+      "path": "smm/max.html",
+      "surface": "modern",
+      "catalog": "pages/smm/max.html.json"
+    },
+    {
+      "path": "smm/ok.html",
+      "surface": "modern",
+      "catalog": "pages/smm/ok.html.json"
+    },
+    {
+      "path": "smm/p14.html",
+      "surface": "modern",
+      "catalog": "pages/smm/p14.html.json"
+    },
+    {
+      "path": "smm/parsing-legacy.html",
+      "surface": "modern",
+      "catalog": "pages/smm/parsing-legacy.html.json"
+    },
+    {
+      "path": "smm/parsing.html",
+      "surface": "modern",
+      "catalog": "pages/smm/parsing.html.json"
+    },
+    {
+      "path": "smm/public/chat.html",
+      "surface": "modern",
+      "catalog": "pages/smm/public/chat.html.json"
+    },
+    {
+      "path": "smm/signal.html",
+      "surface": "modern",
+      "catalog": "pages/smm/signal.html.json"
+    },
+    {
+      "path": "smm/smm_bus_inbox.html",
+      "surface": "modern",
+      "catalog": "pages/smm/smm_bus_inbox.html.json"
+    },
+    {
+      "path": "smm/studio.html",
+      "surface": "modern",
+      "catalog": "pages/smm/studio.html.json"
+    },
+    {
+      "path": "smm/telegram.html",
+      "surface": "modern",
+      "catalog": "pages/smm/telegram.html.json"
+    },
+    {
+      "path": "smm/threads.html",
+      "surface": "modern",
+      "catalog": "pages/smm/threads.html.json"
+    },
+    {
+      "path": "smm/tiktok.html",
+      "surface": "modern",
+      "catalog": "pages/smm/tiktok.html.json"
+    },
+    {
+      "path": "smm/vk.html",
+      "surface": "modern",
+      "catalog": "pages/smm/vk.html.json"
+    },
+    {
+      "path": "smm/whatsapp.html",
+      "surface": "modern",
+      "catalog": "pages/smm/whatsapp.html.json"
+    },
+    {
+      "path": "smm/workspaces.html",
+      "surface": "modern",
+      "catalog": "pages/smm/workspaces.html.json"
+    },
+    {
+      "path": "smm/zen.html",
+      "surface": "modern",
+      "catalog": "pages/smm/zen.html.json"
+    },
+    {
+      "path": "solutions/autopilot/index.html",
+      "surface": "modern",
+      "catalog": "pages/solutions/autopilot/index.html.json"
+    },
+    {
+      "path": "solutions/avito/index.html",
+      "surface": "modern",
+      "catalog": "pages/solutions/avito/index.html.json"
+    },
+    {
+      "path": "solutions/broker-mesh/index.html",
+      "surface": "modern",
+      "catalog": "pages/solutions/broker-mesh/index.html.json"
+    },
+    {
+      "path": "solutions/cashback/index.html",
+      "surface": "modern",
+      "catalog": "pages/solutions/cashback/index.html.json"
+    },
+    {
+      "path": "solutions/cfo/index.html",
+      "surface": "modern",
+      "catalog": "pages/solutions/cfo/index.html.json"
+    },
+    {
+      "path": "solutions/dao/index.html",
+      "surface": "modern",
+      "catalog": "pages/solutions/dao/index.html.json"
+    },
+    {
+      "path": "solutions/growth/index.html",
+      "surface": "modern",
+      "catalog": "pages/solutions/growth/index.html.json"
+    },
+    {
+      "path": "solutions/index.html",
+      "surface": "modern",
+      "catalog": "pages/solutions/index.html.json"
+    },
+    {
+      "path": "solutions/investor-folio/index.html",
+      "surface": "modern",
+      "catalog": "pages/solutions/investor-folio/index.html.json"
+    },
+    {
+      "path": "solutions/meta-api/index.html",
+      "surface": "modern",
+      "catalog": "pages/solutions/meta-api/index.html.json"
+    },
+    {
+      "path": "solutions/pay/index.html",
+      "surface": "modern",
+      "catalog": "pages/solutions/pay/index.html.json"
+    },
+    {
+      "path": "solutions/riskguard/index.html",
+      "surface": "modern",
+      "catalog": "pages/solutions/riskguard/index.html.json"
+    },
+    {
+      "path": "solutions/smm/index.html",
+      "surface": "modern",
+      "catalog": "pages/solutions/smm/index.html.json"
+    },
+    {
+      "path": "solutions/technology/index.html",
+      "surface": "modern",
+      "catalog": "pages/solutions/technology/index.html.json"
+    },
+    {
+      "path": "solutions/trust/index.html",
+      "surface": "modern",
+      "catalog": "pages/solutions/trust/index.html.json"
+    },
+    {
+      "path": "solutions/vision/index.html",
+      "surface": "modern",
+      "catalog": "pages/solutions/vision/index.html.json"
+    },
+    {
+      "path": "solutions/workspace/index.html",
+      "surface": "modern",
+      "catalog": "pages/solutions/workspace/index.html.json"
+    },
+    {
+      "path": "start.html",
+      "surface": "modern",
+      "catalog": "pages/start.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/advert/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/advert/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/affiliate/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/affiliate/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/ai-agro/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/ai-agro/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/ai-code/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/ai-code/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/ai-dao-invest/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/ai-dao-invest/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/ai-lenr-metallurgy/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/ai-lenr-metallurgy/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/ai-recycling/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/ai-recycling/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/autopilot/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/autopilot/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/bioneuro-compute/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/bioneuro-compute/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/budget/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/budget/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/cabinet.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/cabinet.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/chips/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/chips/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/collective-ai-dao-investment/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/collective-ai-dao-investment/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/compliance/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/compliance/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/dao-economy/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/dao-economy/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/dao-investment-economy/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/dao-investment-economy/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/dao/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/dao/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/deepcompress/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/deepcompress/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/degov/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/degov/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/desoci/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/desoci/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/economy/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/economy/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/electro/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/electro/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/founders-dream/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/founders-dream/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/home/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/home/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/hypervram/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/hypervram/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/investors/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/investors/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/meta-api/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/meta-api/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/metabroker/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/metabroker/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/metapay/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/metapay/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/metashield/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/metashield/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/mvp-prime/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/mvp-prime/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/mvp-suite/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/mvp-suite/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/mvp/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/mvp/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/navmax-dashboard/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/navmax-dashboard/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/ownership/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/ownership/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/postquantum/sinergy_quantum.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/postquantum/sinergy_quantum.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/pqmessenger/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/pqmessenger/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/roadmap/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/roadmap/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/sales/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/sales/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/shtencoos/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/shtencoos/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/sinergy-api/sinergy_api.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/sinergy-api/sinergy_api.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/sinergy-app/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/sinergy-app/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/sinergy-chat/sinergy_chat.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/sinergy-chat/sinergy_chat.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/sinergy_portal.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/sinergy_portal.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/smart-contracts/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/smart-contracts/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/smm/cabinet.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/smm/cabinet.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/smm/telegram.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/smm/telegram.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/sota-dao/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/sota-dao/index.html.json"
+    },
+    {
+      "path": "themes/legacy-dark/turbomesh/index.html",
+      "surface": "legacy",
+      "catalog": "pages/legacy/turbomesh/index.html.json"
+    },
+    {
+      "path": "video/index.html",
+      "surface": "modern",
+      "catalog": "pages/video/index.html.json"
+    },
+    {
+      "path": "welcome.html",
+      "surface": "modern",
+      "catalog": "pages/welcome.html.json"
+    },
+    {
+      "path": "workspace/index.html",
+      "surface": "modern",
+      "catalog": "pages/workspace/index.html.json"
+    }
+  ]
+}

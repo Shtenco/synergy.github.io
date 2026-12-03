@@ -1,0 +1,156 @@
+/* SYNERGY site semantic tokens applied to Finance Emerald without replacing its layouts. */
+:root {
+  color-scheme: light;
+  --sc-canvas: #f6faf7;
+  --sc-surface: #ffffff;
+  --sc-raised: #edf4ef;
+  --sc-text: #15251b;
+  --sc-muted: #536b5b;
+  --sc-border: #d5e2d8;
+  --sc-accent: #087e40;
+  --sc-accent-strong: #066b35;
+  --sc-accent-soft: #e4f5e9;
+  --sc-on-accent: #ffffff;
+  --sc-focus: #066b35;
+  --sc-success: #087e40;
+  --sc-danger: #bd3434;
+  --sc-warning: #9a6400;
+  --sc-info: #2766a8;
+  --sc-purple: #6f4aa3;
+  --sc-shadow-card: 0 8px 26px rgba(13, 40, 24, .07);
+  --sc-font-body: 'Manrope', 'DM Sans', Arial, sans-serif;
+  --sc-control-height: 40px;
+  --sc-control-radius: 12px;
+  --sc-radius-card: 18px;
+  --sc-radius-panel: 24px;
+  --sc-radius-sm: 8px;
+
+  /* Finance Emerald's existing aliases now resolve to the portal's design roles. */
+  --ink: var(--sc-text);
+  --ink2: var(--sc-canvas);
+  --ink3: var(--sc-raised);
+  --panel: var(--sc-surface);
+  --paper: var(--sc-canvas);
+  --muted: var(--sc-muted);
+  --green: var(--sc-accent);
+  --green2: var(--sc-accent-strong);
+  --green3: var(--sc-accent);
+  --soft: var(--sc-accent-soft);
+  --line: var(--sc-border);
+  --danger: var(--sc-danger);
+  --warn: var(--sc-warning);
+  --gold: var(--sc-warning);
+  --radius: var(--sc-radius-card);
+  --shadow: var(--sc-shadow-card);
+  --sans: var(--sc-font-body);
+}
+
+:root[data-portal-theme="dark"] {
+  color-scheme: dark;
+  --sc-canvas: #080d0a;
+  --sc-surface: #111a14;
+  --sc-raised: #19241d;
+  --sc-text: #f2f8f3;
+  --sc-muted: #a9b9ae;
+  --sc-border: #2b3a30;
+  --sc-accent: #00d65b;
+  --sc-accent-strong: #63e995;
+  --sc-accent-soft: #123522;
+  --sc-on-accent: #06130a;
+  --sc-focus: #63e995;
+  --sc-success: #63e995;
+  --sc-danger: #ff7b7b;
+  --sc-warning: #f2c15b;
+  --sc-info: #73b8ff;
+  --sc-purple: #c5a0ff;
+  --sc-shadow-card: 0 8px 26px rgba(0, 0, 0, .22);
+}
+
+html { background: var(--sc-canvas) !important; }
+body {
+  background: var(--sc-canvas) !important;
+  color: var(--sc-text) !important;
+  font-family: var(--sc-font-body) !important;
+  -webkit-font-smoothing: antialiased;
+}
+.topbar, .sidebar {
+  background: var(--sc-surface) !important;
+  border-color: var(--sc-border) !important;
+}
+.panel:not(.networth-card):not(.glow) {
+  background: var(--sc-surface) !important;
+  border-color: var(--sc-border) !important;
+  border-radius: var(--sc-radius-card) !important;
+  box-shadow: var(--sc-shadow-card) !important;
+}
+.side-nav button:hover, .side-nav button.active,
+.bottom-nav button:hover, .bottom-nav button.active {
+  background: var(--sc-accent-soft) !important;
+  color: var(--sc-accent-strong) !important;
+}
+.bottom-nav {
+  background: var(--sc-surface) !important;
+  border-color: var(--sc-border) !important;
+}
+.btn.primary, .btn.success {
+  background: var(--sc-accent) !important;
+  border-color: var(--sc-accent) !important;
+  color: var(--sc-on-accent) !important;
+}
+.btn.primary:hover, .btn.success:hover { background: var(--sc-accent-strong) !important; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--sc-focus) 52%, transparent) !important;
+  outline-offset: 2px;
+}
+.finance-data-notice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border: 1px solid var(--sc-border);
+  border-radius: var(--sc-radius-card);
+  background: var(--sc-surface);
+  color: var(--sc-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.finance-data-notice strong { color: var(--sc-text); }
+.synergy-cross-sell {
+  margin: 22px 0 36px;
+  padding: 22px;
+  border: 1px solid var(--sc-border);
+  border-radius: var(--sc-radius-panel);
+  background: var(--sc-raised);
+}
+.synergy-cross-sell > .eyebrow { margin: 0 0 5px; color: var(--sc-muted); }
+.synergy-cross-sell h2 { margin: 0; color: var(--sc-text); font-size: 20px; letter-spacing: -.02em; }
+.synergy-cross-sell .cross-sell-note { margin: 7px 0 16px; color: var(--sc-muted); font-size: 13px; line-height: 1.5; }
+.synergy-cross-sell-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.synergy-cross-sell-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--sc-border);
+  border-radius: var(--sc-radius-card);
+  background: var(--sc-surface);
+  color: var(--sc-text);
+  text-decoration: none;
+  transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.synergy-cross-sell-card:hover { border-color: var(--sc-accent); box-shadow: var(--sc-shadow-card); transform: translateY(-1px); }
+.synergy-cross-sell-card strong { font-size: 14px; }
+.synergy-cross-sell-card span { color: var(--sc-muted); font-size: 12px; line-height: 1.45; }
+.synergy-cross-sell-card em { margin-top: auto; color: var(--sc-accent-strong); font-size: 12px; font-style: normal; font-weight: 750; }
+.portal-theme-toggle { display: inline-grid; width: 40px; height: 40px; place-items: center; }
+@media (max-width: 760px) {
+  .synergy-cross-sell { margin: 18px 0 28px; padding: 17px; border-radius: var(--sc-radius-card); }
+  .synergy-cross-sell-grid { grid-template-columns: 1fr; gap: 9px; }
+  .synergy-cross-sell-card { padding: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .synergy-cross-sell-card { transition: none; }
+  .synergy-cross-sell-card:hover { transform: none; }
+}

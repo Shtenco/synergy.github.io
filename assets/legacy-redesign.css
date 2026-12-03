@@ -1,0 +1,232 @@
+/* ============================================================================
+   LEGACY → ЕДИНАЯ СИСТЕМА
+   Вместо грубого перекрашивания DOM мы переопределяем СОБСТВЕННЫЕ токены
+   legacy-страниц (--g, --b1, --w, --bdr, --display …) на общие --sc-*.
+   Вся исходная вёрстка, сетки, размеры и тексты остаются нетронутыми,
+   но визуально страницы получают новый премиальный язык портала.
+   ============================================================================ */
+
+html[data-portal-surface="legacy"],
+html.legacy-modern {
+  /* палитра поверхностей */
+  --blk: var(--sc-canvas);
+  --b: var(--sc-canvas);
+  --b1: var(--sc-canvas);
+  --b2: var(--sc-surface);
+  --b3: var(--sc-raised);
+  --b4: var(--sc-border);
+  --b5: var(--sc-border);
+
+  /* текст */
+  --w: var(--sc-text);
+  --w2: color-mix(in srgb, var(--sc-text) 88%, transparent);
+  --w3: var(--sc-muted);
+  --w4: color-mix(in srgb, var(--sc-muted) 62%, transparent);
+  --w5: color-mix(in srgb, var(--sc-muted) 45%, transparent);
+
+  /* акцент и статусы */
+  --g: var(--sc-accent);
+  --g2: var(--sc-accent-strong);
+  --g3: var(--sc-accent-soft);
+  --g4: color-mix(in srgb, var(--sc-accent) 7%, transparent);
+  --red: var(--sc-danger);
+  --red2: var(--sc-danger-soft);
+  --gold: var(--sc-warning);
+  --gold2: var(--sc-warning-soft);
+  --blue: var(--sc-info);
+  --blue2: var(--sc-info-soft);
+  --p: var(--sc-purple);
+  --p2: var(--sc-purple-soft);
+  --o: var(--sc-warning);
+  --o2: var(--sc-warning-soft);
+  --cyan: var(--sc-info);
+  --cyan2: var(--sc-info-soft);
+  --r: var(--sc-danger);
+  --r10: var(--sc-danger-soft);
+
+  /* границы */
+  --bd: color-mix(in srgb, var(--sc-accent) 32%, transparent);
+  --bd2: var(--sc-border);
+  --bdr: color-mix(in srgb, var(--sc-accent) 28%, transparent);
+  --bdr2: var(--sc-border);
+
+  /* типографика: ta же иерархия, современные гарнитуры */
+  --display: 'Manrope', 'Inter', system-ui, sans-serif;
+  --body: 'Manrope', 'Inter', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+  --serif: Georgia, 'Times New Roman', serif;
+
+  color-scheme: light;
+}
+html[data-portal-surface="legacy"][data-portal-theme="dark"],
+html.legacy-modern[data-portal-theme="dark"] { color-scheme: dark; }
+
+/* Мягкий фон поверх канонического --sc-canvas (без изменения layout). */
+html[data-portal-surface="legacy"] body,
+html.legacy-modern body {
+  background-color: var(--sc-canvas) !important;
+  background-image:
+    radial-gradient(58rem 40rem at 84% -10%, color-mix(in srgb, var(--sc-accent) 9%, transparent), transparent 70%),
+    radial-gradient(48rem 36rem at -10% 110%, color-mix(in srgb, var(--sc-feature) 11%, transparent), transparent 70%);
+  background-attachment: fixed;
+}
+
+/* Точечное полирование уже существующих компонентов — без смены размеров. */
+html[data-portal-surface="legacy"] :is(.card, .diag, .stat, .box, .panel, form.card),
+html.legacy-modern :is(.card, .diag, .stat, .box, .panel, form.card) {
+  border-color: var(--sc-border) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--sc-shadow-card) !important;
+  transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, border-color .35s ease;
+}
+html[data-portal-surface="legacy"] :is(.card, .diag, .stat):hover,
+html.legacy-modern :is(.card, .diag, .stat):hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--sc-accent) 48%, var(--sc-border)) !important;
+  box-shadow: 0 22px 52px rgba(8, 24, 14, .16) !important;
+}
+html[data-portal-surface="legacy"] :is(.cta, .btn, button),
+html.legacy-modern :is(.cta, .btn, button) {
+  border-radius: 11px !important;
+  transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+}
+html[data-portal-surface="legacy"] :is(.cta, .btn, button):hover,
+html.legacy-modern :is(.cta, .btn, button):hover { transform: translateY(-2px); filter: brightness(1.06); }
+html[data-portal-surface="legacy"] :is(a, button, input, select, textarea):focus-visible,
+html.legacy-modern :is(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid var(--sc-focus) !important;
+  outline-offset: 3px;
+}
+html[data-portal-surface="legacy"] :is(input, select, textarea),
+html.legacy-modern :is(input, select, textarea) {
+  border-color: var(--sc-border) !important;
+  border-radius: 10px !important;
+}
+html[data-portal-surface="legacy"] hr, html[data-portal-surface="legacy"] .divider,
+html.legacy-modern hr, html.legacy-modern .divider {
+  border: 0 !important;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--sc-border) 18%, var(--sc-border) 82%, transparent) !important;
+}
+
+/* Убираем не вписывающиеся тёмные вставки «vision» — они ломают единый
+   зелёно-белый язык. Скрываем только сами блоки, не страницы целиком. */
+html[data-portal-surface="legacy"] .sinergy-vision,
+html[data-portal-surface="legacy"] a.sinergy-vision-jump,
+html[data-portal-surface="legacy"] .sinergy-vision-chat,
+html.legacy-modern .sinergy-vision,
+html.legacy-modern a.sinergy-vision-jump,
+html.legacy-modern .sinergy-vision-chat { display: none !important; }
+html[data-portal-surface="legacy"] .sinergy-vision-page,
+html.legacy-modern .sinergy-vision-page { background: transparent !important; }
+
+/* Две бегущие строки поверх legacy-страницы. */
+#legacy-ribbons {
+  position: sticky;
+  top: 0;
+  z-index: 2147481001;
+  margin-bottom: 14px;
+  font-family: var(--mono, 'JetBrains Mono', monospace);
+}
+.lg-ribbon {
+  display: flex;
+  overflow: hidden;
+  height: 34px;
+  align-items: center;
+  border-bottom: 1px solid var(--sc-border);
+  background: color-mix(in srgb, var(--sc-canvas) 88%, transparent);
+  backdrop-filter: blur(16px);
+}
+.lg-ribbon.alt { height: 28px; background: color-mix(in srgb, var(--sc-raised) 80%, transparent); }
+.lg-ribbon-track {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 34px;
+  min-width: 100%;
+  animation: lg-marquee var(--lg-speed, 56s) linear infinite;
+  will-change: transform;
+}
+.lg-ribbon.alt .lg-ribbon-track { animation-duration: var(--lg-speed-alt, 72s); animation-direction: reverse; }
+.lg-ribbon:hover .lg-ribbon-track { animation-play-state: paused; }
+.lg-ribbon a {
+  flex: 0 0 auto;
+  color: var(--sc-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.lg-ribbon a::before { content: "◆"; margin-right: 11px; color: var(--sc-accent); }
+.lg-ribbon a:hover { color: var(--sc-text); }
+.lg-ribbon.alt a { font-size: 9px; }
+@keyframes lg-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .lg-ribbon-track { animation: none; } }
+@media (max-width: 640px) {
+  #legacy-ribbons { position: relative; }
+  .lg-ribbon { height: 30px; } .lg-ribbon.alt { height: 24px; }
+  .lg-ribbon a { font-size: 9px; }
+}
+
+/* Дополнительная страховка: чёрные fixed-меню legacy не нужны в новом дизайне. */
+html[data-portal-surface="legacy"] nav,
+html[data-portal-surface="legacy"] #nav,
+html[data-portal-surface="legacy"] #nav-ticker,
+html[data-portal-surface="legacy"] .nav-tabs,
+html[data-portal-surface="legacy"] .mobile-nav,
+html.legacy-modern nav,
+html.legacy-modern #nav,
+html.legacy-modern #nav-ticker,
+html.legacy-modern .nav-tabs,
+html.legacy-modern .mobile-nav { display: none !important; }
+html[data-portal-surface="legacy"] .pg,
+html.legacy-modern .pg { padding-top: 0 !important; }
+
+/* Страховка: DIV-панель #nav-wrapper/#nav-primary — чёрное меню legacy. */
+html[data-portal-surface="legacy"] #nav-wrapper,
+html[data-portal-surface="legacy"] #nav-primary,
+html[data-portal-surface="legacy"] #nav-ticker,
+html[data-portal-surface="legacy"] #nav-mobile,
+html[data-portal-surface="legacy"] .nav-wrapper,
+html[data-portal-surface="legacy"] .nav-primary,
+html[data-portal-surface="legacy"] .nav-tabs,
+html[data-portal-surface="legacy"] .nav-links,
+html[data-portal-surface="legacy"] .nav-cta,
+html[data-portal-surface="legacy"] .nav-top,
+html[data-portal-surface="legacy"] .nav-meta,
+html[data-portal-surface="legacy"] .nav-in,
+html[data-portal-surface="legacy"] .nav-burger,
+html[data-portal-surface="legacy"] .mob-menu,
+html[data-portal-surface="legacy"] .phone-nav,
+html[data-portal-surface="legacy"] .topbar,
+html.legacy-modern #nav-wrapper,
+html.legacy-modern #nav-primary,
+html.legacy-modern #nav-ticker,
+html.legacy-modern #nav-mobile,
+html.legacy-modern .nav-wrapper,
+html.legacy-modern .nav-primary,
+html.legacy-modern .nav-tabs,
+html.legacy-modern .nav-links,
+html.legacy-modern .nav-cta,
+html.legacy-modern .nav-top,
+html.legacy-modern .nav-meta,
+html.legacy-modern .nav-in,
+html.legacy-modern .nav-burger,
+html.legacy-modern .mob-menu,
+html.legacy-modern .phone-nav,
+html.legacy-modern .topbar { display: none !important; }
+
+/* Финальный аудит: бегущие строки ВСЕГДА зелёно-светлые, даже в тёмной теме.
+   Они не должны выглядеть чёрной полосой сверху. */
+.lg-ribbon {
+  background: linear-gradient(90deg, #eaf7ee 0%, #f6fbf7 100%) !important;
+  border-bottom: 1px solid #cbe6d4 !important;
+  backdrop-filter: none !important;
+}
+.lg-ribbon.alt {
+  background: linear-gradient(90deg, #dff1e5 0%, #edf7ef 100%) !important;
+}
+.lg-ribbon a { color: #1d5e38 !important; }
+.lg-ribbon a::before { color: #087e40 !important; }
+.lg-ribbon a:hover { color: #063d22 !important; }

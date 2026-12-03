@@ -1,0 +1,107 @@
+/* SYNERGY FINANCE V7 structure × SYN26 OFFICIAL LIGHT palette, 2026.
+   Source inspiration: supplied FINANCE NEXT syn26-light.css. User-selectable light was requested;
+   presentation only, calculations and monetary storage remain unchanged. */
+:root{
+  color-scheme:light;
+  --ink:#F6FAF6;--ink2:#FFFFFF;--ink3:#ECF6EF;--panel:#FFFFFF;--paper:#182D20;
+  --muted:#617B68;--green:#0B9B51;--green2:#087E40;--green3:#59BA7D;
+  --soft:rgba(11,155,81,.09);--line:#DAE9DE;--danger:#B73B48;
+  --warn:#996B18;--gold:#B99440;--violet:#7758A1;--radius:22px;
+  --shadow:0 12px 35px rgba(21,72,40,.055);
+  --sy-glow:0 18px 50px rgba(11,155,81,.09);
+}
+html,body{background:#F6FAF6!important;color:#182D20!important;color-scheme:light}
+body:before{background-image:linear-gradient(rgba(28,109,55,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(28,109,55,.025) 1px,transparent 1px);opacity:.5}
+.ambient{opacity:.07;filter:blur(90px)}.topbar{background:rgba(255,255,255,.96);border-bottom-color:#DFE9E0;box-shadow:0 2px 24px rgba(22,74,40,.025)}
+.sidebar{background:linear-gradient(180deg,#FFF,#F8FCF9);border-right-color:#E0ECE3;box-shadow:6px 0 24px rgba(37,76,43,.035)}
+.side-brand b,.brand b{color:#183F29}.side-brand small,.brand small{color:#738777}
+.side-nav button{color:#4C6857!important}.side-nav button i{color:#0B9B51}.side-nav button:hover{background:#EAF8EE;color:#087E40!important}
+.side-nav button.active{color:#087E40!important;background:#DFF5E7!important;border-color:#BCE7CD!important;box-shadow:none}
+.side-nav button.active i{color:#087E40}.side-nav button em{background:#E5F7E9;color:#087E40;border-color:#BCE8CA}
+.sidebar-insight,.side-nav.secondary{border-color:#DEEEE3}.sidebar-insight{background:#EDF9F0;color:#3F634A}
+.sidebar-insight>span,.sidebar-insight small{color:#668775}
+.topbar-actions .icon-btn,.topbar .avatar,.xp-pill,.currency-switch{background:#EDF7EF!important;color:#1D5633!important;border:1px solid #D6E9D9!important}
+.currency-switch span{color:#477051}.currency-switch select{color:#205733;background:#EDF7EF}
+.topbar-actions .avatar{color:#075B2D!important}.main{color:#1D3323}
+.hero-head h1,.page-head h1,.section-head h2,.heading-row h1,.game-copy h1{color:#173922}
+.hero-head h1 em,.page-head h1 em{color:#0B9B51}.hero-head .lead,.page-head .lead,.muted{color:#5E7765!important}
+.eyebrow,.eyebrow:before{color:#0B9B51}.eyebrow:before{background:#0B9B51}
+.panel,.panel.light,.stat-card,.plan-kpi,.insight-card,.goal-card,.family-member,.debt-card,.investment-card,.budget-card,.tool-card,.scenario-card,.academy-card,.wallet-portfolio,.wallet-card,.capital-panel,.bank-card,.account-tile,.category-row,.source-row,.wallet-asset-card,.action-history-list,.taxonomy-row,.dream-plan-card{
+ background:#FFFFFF!important;color:#173922!important;border-color:#DBE9DE!important;box-shadow:0 10px 30px rgba(19,78,41,.045)!important;
+}
+.panel.light,.account-summary,.cashflow-card,.networth-card{background:linear-gradient(130deg,#EAF8EE,#FFFFFF 88%)!important;color:#1B412C!important}
+.panel.glow:after{background:radial-gradient(circle,rgba(11,155,81,.12),transparent 72%)}
+.networth-card strong,.cashflow-card strong,.score-wrap strong,.capital-total strong,.stats-row strong,.stat-card strong,.health-card strong,.capital-summary strong,.plan-kpi strong{color:#173822}
+.card-label,.card-label span,.card-label.dark,.card-label.dark span,.stat-card span,.plan-kpi span,.category-name,.list-header{color:#668170!important}
+.card-label .tiny,.section-head .tiny,.tiny,.link{color:#087E40!important}
+.cashflow-card p,.score-copy p,.mission-card p,.cashflow-card small,.health-card small,.account-tile small,.networth-parts span,.page-head p{color:#5F7C67!important}
+.score-ring{border-color:#B8DFC6;color:#087E40}.progress,.mission-progress{background:#E1EFE4}.progress i,.mission-progress i{background:linear-gradient(90deg,#0B9B51,#5BBE80)}
+.btn,.button,.type-switch button,.period-switch button,.taxonomy-tabs button,.command-tabs button,.segmented button,.filter-chip,.chart-range button,.capital-range-switch button{
+ border-color:#CCE4D3;color:#236740;background:#F5FBF7;box-shadow:none;
+}
+.btn.primary,.button.primary,.type-switch button.active,.period-switch button.active,.taxonomy-tabs button.active,.command-tabs button.active,.segmented button.active{
+ background:#0B9B51!important;border-color:#0B9B51!important;color:#FFFFFF!important;box-shadow:0 8px 18px rgba(11,155,81,.13)!important;
+}
+.btn.ghost,.button.soft{background:#EDF8F1!important;border-color:#CFE8D7!important;color:#17703D!important}
+.btn.danger,.button.danger{background:#FFF2F1;color:#B43F4B!important}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8BD8A4;outline-offset:2px}
+input:not([type=checkbox]):not([type=radio]),textarea,select,.field input,.field select,.field textarea{
+ color:#1B3926;background:#FBFDFB;border-color:#CFE3D5;color-scheme:light;
+}
+input::placeholder,textarea::placeholder{color:#8FA496}
+.form-stack label,.form-grid label,.import-options label,.debt-plan-controls label,.tool-form-grid label{color:#53715D}
+.modal-card,.modal::backdrop,.settings-card,.account-group-row{color:#1E3F28}.modal-card{background:#FFFFFF!important;color:#183A26!important;border:1px solid #DCE9DE!important;box-shadow:0 25px 70px rgba(12,55,30,.15)!important}
+.modal::backdrop{background:rgba(5,35,18,.36)}.security-note{color:#655222;background:#FFF8E9;border-color:#E7D9B1}
+.search-field,.search-panel,.search-box,.empty-state,.data-table,.tools-grid,.library-list{color:#1C3B29}
+.data-table th,.table-head{background:#EAF5ED;color:#476B52}.data-table td,.data-table tr{border-color:#DEEBE1;color:#1C3A28}
+.networth-parts,.finance-lab-card,.resource-row,.data-row,.list-row,.transaction-row,.account-row,.budget-row,.wallet-row{border-color:#E1ECE3!important;color:#1C3D28!important}
+.row-sub,.row-detail,.transaction-row small,.list-row small,.source-badge,.tag,.muted-text{color:#688371!important}
+.positive,.gain,.delta.positive,.income,.income-text{color:#087E40!important}.negative,.loss,.delta.negative,.expense-text{color:#A73D48!important}
+.account-summary strong,.account-tile strong,.capital-chart-summary b,.capital-live-foot small,.home-capital-chart-foot small{color:#18432A}
+.account-summary-bar i,.cashflow-bars i{background:#15A358}
+.home-category-pie:before{background:#FFFFFF!important}.home-category-pie{color:#133F27!important}
+.home-category-pie small{color:#617C68!important}.home-category-legend{color:#395941}
+.capital-chart-summary,.capital-live-foot,.home-capital-chart-foot,.capital-range-switch,.capital-chart-controls{color:#5C7662}
+.capital-chart-summary .up,.capital-chart-summary .up b{color:#0B9B51}.capital-chart-summary .down,.capital-chart-summary .down b{color:#B73B48}
+.capital-chart-summary span{color:#63806B}.capital-grid line{stroke:#D8E8DC!important}.capital-zero{stroke:#BED8C5!important}
+.capital-line{stroke:#0B9B51!important}.capital-area{fill:rgba(11,155,81,.065)!important}.capital-axis-date{fill:#60806A!important}.capital-y-scale{color:#5C7A65!important}
+.metric-chart svg line,.twin-chart svg line{stroke:#D4E4D8}.metric-chart svg text,.twin-chart svg text{fill:#607E69}
+#allocationChart,.health-bars,.health-card,.account-summary-chart,.networth-card{color:#204730}
+.mission-icon,.insight-card i,.quest-icon,.stat-icon,.tx-icon{color:#0B9B51;background:#E7F6EB}
+.insight-card:hover,.feature-link:hover,.account-tile:hover,.panel:hover{border-color:#B5DEC1!important}
+.feature-link,.academy-metrics article,.info-notice,.good-notice{background:#F0FAF2!important;color:#265539!important;border-color:#D6EBDD!important}
+.account-tile:after{opacity:.26}.score-ring:before{opacity:.25}
+.cashflow-bars .bar{background:#E1F1E6}.cashflow-bars .bar i{background:#0B9B51}
+.sy-offline{background:#FFF8EA;color:#8F621E;border-color:#EDDCB6}
+/* Chart controls and visual OHLC elements */
+.capital-chart-controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:8px 0 16px}
+.capital-chart-controls>div{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:4px;border-radius:12px;background:#EDF8F0;border:1px solid #D8ECDD}
+.capital-chart-controls .chart-control-label{padding:0 7px;font:800 9px/1.4 var(--mono);letter-spacing:.08em;color:#64816D}
+.capital-chart-controls button{border:0;border-radius:9px;background:transparent;color:#41634B;font-size:11px;font-weight:750;padding:8px 10px;min-height:34px}
+.capital-chart-controls button.active{background:#0B9B51;color:#fff;box-shadow:0 3px 10px rgba(7,110,55,.12)}
+.capital-range-switch button{min-width:44px!important}.capital-range-switch button.active{background:#0B9B51!important;border-color:#0B9B51!important;color:#FFF!important}
+.capital-ohlc-up{stroke:#098D4B;fill:#B7E9C7;stroke-width:2;vector-effect:non-scaling-stroke}.capital-ohlc-down{stroke:#BA4652;fill:#F6CFD3;stroke-width:2;vector-effect:non-scaling-stroke}
+.capital-ohlc-up rect,.capital-ohlc-down rect{stroke-width:1.5}.capital-ohlc-disclaimer{display:block;font-size:10px;color:#64816D;line-height:1.5;padding:4px 0 7px}
+@media(max-width:760px){.topbar{background:rgba(255,255,255,.97)}.bottom-nav,.mobile-nav{background:#FFF;border-top:1px solid #DBE9DE}.bottom-nav button,.mobile-nav button{color:#496F53}.bottom-nav button.active,.mobile-nav button.active{color:#0B9B51}.capital-chart-controls{gap:7px}.capital-chart-controls>div{width:100%;justify-content:center}.capital-range-switch button{font-size:10px!important;min-width:37px!important;padding:6px!important}}
+/* Readable SVG chart axis and financial summary on compact Android screens */
+.capital-chart-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 12px;padding:11px 0;border-bottom:1px solid #E1EDE4}
+.capital-chart-summary span{font:750 10px/1.35 var(--sans);letter-spacing:.025em;display:flex;flex-direction:column;gap:6px;min-width:0}
+.capital-chart-summary b{font-size:clamp(13px,1.4vw,18px);line-height:1.3;letter-spacing:-.01em;overflow-wrap:anywhere;font-weight:800}
+.capital-plot-shell{display:grid;grid-template-columns:minmax(61px,77px) minmax(0,1fr);gap:8px;position:relative;width:100%;min-height:255px}
+.capital-y-scale{position:relative;height:252px;min-width:0;color:#708874}
+.capital-axis-label{display:block;position:absolute;left:0;right:0;transform:translateY(-55%);font-size:9px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.capital-svg-pane{min-width:0;overflow:hidden}.capital-svg-pane svg{display:block;width:100%;height:252px;overflow:visible}
+.capital-plot-shell .capital-grid line{stroke:#D8E8DC;stroke-width:1;stroke-dasharray:4 5;vector-effect:non-scaling-stroke}
+.capital-live-chart .capital-line{stroke:#0B9B51!important;filter:drop-shadow(0 0 3px rgba(6,126,59,.08))!important}
+.capital-plot-shell .capital-axis-date{font-size:17px;fill:#637D69!important;letter-spacing:0}
+.capital-live-empty{color:#64826C;text-align:center;padding:40px 16px;border:1px dashed #C8DECE;border-radius:14px;background:#F6FBF7;font-size:13px;line-height:1.6}
+.side-brand img,.brand img{width:43px;height:43px;border-radius:50%;background:#F5FBF7;padding:3px;box-shadow:0 3px 9px rgba(23,74,38,.13)}
+@media(max-width:600px){.capital-plot-shell{grid-template-columns:54px minmax(0,1fr);gap:3px}.capital-axis-label{font-size:8px}.capital-chart-summary b{font-size:12px}.capital-chart-summary span{font-size:9px}.capital-svg-pane svg,.capital-y-scale{height:220px}}
+/* Mobile navigation: all added modules are reachable, with horizontal swipe instead of shrinking targets. */
+@media(max-width:760px){
+ .bottom-nav{display:flex!important;justify-content:flex-start!important;gap:0!important;overflow-x:auto!important;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;background:rgba(255,255,255,.985)!important;border-top:1px solid #DDEBE0!important}
+ .bottom-nav::-webkit-scrollbar{display:none}
+ .bottom-nav button{flex:0 0 72px!important;min-width:72px!important;scroll-snap-align:start;color:#526F5A!important;font-size:10px!important}
+ .bottom-nav button.active,.bottom-nav button.active i{color:#0B9B51!important}
+ .bottom-nav button i{color:#27804C!important}
+}

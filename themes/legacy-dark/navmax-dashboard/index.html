@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="legacy.navmax.copy.001">NAVMAX System Dashboard | SINERGY</title>
+<link rel="icon" href="../favicon.ico">
+<link href="../../../assets/vendor/navmax-fonts.css" rel="stylesheet">
+<script src="../../../assets/vendor/ethers-6.13.5.umd.min.js"></script>
+<script src="../../../assets/vendor/chart-4.4.3.umd.min.js"></script>
+<style>
+:root{
+  --g:#00e664;--g2:#00c250;--g3:rgba(0,230,100,.12);--g4:rgba(0,230,100,.06);
+  --c:#40c8ff;--p:#b060ff;--y:#ffb030;--r:#ff6060;
+  --blk:#000;--b1:#080808;--b2:#111;--b3:#191919;--b4:#242424;
+  --w:#fff;--w2:rgba(255,255,255,.85);--w3:rgba(255,255,255,.5);--w4:rgba(255,255,255,.22);--w5:rgba(255,255,255,.07);
+  --bdr:rgba(0,230,100,.18);--bdr2:rgba(255,255,255,.08);
+  --serif:'Instrument Serif',Georgia,serif;--display:'Bebas Neue',sans-serif;--mono:'DM Mono',monospace;--body:'Manrope',sans-serif;
+  --r2:8px;--r3:16px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);background:#000;color:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;border:0;cursor:pointer}
+#nav{position:fixed;top:0;left:0;right:0;z-index:20;min-height:62px;padding:8px 36px;background:rgba(0,0,0,.94);border-bottom:1px solid var(--bdr);backdrop-filter:blur(24px);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-family:var(--display);font-size:24px;letter-spacing:5px;color:var(--g)}
+.nav-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-family:var(--mono);font-size:10px;color:var(--w3);letter-spacing:1px;text-transform:uppercase}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--y);box-shadow:0 0 22px currentColor}.dot.ok{background:var(--g)}.dot.bad{background:var(--r)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border-radius:var(--r2);font-size:12px;font-weight:800;letter-spacing:.5px;transition:all .2s}
+.btn-g{background:var(--g);color:#000}.btn-g:hover{background:#fff;transform:translateY(-1px)}
+.btn-o{background:transparent;border:1px solid var(--bdr);color:var(--w2)}.btn-o:hover{color:var(--g);background:var(--g3)}
+main{padding-top:62px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 28px}
+.hero{position:relative;min-height:420px;padding:78px 0 44px;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 35%,rgba(0,230,100,.08),transparent 72%);pointer-events:none}
+.label{font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--g);margin-bottom:18px;display:flex;align-items:center;gap:10px}.label::before{content:'';width:28px;height:1px;background:var(--g)}
+.h-d{font-family:var(--display);font-size:clamp(56px,11vw,148px);line-height:.9;letter-spacing:2px;max-width:920px}.h-d em{font-style:normal;color:var(--g)}
+.lead{font-size:clamp(16px,1.8vw,20px);font-weight:300;line-height:1.65;color:var(--w2);max-width:760px;margin-top:22px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.status-rail{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--bdr2);border-radius:var(--r3);overflow:hidden;margin-top:42px}
+.rail-item{padding:26px 22px;background:var(--b2);border-right:1px solid var(--bdr2)}.rail-item:last-child{border-right:0}
+.rail-v{font-family:var(--display);font-size:44px;color:var(--g);line-height:1;letter-spacing:1px;white-space:nowrap}.rail-l{font-family:var(--mono);font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--w3);margin-top:8px}
+.sec{padding:42px 0}.grid{display:grid;gap:2px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.card{position:relative;background:var(--b2);border:1px solid var(--bdr2);border-radius:var(--r3);padding:24px;overflow:hidden}.card.hot{background:var(--g3);border-color:var(--bdr)}.card.cyan{border-color:rgba(64,200,255,.2)}.card.purple{border-color:rgba(176,96,255,.22)}.card.gold{border-color:rgba(255,176,48,.22)}
+.k{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--g);margin-bottom:12px}.v{font-family:var(--display);font-size:clamp(34px,4vw,58px);line-height:1;color:var(--w);letter-spacing:1px}.sub{font-size:12px;line-height:1.65;color:var(--w3);margin-top:10px}.delta.up{color:var(--g)}.delta.down{color:var(--r)}
+.panel-title{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:18px}.h2{font-size:clamp(22px,3vw,38px);font-weight:800;line-height:1.15}.h2 em{color:var(--g);font-style:normal}
+.chart-box{height:310px}.chart-box.sm{height:240px}canvas{width:100%;height:100%}
+.table{overflow:auto;border:1px solid var(--bdr2);border-radius:var(--r3)}table{width:100%;border-collapse:collapse;background:var(--b2)}th{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--g);text-align:left;padding:13px 16px;border-bottom:1px solid var(--bdr)}td{font-size:13px;color:var(--w2);padding:13px 16px;border-bottom:1px solid var(--bdr2);white-space:nowrap}td:first-child{color:#fff;font-weight:700}tr:hover{background:var(--g4)}
+.flow-board{position:relative;padding:28px;border:1px solid var(--bdr);border-radius:24px;background:radial-gradient(circle at 50% 45%,rgba(0,230,100,.11),transparent 45%),linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));overflow:hidden}
+.flow-board::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,230,100,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(0,230,100,.08) 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(circle at 50% 50%,black,transparent 76%);pointer-events:none}
+.flow-core{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:18px;align-items:center}.flow-col{display:flex;flex-direction:column;gap:12px}.node{padding:16px;border:1px solid var(--bdr2);border-radius:14px;background:rgba(10,10,10,.88)}.hub{padding:34px 24px;border:1px solid var(--g);border-radius:24px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(0,230,100,.28),rgba(0,230,100,.08) 46%,rgba(5,5,5,.96));box-shadow:0 0 90px rgba(0,230,100,.16)}.hub-logo{font-family:var(--display);font-size:clamp(46px,6vw,88px);line-height:.9;color:var(--g);letter-spacing:4px}.hub-sub{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--w3);margin-top:12px}
+.ops{display:grid;grid-template-columns:1.08fr .92fr;gap:2px}
+.ops-left{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.ops-card{min-height:390px}
+.ops-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+.ops-tag{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--g);padding:6px 9px;border:1px solid var(--bdr);border-radius:999px;background:var(--g4);white-space:nowrap}
+.ops-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:18px;border:1px solid var(--bdr2);border-radius:var(--r3);overflow:hidden}
+.ops-metric{padding:14px 12px;background:rgba(255,255,255,.025)}
+.ops-metric b{display:block;font-family:var(--display);font-size:30px;line-height:1;color:#fff;letter-spacing:1px;white-space:nowrap}
+.ops-metric span{display:block;margin-top:6px;font-family:var(--mono);font-size:9px;letter-spacing:1.4px;text-transform:uppercase;color:var(--w3)}
+.dao-panel{min-height:390px;padding:0;background:linear-gradient(180deg,rgba(0,230,100,.04),rgba(255,255,255,.015));border-color:var(--bdr)}
+.dao-map{position:relative;min-height:390px;padding:24px;overflow:hidden}
+.dao-map::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,230,100,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,230,100,.07) 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(circle at 55% 45%,black,transparent 78%);pointer-events:none}
+.dao-hub{position:relative;z-index:1;margin:18px auto 20px;width:min(330px,100%);padding:28px 24px;border:1px solid var(--g);border-radius:24px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(0,230,100,.24),rgba(0,230,100,.08) 48%,rgba(5,5,5,.97));box-shadow:0 0 84px rgba(0,230,100,.14)}
+.dao-title{font-family:var(--display);font-size:64px;line-height:.9;color:var(--g);letter-spacing:4px}
+.dao-address{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:7px 10px;border-radius:999px;background:rgba(0,0,0,.38);border:1px solid var(--bdr2);font-family:var(--mono);font-size:10px;color:var(--w2);letter-spacing:.7px}
+.dao-status{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--w3);margin-top:11px}
+.dao-rail{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dao-node{padding:14px;border:1px solid var(--bdr2);border-radius:14px;background:rgba(8,8,8,.9)}
+.dao-node.hot{border-color:var(--bdr);background:var(--g4)}
+.dao-node .name{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--g);margin-bottom:8px}
+.dao-node .addr{font-family:var(--mono);font-size:11px;color:var(--w2);white-space:nowrap}
+.dao-children{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.dao-child{padding:12px;border:1px solid rgba(255,255,255,.07);border-radius:12px;background:rgba(255,255,255,.025)}
+.dao-child b{display:block;font-family:var(--mono);font-size:9px;letter-spacing:1.6px;text-transform:uppercase;color:var(--w3);margin-bottom:7px}
+.dao-child span{font-family:var(--mono);font-size:10px;color:#fff}
+.chart-box.ops-chart{height:232px}
+footer{padding:54px 0;border-top:1px solid var(--bdr2);font-family:var(--mono);font-size:10px;color:var(--w3);letter-spacing:1px}
+@media(max-width:1180px){.ops{grid-template-columns:1fr}.ops-card,.dao-panel{min-height:auto}.dao-map{min-height:auto}}
+@media(max-width:1100px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}.flow-core{grid-template-columns:1fr}.status-rail{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){#nav{padding:8px 14px;align-items:flex-start}.nav-meta{justify-content:flex-end}.wrap{padding:0 14px}.g4,.g3,.g2,.status-rail,.ops-left,.ops-metrics,.dao-rail,.dao-children{grid-template-columns:1fr}.hero{padding-top:54px}.card{padding:18px}.rail-item{border-right:0;border-bottom:1px solid var(--bdr2)}.dao-map{padding:18px}.dao-title{font-size:48px}.chart-box.ops-chart{height:220px}}
+</style>
+<link rel="stylesheet" href="../assets/vision.css">
+<script data-synergy-portal-theme-preflight>(function(){var r=document.documentElement,p=location.pathname.indexOf("/synergy.github.io/themes/legacy-dark/")!==-1,t="";r.dataset.portalSurface=p?"legacy":"modern";try{t=localStorage.getItem("synergy.portal.theme")||""}catch(e){}r.dataset.portalTheme=(t==="light"||t==="dark")?t:"light";r.style.colorScheme=r.dataset.portalTheme;})();</script>
+<link rel="stylesheet" href="../../../assets/portal-theme-system.css" data-synergy-portal-theme-system>
+<link rel="stylesheet" href="../../../assets/portal-theme-switch.css" data-synergy-portal-theme-controls>
+</head>
+<body>
+<nav id="nav">
+  <a class="brand" href="../index.html"><span data-i18n="legacy.navmax.copy.002">SINERGY</span></a>
+  <div class="nav-meta"><span id="liveDot" class="dot"></span><span id="statusText"><span data-i18n="legacy.navmax.copy.003">CONNECTING</span></span><span id="blockText"><span data-i18n="legacy.navmax.copy.004">BLOCK --</span></span><span id="rpcText" style="font-size:8px;color:var(--w4);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span></div>
+</nav>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="label"><span data-i18n="legacy.navmax.copy.005">NAVMAX ONCHAIN COMMAND CENTER</span></div>
+      <h1 class="h-d"><span data-i18n="legacy.navmax.copy.006">SYSTEM </span><em><span data-i18n="legacy.navmax.copy.007">NAV</span></em><span data-i18n="legacy.navmax.copy.008"> DASHBOARD</span></h1><a class="sinergy-vision-jump" href="#sinergy-story"><span data-i18n="legacy.navmax.copy.009">Возможности и путь участия</span></a>
+      <p class="lead"><span data-i18n="legacy.navmax.copy.010">Live Polygon telemetry for NAVMAX/SINERGY: V2 liquidity, token NAV, MCAP, POL gas reserve, DAO consortium and bridge configuration. All data is read directly from the Polygon blockchain.</span></p>
+      <div class="actions">
+        <button class="btn btn-g" id="refreshBtn"><span data-i18n="legacy.navmax.copy.011">REFRESH ONCHAIN</span></button>
+        <button class="btn btn-o" id="autoBtn"><span data-i18n="legacy.navmax.copy.012">AUTO 60S</span></button>
+      </div>
+      <div class="status-rail">
+        <div class="rail-item"><div class="rail-v" id="systemTvl"><span data-i18n="legacy.navmax.copy.013">$--</span></div><div class="rail-l"><span data-i18n="legacy.navmax.copy.014">Current V2 TVL</span></div></div>
+        <div class="rail-item"><div class="rail-v" id="ownerNav"><span data-i18n="legacy.navmax.copy.015">$--</span></div><div class="rail-l"><span data-i18n="legacy.navmax.copy.016">Owner NAV + LP</span></div></div>
+        <div class="rail-item"><div class="rail-v" id="mcapTotal"><span data-i18n="legacy.navmax.copy.017">$--</span></div><div class="rail-l"><span data-i18n="legacy.navmax.copy.018">Priced MCAP</span></div></div>
+        <div class="rail-item"><div class="rail-v" id="polReserve"><span data-i18n="legacy.navmax.copy.019">-- POL</span></div><div class="rail-l"><span data-i18n="legacy.navmax.copy.020">Owner Gas Reserve</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec"><div class="wrap grid g4" id="cards"></div></section>
+
+  <section class="sec">
+    <div class="wrap grid g2">
+      <div class="card hot"><div class="panel-title"><h2 class="h2"><span data-i18n="legacy.navmax.copy.021">NAV / TVL </span><em><span data-i18n="legacy.navmax.copy.022">trajectory</span></em></h2><span class="k"><span data-i18n="legacy.navmax.copy.023">SQL HISTORY</span></span></div><div class="chart-box"><canvas id="navChart"></canvas></div></div>
+      <div class="card cyan"><div class="panel-title"><h2 class="h2"><span data-i18n="legacy.navmax.copy.024">Token </span><em><span data-i18n="legacy.navmax.copy.025">market map</span></em></h2><span class="k"><span data-i18n="legacy.navmax.copy.026">MCAP</span></span></div><div class="chart-box"><canvas id="mcapChart"></canvas></div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap ops">
+      <div class="ops-left">
+        <div class="card ops-card">
+          <div class="ops-top"><div><div class="label"><span data-i18n="legacy.navmax.copy.027">LIQUIDITY ENGINE</span></div><h2 class="h2"><span data-i18n="legacy.navmax.copy.028">V2 pools </span><em><span data-i18n="legacy.navmax.copy.029">reserves</span></em></h2></div><span class="ops-tag"><span data-i18n="legacy.navmax.copy.030">6 LIVE PAIRS</span></span></div>
+          <div class="chart-box ops-chart"><canvas id="pairChart"></canvas></div>
+          <div class="ops-metrics">
+            <div class="ops-metric"><b id="v2PairCount"><span data-i18n="legacy.navmax.copy.031">6</span></b><span><span data-i18n="legacy.navmax.copy.032">Active pools</span></span></div>
+            <div class="ops-metric"><b id="v2StableReserve"><span data-i18n="legacy.navmax.copy.033">--</span></b><span><span data-i18n="legacy.navmax.copy.034">Stable reserve</span></span></div>
+            <div class="ops-metric"><b id="v2OwnerShare"><span data-i18n="legacy.navmax.copy.035">--</span></b><span><span data-i18n="legacy.navmax.copy.036">Avg owner LP</span></span></div>
+          </div>
+        </div>
+        <div class="card ops-card gold">
+          <div class="ops-top"><div><div class="label"><span data-i18n="legacy.navmax.copy.037">GAS TREASURY</span></div><h2 class="h2"><span data-i18n="legacy.navmax.copy.038">POL gas </span><em><span data-i18n="legacy.navmax.copy.039">x3 ledger</span></em></h2></div><span class="ops-tag"><span data-i18n="legacy.navmax.copy.040">NATIVE POL</span></span></div>
+          <div class="chart-box ops-chart"><canvas id="gasChart"></canvas></div>
+          <div class="ops-metrics">
+            <div class="ops-metric"><b id="gasPaid"><span data-i18n="legacy.navmax.copy.041">--</span></b><span><span data-i18n="legacy.navmax.copy.042">Paid POL</span></span></div>
+            <div class="ops-metric"><b id="gasOwed"><span data-i18n="legacy.navmax.copy.043">--</span></b><span><span data-i18n="legacy.navmax.copy.044">Owed POL</span></span></div>
+            <div class="ops-metric"><b id="gasMode"><span data-i18n="legacy.navmax.copy.045">WPOL</span></b><span><span data-i18n="legacy.navmax.copy.046">Payout route</span></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card dao-panel">
+        <div class="dao-map">
+          <div class="ops-top"><div><div class="label"><span data-i18n="legacy.navmax.copy.047">DAO CONSORTIUM</span></div><h2 class="h2"><span data-i18n="legacy.navmax.copy.048">DAO mesh </span><em><span data-i18n="legacy.navmax.copy.049">topology</span></em></h2></div><span class="ops-tag"><span data-i18n="legacy.navmax.copy.050">HEAD + 3 CELLS</span></span></div>
+          <div class="dao-hub">
+            <div class="dao-title"><span data-i18n="legacy.navmax.copy.051">NAVMAX</span></div>
+            <div class="dao-address" id="consortiumState"><span data-i18n="legacy.navmax.copy.052">0x8ffA...2038</span></div>
+            <div class="dao-status"><span data-i18n="legacy.navmax.copy.053">HEAD CONSORTIUM ONLINE</span></div>
+          </div>
+          <div class="dao-rail">
+            <div class="dao-node hot"><div class="name"><span data-i18n="legacy.navmax.copy.054">Head DAO</span></div><div class="addr" id="headDao"><span data-i18n="legacy.navmax.copy.055">--</span></div></div>
+            <div class="dao-node"><div class="name"><span data-i18n="legacy.navmax.copy.056">Bridge</span></div><div class="addr" id="bridgeState"><span data-i18n="legacy.navmax.copy.057">--</span></div></div>
+          </div>
+          <div class="dao-children" id="childDaos"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec"><div class="wrap"><div class="panel-title"><h2 class="h2"><span data-i18n="legacy.navmax.copy.058">Token NAV / MCAP</span></h2><span class="k" id="snapshotTime"><span data-i18n="legacy.navmax.copy.059">NO SNAPSHOT</span></span></div><div class="table"><table><thead><tr><th><span data-i18n="legacy.navmax.copy.060">Token</span></th><th><span data-i18n="legacy.navmax.copy.061">Price</span></th><th><span data-i18n="legacy.navmax.copy.062">Supply</span></th><th><span data-i18n="legacy.navmax.copy.063">MCAP</span></th><th><span data-i18n="legacy.navmax.copy.064">Owner balance</span></th><th><span data-i18n="legacy.navmax.copy.065">Owner value</span></th></tr></thead><tbody id="tokenRows"></tbody></table></div></div></section>
+  <section class="sec"><div class="wrap"><div class="panel-title"><h2 class="h2"><span data-i18n="legacy.navmax.copy.066">Liquidity Pools</span></h2><span class="k"><span data-i18n="legacy.navmax.copy.067">LIVE RESERVES</span></span></div><div class="table"><table><thead><tr><th><span data-i18n="legacy.navmax.copy.068">Pair</span></th><th><span data-i18n="legacy.navmax.copy.069">Reserve A</span></th><th><span data-i18n="legacy.navmax.copy.070">Reserve B</span></th><th><span data-i18n="legacy.navmax.copy.071">TVL</span></th><th><span data-i18n="legacy.navmax.copy.072">Owner LP</span></th><th><span data-i18n="legacy.navmax.copy.073">Share</span></th></tr></thead><tbody id="pairRows"></tbody></table></div></div></section>
+</main>
+<footer><div class="wrap"><span data-i18n="legacy.navmax.copy.074">NAVMAX DASHBOARD · ONCHAIN POLYGON RPC · SINERGY PORTAL VISUAL SYSTEM</span></div></footer>
+<script>
+const RPCS = [
+  "https://polygon.publicnode.com",
+  "https://polygon-rpc.com",
+  "https://rpc.ankr.com/polygon",
+  "https://polygon.llamarpc.com",
+  "https://polygon.drpc.org",
+  "https://1rpc.io/matic"
+];
+let rpcIdx = 0, provider = new ethers.JsonRpcProvider(RPCS[0]);
+const OWNER = "0x6946999DBCE63b140B1bB9D475F7c357130909E5";
+const ZERO = "0x0000000000000000000000000000000000000000";
+const TOKENS = {
+  USDT:{address:"0xc2132D05D31c914a87C6611C10748AEb04B58e8F",decimals:6,stable:true},
+  WPOL:{address:"0x0d500B1d8E8eF31E21C99d1Db9A6444d3ADf1270",decimals:18},
+  USDS:{address:"0xb250B2D8e34f2574Dc184F3c1791859f2E24ED50",decimals:18,stable:true},
+  SYNA:{address:"0xa747CdBd5f3407652D8D9848F162B3935D563430",decimals:18},
+  SYNC:{address:"0x4dbE7608cE94c89E50d7c056F6ed4555fA35C33e",decimals:18},
+  SYNR:{address:"0x69F83170e243Be0489AA091220Df42500c33ad80",decimals:18},
+  ALTN:{address:"0x0AF69b8F13C975bC558Baf870d6E8ab05B3a8c73",decimals:18}
+};
+const PAIRS = [
+  {label:"WPOL/USDT",address:"0x604229c960e5CACF2aaEAc8Be68Ac07BA9dF81c3",source:"anchor"},
+  {label:"SYNA/USDS",address:"0x200df3f99Dba3e77D3218278A1D2a0920893F9Cf",source:"v2"},
+  {label:"SYNC/USDS",address:"0x57E30c44664Be6181B3054082303BaF17799A9Cf",source:"v2"},
+  {label:"SYNR/USDS",address:"0xF578E539ed4F76f19D1AD4CC99c8dFa0cb6dc4a3",source:"v2"},
+  {label:"SYNA/USDT",address:"0x51679660cD752F06B9dc8b4ac36127927c04CF4d",source:"v2"},
+  {label:"SYNC/USDT",address:"0x5acB2982A691347023eB193B1F1bb46630C2fafb",source:"v2"},
+  {label:"SYNR/USDT",address:"0x9fc577352afA0A5da023902e1b40a1D706908de8",source:"v2"}
+];
+const DAO = {
+  head:"0x6a129D8A9049cF7a030847D4f041b6f0cdEc371C",
+  consortium:"0x8ffA82eF21D18FDe2aAb9335187c8a655A102038",
+  bridge:"0x980Ba1846E184762BeD1e110051D160aAe10242D",
+  children:["0xFDca6904bc3E623E078b18F6c28d57d51A86B444","0x5808b798E81FCEa87adc1Ab87CA58FbE4f67fCb5","0xd31894ee8EEd5eD46E41D9aDD850F59ec63Bf938"]
+};
+const ercAbi=["function balanceOf(address) view returns(uint256)","function totalSupply() view returns(uint256)"];
+const pairAbi=["function getReserves() view returns(uint112,uint112,uint32)","function token0() view returns(address)","function token1() view returns(address)","function totalSupply() view returns(uint256)","function balanceOf(address) view returns(uint256)"];
+let latest=null, auto=null;
+let statusKey="legacy.navmax.runtime.connecting";
+const fmtUsd=n=>"$"+Number(n||0).toLocaleString("en-US",{maximumFractionDigits:2});
+const fmt=n=>Number(n||0).toLocaleString("en-US",{maximumFractionDigits:6});
+const short=a=>a.slice(0,6)+"..."+a.slice(-4);
+function chart(id,type,data,opts={}){return new Chart(document.getElementById(id),{type,data,options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:"rgba(255,255,255,.65)",font:{family:"DM Mono",size:10}}}},scales:{x:{ticks:{color:"rgba(255,255,255,.38)"},grid:{color:"rgba(255,255,255,.06)"}},y:{ticks:{color:"rgba(255,255,255,.38)"},grid:{color:"rgba(255,255,255,.06)"}}},...opts}})}
+const charts={
+  nav:chart("navChart","line",{labels:[],datasets:[{label:"TVL",data:[],borderColor:"#00e664",backgroundColor:"rgba(0,230,100,.12)",tension:.35,fill:true},{label:"Owner NAV",data:[],borderColor:"#40c8ff",backgroundColor:"rgba(64,200,255,.08)",tension:.35,fill:true}]}),
+  mcap:chart("mcapChart","bar",{labels:[],datasets:[{label:"MCAP USD",data:[],backgroundColor:["#00e664","#40c8ff","#b060ff","#ffb030","#ff6060"]}]}),
+  pair:chart("pairChart","bar",{labels:[],datasets:[{label:"Pool TVL",data:[],backgroundColor:"rgba(0,230,100,.65)"}]}),
+  gas:chart("gasChart","line",{labels:[],datasets:[{label:"owed POL",data:[],borderColor:"#ffb030",tension:.35},{label:"paid POL",data:[],borderColor:"#00e664",tension:.35}]})
+};
+async function erc(symbol){const t=TOKENS[symbol];return new ethers.Contract(t.address,ercAbi,provider)}
+async function readPair(p){
+  const c=new ethers.Contract(p.address,pairAbi,provider);
+  const [r,t0,t1,ts,lp]=await Promise.all([c.getReserves(),c.token0(),c.token1(),c.totalSupply(),c.balanceOf(OWNER)]);
+  const s0=Object.keys(TOKENS).find(k=>TOKENS[k].address.toLowerCase()===t0.toLowerCase())||"UNK0";
+  const s1=Object.keys(TOKENS).find(k=>TOKENS[k].address.toLowerCase()===t1.toLowerCase())||"UNK1";
+  const a0=Number(ethers.formatUnits(r[0],TOKENS[s0]?.decimals||18));
+  const a1=Number(ethers.formatUnits(r[1],TOKENS[s1]?.decimals||18));
+  return {...p,token0:s0,token1:s1,reserve0:a0,reserve1:a1,totalSupply:Number(ethers.formatUnits(ts,18)),ownerLp:Number(ethers.formatUnits(lp,18))};
+}
+function priceFromPair(pair,symbol,stable){
+  const stableDec=stable==="USDT"?6:18;
+  if(pair.token0===symbol && pair.token1===stable) return pair.reserve1/pair.reserve0;
+  if(pair.token1===symbol && pair.token0===stable) return pair.reserve0/pair.reserve1;
+  return null;
+}
+async function buildSnapshot(){
+  const blockNumber=await provider.getBlockNumber();
+  const [polWei,pairs]=await Promise.all([provider.getBalance(OWNER),Promise.all(PAIRS.map(readPair))]);
+  const wpolAnchor=pairs.find(p=>p.label==="WPOL/USDT");
+  const wpolPrice=priceFromPair(wpolAnchor,"WPOL","USDT");
+  const prices={USDT:1,USDS:1,WPOL:wpolPrice};
+  for(const s of ["SYNA","SYNC","SYNR"]){
+    const pUsds=priceFromPair(pairs.find(p=>p.label===`${s}/USDS`),s,"USDS");
+    const pUsdt=priceFromPair(pairs.find(p=>p.label===`${s}/USDT`),s,"USDT");
+    const w1=pairs.find(p=>p.label===`${s}/USDS`).reserve1;
+    const w2=pairs.find(p=>p.label===`${s}/USDT`).reserve1;
+    prices[s]=((pUsds*w1)+(pUsdt*w2))/(w1+w2);
+  }
+  const tokens=[];
+  for(const s of Object.keys(TOKENS)){
+    const c=await erc(s);
+    const [bal,supply]=await Promise.all([c.balanceOf(OWNER),c.totalSupply()]);
+    const amount=Number(ethers.formatUnits(bal,TOKENS[s].decimals));
+    const total=Number(ethers.formatUnits(supply,TOKENS[s].decimals));
+    const price=prices[s]??null;
+    tokens.push({symbol:s,address:TOKENS[s].address,amount,supply:total,price_usd:price,mcap_usd:price==null?null:price*total,owner_value_usd:price==null?null:price*amount});
+  }
+  let systemTvl=0, ownedLp=0, wpolAnchorTvl=0;
+  const pairRows=pairs.map(p=>{
+    const v0=(prices[p.token0]??0)*p.reserve0, v1=(prices[p.token1]??0)*p.reserve1, tvl=v0+v1;
+    const share=p.totalSupply?p.ownerLp/p.totalSupply:0, ownerValue=tvl*share;
+    if(p.source==="v2"){systemTvl+=tvl; ownedLp+=ownerValue}else{wpolAnchorTvl+=tvl}
+    const stable=p.token0==="USDT"||p.token0==="USDS"?p.reserve0:(p.token1==="USDT"||p.token1==="USDS"?p.reserve1:null);
+    return {...p,tvl_usd:tvl,owner_value_usd:ownerValue,owner_share_pct:share*100,stable_reserve:stable};
+  });
+  const ownerBalances=tokens.reduce((a,t)=>a+(t.owner_value_usd||0),0)+Number(ethers.formatEther(polWei))*wpolPrice;
+  const mcap=tokens.reduce((a,t)=>a+(["SYNA","SYNC","SYNR","USDS"].includes(t.symbol)?(t.mcap_usd||0):0),0);
+  let gas={owed_pol:0,paid_pol:0,target_pol:0};
+  return {timestamp:new Date().toISOString(),blockNumber,summary:{system_tvl_usd:systemTvl,owned_lp_usd:ownedLp,owner_nav_usd:ownerBalances+ownedLp,tokens_mcap_usd:mcap,wpol_anchor_tvl_usd:wpolAnchorTvl,owner_pol:Number(ethers.formatEther(polWei)),owner_wpol:tokens.find(t=>t.symbol==="WPOL").amount,owner_usdt:tokens.find(t=>t.symbol==="USDT").amount,owner_usds:tokens.find(t=>t.symbol==="USDS").amount},tokens,pairs:pairRows,dao:DAO,gas};
+}
+function navmaxText(key,fallback){var api=window.SynergyPortalLanguage;var value=api&&typeof api.t==="function"?api.t(key):key;return value&&value!==key?value:fallback;}
+function render(s){
+  latest=s; statusKey="legacy.navmax.runtime.live"; liveDot.className="dot ok"; statusText.textContent=navmaxText(statusKey,"В СЕТИ"); blockText.textContent=navmaxText("legacy.navmax.runtime.block","БЛОК")+" "+s.blockNumber; snapshotTime.textContent=new Date(s.timestamp).toLocaleString();
+  systemTvl.textContent=fmtUsd(s.summary.system_tvl_usd); ownerNav.textContent=fmtUsd(s.summary.owner_nav_usd); mcapTotal.textContent=fmtUsd(s.summary.tokens_mcap_usd); polReserve.textContent=fmt(s.summary.owner_pol)+" POL";
+  cards.innerHTML=[
+    ["WPOL/USDT",fmtUsd(s.summary.wpol_anchor_tvl_usd),navmaxText("legacy.navmax.runtime.externalAnchor","Внешний ориентир исключён из NAV"),"cyan"],
+    [navmaxText("legacy.navmax.runtime.ownedLp","Доля LP владельца"),fmtUsd(s.summary.owned_lp_usd),navmaxText("legacy.navmax.runtime.ownerShare","Доля владельца в шести пулах V2"),"hot"],
+    [navmaxText("legacy.navmax.runtime.owedPol","К оплате POL"),fmt(s.gas.owed_pol)+" POL",navmaxText("legacy.navmax.runtime.gasLedger","Реестр компенсации газа x3 без выплаты"),"gold"],
+    [navmaxText("legacy.navmax.runtime.usdtReserve","Резерв USDT"),fmt(s.summary.owner_usdt)+" USDT",navmaxText("legacy.navmax.runtime.ownerLiquid","Ликвидные USDT владельца после циклов LP"),"purple"]
+  ].map(([k,v,d,c])=>`<div class="card ${c}"><div class="k">${k}</div><div class="v">${v}</div><div class="sub">${d}</div></div>`).join("");
+  tokenRows.innerHTML=s.tokens.map(t=>`<tr><td>${t.symbol}</td><td>${t.price_usd==null?"--":fmtUsd(t.price_usd)}</td><td>${fmt(t.supply)}</td><td>${t.mcap_usd==null?"--":fmtUsd(t.mcap_usd)}</td><td>${fmt(t.amount)}</td><td>${t.owner_value_usd==null?"--":fmtUsd(t.owner_value_usd)}</td></tr>`).join("");
+  pairRows.innerHTML=s.pairs.map(p=>`<tr><td>${p.label}</td><td>${fmt(p.reserve0)} ${p.token0}</td><td>${fmt(p.reserve1)} ${p.token1}</td><td>${fmtUsd(p.tvl_usd)}</td><td>${fmtUsd(p.owner_value_usd)}</td><td>${fmt(p.owner_share_pct)}%</td></tr>`).join("");
+  const v2Pairs=s.pairs.filter(p=>p.source==="v2");
+  const stableReserve=v2Pairs.reduce((a,p)=>a+(p.stable_reserve||0),0);
+  const avgShare=v2Pairs.length?v2Pairs.reduce((a,p)=>a+(p.owner_share_pct||0),0)/v2Pairs.length:0;
+  v2PairCount.textContent=String(v2Pairs.length);
+  v2StableReserve.textContent=fmt(stableReserve);
+  v2OwnerShare.textContent=fmt(avgShare)+"%";
+  gasPaid.textContent=fmt(s.gas.paid_pol);
+  gasOwed.textContent=fmt(s.gas.owed_pol);
+  gasMode.textContent="POL";
+  headDao.textContent=short(DAO.head);
+  bridgeState.textContent=short(DAO.bridge)+" · "+navmaxText("legacy.navmax.runtime.configured","настроен");
+  consortiumState.textContent=short(DAO.consortium);
+  childDaos.innerHTML=DAO.children.map((a,i)=>`<div class="dao-child"><b>${navmaxText("legacy.navmax.runtime.cell","Ячейка")} ${i+1}</b><span>${short(a)}</span></div>`).join("");
+  charts.mcap.data.labels=s.tokens.filter(t=>["SYNA","SYNC","SYNR","USDS"].includes(t.symbol)).map(t=>t.symbol); charts.mcap.data.datasets[0].data=s.tokens.filter(t=>["SYNA","SYNC","SYNR","USDS"].includes(t.symbol)).map(t=>t.mcap_usd||0); charts.mcap.update();
+  charts.pair.data.labels=s.pairs.filter(p=>p.source==="v2").map(p=>p.label); charts.pair.data.datasets[0].data=s.pairs.filter(p=>p.source==="v2").map(p=>p.tvl_usd); charts.pair.update();
+  appendHistoryPoint(s);
+}
+function appendHistoryPoint(s){const l=new Date(s.timestamp).toLocaleTimeString();charts.nav.data.labels.push(l);charts.nav.data.datasets[0].data.push(s.summary.system_tvl_usd);charts.nav.data.datasets[1].data.push(s.summary.owner_nav_usd);charts.gas.data.labels.push(l);charts.gas.data.datasets[0].data.push(s.gas.owed_pol);charts.gas.data.datasets[1].data.push(s.gas.paid_pol);for(const c of [charts.nav,charts.gas]){while(c.data.labels.length>80){c.data.labels.shift();c.data.datasets.forEach(d=>d.data.shift())}c.update()}}
+async function refresh(){let lastErr;for(let i=0;i<RPCS.length;i++){try{rpcText.textContent=RPCS[rpcIdx];provider=new ethers.JsonRpcProvider(RPCS[rpcIdx]);statusKey="legacy.navmax.runtime.reading";statusText.textContent=navmaxText(statusKey,"ЧТЕНИЕ")+" "+RPCS[rpcIdx].replace(/https?:\/\//,'').slice(0,20);liveDot.className="dot";render(await buildSnapshot());return}catch(e){lastErr=e;console.warn("RPC fail:",RPCS[rpcIdx],e.message);rpcIdx=(rpcIdx+1)%RPCS.length}}console.error(lastErr);statusKey="legacy.navmax.runtime.rpcError";statusText.textContent=navmaxText(statusKey,"ОШИБКА RPC");liveDot.className="dot bad"}
+window.addEventListener("synergy:localechange",function(){statusText.textContent=navmaxText(statusKey,"ПОДКЛЮЧЕНИЕ");blockText.textContent=navmaxText("legacy.navmax.runtime.block","БЛОК")+" "+(latest?latest.blockNumber:"--");autoBtn.textContent=navmaxText(auto?"legacy.navmax.runtime.autoOn":"legacy.navmax.runtime.auto60",auto?"АВТООБНОВЛЕНИЕ ВКЛ.":"АВТООБНОВЛЕНИЕ · 60 СЕК.");if(latest)render(latest);});
+refreshBtn.onclick=refresh;autoBtn.onclick=()=>{if(auto){clearInterval(auto);auto=null;autoBtn.textContent=navmaxText("legacy.navmax.runtime.auto60","АВТООБНОВЛЕНИЕ · 60 СЕК.")}else{auto=setInterval(refresh,60000);autoBtn.textContent=navmaxText("legacy.navmax.runtime.autoOn","АВТООБНОВЛЕНИЕ ВКЛ.")}};
+rpcText.textContent=RPCS[0];auto=setInterval(refresh,60000);autoBtn.textContent=navmaxText("legacy.navmax.runtime.autoOn","АВТООБНОВЛЕНИЕ ВКЛ.");refresh();
+</script>
+
+<section class="sinergy-vision" id="sinergy-vision" aria-labelledby="sinergy-vision-title">
+  <h2 id="sinergy-vision-title"><span data-i18n="legacy.navmax.copy.075">Показатели, которые можно воспроизвести</span></h2>
+  <p class="sinergy-vision-intro"><span data-i18n="legacy.navmax.copy.076">Аналитик понимает, на какую дату собраны данные, какие источники использованы и как рассчитан показатель.</span></p>
+  <div class="sinergy-story" id="sinergy-story">
+    <h3><span data-i18n="legacy.navmax.copy.077">Одна картина помогает команде договориться</span></h3>
+    <p><span data-i18n="legacy.navmax.copy.078">Понятная панель позволяет обсуждать состояние системы с одинаковыми исходными данными. Руководитель видит изменение показателя, аналитик объясняет его состав, участник может проследить связь с движениями и выбранным периодом.</span></p>
+    <p><span data-i18n="legacy.navmax.copy.079">Идеальная визуализация помогает ставить следующий вопрос. Дата обновления, доступ к деталям и ясное объяснение расчёта превращают число в основание для предметного разговора.</span></p>
+    <p class="sinergy-story-invitation"><span data-i18n="legacy.navmax.copy.080">Выберите важный показатель и проследите, какие события повлияли на его последнее изменение.</span></p>
+  </div>
+  <div class="sinergy-vision-grid">
+    <div><h3><span data-i18n="legacy.navmax.copy.081">Как это работает на практике</span></h3><p><span data-i18n="legacy.navmax.copy.082">Выберите один отчётный период, возьмите исходные остатки, цены и движения, затем пересчитайте один показатель вручную.</span></p></div>
+    <div><h3><span data-i18n="legacy.navmax.copy.083">Что проверять</span></h3><p><span data-i18n="legacy.navmax.copy.084">Сверьте время обновления, формулу, валюту расчёта и причины расхождения с исходными данными.</span></p></div>
+  </div>
+  <div class="sinergy-vision-depth">
+    <div class="sinergy-vision-outcome"><h3><span data-i18n="legacy.navmax.copy.085">Как выглядит результат</span></h3><p><span data-i18n="legacy.navmax.copy.086">На совещании все работают с одним показателем и видят время его расчёта. Аналитик может восстановить число по записям и объяснить расхождение при смене источника цены.</span></p></div>
+    <div class="sinergy-vision-detail"><h3><span data-i18n="legacy.navmax.copy.087">Что показать на примере</span></h3><p><span data-i18n="legacy.navmax.copy.088">Возьмите один день и выпишите остатки, движения, цену и курс с отметками времени. Смоделируйте отсутствие одного источника и проверьте обозначение устаревших данных.</span></p></div>
+    <div class="sinergy-vision-detail"><h3><span data-i18n="legacy.navmax.copy.089">На чём держится доверие</span></h3><p><span data-i18n="legacy.navmax.copy.090">Покажите контрольный пересчёт и разницу до исправления. При изменении формулы сохраните версию, дату и возможность сравнить старый и новый расчёт.</span></p></div>
+  </div>
+  <a class="sinergy-vision-link" href="../economy/index.html"><span data-i18n="legacy.navmax.copy.091">Посмотреть экономический контекст</span></a>
+</section>
+<script src="../../../assets/portal-theme-switch.js" defer data-synergy-portal-theme-switch></script>
+<script src="../../../assets/portal-language.js" defer data-synergy-portal-language></script>
+</body>
+</html>

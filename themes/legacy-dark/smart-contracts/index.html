@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<link rel="icon" href="https://synergychain.ru/favicon.png?v=20260503" type="image/png">
+<link rel="shortcut icon" href="https://synergychain.ru/favicon.ico?v=20260503" type="image/x-icon">
+<link rel="apple-touch-icon" href="https://synergychain.ru/favicon.png?v=20260503">
+<title data-i18n="legacy.smartContracts.copy.001">SmartContracts — Умные контракты | СИНЕРГИЯ</title>
+<meta name="description" content="SmartContracts — смарт-контракты СИНЕРГИИ. Автоматическое исполнение." data-i18n-content="legacy.smartContracts.attr.001"/>
+<meta name="keywords" content="SmartContracts, смарт-контракты, блокчейн" data-i18n-content="legacy.smartContracts.attr.002"/>
+<meta property="og:title" content="SmartContracts — Умные контракты | СИНЕРГИЯ" data-i18n-content="legacy.smartContracts.attr.003"/>
+<meta property="og:description" content="SmartContracts — смарт-контракты СИНЕРГИИ. Автоматическое исполнение." data-i18n-content="legacy.smartContracts.attr.001"/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://synergychain.ru/smart-contracts/"/>
+<title data-i18n="legacy.smartContracts.copy.001">SmartContracts — Умные контракты | СИНЕРГИЯ</title>
+<meta name="description" content="SmartContracts — смарт-контракты СИНЕРГИИ. Автоматическое исполнение." data-i18n-content="legacy.smartContracts.attr.001"/>
+<meta name="keywords" content="SmartContracts, смарт-контракты, блокчейн" data-i18n-content="legacy.smartContracts.attr.002"/>
+<meta property="og:title" content="SmartContracts — Умные контракты | СИНЕРГИЯ" data-i18n-content="legacy.smartContracts.attr.003"/>
+<meta property="og:description" content="SmartContracts — смарт-контракты СИНЕРГИИ. Автоматическое исполнение." data-i18n-content="legacy.smartContracts.attr.001"/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://synergychain.ru/smart-contracts/"/>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title data-i18n="legacy.smartContracts.copy.002">SINERGY CORE | Простая механика экосистемы</title>
+<meta name="description" content="SINERGY CORE — простое объяснение механики экосистемы: токен, резерв, пул, выкуп, сжигание, стейкинг, базовая DAO-ячейка SinergiaDAO, распределение потоков и защита экономики." data-i18n-content="legacy.smartContracts.attr.004">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#00e664;--g3:rgba(0,230,100,.12);--blk:#000;--b1:#070707;--b2:#101010;--b3:#171717;
+  --w:#fff;--w2:rgba(255,255,255,.86);--w3:rgba(255,255,255,.56);--w4:rgba(255,255,255,.25);
+  --bdr:rgba(0,230,100,.2);--bdr2:rgba(255,255,255,.08);--red:#ff5151;--red2:rgba(255,81,81,.11);--gold2:rgba(242,193,91,.1);
+  --serif:'Instrument Serif',Georgia,serif;--display:'Bebas Neue',sans-serif;--mono:'DM Mono',monospace;--body:'Manrope',sans-serif;
+  --r2:10px;--r3:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--blk);color:var(--w);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}button,input,textarea,select{font-family:inherit}
+.wrap{max-width:1220px;margin:0 auto;padding:0 40px}.wide{max-width:1460px;margin:0 auto;padding:0 40px}.sec{padding:105px 0}.divider{height:1px;background:linear-gradient(90deg,transparent,var(--bdr),transparent)}
+nav{position:fixed;top:0;left:0;right:0;height:66px;z-index:999;display:flex;align-items:center;padding:0 36px;background:rgba(0,0,0,.93);border-bottom:1px solid var(--bdr);backdrop-filter:blur(24px)}
+.logo{font-family:var(--display);font-size:22px;letter-spacing:4px;color:var(--g);margin-right:auto}.logo span{color:#fff}
+.nav{display:flex;gap:4px}.nav a{font-size:12px;font-weight:700;color:var(--w3);padding:8px 12px;border-radius:var(--r2);transition:.2s}.nav a:hover{color:var(--g);background:var(--g3)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 30px;border-radius:var(--r2);font-weight:800;font-size:14px;border:1px solid var(--bdr);transition:.25s;cursor:pointer}
+.cta-g{background:var(--g);color:#000}.cta-g:hover{background:#fff;transform:translateY(-2px);box-shadow:0 15px 45px rgba(0,230,100,.35)}
+.cta-o{color:var(--w2);background:transparent}.cta-o:hover{color:var(--g);background:var(--g3)}
+.label{font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--g);display:flex;align-items:center;gap:10px;margin-bottom:18px}.label:before{content:'';width:32px;height:1px;background:var(--g)}
+.h1{font-family:var(--display);font-size:clamp(58px,11vw,158px);line-height:.86;letter-spacing:2px}.h1 em,.h2 em{color:var(--g);font-style:normal}
+.h2{font-size:clamp(30px,5vw,62px);line-height:1.07;font-weight:900}.lead{font-size:19px;line-height:1.85;color:var(--w2);max-width:980px}.text{font-size:15px;line-height:1.82;color:var(--w3)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:2px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.card{background:var(--b2);border:1px solid var(--bdr2);border-radius:var(--r3);padding:30px;transition:.25s}.card:hover{border-color:var(--bdr);transform:translateY(-4px)}.card.g{background:var(--g3);border-color:var(--bdr)}.card.gold{background:var(--gold2);border-color:rgba(242,193,91,.28)}.card.red{background:var(--red2);border-color:rgba(255,81,81,.28)}
+.k{font-family:var(--display);font-size:clamp(38px,6vw,74px);color:var(--g);line-height:1}.small{font-size:12px;color:var(--w3);line-height:1.65}.title{font-size:17px;font-weight:900;color:#fff;margin:10px 0}
+.hero{min-height:calc(100vh - 66px);padding:145px 0 86px;position:relative;overflow:hidden;display:flex;align-items:center}
+.hero:before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 62% at 50% 35%,black 30%,transparent 78%)}
+.hero:after{content:'';position:absolute;width:880px;height:880px;top:-300px;right:-220px;background:radial-gradient(circle,rgba(0,230,100,.16),transparent 70%)}
+.hero .wrap{position:relative;z-index:1;width:100%}.hero-line{font-family:var(--serif);font-size:clamp(20px,2.7vw,32px);line-height:1.35;color:var(--w2);font-style:italic;max-width:1020px;margin-top:24px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--bdr2);border-radius:var(--r3);overflow:hidden;margin-top:60px}.stat{padding:34px 24px;background:rgba(16,16,16,.78);border-right:1px solid var(--bdr2)}.stat:last-child{border-right:0}
+.mq-w{overflow:hidden;border-top:1px solid var(--bdr2);border-bottom:1px solid var(--bdr2);background:var(--b1);padding:15px 0}.mq{display:flex;gap:70px;width:max-content;animation:mq 30s linear infinite}.mq span{font-family:var(--display);font-size:24px;letter-spacing:4px;color:var(--w4);white-space:nowrap}.mq b{color:var(--g);margin-right:8px}@keyframes mq{to{transform:translateX(-50%)}}
+.steps{display:flex;flex-direction:column}.step{display:grid;grid-template-columns:58px 1fr;gap:22px}.num{width:58px;height:58px;border:1px solid var(--bdr);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);color:var(--g);background:#000;position:relative}.step:not(:last-child) .num:after{content:'';position:absolute;top:58px;bottom:-68px;width:2px;background:linear-gradient(var(--g),var(--bdr2))}.sc{padding:11px 0 42px}
+.list{display:grid;gap:8px;margin-top:18px}.list div{font-size:13px;color:var(--w2);padding:10px 12px;background:rgba(255,255,255,.04);border-left:2px solid var(--g)}
+.matrix{border:1px solid var(--bdr);border-radius:var(--r3);padding:28px;background:radial-gradient(circle at 50% 50%,rgba(0,230,100,.1),rgba(0,0,0,.2) 55%,#050505)}
+.layer{padding:22px;border:1px solid var(--bdr2);border-radius:var(--r2);background:rgba(255,255,255,.035);margin-bottom:14px}.layer:last-child{margin-bottom:0}
+.flow{display:grid;grid-template-columns:1fr 46px 1fr 46px 1fr;gap:10px;align-items:center}.arrow{font-family:var(--display);font-size:42px;color:var(--g);text-align:center}
+.diagram{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:stretch}.diag{padding:20px;border-radius:18px;border:1px solid var(--bdr2);background:var(--b2);text-align:center}.diag.g{background:var(--g3);border-color:var(--bdr)}
+.form{display:grid;gap:12px}input,textarea,select{width:100%;background:var(--b3);border:1px solid var(--bdr2);border-radius:var(--r2);padding:15px;color:#fff;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--g)}textarea{min-height:110px;resize:vertical}
+footer{padding:64px 0;border-top:1px solid var(--bdr2);color:var(--w3)}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;letter-spacing:1px}
+.reveal{opacity:0;transform:translateY(22px);transition:.65s}.reveal.in{opacity:1;transform:none}.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@media(max-width:900px){.wrap,.wide{padding:0 24px}.nav{display:none}.grid2,.grid3,.grid4,.stats,.flow,.diagram{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}.stat{border-right:0;border-bottom:1px solid var(--bdr2)}.hero{padding-top:116px}.sec{padding:76px 0}.h1{font-size:62px}}
+</style>
+<link rel="stylesheet" href="../assets/vision.css">
+<script data-synergy-portal-theme-preflight>(function(){var r=document.documentElement,p=location.pathname.indexOf("/synergy.github.io/themes/legacy-dark/")!==-1,t="";r.dataset.portalSurface=p?"legacy":"modern";try{t=localStorage.getItem("synergy.portal.theme")||""}catch(e){}r.dataset.portalTheme=(t==="light"||t==="dark")?t:"light";r.style.colorScheme=r.dataset.portalTheme;})();</script>
+<link rel="stylesheet" href="../../../assets/portal-theme-system.css" data-synergy-portal-theme-system>
+<link rel="stylesheet" href="../../../assets/portal-theme-switch.css" data-synergy-portal-theme-controls>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#top"><span data-i18n="legacy.smartContracts.copy.003">SINERGY</span><span><span data-i18n="legacy.smartContracts.copy.004">CORE</span></span></a>
+  <div class="nav">
+    <a href="#simple"><span data-i18n="legacy.smartContracts.copy.005">Просто</span></a><a href="#money"><span data-i18n="legacy.smartContracts.copy.006">Деньги</span></a><a href="#dao"><span data-i18n="legacy.smartContracts.copy.007">SinergiaDAO</span></a><a href="#reserve"><span data-i18n="legacy.smartContracts.copy.008">Резерв</span></a><a href="#growth"><span data-i18n="legacy.smartContracts.copy.009">Рост</span></a><a href="#risk"><span data-i18n="legacy.smartContracts.copy.010">Защита</span></a><a href="#contact"><span data-i18n="legacy.smartContracts.copy.011">Демо</span></a>
+  </div>
+<a href="../ai-agro/index.html" style="margin-left:12px;color:#00e664"><span data-i18n="legacy.smartContracts.copy.012">AI AGRO</span></a><a href="../ai-dao-invest/index.html" style="margin-left:12px;color:#f2c15b"><span data-i18n="legacy.smartContracts.copy.013">AI DAO INVEST</span></a></nav>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="label reveal"><span data-i18n="legacy.smartContracts.copy.014">Simple ecosystem mechanics · no hard tech words</span></div>
+    <h1 class="h1 reveal d1"><em><span data-i18n="legacy.smartContracts.copy.003">SINERGY</span></em><br><span data-i18n="legacy.smartContracts.copy.015">CORE MECHANICS</span></h1><a class="sinergy-vision-jump" href="#sinergy-story"><span data-i18n="legacy.smartContracts.copy.016">Возможности и путь участия</span></a>
+    <p class="hero-line reveal d2"><span data-i18n="legacy.smartContracts.copy.017">
+      Простая механика ядра СИНЕРГИИ: люди приносят ценность, деньги заходят в систему,
+      часть идёт в резерв, часть — в ликвидность, часть — на выкуп и усиление токена,
+      участники объединяются в SinergiaDAO, а правила автоматически распределяют потоки так,
+      чтобы система не была пустым токеном, а работала как живая экономика.
+    </span></p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:42px" class="reveal d3">
+      <a class="cta cta-g" href="#simple"><span data-i18n="legacy.smartContracts.copy.018">Понять механику →</span></a>
+      <a class="cta cta-o" href="#dao"><span data-i18n="legacy.smartContracts.copy.019">SinergiaDAO 10 участников</span></a>
+    </div>
+    <div class="stats reveal d3">
+      <div class="stat"><div class="k"><span data-i18n="legacy.smartContracts.copy.020">TOKEN</span></div><div class="small"><span data-i18n="legacy.smartContracts.copy.021">единая внутренняя единица ценности экосистемы</span></div></div>
+      <div class="stat"><div class="k"><span data-i18n="legacy.smartContracts.copy.022">RESERVE</span></div><div class="small"><span data-i18n="legacy.smartContracts.copy.023">подушка и база доверия, которая поддерживает систему</span></div></div>
+      <div class="stat"><div class="k"><span data-i18n="legacy.smartContracts.copy.024">POOL</span></div><div class="small"><span data-i18n="legacy.smartContracts.copy.025">место, где участники могут покупать и продавать токен</span></div></div>
+      <div class="stat"><div class="k"><span data-i18n="legacy.smartContracts.copy.026">DAO</span></div><div class="small"><span data-i18n="legacy.smartContracts.copy.027">SinergiaDAO — ячейка из 10 участников с общими правилами</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="mq-w"><div class="mq">
+  <span><b><span data-i18n="legacy.smartContracts.copy.028">◆</span></b><span data-i18n="legacy.smartContracts.copy.029">ДЕНЬГИ ВХОДЯТ</span></span><span><b><span data-i18n="legacy.smartContracts.copy.028">◆</span></b><span data-i18n="legacy.smartContracts.copy.030">РЕЗЕРВ РАСТЁТ</span></span><span><b><span data-i18n="legacy.smartContracts.copy.028">◆</span></b><span data-i18n="legacy.smartContracts.copy.031">ПУЛ ДАЁТ ЛИКВИДНОСТЬ</span></span><span><b><span data-i18n="legacy.smartContracts.copy.028">◆</span></b><span data-i18n="legacy.smartContracts.copy.032">ВЫКУП УСИЛИВАЕТ ТОКЕН</span></span><span><b><span data-i18n="legacy.smartContracts.copy.028">◆</span></b><span data-i18n="legacy.smartContracts.copy.033">ЧАСТЬ ТОКЕНОВ СЖИГАЕТСЯ</span></span><span><b><span data-i18n="legacy.smartContracts.copy.028">◆</span></b><span data-i18n="legacy.smartContracts.copy.034">DAO РАСПРЕДЕЛЯЕТ ПОТОКИ</span></span>
+  <span><b><span data-i18n="legacy.smartContracts.copy.028">◆</span></b><span data-i18n="legacy.smartContracts.copy.029">ДЕНЬГИ ВХОДЯТ</span></span><span><b><span data-i18n="legacy.smartContracts.copy.028">◆</span></b><span data-i18n="legacy.smartContracts.copy.030">РЕЗЕРВ РАСТЁТ</span></span><span><b><span data-i18n="legacy.smartContracts.copy.028">◆</span></b><span data-i18n="legacy.smartContracts.copy.031">ПУЛ ДАЁТ ЛИКВИДНОСТЬ</span></span><span><b><span data-i18n="legacy.smartContracts.copy.028">◆</span></b><span data-i18n="legacy.smartContracts.copy.032">ВЫКУП УСИЛИВАЕТ ТОКЕН</span></span><span><b><span data-i18n="legacy.smartContracts.copy.028">◆</span></b><span data-i18n="legacy.smartContracts.copy.033">ЧАСТЬ ТОКЕНОВ СЖИГАЕТСЯ</span></span><span><b><span data-i18n="legacy.smartContracts.copy.028">◆</span></b><span data-i18n="legacy.smartContracts.copy.034">DAO РАСПРЕДЕЛЯЕТ ПОТОКИ</span></span>
+</div></div>
+
+<section class="sec" id="simple" style="background:var(--b1)">
+  <div class="wrap grid2" style="gap:80px;align-items:start">
+    <div>
+      <div class="label reveal"><span data-i18n="legacy.smartContracts.copy.035">На пальцах</span></div>
+      <h2 class="h2 reveal d1"><span data-i18n="legacy.smartContracts.copy.036">Это не просто токен.</span><br><em><span data-i18n="legacy.smartContracts.copy.037">Это денежный круговорот.</span></em></h2>
+      <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.smartContracts.copy.038">
+        Обычный токен живёт на ожиданиях. СИНЕРГИЯ строит механику иначе:
+        когда в систему заходят деньги, они не исчезают в одном кармане.
+        Поток делится на несколько направлений: резерв, ликвидность, выкуп, участники, задачи и развитие.
+        Благодаря этому каждый новый денежный поток усиливает не только продавца, но и всю экосистему.
+      </span></p>
+    </div>
+    <div class="card g reveal d2">
+      <div class="title"><span data-i18n="legacy.smartContracts.copy.039">Главная формула</span></div>
+      <div class="list">
+        <div><span data-i18n="legacy.smartContracts.copy.040">деньги входят в систему через продукты, услуги, подписки, DAO и платежи</span></div>
+        <div><span data-i18n="legacy.smartContracts.copy.041">часть денег уходит в резерв, чтобы у системы была опора</span></div>
+        <div><span data-i18n="legacy.smartContracts.copy.042">часть денег идёт в пул, чтобы токен можно было покупать и продавать</span></div>
+        <div><span data-i18n="legacy.smartContracts.copy.043">часть денег идёт на выкуп токена, чтобы создавать спрос</span></div>
+        <div><span data-i18n="legacy.smartContracts.copy.044">часть токенов сжигается, чтобы уменьшать количество в обращении</span></div>
+        <div><span data-i18n="legacy.smartContracts.copy.045">SinergiaDAO распределяет потоки внутри ячейки участников</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="money">
+  <div class="wide">
+    <div class="label reveal"><span data-i18n="legacy.smartContracts.copy.046">Денежный поток</span></div>
+    <h2 class="h2 reveal d1"><span data-i18n="legacy.smartContracts.copy.047">Каждый рубль в системе получает маршрут.</span><br><em><span data-i18n="legacy.smartContracts.copy.048">Ничего не должно течь хаотично.</span></em></h2>
+    <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.smartContracts.copy.049">
+      Когда пользователь покупает продукт, оплачивает подписку, участвует в DAO,
+      инвестирует в проект или получает услугу — деньги проходят через понятную механику.
+      Это превращает экосистему в финансовый двигатель, где доходы не просто тратятся,
+      а распределяются по слоям роста, защиты и мотивации.
+    </span></p>
+
+    <div class="diagram reveal d2" style="margin-top:42px">
+      <div class="diag"><div class="k"><span data-i18n="legacy.smartContracts.copy.050">1</span></div><div class="title"><span data-i18n="legacy.smartContracts.copy.051">Вход денег</span></div><p class="small"><span data-i18n="legacy.smartContracts.copy.052">подписки, услуги, платежи, продажи, DAO‑взносы</span></p></div>
+      <div class="diag"><div class="k"><span data-i18n="legacy.smartContracts.copy.053">2</span></div><div class="title"><span data-i18n="legacy.smartContracts.copy.008">Резерв</span></div><p class="small"><span data-i18n="legacy.smartContracts.copy.054">подушка доверия и база стоимости системы</span></p></div>
+      <div class="diag"><div class="k"><span data-i18n="legacy.smartContracts.copy.055">3</span></div><div class="title"><span data-i18n="legacy.smartContracts.copy.056">Пул</span></div><p class="small"><span data-i18n="legacy.smartContracts.copy.057">ликвидность для покупки и продажи токена</span></p></div>
+      <div class="diag"><div class="k"><span data-i18n="legacy.smartContracts.copy.058">4</span></div><div class="title"><span data-i18n="legacy.smartContracts.copy.059">Выкуп</span></div><p class="small"><span data-i18n="legacy.smartContracts.copy.060">система покупает токен с рынка</span></p></div>
+      <div class="diag g"><div class="k"><span data-i18n="legacy.smartContracts.copy.061">5</span></div><div class="title"><span data-i18n="legacy.smartContracts.copy.009">Рост</span></div><p class="small"><span data-i18n="legacy.smartContracts.copy.062">участники, задачи, DAO, развитие и сжигание</span></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="dao" style="background:var(--b1)">
+  <div class="wrap">
+    <div class="label reveal"><span data-i18n="legacy.smartContracts.copy.007">SinergiaDAO</span></div>
+    <h2 class="h2 reveal d1"><span data-i18n="legacy.smartContracts.copy.063">DAO в ядре оставляем одну:</span><br><em><span data-i18n="legacy.smartContracts.copy.064">SinergiaDAO — базовая ячейка из 10 участников.</span></em></h2>
+    <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.smartContracts.copy.065">
+      SinergiaDAO — это минимальная экономическая клетка СИНЕРГИИ.
+      В ней 10 участников объединяются вокруг общей цели, общего фонда,
+      взаимной помощи, задач и распределения результата. Это не “толпа в чате”.
+      Это маленький консорциум, где правила заранее прописаны и исполняются автоматически.
+    </span></p>
+
+    <div class="grid4" style="margin-top:42px">
+      <div class="card reveal"><div class="k"><span data-i18n="legacy.smartContracts.copy.066">10</span></div><div class="title"><span data-i18n="legacy.smartContracts.copy.067">Участников</span></div><p class="small"><span data-i18n="legacy.smartContracts.copy.068">маленькая группа, где люди реально знают друг друга и отвечают за решения</span></p></div>
+      <div class="card reveal d1"><div class="k"><span data-i18n="legacy.smartContracts.copy.050">1</span></div><div class="title"><span data-i18n="legacy.smartContracts.copy.069">Лидер</span></div><p class="small"><span data-i18n="legacy.smartContracts.copy.070">координирует процесс, но не владеет деньгами единолично</span></p></div>
+      <div class="card reveal d2"><div class="k"><span data-i18n="legacy.smartContracts.copy.055">3</span></div><div class="title"><span data-i18n="legacy.smartContracts.copy.071">Фонда</span></div><p class="small"><span data-i18n="legacy.smartContracts.copy.072">ликвидность, инвестиции, взаимная помощь/страхование</span></p></div>
+      <div class="card g reveal d3"><div class="k"><span data-i18n="legacy.smartContracts.copy.073">AUTO</span></div><div class="title"><span data-i18n="legacy.smartContracts.copy.074">Правила</span></div><p class="small"><span data-i18n="legacy.smartContracts.copy.075">потоки распределяются по заранее заданной логике, а не по настроению</span></p></div>
+    </div>
+
+    <div class="flow reveal d2" style="margin-top:32px">
+      <div class="card"><div class="k"><span data-i18n="legacy.smartContracts.copy.026">DAO</span></div><div class="title"><span data-i18n="legacy.smartContracts.copy.076">Собирает</span></div><p class="small"><span data-i18n="legacy.smartContracts.copy.077">взносы, задачи, идеи, проекты, заявки</span></p></div>
+      <div class="arrow"><span data-i18n="legacy.smartContracts.copy.078">→</span></div>
+      <div class="card"><div class="k"><span data-i18n="legacy.smartContracts.copy.079">RULES</span></div><div class="title"><span data-i18n="legacy.smartContracts.copy.080">Распределяет</span></div><p class="small"><span data-i18n="legacy.smartContracts.copy.081">участникам, в резерв, на задачи, детям системы, выкуп</span></p></div>
+      <div class="arrow"><span data-i18n="legacy.smartContracts.copy.078">→</span></div>
+      <div class="card g"><div class="k"><span data-i18n="legacy.smartContracts.copy.082">VALUE</span></div><div class="title"><span data-i18n="legacy.smartContracts.copy.083">Усиливает</span></div><p class="small"><span data-i18n="legacy.smartContracts.copy.084">токен, людей, фонд, продукты и всю сеть</span></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="reserve">
+  <div class="wrap grid2" style="gap:80px;align-items:start">
+    <div>
+      <div class="label reveal"><span data-i18n="legacy.smartContracts.copy.085">Резерв, пул, выкуп</span></div>
+      <h2 class="h2 reveal d1"><span data-i18n="legacy.smartContracts.copy.086">Экосистема должна иметь не только доход.</span><br><em><span data-i18n="legacy.smartContracts.copy.087">Она должна иметь опору.</span></em></h2>
+      <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.smartContracts.copy.088">
+        Резерв — это подушка и фундамент доверия.
+        Пул — это место, где участник может войти или выйти.
+        Выкуп — это механизм, через который система сама создаёт спрос на свой токен.
+        Сжигание — это уменьшение количества токенов в обращении.
+      </span></p>
+      <div class="list reveal d3">
+        <div><span data-i18n="legacy.smartContracts.copy.089">резерв делает систему устойчивее и менее пустой</span></div>
+        <div><span data-i18n="legacy.smartContracts.copy.090">пул даёт ликвидность, чтобы токен не был “бумажным”</span></div>
+        <div><span data-i18n="legacy.smartContracts.copy.091">выкуп создаёт постоянное давление спроса</span></div>
+        <div><span data-i18n="legacy.smartContracts.copy.092">сжигание уменьшает количество токенов и усиливает дефицит</span></div>
+      </div>
+    </div>
+    <div class="card gold reveal d2">
+      <div class="title"><span data-i18n="legacy.smartContracts.copy.093">Простая аналогия</span></div>
+      <p class="lead"><span data-i18n="legacy.smartContracts.copy.094">Представь город: резерв — это городской бюджет, пул — рынок обмена, выкуп — город сам покупает свой актив, сжигание — уменьшает лишнее предложение, DAO — районы, которые решают локальные задачи.</span></p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="growth" style="background:var(--b1)">
+  <div class="wrap">
+    <div class="label reveal"><span data-i18n="legacy.smartContracts.copy.095">Как система растёт</span></div>
+    <h2 class="h2 reveal d1"><span data-i18n="legacy.smartContracts.copy.096">Рост появляется не от обещаний.</span><br><em><span data-i18n="legacy.smartContracts.copy.097">Рост появляется от повторяющегося денежного цикла.</span></em></h2>
+
+    <div class="grid3" style="margin-top:42px">
+      <div class="card reveal"><div class="k"><span data-i18n="legacy.smartContracts.copy.050">1</span></div><div class="title"><span data-i18n="legacy.smartContracts.copy.098">Продукты зарабатывают</span></div><p class="text"><span data-i18n="legacy.smartContracts.copy.099">AI SaaS, SuperApp, MetaPay, SMM, Sales, CFO, Affiliate, Blockchain Budget и другие продукты создают реальные денежные потоки.</span></p></div>
+      <div class="card reveal d1"><div class="k"><span data-i18n="legacy.smartContracts.copy.053">2</span></div><div class="title"><span data-i18n="legacy.smartContracts.copy.100">Деньги усиливают ядро</span></div><p class="text"><span data-i18n="legacy.smartContracts.copy.101">Часть денег идёт в резерв, пул, выкуп, задачи, развитие и вознаграждения участников.</span></p></div>
+      <div class="card g reveal d2"><div class="k"><span data-i18n="legacy.smartContracts.copy.055">3</span></div><div class="title"><span data-i18n="legacy.smartContracts.copy.102">Ядро усиливает продукты</span></div><p class="text"><span data-i18n="legacy.smartContracts.copy.103">Сильный токен, ликвидность, DAO и выплаты мотивируют людей продавать, строить, помогать и развивать сеть.</span></p></div>
+    </div>
+
+    <div class="card g reveal d2" style="margin-top:30px">
+      <div class="title"><span data-i18n="legacy.smartContracts.copy.104">Главная петля роста</span></div>
+      <p class="lead"><span data-i18n="legacy.smartContracts.copy.105">Продукты → деньги → резерв/пул/выкуп → сильнее токен → сильнее DAO → больше людей → больше продаж → больше продуктов.</span></p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="risk">
+  <div class="wrap grid2" style="gap:80px;align-items:start">
+    <div>
+      <div class="label reveal"><span data-i18n="legacy.smartContracts.copy.106">Защита от хаоса</span></div>
+      <h2 class="h2 reveal d1"><span data-i18n="legacy.smartContracts.copy.107">Самая опасная ошибка — раздать деньги без правил.</span><br><em><span data-i18n="legacy.smartContracts.copy.108">В ядре правила важнее эмоций.</span></em></h2>
+      <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.smartContracts.copy.109">
+        В обычных сообществах деньги часто распределяются вручную: кто громче, кто ближе к лидеру,
+        кто лучше убедил. В СИНЕРГИИ деньги должны идти по понятным маршрутам.
+        Это снижает риск конфликта, хаоса, кидалова и ручного управления.
+      </span></p>
+    </div>
+    <div class="steps reveal d2">
+      <div class="step"><div class="num"><span data-i18n="legacy.smartContracts.copy.110">01</span></div><div class="sc"><div class="title"><span data-i18n="legacy.smartContracts.copy.111">Лимиты</span></div><p class="small"><span data-i18n="legacy.smartContracts.copy.112">нельзя забрать всё сразу, нельзя сломать систему одним действием</span></p></div></div>
+      <div class="step"><div class="num"><span data-i18n="legacy.smartContracts.copy.113">02</span></div><div class="sc"><div class="title"><span data-i18n="legacy.smartContracts.copy.114">Распределение</span></div><p class="small"><span data-i18n="legacy.smartContracts.copy.115">потоки делятся заранее: резерв, пул, участники, задачи, выкуп</span></p></div></div>
+      <div class="step"><div class="num"><span data-i18n="legacy.smartContracts.copy.116">03</span></div><div class="sc"><div class="title"><span data-i18n="legacy.smartContracts.copy.117">Прозрачность</span></div><p class="small"><span data-i18n="legacy.smartContracts.copy.118">видно, куда ушли деньги и почему</span></p></div></div>
+      <div class="step"><div class="num"><span data-i18n="legacy.smartContracts.copy.119">04</span></div><div class="sc"><div class="title"><span data-i18n="legacy.smartContracts.copy.120">Проверка</span></div><p class="small"><span data-i18n="legacy.smartContracts.copy.121">перед запуском с реальными активами нужен аудит и тестирование</span></p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" style="background:var(--b1)">
+  <div class="wrap">
+    <div class="label reveal"><span data-i18n="legacy.smartContracts.copy.122">Связь со всей экосистемой</span></div>
+    <h2 class="h2 reveal d1"><span data-i18n="legacy.smartContracts.copy.123">Ядро нужно не ради кода.</span><br><em><span data-i18n="legacy.smartContracts.copy.124">Ядро нужно, чтобы все продукты говорили на одном денежном языке.</span></em></h2>
+    <div class="grid4" style="margin-top:42px">
+      <div class="card reveal"><div class="k"><span data-i18n="legacy.smartContracts.copy.125">SaaS</span></div><div class="title"><span data-i18n="legacy.smartContracts.copy.126">AI продукты</span></div><p class="small"><span data-i18n="legacy.smartContracts.copy.127">SMM, Sales, CFO и Autopilot приносят подписки и клиентов</span></p></div>
+      <div class="card reveal d1"><div class="k"><span data-i18n="legacy.smartContracts.copy.128">PAY</span></div><div class="title"><span data-i18n="legacy.smartContracts.copy.129">MetaPay</span></div><p class="small"><span data-i18n="legacy.smartContracts.copy.130">платежи, выплаты, подписки, escrow и расчёты</span></p></div>
+      <div class="card reveal d2"><div class="k"><span data-i18n="legacy.smartContracts.copy.026">DAO</span></div><div class="title"><span data-i18n="legacy.smartContracts.copy.007">SinergiaDAO</span></div><p class="small"><span data-i18n="legacy.smartContracts.copy.131">ячейки из 10 участников распределяют потоки и создают локальную экономику</span></p></div>
+      <div class="card g reveal d3"><div class="k"><span data-i18n="legacy.smartContracts.copy.132">APP</span></div><div class="title"><span data-i18n="legacy.smartContracts.copy.133">SuperApp</span></div><p class="small"><span data-i18n="legacy.smartContracts.copy.134">показывает всё простыми кнопками: оплатить, получить, вложить, помочь</span></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="contact">
+  <div class="wrap grid2" style="gap:80px;align-items:start">
+    <div>
+      <div class="label reveal"><span data-i18n="legacy.smartContracts.copy.135">Демо механики</span></div>
+      <h2 class="h2 reveal d1"><span data-i18n="legacy.smartContracts.copy.136">Покажем всю экономику</span><br><em><span data-i18n="legacy.smartContracts.copy.137">без сложных терминов и названий контрактов.</span></em></h2>
+      <p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.smartContracts.copy.138">
+        Этот сайт объясняет контрактное ядро человеческим языком:
+        как деньги входят, как распределяются, как растёт резерв,
+        как работает SinergiaDAO и почему система может стать не токеном,
+        а денежной инфраструктурой всей экосистемы.
+      </span></p>
+      <div class="card g reveal d3" style="margin-top:30px">
+        <div class="title"><span data-i18n="legacy.smartContracts.copy.139">Что входит в демо</span></div>
+        <div class="list">
+          <div><span data-i18n="legacy.smartContracts.copy.140">простая карта денежных потоков</span></div>
+          <div><span data-i18n="legacy.smartContracts.copy.141">механика резерва, пула, выкупа и сжигания</span></div>
+          <div><span data-i18n="legacy.smartContracts.copy.142">модель SinergiaDAO на 10 участников</span></div>
+          <div><span data-i18n="legacy.smartContracts.copy.143">план аудита и безопасного пилота перед реальными активами</span></div>
+        </div>
+      </div>
+    </div>
+    <form class="card form reveal d2" onsubmit="event.preventDefault(); alert(window.SynergyPortalLanguage&&window.SynergyPortalLanguage.t('legacy.smartContracts.runtime.formSaved')||'Заявка сохранена в демо-форме. Подключите Telegram Bot / CRM webhook перед публикацией.');">
+      <input placeholder="Имя / команда" data-i18n-placeholder="legacy.smartContracts.attr.005">
+      <input placeholder="Telegram или email" data-i18n-placeholder="legacy.smartContracts.attr.006">
+      <select>
+        <option><span data-i18n="legacy.smartContracts.copy.144">Хочу простую карту механики</span></option>
+        <option><span data-i18n="legacy.smartContracts.copy.145">Хочу модель SinergiaDAO</span></option>
+        <option><span data-i18n="legacy.smartContracts.copy.146">Хочу экономику токена</span></option>
+        <option><span data-i18n="legacy.smartContracts.copy.147">Хочу аудит перед запуском</span></option>
+      </select>
+      <textarea placeholder="Что нужно объяснить инвестору/участникам: деньги, DAO, резерв, выплаты, токен, риски?" data-i18n-placeholder="legacy.smartContracts.attr.007"></textarea>
+      <button class="cta cta-g" type="submit"><span data-i18n="legacy.smartContracts.copy.148">Получить простую карту →</span></button>
+      <p class="small"><span data-i18n="legacy.smartContracts.copy.149">Форма демонстрационная. Для боевого сайта подключается Telegram Bot, CRM webhook или почта.</span></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><span data-i18n="legacy.smartContracts.copy.150">© 2026 SINERGY CORE MECHANICS · simple ecosystem explanation</span></div>
+    <div><span data-i18n="legacy.smartContracts.copy.151">token · reserve · pool · buyback · burn · staking · SinergiaDAO · growth loop</span></div>
+  </div>
+</footer>
+<script>
+const obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}});},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+
+<section class="sinergy-vision" id="sinergy-vision" aria-labelledby="sinergy-vision-title">
+  <h2 id="sinergy-vision-title"><span data-i18n="legacy.smartContracts.copy.152">Правила сделки, которые можно прочитать до подписи</span></h2>
+  <p class="sinergy-vision-intro"><span data-i18n="legacy.smartContracts.copy.153">Участник понимает условия исполнения, полномочия сторон и действия при ошибке или споре.</span></p>
+  <div class="sinergy-story" id="sinergy-story">
+    <h3><span data-i18n="legacy.smartContracts.copy.154">Договорённости получают понятный путь исполнения</span></h3>
+    <p><span data-i18n="legacy.smartContracts.copy.155">Стороны заранее обсуждают условия и могут увидеть, как событие приводит к действию. Для совместной работы это создаёт возможность точнее согласовать ожидания, этапы и ответственность за исключения.</span></p>
+    <p><span data-i18n="legacy.smartContracts.copy.156">Идеальный контракт понятен людям, которых он связывает. Описание условий, ход исполнения и история событий позволяют соотнести техническое действие с согласованной договорённостью.</span></p>
+    <p class="sinergy-story-invitation"><span data-i18n="legacy.smartContracts.copy.157">Выберите простое обязательство между двумя сторонами и разберите событие, которое должно запустить его исполнение.</span></p>
+  </div>
+  <div class="sinergy-vision-grid">
+    <div><h3><span data-i18n="legacy.smartContracts.copy.158">Как это работает на практике</span></h3><p><span data-i18n="legacy.smartContracts.copy.159">Возьмите простое условное перечисление. В тестовой среде выполните нормальный сценарий, отмену и попытку действия без полномочий.</span></p></div>
+    <div><h3><span data-i18n="legacy.smartContracts.copy.160">Что проверять</span></h3><p><span data-i18n="legacy.smartContracts.copy.161">Проверьте соответствие кода условиям сделки, итоговое состояние и события аудита.</span></p></div>
+  </div>
+  <div class="sinergy-vision-depth">
+    <div class="sinergy-vision-outcome"><h3><span data-i18n="legacy.smartContracts.copy.162">Как выглядит результат</span></h3><p><span data-i18n="legacy.smartContracts.copy.163">Стороны понимают, при каком событии контракт исполняет обязательство и кто вправе остановить процедуру. При споре они могут сопоставить условия, код и журнал.</span></p></div>
+    <div class="sinergy-vision-detail"><h3><span data-i18n="legacy.smartContracts.copy.164">Что показать на примере</span></h3><p><span data-i18n="legacy.smartContracts.copy.165">Запишите одну сделку обычным языком, затем сопоставьте каждому условию переход состояния. Проверьте исполнение, просрочку, отзыв полномочий и повторное событие.</span></p></div>
+    <div class="sinergy-vision-detail"><h3><span data-i18n="legacy.smartContracts.copy.166">На чём держится доверие</span></h3><p><span data-i18n="legacy.smartContracts.copy.167">Подготовьте таблицу условий и тестов для ревью. Для каждой ветки покажите ожидаемое состояние средств, записи аудита и процедуру работы с исключением.</span></p></div>
+  </div>
+  <a class="sinergy-vision-link" href="../postquantum/sinergy_quantum.html"><span data-i18n="legacy.smartContracts.copy.168">Изучить инфраструктуру исполнения</span></a>
+</section>
+<script src="../../../assets/portal-language.js" defer data-synergy-portal-language></script>
+<script src="../../../assets/portal-theme-switch.js" defer data-synergy-portal-theme-switch></script>
+</body>
+</html>

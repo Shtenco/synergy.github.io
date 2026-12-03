@@ -1,200 +1,24 @@
 <!doctype html>
-<html data-syn-path="cfo/index.html" class="syn-2026" data-syn-app="cfo" lang="ru" data-syn-v9="true">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6faf6"><meta name="description" content="SYNERGY AI CFO — защищённая финансовая аналитика, отчёты и сценарии управления денежными потоками."><title>SYNERGY AI CFO — Finance intelligence</title><link rel="icon" href="../assets/synergy-logo.webp"><link rel="stylesheet" href="cfo-2026.css?v=1"><link rel="stylesheet" href="../assets/synergy-conversion.css"><link rel="stylesheet" href="../assets/synergy-onboarding.css"></head>
+<html lang="ru"><head><meta charset="utf-8"><script src="/synergy.github.io/assets/synergy-metrika.js"></script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#103422"><meta name="description" content="ИИ ФИНАНСИСТ — диалоговый анализ банковских выписок и финансовых документов." data-i18n-content="cfo.meta.description"><title data-i18n="cfo.meta.title">ИИ ФИНАНСИСТ · SYNERGY</title><link rel="icon" href="../assets/synergy-logo.webp"><link rel="stylesheet" href="../assets/syn26.css"><link rel="stylesheet" href="../smm/agent-chat-v3-restore.css?v=20261109-restore1"><link rel="stylesheet" href="cfo-v3.css?v=20261110-guided-funnel1"><script data-synergy-portal-theme-preflight>(function(){var r=document.documentElement,p=location.pathname.indexOf("/synergy.github.io/themes/legacy-dark/")!==-1,t="";r.dataset.portalSurface=p?"legacy":"modern";try{t=localStorage.getItem("synergy.portal.theme")||""}catch(e){}r.dataset.portalTheme=(t==="light"||t==="dark")?t:"light";r.style.colorScheme=r.dataset.portalTheme;})();</script>
+<link rel="stylesheet" href="../assets/portal-theme-system.css" data-synergy-portal-theme-system>
+<link rel="stylesheet" href="../assets/portal-theme-switch.css" data-synergy-portal-theme-controls>
+<script src="../assets/portal-language.js" defer data-synergy-portal-language></script>
+<meta name="robots" content="noindex,follow"></head>
 <body>
-  
-  <aside class="sidebar">
-    <a class="brand" href="../portal/"><img src="../assets/synergy-logo.webp" width="49" height="49" alt="SYNERGY"><span>SYNERGY<small>AI CFO / FINANCE</small></span></a>
-    <div class="side-label">ЭКОСИСТЕМА</div>
-    <div class="link-list">
-      <a class="link-card" href="../ai/" target="_blank" rel="noopener"><b>AGI OLGA</b><span>Мультиагентный движок анализа</span></a>
-      <a class="link-card" href="../smm/" target="_blank" rel="noopener"><b>AI SMM</b><span>Кабинет продвижения и аналитики</span></a>
-      <a class="link-card" href="../video/" target="_blank" rel="noopener"><b>AI VIDEO</b><span>Монтаж и видеопродакшен</span></a>
-      <a class="link-card" href="../market/" target="_blank" rel="noopener"><b>AI MARKET</b><span>Взаимное продвижение</span></a>
-      
-    </div>
-    <div class="side-label">Защищённый анализ</div>
-    <div id="cfo-session" class="cfo-session" aria-live="polite">Проверяем доступность оператора…</div>
-    <form id="cfo-login-form" class="cfo-login">
-      <label for="cfo-password">Пароль оператора SYNERGY</label>
-      <input id="cfo-password" class="access-input" type="password" autocomplete="current-password" required placeholder="Пароль, заданный в .env">
-      <button class="primary" type="submit">ВОЙТИ В АНАЛИТИКУ ↗</button>
-    </form>
-    <div class="security-note">🔒 Выписка отправляется вашему серверу для расчётов и не записывается в базу. Не размещайте этот сервис публично без TLS и контроля доступа.</div>
-  </aside>
-
-  <main class="workspace"><section id="syn-onboarding" data-product="cfo" aria-label="Первый учебный сценарий SYNERGY"></section><div id="syn-existing-tools"></div><section id="syn-conversion-product" data-cv-product="cfo" aria-label="Презентация продукта, ответы на вопросы и связанные решения"></section>
-    <header><span class="cfo-crumb">SYNERGY / <b>AI CFO</b></span>
-      <button class="mobile-menu" id="mobileMenu">☰</button>
-      <div class="mode-switch">
-        <button data-step="upload" class="active">1. Выписка</button>
-        <button data-step="review">2. Проверка</button>
-        <button data-step="dashboard">3. Дашборд</button>
-        <button data-step="ai">4. AI CFO</button>
-        <button data-step="advanced">5. Продвинутая аналитика</button>
-      </div>
-      <a class="agent-pill" href="../portal/"><i></i><span>ЭКОСИСТЕМА ↗</span></a>
-    </header>
-
-    <section class="panel" id="stepUpload"><div class="cfo-trial"><div><b>AI CFO · PRIVATE ANALYTICS</b><span>Реальный Python-анализ операций. Никаких фиктивных подключений и AI-ответов.</span></div><em>V9.3 · LOCAL ENGINE</em></div>
-      <div class="welcome">
-        <div class="orb"><span>₸</span></div>
-        <p class="eyebrow">AI CFO · АНАЛИЗ ФИНАНСОВ</p>
-        <h1>ЗАГРУЗИТЕ ВЫПИСКУ.<br><em>НАЙДИТЕ ДЕНЬГИ.</em></h1>
-        <p class="lead">CSV/TXT-выписка с датой, описанием и суммой. Python посчитает денежные потоки, категории, регулярные платежи и сценарии. Финансовый анализ основан только на введённых вами данных.</p>
-      </div>
-      <div class="dropzone" id="dropzone">
-        <p>Перетащите CSV/TXT-файл сюда или нажмите, чтобы выбрать</p>
-        <input type="file" id="fileInput" accept=".csv,.txt" hidden>
-      </div>
-      <p class="or">или вставьте текст выписки вручную</p>
-      <textarea id="pasteArea" rows="6" placeholder="Дата;Описание;Сумма&#10;01.06.2026;Magnum Продукты;-4500&#10;03.06.2026;Зарплата;350000"></textarea>
-      <div class="actions-row">
-        <button class="primary" id="parseBtn">Разобрать выписку →</button>
-        <button class="ghost" id="loadSample">Загрузить пример</button>
-      </div>
-      <p class="meta-line" id="parseMeta"></p>
-    </section>
-
-    <section class="panel hidden" id="stepReview">
-      <h2>Проверьте операции перед анализом</h2>
-      <p class="lead-small">AI CFO определяет знак суммы и категорию автоматически. Поправьте, где угадал неверно — это влияет на точность аналитики.</p>
-      <div class="table-wrap"><table id="reviewTable"><thead><tr><th>Дата</th><th>Описание</th><th>Сумма</th><th>Тип</th><th>Категория</th><th>Поток</th></tr></thead><tbody></tbody></table></div>
-      <div class="actions-row">
-        <button class="primary" id="analyzeBtn">Построить дашборд →</button>
-      </div>
-    </section>
-
-    <section class="panel hidden" id="stepDashboard">
-      <h2>Дашборд</h2>
-      <div class="card cfo-workspace-bridge" aria-labelledby="cfo-bridge-heading">
-        <div class="cfo-bridge-head"><div><span class="eyebrow">SYNERGY / CONTROLLED FINANCIAL HANDOFF</span><h3 id="cfo-bridge-heading">Передать проверенные вами операции в AI WORKSPACE</h3><p>Сформируйте локальный файл финансовых операций для нового контура расчёта дельты. Сверьте записи с оригиналом выписки; сам файл не подтверждён банком.</p></div><a href="../workspace/">Открыть Workspace ↗</a></div>
-        <div class="cfo-bridge-fields">
-          <label>Валюта ISO 4217 <input id="cfo-bridge-currency" maxlength="3" pattern="[A-Z]{3}" placeholder="KZT" autocomplete="off"></label>
-          <label>Постоянный ID источника <input id="cfo-bridge-source" maxlength="160" placeholder="my-bank-2026-10" autocomplete="off"></label>
-          <label class="cfo-bridge-consent"><input id="cfo-bridge-reviewed" type="checkbox">Я проверил суммы и категории с исходной выпиской и понимаю, что это не банковская аттестация</label>
-        </div>
-        <div class="actions-row"><button type="button" class="ghost" id="cfo-export-ledger">Скачать пакет для Workspace ↗</button></div>
-        <p id="cfo-bridge-status" role="status">Файл создаётся локально в браузере. Никаких автоматических финансовых операций.</p>
-      </div>
-      <div class="cards-row" id="summaryCards"></div>
-      <div class="grid-2">
-        <div class="card"><h3>Расходы по категориям</h3><div id="categoryChart"></div></div>
-        <div class="card"><h3>Доходы и расходы по месяцам</h3><div id="monthChart"></div></div>
-      </div>
-      <div class="grid-2">
-        <div class="card"><h3>Регулярные платежи (подозрение на подписки)</h3><div id="recurringList"></div></div>
-        <div class="card"><h3>Крупнейшие траты</h3><div id="topExpensesList"></div></div>
-      </div>
-      <div class="card hidden" id="brokerageCard"><h3>Брокерский отчёт по инструментам</h3><div id="brokerageList"></div></div>
-      <div class="card hidden" id="streamCard"><h3>P&amp;L по потокам дохода</h3><div id="streamList"></div></div>
-    </section>
-
-    <section class="panel hidden" id="stepAi">
-      <h2>Алгоритмический финансовый отчёт</h2><p class="lead-small">Вывод рассчитывается детерминированно на Python. Это не генеративная нейросеть и не индивидуальная рекомендация.</p>
-      <div class="actions-row">
-        <button class="primary" id="askAiBtn">ПОСТРОИТЬ ОТЧЁТ PYTHON →</button>
-      </div>
-      <div class="ai-report" id="aiReport"><p class="empty">Загрузите выписку и нажмите «Построить отчёт», чтобы получить объяснимые результаты.</p></div>
-      <div class="actions-row" id="handoffRow" hidden>
-        <button class="ghost" id="sendOlga" disabled title="Интеграция ещё не настроена">Обсудить с AI OLGA →</button>
-        <button class="ghost" id="sendSmm" disabled title="Интеграция ещё не настроена">Отправить идею в AI SMM →</button>
-      </div>
-      <p class="disclaimer">Детерминированный Python-анализ без внешнего AI-провайдера. Это не бухгалтерская, налоговая или индивидуальная инвестиционная рекомендация.</p>
-    </section>
-
-    <section class="panel hidden" id="stepAdvanced">
-      <h2>Продвинутая аналитика</h2>
-      <p class="lead-small">Статистические модели поверх ваших операций: без выдуманного ИИ там, где для него нет данных — честная математика, которая объясняется.</p>
-
-      <div class="card" style="margin-bottom:16px">
-        <h3>📈 Прогноз денежного потока</h3>
-        <div class="actions-row"><input id="forecastMonths" type="number" value="6" min="1" max="24" style="width:90px"><button class="primary" id="forecastBtn">Построить прогноз</button></div>
-        <div id="forecastChart"></div>
-        <div id="forecastMeta" class="meta-line"></div>
-      </div>
-
-      <div class="card" style="margin-bottom:16px">
-        <h3>🔮 What-if сценарии</h3>
-        <div class="actions-row">
-          <select id="whatifType">
-            <option value="mortgage">Ипотека / новый платёж (мес.)</option>
-            <option value="add_income">Новый доход (мес.)</option>
-            <option value="income_change_pct">Изменение дохода (%)</option>
-            <option value="invest_return_pct">Инвестировать N/мес под % годовых</option>
-            <option value="one_time_expense">Разовая трата</option>
-          </select>
-          <input id="whatifAmount" type="number" placeholder="Сумма / %" style="width:130px">
-          <input id="whatifStart" type="number" placeholder="С какого месяца" value="1" style="width:130px">
-          <button class="primary" id="whatifBtn">Смоделировать</button>
-        </div>
-        <div id="whatifResult"></div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <h3>🚨 Аномалии и дубли</h3>
-          <button class="ghost" id="anomaliesBtn">Проверить операции</button>
-          <div id="anomaliesResult"></div>
-        </div>
-        <div class="card">
-          <h3>🏅 Финансовый скоринг</h3>
-          <button class="ghost" id="scoreBtn">Посчитать скор</button>
-          <div id="scoreResult"></div>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <h3>🧾 Налоговый калькулятор — по введённой ставке</h3>
-          <div class="actions-row">
-            <select id="taxCountry"><option value="kz">Казахстан</option><option value="ru">Россия</option></select>
-            <input id="taxIncome" type="number" placeholder="Средний доход/мес" style="width:170px">
-            <input id="taxRate" type="number" step="0.01" placeholder="Ваша ставка, %" style="width:190px">
-          </div>
-          <button class="ghost" id="taxBtn">Оценить налог</button>
-          <div id="taxResult"></div>
-        </div>
-        <div class="card">
-          <h3>📷 OCR чека</h3>
-          <input type="file" id="receiptInput" accept="image/*" disabled><p class="meta-line">OCR чека пока не подключён; недоступен, чтобы не имитировать распознавание.</p>
-          <div id="receiptResult"></div>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <h3>🔌 Live-коннекторы (брокер/биржа)</h3>
-          <div class="actions-row">
-            <select id="connectorProvider"><option value="tinkoff_invest">Tinkoff Invest</option><option value="interactive_brokers">Interactive Brokers</option><option value="bybit">Bybit</option></select>
-          </div>
-          <input id="connectorConfig" placeholder="Токены нельзя вводить сюда" disabled style="width:100%;margin:8px 0">
-          <button class="ghost" id="connectorBtn" disabled>Подключить и синхронизировать</button>
-          <div id="connectorResult"></div>
-        </div>
-        <div class="card">
-          <h3>✉️ Письмо кредитору (реструктуризация)</h3>
-          <input id="debtCreditor" placeholder="Кредитор (например, Halyk Bank)" style="width:100%;margin-bottom:6px">
-          <input id="debtAmount" placeholder="Сумма долга" style="width:100%;margin-bottom:6px">
-          <textarea id="debtSituation" placeholder="Опишите ситуацию" rows="2" style="width:100%"></textarea>
-          <button class="ghost" id="debtLetterBtn">СОЗДАТЬ ЧЕРНОВИК (БЕЗ ОТПРАВКИ)</button>
-          <div id="debtLetterResult"></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <div class="modal-backdrop" id="settingsModal" hidden aria-hidden="true">
-    <section class="modal settings-modal">
-      <div class="modal-head"><div><p class="eyebrow">MODEL CONTROL</p><h2>Модель для AI CFO</h2></div><button class="close" data-close="settingsModal">×</button></div>
-      <div class="model-list" id="modelForm"></div>
-      <div class="security-note">🔒 API-ключ хранится только в sessionStorage этой вкладки.</div>
-      <div class="modal-actions"><button class="ghost" data-close="settingsModal">Отмена</button><button class="primary" id="saveSettings">Сохранить</button></div>
-    </section>
-  </div>
-
-  <div class="toast" id="toast"></div>
-  <script src="app.js"></script>
-  <script src="cfo-workspace-bridge.js"></script>
-<script src="../assets/synergy-conversion.js" defer></script><script src="../assets/synergy-onboarding-core.js" defer></script><script src="../assets/synergy-onboarding.js" defer></script></body>
-</html>
+<noscript><div><img src="https://mc.yandex.ru/watch/114129748" style="position:absolute;left:-9999px" alt=""></div></noscript>
+<div class="shell" data-layout="chatgpt">
+ <aside class="sidebar" id="sidebar" aria-label="История финансовых чатов" data-i18n-aria-label="cfo.sidebar.history">
+  <a class="brand" href="../portal/" aria-label="SYNERGY — портал" data-i18n-aria-label="cfo.brand.aria"><img class="brand-logo" src="../assets/synergy-logo.webp" alt="" width="44" height="44"><span class="brand-word"><strong>SYNERGY</strong><small>ИИ БЛОКЧЕЙН СИНЕРГИЯ</small></span></a>
+  <button type="button" id="newChatSide" class="new-chat"><span aria-hidden="true">＋</span> <span data-i18n="cfo.newAnalysis">Новый анализ</span> <span class="shortcut">⌘ K</span></button>
+  <div class="section-label" data-i18n="cfo.sidebar.heading">ФИНАНСОВЫЕ ДИАЛОГИ</div><nav id="chatList" class="chat-list" aria-label="Диалоги" data-i18n-aria-label="cfo.sidebar.dialogs"><p class="side-muted">Загрузка…</p></nav>
+  <div class="sidebar-bottom"><div class="side-metric"><span class="metric-dot"></span><span id="sidebarMode" data-i18n="cfo.sidebar.healthChecking">Проверка ИИ ФИНАНСИСТ</span></div><a href="../riskguard/" class="legacy-link">RiskGuard <span>↗</span></a><p data-i18n="cfo.sidebar.privacy">Исходный файл хранится только в памяти этой вкладки. Сверяйте суммы с оригиналом выписки.</p><div class="system-dock" data-syn-system-dock aria-label="Состояние сервиса" data-i18n-aria-label="cfo.service.status"></div></div>
+ </aside>
+ <main class="main">
+  <header class="topbar"><div class="topbar-left"><button id="menuBtn" class="menu-btn" aria-label="Показать меню" data-i18n-aria-label="cfo.menu.show" type="button">☰</button><div class="assistant-avatar"><img src="../assets/synergy-logo.webp" alt="" width="28" height="28"></div><div><h1 class="agent-title" data-i18n="cfo.product.name">ИИ ФИНАНСИСТ</h1><div class="agent-description" id="agentDescription" data-i18n="cfo.agent.description">Финансовый аналитик документов</div></div></div><div class="topbar-right"><span class="top-chip" id="connectionChip"><span class="dot"></span> <span id="connectionLabel" data-i18n="cfo.connection.checking">Проверка подключения</span></span><button class="icon-button" id="newChatTop" type="button" title="Новый анализ" data-i18n-title="cfo.newAnalysis" aria-label="Новый анализ" data-i18n-aria-label="cfo.newAnalysis">＋</button></div></header>
+  <section class="thread-wrap" id="threadWrap" aria-label="Разговор с ИИ ФИНАНСИСТ" data-i18n-aria-label="cfo.thread.aria"><div class="thread" id="thread" aria-live="polite" aria-relevant="additions text"></div></section>
+  <div class="bottom-zone"><div class="document-bar" id="documentBar" hidden><span class="document-icon">▤</span><div><b id="documentName"></b><small id="documentMeta"></small></div><button type="button" id="removeDocument" aria-label="Убрать документ" data-i18n-aria-label="cfo.document.remove">×</button></div><div class="quick-prompts" id="quickPrompts"><button type="button" data-prompt="Проведи полный анализ выписки и объясни главные выводы"><span data-i18n="cfo.prompt.full">Полный анализ</span> <span>↗</span></button><button type="button" data-prompt="Проверь аномалии и возможные дубли операций"><span data-i18n="cfo.prompt.anomalies">Аномалии и дубли</span> <span>↗</span></button><button type="button" data-prompt="Построй прогноз денежного потока на 6 месяцев"><span data-i18n="cfo.prompt.forecast">Прогноз на 6 месяцев</span> <span>↗</span></button></div>
+   <form class="composer" id="composer"><input type="file" id="fileInput" accept=".csv,.tsv,.txt,.ofx,.mt940,.xlsx,text/csv,text/tab-separated-values,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden><div class="statement-drop" id="statementDrop"><label for="fileInput" class="attach-button" id="attachBtn" title="Прикрепить выписку" data-i18n-title="cfo.attach.title" aria-label="Прикрепить выписку" data-i18n-aria-label="cfo.attach.title"><span aria-hidden="true">＋</span><b data-i18n="cfo.attach.label">Прикрепить выписку</b></label><span data-i18n="cfo.attach.formats">CSV, TSV, TXT, OFX, MT940, XLSX · до 8 МБ</span></div><label for="prompt" class="sr-only" data-i18n="cfo.prompt.label">Задача для ИИ ФИНАНСИСТ</label><textarea id="prompt" rows="1" minlength="2" maxlength="2000" placeholder="Спросите о выписке или прикрепите документ…" data-i18n-placeholder="cfo.prompt.placeholder" required></textarea><div class="composer-bottom"><div class="composer-caption"><span class="caption-icon">✳</span> <span data-i18n="cfo.approval.caption">План анализа запускается только после одобрения.</span></div><button type="submit" id="sendBtn" title="Отправить" data-i18n-title="cfo.send.title" aria-label="Отправить задачу" data-i18n-aria-label="cfo.send.aria"><span class="arrow-icon">↑</span></button></div></form><p class="bottom-footnote" data-i18n="cfo.disclaimer">Управленческая аналитика. Не заменяет бухгалтерскую, налоговую, юридическую или инвестиционную консультацию.</p></div>
+ </main>
+</div>
+<div class="toast" id="toast" role="status" hidden></div><script src="../assets/pages-runtime.js" defer></script><script src="cfo-finance.js?v=20261109-restore1" defer></script><script src="../smm/chat-navigation.js?v=20261029-1" defer></script><script src="cfo-visuals.js?v=20261109-restore1" defer></script><script src="cfo-funnel.js?v=20261110-guided-funnel1" defer></script><script src="cfo-v3.js?v=20261110-guided-funnel1" defer></script><script src="../assets/portal-theme-switch.js" defer data-synergy-portal-theme-switch></script>
+</body></html>

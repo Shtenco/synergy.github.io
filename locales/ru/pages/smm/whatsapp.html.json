@@ -1,0 +1,22 @@
+{
+  "whatsapp.meta.title": "ИИ СММ Синергия / WhatsApp",
+  "whatsapp.meta.description": "ИИ СММ Синергия для WhatsApp: подключайте бизнес-номер, отвечайте на обращения клиентов и передавайте горячие запросы менеджеру.",
+  "whatsapp.nav.products": "Каталог продуктов",
+  "whatsapp.nav.workspaces": "SMM Workspaces",
+  "whatsapp.nav.tools": "Все инструменты",
+  "whatsapp.hero.kicker": "ПРОСТОЙ КАБИНЕТ WHATSAPP",
+  "whatsapp.hero.title": "СООБЩЕНИЯ И ЗАЯВКИ",
+  "whatsapp.hero.emphasis": "БЕЗ СЛОЖНЫХ СЛОВ",
+  "whatsapp.hero.intro": "Здесь собраны сообщения клиентов WhatsApp: отвечайте, назначайте менеджера и не теряйте обращения.",
+  "whatsapp.step1.tag": "ШАГ 1",
+  "whatsapp.step1.title": "Подключите номер",
+  "whatsapp.step1.body": "Добавьте номер WhatsApp Business и проверьте получение новых сообщений.",
+  "whatsapp.step2.tag": "ШАГ 2",
+  "whatsapp.step2.title": "Отвечайте и уведомляйте",
+  "whatsapp.step2.body": "В первые сутки отвечайте обычным сообщением. Позже используйте заранее одобренный текст.",
+  "whatsapp.step3.tag": "ШАГ 3",
+  "whatsapp.step3.title": "Передайте горячего клиента",
+  "whatsapp.step3.body": "AI поймёт вопрос, срочность и подскажет менеджеру следующий шаг.",
+  "whatsapp.cta": "Открыть WhatsApp →",
+  "whatsapp.disclaimer": "Функции этой платформы требуют проверки серверной авторизации и прав соответствующей площадки. Эта страница не является подтверждением подключения API."
+}

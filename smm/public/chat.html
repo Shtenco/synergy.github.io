@@ -1,9 +1,9 @@
 <!doctype html>
 <html data-syn-path="smm/public/chat.html" class="syn-premium" data-syn-app="smm" lang="ru" data-syn-v9="true">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="/synergy.github.io/assets/synergy-metrika.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Ольга — SMM Чат</title>
+<title data-i18n="smm.publicChat.copy.001">ИИ Ольга — чат СММ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -50,37 +50,40 @@ body{font-family:var(--body);background:var(--blk);color:var(--w);min-height:100
 .typing span:nth-child(3){animation-delay:.4s}
 @keyframes typing{from{opacity:.3;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
 </style>
-<!-- SYNERGY V8 NEXUS bridge --><link rel="stylesheet" href="/nexus-bridge.css"><script defer src="/nexus-bridge.js"></script>
+<!-- SYNERGY V8 NEXUS bridge --><link rel="stylesheet" href="/synergy.github.io/nexus-bridge.css"><script defer src="/synergy.github.io/nexus-bridge.js"></script>
 <link rel="stylesheet" href="/synergy.github.io/assets/synergy-premium.css">
 <link rel="stylesheet" href="/synergy.github.io/assets/synergy-premium-v88.css"><link rel="stylesheet" href="/synergy.github.io/assets/synergy-atelier-v9.css"><link rel="stylesheet" href="/synergy.github.io/assets/synergy-stability-v9.css" data-syn-stability="v9.1.4.1"><script defer src="/synergy.github.io/assets/pages-runtime.js"></script>
-</head>
-<body>
+<script data-synergy-portal-theme-preflight>(function(){var r=document.documentElement,p=location.pathname.indexOf("/synergy.github.io/themes/legacy-dark/")!==-1,t="";r.dataset.portalSurface=p?"legacy":"modern";try{t=localStorage.getItem("synergy.portal.theme")||""}catch(e){}r.dataset.portalTheme=(t==="light"||t==="dark")?t:"light";r.style.colorScheme=r.dataset.portalTheme;})();</script>
+<link rel="stylesheet" href="../../assets/portal-theme-system.css" data-synergy-portal-theme-system>
+<link rel="stylesheet" href="../../assets/portal-theme-switch.css" data-synergy-portal-theme-controls>
+<meta name="robots" content="noindex,follow"></head>
+<body><noscript><div><img src="https://mc.yandex.ru/watch/114129748" style="position:absolute;left:-9999px" alt=""></div></noscript>
 
 <div class="header">
   <div class="header-logo">O</div>
   <div>
-    <div class="header-title">AI Ольга</div>
-    <div class="header-subtitle">SMM Директор с NLP движком</div>
+    <div class="header-title"><span data-i18n="smm.publicChat.copy.002">ИИ Ольга</span></div>
+    <div class="header-subtitle"><span data-i18n="smm.publicChat.copy.003">Директор по СММ с обработкой естественного языка</span></div>
   </div>
 </div>
 
 <div class="chat-container">
   <div class="suggestions">
-    <button class="suggest" data-prompt="Создай 3 продающих поста для VK">Посты VK</button>
-    <button class="suggest" data-prompt="Проанализируй конкурента">Анализ конкурента</button>
-    <button class="suggest" data-prompt="Найди вирусный контент">Вирусный контент</button>
-    <button class="suggest" data-prompt="Покажи статус API">Статус</button>
-    <button class="suggest" data-prompt="Создай серию из 5 постов для прогрева">Серия постов</button>
-    <button class="suggest" data-prompt="Что ты умеешь?">Возможности</button>
-    <button class="suggest" data-prompt="Горячие лиды">Hot Leads</button>
-    <button class="suggest" data-prompt="Входящие сообщения">Inbox</button>
+    <button class="suggest" data-prompt="Создай 3 продающих поста для VK" data-i18n-prompt="smm.publicChat.attr.prompt.001"><span data-i18n="smm.publicChat.copy.004">Посты VK</span></button>
+    <button class="suggest" data-prompt="Проанализируй конкурента" data-i18n-prompt="smm.publicChat.attr.prompt.002"><span data-i18n="smm.publicChat.copy.005">Анализ конкурента</span></button>
+    <button class="suggest" data-prompt="Найди вирусный контент" data-i18n-prompt="smm.publicChat.attr.prompt.003"><span data-i18n="smm.publicChat.copy.006">Вирусный контент</span></button>
+    <button class="suggest" data-prompt="Покажи статус API" data-i18n-prompt="smm.publicChat.attr.prompt.004"><span data-i18n="smm.publicChat.copy.007">Статус</span></button>
+    <button class="suggest" data-prompt="Создай серию из 5 постов для прогрева" data-i18n-prompt="smm.publicChat.attr.prompt.005"><span data-i18n="smm.publicChat.copy.008">Серия постов</span></button>
+    <button class="suggest" data-prompt="Что ты умеешь?" data-i18n-prompt="smm.publicChat.attr.prompt.006"><span data-i18n="smm.publicChat.copy.009">Возможности</span></button>
+    <button class="suggest" data-prompt="Горячие лиды" data-i18n-prompt="smm.publicChat.attr.prompt.007"><span data-i18n="smm.publicChat.copy.012">Горячие лиды</span></button>
+    <button class="suggest" data-prompt="Входящие сообщения" data-i18n-prompt="smm.publicChat.attr.prompt.008"><span data-i18n="smm.publicChat.copy.013">Входящие</span></button>
   </div>
 
   <div class="messages" id="messages">
     <div class="msg msg-assistant">
       <div class="msg-avatar">O</div>
       <div class="msg-content">
-        <div class="msg-text">Привет! Я Ольга, твой AI-директор по SMM. Управляю всеми соцсетями через естественный язык.
+        <div class="msg-text"><span data-i18n="smm.publicChat.copy.010">Привет! Я Ольга, твой AI-директор по SMM. Управляю всеми соцсетями через естественный язык.
 
 Что могу:
 - Создавать контент для любых платформ
@@ -90,19 +93,21 @@ body{font-family:var(--body);background:var(--blk);color:var(--w);min-height:100
 - Находить горячих лидов
 - Автоматизировать рутину
 
-Просто напиши, что нужно — разберусь.</div>
+Просто напиши, что нужно — разберусь.</span></div>
       </div>
     </div>
   </div>
 
   <div class="input-area">
-    <textarea id="input" placeholder="Напишите задачу..." rows="1"></textarea>
-    <button class="btn" id="send">Отправить</button>
+    <textarea id="input" placeholder="Напишите задачу..." rows="1" data-i18n-placeholder="smm.publicChat.attr.placeholder.input"></textarea>
+    <button class="btn" id="send"><span data-i18n="smm.publicChat.copy.011">Отправить</span></button>
   </div>
 </div>
 
 <script>
 const API_BASE = '/synergy.github.io/smm/api';
+const tr=(key,fallback,params={})=>{const full=key.startsWith('smm.')?key:'smm.publicChat.runtime.'+key;const value=window.SynergyPortalLanguage?.t?.(full,params);const text=value&&value!==full?value:fallback;return String(text).replace(/\{([A-Za-z0-9_.-]+)\}/g,(_,name)=>String(params[name]??'{'+name+'}'));};
+document.querySelectorAll('.suggest[data-i18n-prompt]').forEach(btn=>{const key=btn.getAttribute('data-i18n-prompt');btn.dataset.prompt=tr(key,btn.dataset.prompt);});
 const messages = document.getElementById('messages');
 const input = document.getElementById('input');
 const sendBtn = document.getElementById('send');
@@ -121,7 +126,7 @@ function addMessage(role, text, data = null) {
     const preview = JSON.stringify(data, null, 2).slice(0, 300);
     dataHtml = `<div class="msg-data"><pre style="margin:0;font-size:10px">${escapeHtml(preview)}${preview.length >= 300 ? '...' : ''}</pre></div>`;
   }
-  const time = new Date().toLocaleTimeString('ru-RU', {hour:'2-digit',minute:'2-digit'});
+  const time = new Date().toLocaleTimeString(document.documentElement.lang || 'ru-RU', {hour:'2-digit',minute:'2-digit'});
   div.innerHTML = `
     <div class="msg-avatar">${avatar}</div>
     <div class="msg-content">
@@ -179,11 +184,11 @@ async function send() {
     if (data.error || data.detail) {
       addMessage('assistant', data.error || data.detail);
     } else {
-      addMessage('assistant', data.response || 'Нет ответа', data.data);
+      addMessage('assistant', data.response || tr('noAnswer','Нет ответа'), data.data);
     }
   } catch (err) {
     hideTyping();
-    addMessage('assistant', 'Ошибка подключения: ' + err.message);
+    addMessage('assistant', tr('connectionError','Ошибка подключения: {error}',{error:err.message}));
   } finally {
     busy = false;
     sendBtn.disabled = false;
@@ -210,5 +215,6 @@ document.querySelectorAll('.suggest').forEach(btn => {
 });
 </script>
 <script defer src="/synergy.github.io/assets/synergy-premium.js"></script>
-<script defer src="/synergy.github.io/assets/synergy-premium-v88.js"></script><script defer src="/synergy.github.io/assets/synergy-atelier-v9.js"></script><script defer src="/synergy.github.io/assets/synergy-stability-v9.js"></script></body>
+<script defer src="/synergy.github.io/assets/synergy-premium-v88.js"></script><script defer src="/synergy.github.io/assets/synergy-atelier-v9.js?v=20261110-public-health"></script><script defer src="/synergy.github.io/assets/synergy-stability-v9.js"></script><script src="../../assets/portal-theme-switch.js" defer data-synergy-portal-theme-switch></script>
+</body>
 </html>

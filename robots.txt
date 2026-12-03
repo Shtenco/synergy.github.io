@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /api/
+Disallow: /deploy/releases/
+Disallow: /themes/legacy-dark/
+
+Sitemap: https://sinergychain.asia/sitemap.xml

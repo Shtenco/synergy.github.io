@@ -1,0 +1,19 @@
+{
+  "smm.busInbox.meta.title": "SYNERGY BUS · AI SMM Inbox",
+  "smm.busInbox.meta.description": "Inbox tasks from AI Financier and AI Olga are collected in one list.",
+  "smm.busInbox.copy.001": "SYNERGY BUS → AI SMM",
+  "smm.busInbox.copy.002": "Content tasks sent from AI Financier through AI Olga. Posts are published separately; this page collects ideas in one place.",
+  "smm.busInbox.placeholder.secret": "SINERGY BUS access secret",
+  "smm.busInbox.aria.secret": "SINERGY BUS access secret",
+  "smm.busInbox.copy.003": "Refresh",
+  "smm.busInbox.copy.004": "Enter the access secret, then select “Refresh”.",
+  "smm.busInbox.runtime.state.genericError": "Error",
+  "smm.busInbox.runtime.state.httpError": "HTTP {status}",
+  "smm.busInbox.runtime.state.loading": "Loading…",
+  "smm.busInbox.runtime.state.empty": "No tasks from AI Financier / AI Olga yet.",
+  "smm.busInbox.runtime.action.copy": "Copy text",
+  "smm.busInbox.runtime.action.markDone": "Mark as complete",
+  "smm.busInbox.runtime.state.done": "Completed",
+  "smm.busInbox.runtime.state.pending": "Pending",
+  "smm.busInbox.runtime.state.new": "New task"
+}

@@ -1,0 +1,19 @@
+{
+  "smm.busInbox.meta.title": "SYNERGY BUS · ЖИ СММ үчүн кириш тапшырмалар",
+  "smm.busInbox.meta.description": "ЖИ Каржыгерден жана ЖИ Ольгадан келген кириш тапшырмалар бир тизмеге чогултулган.",
+  "smm.busInbox.copy.001": "SYNERGY BUS → ЖИ СММ",
+  "smm.busInbox.copy.002": "ЖИ Каржыгерден ЖИ Ольга аркылуу жөнөтүлгөн контент тапшырмалары. Посттор өзүнчө жарыяланат; бул барак идеяларды бир жерге чогултат.",
+  "smm.busInbox.placeholder.secret": "SINERGY BUS кирүү сыры",
+  "smm.busInbox.aria.secret": "SINERGY BUS кирүү сыры",
+  "smm.busInbox.copy.003": "Жаңыртуу",
+  "smm.busInbox.copy.004": "Кирүү сырын киргизип, «Жаңыртуу» баскычын басыңыз.",
+  "smm.busInbox.runtime.state.genericError": "Ката",
+  "smm.busInbox.runtime.state.httpError": "HTTP {status}",
+  "smm.busInbox.runtime.state.loading": "Жүктөлүүдө…",
+  "smm.busInbox.runtime.state.empty": "Азырынча ЖИ Каржыгерден / ЖИ Ольгадан тапшырма жок.",
+  "smm.busInbox.runtime.action.copy": "Текстти көчүрүү",
+  "smm.busInbox.runtime.action.markDone": "Аткарылды деп белгилөө",
+  "smm.busInbox.runtime.state.done": "Аткарылды",
+  "smm.busInbox.runtime.state.pending": "Иштетүүнү күтүп жатат",
+  "smm.busInbox.runtime.state.new": "Жаңы тапшырма"
+}

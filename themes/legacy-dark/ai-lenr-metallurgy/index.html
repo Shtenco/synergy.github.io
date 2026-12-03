@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><span data-i18n="legacy.aiLenrMetallurgy.copy.001">SINERGY AI METALLURGY | Новая металлургия, AI, электрометаллургия и LENR-трансмутация</span></title>
+<meta data-i18n-content="legacy.aiLenrMetallurgy.meta.description" name="description" content="SINERGY AI METALLURGY — AI-металлургия нового поколения: электрометаллургия, редкоземельные металлы, AI-оптимизация, green steel, LENR-трансмутация как R&D-гипотеза, рынок новой металлургии и модернизация старых комбинатов.">
+<meta data-i18n-content="legacy.aiLenrMetallurgy.meta.keywords" name="keywords" content="AI metallurgy, редкоземельные металлы, новая металлургия, LENR transmutation, электрометаллургия, MMK, Severstal, Qarmet, ССГПО, green steel, rare earth metals, molten salt electrolysis">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#000000">
+<style>
+:root{
+--g:#00e664;--g3:rgba(0,230,100,.12);--g4:rgba(0,230,100,.06);
+--a:#00cfff;--a2:rgba(0,207,255,.10);
+--o:#ff8c00;--o2:rgba(255,140,0,.11);
+--y:#ffe566;--y2:rgba(255,229,102,.10);
+--red:#ff5151;--red2:rgba(255,81,81,.11);
+--p:#b987ff;--p2:rgba(185,135,255,.11);
+--steel:#b8c7d9;--steel2:rgba(184,199,217,.10);
+--blk:#000;--b1:#070707;--b2:#101010;--b3:#171717;
+--w:#fff;--w2:rgba(255,255,255,.86);--w3:rgba(255,255,255,.56);--w4:rgba(255,255,255,.25);
+--bdr:rgba(0,230,100,.2);--bdr2:rgba(255,255,255,.08);--bdr3:rgba(0,207,255,.18);
+--serif:Georgia,serif;--display:Arial Black,Impact,sans-serif;--mono:Consolas,monospace;--body:Arial,Helvetica,sans-serif;
+--r2:10px;--r3:18px
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--blk);color:var(--w);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1220px;margin:0 auto;padding:0 40px}.wide{max-width:1460px;margin:0 auto;padding:0 40px}.sec{padding:108px 0}.divider{height:1px;background:linear-gradient(90deg,transparent,var(--bdr),transparent)}
+nav{position:fixed;top:0;left:0;right:0;height:66px;z-index:999;display:flex;align-items:center;padding:0 36px;background:rgba(0,0,0,.94);border-bottom:1px solid var(--bdr);backdrop-filter:blur(24px)}
+.logo{font-size:20px;letter-spacing:4px;color:var(--g);font-weight:950;margin-right:auto;text-transform:uppercase}.logo span{color:var(--a)}
+.nav{display:flex;gap:4px;overflow:hidden}.nav a{font-size:11px;font-weight:800;color:var(--w3);padding:8px 10px;border-radius:var(--r2);transition:.2s;text-transform:uppercase;white-space:nowrap}.nav a:hover{color:var(--g);background:var(--g3)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 30px;border-radius:var(--r2);font-weight:900;font-size:14px;border:1px solid var(--bdr);transition:.25s}.cta-g{background:var(--g);color:#000}.cta-g:hover{background:#fff;transform:translateY(-2px);box-shadow:0 15px 45px rgba(0,230,100,.35)}.cta-o{color:var(--w2);background:transparent}.cta-o:hover{color:var(--g);background:var(--g3)}
+.label{font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--g);display:flex;align-items:center;gap:10px;margin-bottom:18px}.label:before{content:'';width:32px;height:1px;background:var(--g)}
+.label.a{color:var(--a)}.label.a:before{background:var(--a)}.label.o{color:var(--o)}.label.o:before{background:var(--o)}.label.y{color:var(--y)}.label.y:before{background:var(--y)}.label.red{color:var(--red)}.label.red:before{background:var(--red)}
+.h1{font-size:clamp(58px,11vw,154px);line-height:.86;letter-spacing:-2px;font-weight:950;text-transform:uppercase}.h1 em,.h2 em{color:var(--g);font-style:normal}.h1 .a,.h2 .a{color:var(--a)}.h1 .o,.h2 .o{color:var(--o)}.h1 .y,.h2 .y{color:var(--y)}.h1 .s,.h2 .s{color:var(--steel)}
+.h2{font-size:clamp(30px,5vw,62px);line-height:1.07;font-weight:950}.lead{font-size:19px;line-height:1.85;color:var(--w2);max-width:1000px}.text{font-size:15px;line-height:1.82;color:var(--w3)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.card{background:var(--b2);border:1px solid var(--bdr2);border-radius:var(--r3);padding:30px;transition:.25s;position:relative;overflow:hidden}.card:hover{border-color:var(--bdr);transform:translateY(-4px);background:linear-gradient(145deg,#111,rgba(0,230,100,.055))}
+.card.g{background:var(--g3);border-color:var(--bdr)}.card.a{background:var(--a2);border-color:var(--bdr3)}.card.o{background:var(--o2);border-color:rgba(255,140,0,.24)}.card.y{background:var(--y2);border-color:rgba(255,229,102,.22)}.card.red{background:var(--red2);border-color:rgba(255,81,81,.28)}.card.p{background:var(--p2);border-color:rgba(185,135,255,.28)}.card.s{background:var(--steel2);border-color:rgba(184,199,217,.22)}
+.k{font-size:clamp(38px,6vw,74px);color:var(--g);line-height:1;font-weight:950}.k.a{color:var(--a)}.k.o{color:var(--o)}.k.y{color:var(--y)}.k.red{color:var(--red)}.k.p{color:var(--p)}.k.s{color:var(--steel)}
+.small{font-size:12px;color:var(--w3);line-height:1.65}.title{font-size:18px;font-weight:950;color:#fff;margin:10px 0}.tag{display:inline-flex;padding:5px 12px;border-radius:999px;font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;background:var(--g3);color:var(--g);border:1px solid var(--bdr);margin-bottom:10px}.tag.a{background:var(--a2);color:var(--a);border-color:var(--bdr3)}.tag.o{background:var(--o2);color:var(--o);border-color:rgba(255,140,0,.25)}.tag.y{background:var(--y2);color:var(--y);border-color:rgba(255,229,102,.24)}.tag.red{background:var(--red2);color:var(--red);border-color:rgba(255,81,81,.28)}
+.hero{min-height:calc(100vh - 66px);padding:145px 0 86px;position:relative;overflow:hidden;display:flex;align-items:center}.hero:before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,230,100,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,230,100,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 62% at 50% 35%,black 30%,transparent 78%)}.hero:after{content:'';position:absolute;width:900px;height:900px;top:-300px;right:-220px;background:radial-gradient(circle,rgba(0,230,100,.13),transparent 70%)}.glow-blue{position:absolute;width:650px;height:650px;bottom:-240px;left:-140px;background:radial-gradient(circle,rgba(0,207,255,.08),transparent 70%)}.glow-orange{position:absolute;width:500px;height:500px;top:38%;left:34%;background:radial-gradient(circle,rgba(255,140,0,.055),transparent 70%)}.hero .wrap{position:relative;z-index:1;width:100%}.hero-line{font-family:var(--serif);font-size:clamp(20px,2.7vw,32px);line-height:1.35;color:var(--w2);font-style:italic;max-width:1060px;margin-top:24px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--bdr2);border-radius:var(--r3);overflow:hidden;margin-top:60px}.stat{padding:32px 22px;background:rgba(16,16,16,.78);border-right:1px solid var(--bdr2);position:relative}.stat:last-child{border-right:0}.stat:before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--g),transparent)}
+.mq-w{overflow:hidden;border-top:1px solid var(--bdr2);border-bottom:1px solid var(--bdr2);background:var(--b1);padding:15px 0}.mq{display:flex;gap:70px;width:max-content;animation:mq 44s linear infinite}.mq span{font-size:22px;letter-spacing:4px;color:var(--w4);white-space:nowrap;font-weight:950;text-transform:uppercase}.mq b{color:var(--g);margin-right:8px}.mq .a{color:var(--a)}.mq .o{color:var(--o)}@keyframes mq{to{transform:translateX(-50%)}}
+.list{display:grid;gap:8px;margin-top:18px}.list div{font-size:13px;color:var(--w2);padding:10px 12px;background:rgba(255,255,255,.04);border-left:2px solid var(--g);line-height:1.55}.list.a div{border-left-color:var(--a)}.list.o div{border-left-color:var(--o)}.list.red div{border-left-color:var(--red)}.list.y div{border-left-color:var(--y)}
+.matrix{border:1px solid var(--bdr);border-radius:var(--r3);padding:28px;background:radial-gradient(circle at 50% 50%,rgba(0,230,100,.1),rgba(0,0,0,.2) 55%,#050505)}.layer{padding:22px;border:1px solid var(--bdr2);border-radius:var(--r2);background:rgba(255,255,255,.035);margin-bottom:14px}.layer:last-child{margin-bottom:0}
+.flow{display:grid;grid-template-columns:1fr 46px 1fr 46px 1fr;gap:10px;align-items:center}.arrow{font-size:42px;color:var(--g);text-align:center;font-weight:950}
+.warn{background:linear-gradient(135deg,rgba(255,81,81,.12),rgba(255,140,0,.08));border:1px solid rgba(255,140,0,.25);border-radius:var(--r3);padding:26px}.ok{background:linear-gradient(135deg,rgba(0,230,100,.12),rgba(0,207,255,.07));border:1px solid var(--bdr);border-radius:var(--r3);padding:26px}
+.tablewrap{overflow:auto;border:1px solid var(--bdr2);border-radius:var(--r3);margin-top:32px}table{width:100%;border-collapse:collapse;min-width:1040px}th{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--w3);padding:14px 18px;text-align:left;background:var(--b3);border-bottom:1px solid var(--bdr2)}td{padding:13px 18px;font-size:13px;color:var(--w2);border-bottom:1px solid rgba(255,255,255,.04);vertical-align:top;line-height:1.55}tr:last-child td{border-bottom:0}td.g{color:var(--g);font-family:var(--mono);font-weight:700}td.a{color:var(--a);font-family:var(--mono);font-weight:700}td.o{color:var(--o);font-family:var(--mono);font-weight:700}td.y{color:var(--y);font-family:var(--mono);font-weight:700}td.red{color:var(--red);font-family:var(--mono);font-weight:700}.source-link{color:var(--g);border-bottom:1px solid rgba(0,230,100,.35)}
+.score{display:grid;grid-template-columns:170px 1fr 54px;gap:12px;align-items:center;margin-top:12px}.score b{font-size:12px}.track{height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}.fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--g),var(--o))}.val{font-family:var(--mono);font-size:11px;color:var(--w3);text-align:right}
+footer{padding:64px 0;border-top:1px solid var(--bdr2);color:var(--w3)}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;letter-spacing:1px}.reveal{opacity:0;transform:translateY(22px);transition:.65s}.reveal.in{opacity:1;transform:none}.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@media(max-width:1100px){.nav{display:none}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.wrap,.wide{padding:0 24px}.grid2,.grid3,.grid4,.grid5,.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}.stat{border-right:0;border-bottom:1px solid var(--bdr2)}.hero{padding-top:116px}.sec{padding:76px 0}.h1{font-size:62px}.score{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="../assets/vision.css">
+<script data-synergy-portal-theme-preflight>(function(){var r=document.documentElement,p=location.pathname.indexOf("/synergy.github.io/themes/legacy-dark/")!==-1,t="";r.dataset.portalSurface=p?"legacy":"modern";try{t=localStorage.getItem("synergy.portal.theme")||""}catch(e){}r.dataset.portalTheme=(t==="light"||t==="dark")?t:"light";r.style.colorScheme=r.dataset.portalTheme;})();</script>
+<link rel="stylesheet" href="../../../assets/portal-theme-system.css" data-synergy-portal-theme-system>
+<link rel="stylesheet" href="../../../assets/portal-theme-switch.css" data-synergy-portal-theme-controls>
+</head>
+<body>
+
+<nav>
+<a class="logo" href="#top"><span data-i18n="legacy.aiLenrMetallurgy.copy.002">SINERGY</span><span><span data-i18n="legacy.aiLenrMetallurgy.copy.003">METALLURGY</span></span></a>
+<div class="nav">
+<a href="#pain"><span data-i18n="legacy.aiLenrMetallurgy.copy.004">Боль</span></a><a href="#legacy"><span data-i18n="legacy.aiLenrMetallurgy.copy.005">Старые гиганты</span></a><a href="#market"><span data-i18n="legacy.aiLenrMetallurgy.copy.006">Рынок</span></a><a href="#electro"><span data-i18n="legacy.aiLenrMetallurgy.copy.007">Электро</span></a><a href="#lenr"><span data-i18n="legacy.aiLenrMetallurgy.copy.008">LENR</span></a><a href="#cases"><span data-i18n="legacy.aiLenrMetallurgy.copy.009">Кейсы</span></a><a href="#model"><span data-i18n="legacy.aiLenrMetallurgy.copy.010">Модель</span></a><a href="#roadmap"><span data-i18n="legacy.aiLenrMetallurgy.copy.011">Roadmap</span></a>
+</div>
+</nav>
+
+<section class="hero" id="top">
+<div class="glow-blue"></div><div class="glow-orange"></div>
+<div class="wrap">
+<div class="label reveal"><span data-i18n="legacy.aiLenrMetallurgy.copy.012">AI Metallurgy · Rare Earths · Electrometallurgy · LENR R&D · Green steel</span></div>
+<h1 class="h1 reveal d1"><em><span data-i18n="legacy.aiLenrMetallurgy.copy.013">AI</span></em><br><span class="s"><span data-i18n="legacy.aiLenrMetallurgy.copy.003">METALLURGY</span></span><br><span class="o"><span data-i18n="legacy.aiLenrMetallurgy.copy.014">NEW METALS</span></span></h1><a class="sinergy-vision-jump" href="#sinergy-story"><span data-i18n="legacy.aiLenrMetallurgy.copy.015">Возможности и путь участия</span></a>
+<p class="hero-line reveal d2"><span data-i18n="legacy.aiLenrMetallurgy.copy.016">Новая металлургия — это не просто домна и прокатный стан. Это AI‑управляемая электрометаллургия, расплавы солей, редкоземельные металлы, цифровые двойники, green steel, глубокая переработка и R&D‑контур LENR‑трансмутации как рискованная, но потенциально революционная гипотеза.</span></p>
+<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:42px" class="reveal d3"><a class="cta cta-g" href="#market"><span data-i18n="legacy.aiLenrMetallurgy.copy.017">Рынок и расчёты →</span></a><a class="cta cta-o" href="#lenr"><span data-i18n="legacy.aiLenrMetallurgy.copy.018">LENR-трансмутация</span></a></div>
+<div class="stats reveal d3">
+<div class="stat"><div class="k"><span data-i18n="legacy.aiLenrMetallurgy.copy.019">1.88B t</span></div><div class="small"><span data-i18n="legacy.aiLenrMetallurgy.copy.020">мировой выпуск стали в 2024: около 1.8846 млрд тонн</span></div></div>
+<div class="stat"><div class="k a"><span data-i18n="legacy.aiLenrMetallurgy.copy.021">7%</span></div><div class="small"><span data-i18n="legacy.aiLenrMetallurgy.copy.022">сталь даёт около 7% глобальных energy/process CO₂ emissions</span></div></div>
+<div class="stat"><div class="k o"><span data-i18n="legacy.aiLenrMetallurgy.copy.023">$4–10B</span></div><div class="small"><span data-i18n="legacy.aiLenrMetallurgy.copy.024">рынок rare earth elements/metals в разных оценках 2025–2035</span></div></div>
+<div class="stat"><div class="k y"><span data-i18n="legacy.aiLenrMetallurgy.copy.025">2×</span></div><div class="small"><span data-i18n="legacy.aiLenrMetallurgy.copy.026">IEA: спрос на rare earths в NZE к 2040 примерно удваивается</span></div></div>
+<div class="stat"><div class="k"><span data-i18n="legacy.aiLenrMetallurgy.copy.027">R&D</span></div><div class="small"><span data-i18n="legacy.aiLenrMetallurgy.copy.028">LENR-трансмутация — не доказанная промышленность, а высокорисковый научный контур</span></div></div>
+</div>
+</div>
+</section>
+
+<div class="mq-w"><div class="mq">
+<span><b><span data-i18n="legacy.aiLenrMetallurgy.copy.029">◆</span></b><span data-i18n="legacy.aiLenrMetallurgy.copy.030">AI ELECTROMETALLURGY</span></span><span><b class="a"><span data-i18n="legacy.aiLenrMetallurgy.copy.029">◆</span></b><span class="a"><span data-i18n="legacy.aiLenrMetallurgy.copy.031">RARE EARTHS</span></span></span><span><b class="o"><span data-i18n="legacy.aiLenrMetallurgy.copy.029">◆</span></b><span class="o"><span data-i18n="legacy.aiLenrMetallurgy.copy.032">MOLTEN SALT ELECTROLYSIS</span></span></span><span><b><span data-i18n="legacy.aiLenrMetallurgy.copy.029">◆</span></b><span data-i18n="legacy.aiLenrMetallurgy.copy.033">GREEN STEEL</span></span><span><b><span data-i18n="legacy.aiLenrMetallurgy.copy.029">◆</span></b><span data-i18n="legacy.aiLenrMetallurgy.copy.034">LENR TRANSMUTATION R&D</span></span><span><b class="a"><span data-i18n="legacy.aiLenrMetallurgy.copy.029">◆</span></b><span class="a"><span data-i18n="legacy.aiLenrMetallurgy.copy.035">DIGITAL TWIN FURNACES</span></span></span><span><b><span data-i18n="legacy.aiLenrMetallurgy.copy.029">◆</span></b><span data-i18n="legacy.aiLenrMetallurgy.copy.036">AI METALLURGY</span></span><span><b class="o"><span data-i18n="legacy.aiLenrMetallurgy.copy.029">◆</span></b><span class="o"><span data-i18n="legacy.aiLenrMetallurgy.copy.037">NEW METALS ECONOMY</span></span></span>
+</div></div>
+
+<section class="sec" id="pain" style="background:var(--b1)">
+<div class="wrap grid2" style="gap:78px;align-items:start">
+<div>
+<div class="label reveal"><span data-i18n="legacy.aiLenrMetallurgy.copy.038">Боль старой металлургии</span></div>
+<h2 class="h2 reveal d1"><span data-i18n="legacy.aiLenrMetallurgy.copy.039">Старая металлургия стала инфраструктурным гигантом, но технологически устаревает.</span></h2>
+<p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.aiLenrMetallurgy.copy.040">Доменно‑коксовая модель дала индустриализацию, но сегодня она сталкивается с CO₂, дорогой энергией, требованиями к green steel, износом мощностей, экологическими ограничениями, зависимостью от угля и слабой гибкостью под rare metals, высокочистые сплавы и AI‑управляемое производство.</span></p>
+</div>
+<div class="card red reveal d2">
+<div class="title"><span data-i18n="legacy.aiLenrMetallurgy.copy.041">Что ломает отрасль</span></div>
+<div class="list red">
+<div><span data-i18n="legacy.aiLenrMetallurgy.copy.042">многие комбинаты требуют модернизации коксового, доменного и экологического контуров;</span></div>
+<div><span data-i18n="legacy.aiLenrMetallurgy.copy.043">угольная металлургия становится уязвимой к carbon regulation и green procurement;</span></div>
+<div><span data-i18n="legacy.aiLenrMetallurgy.copy.044">редкоземельные металлы и магниты становятся стратегическим bottleneck;</span></div>
+<div><span data-i18n="legacy.aiLenrMetallurgy.copy.045">традиционная металлургия медленно переключается на высокочистые, малые и гибкие партии;</span></div>
+<div><span data-i18n="legacy.aiLenrMetallurgy.copy.046">AI, электролиз и цифровые двойники дают шанс строить “микрофабрики металлов”, а не только гигантские комбинаты.</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="legacy">
+<div class="wide">
+<div class="label red reveal"><span data-i18n="legacy.aiLenrMetallurgy.copy.047">Legacy giants · модернизация неизбежна</span></div>
+<h2 class="h2 reveal d1"><span data-i18n="legacy.aiLenrMetallurgy.copy.048">ММК, Северсталь, ССГПО, Qarmet/Карагандинский меткомбинат — это не “плохие заводы”. Это символ старой индустриальной базы, которую рынок заставляет обновляться.</span></h2>
+<p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.aiLenrMetallurgy.copy.049">Мы не атакуем конкретные предприятия. Мы показываем системный факт: если гиганты сами инвестируют миллиарды в модернизацию, декарбонизацию, безопасность, coke/ blast furnace обновления и экологию — значит старая модель достигла предела и требует нового технологического слоя.</span></p>
+<div class="tablewrap reveal d3">
+<table>
+<tr><th><span data-i18n="legacy.aiLenrMetallurgy.copy.050">Игрок</span></th><th><span data-i18n="legacy.aiLenrMetallurgy.copy.051">Что видно из открытых данных</span></th><th><span data-i18n="legacy.aiLenrMetallurgy.copy.052">Вывод для AI Metallurgy</span></th><th><span data-i18n="legacy.aiLenrMetallurgy.copy.053">Источник</span></th></tr>
+<tr><td class="g"><span data-i18n="legacy.aiLenrMetallurgy.copy.054">ММК</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.055">В отчётности ММК указывалось, что запуск coke oven battery №12 позволит постепенно вывести obsolete facilities; также компания ремонтировала доменные печи.</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.056">Даже крупный лидер вынужден обновлять устаревающие узлы. AI Metallurgy должна строиться как next layer, а не косметический ремонт домны.</span></td><td><a class="source-link" href="https://mmk.ru/upload/iblock/bbe/ob627dajsrjjg95gjty21f12o3qgaytd/godovoy-otchet-angl.pdf" target="_blank"><span data-i18n="legacy.aiLenrMetallurgy.copy.057">MMK annual report</span></a></td></tr>
+<tr><td class="a"><span data-i18n="legacy.aiLenrMetallurgy.copy.058">Северсталь</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.059">Северсталь публикует стратегию устойчивой металлургии и integrated reports; отраслевой pressure — decarbonisation, efficiency, new steel products.</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.060">Даже сильные российские игроки вынуждены идти в green / sustainable metallurgy, цифровизацию и энергоэффективность.</span></td><td><a class="source-link" href="https://severstal.com/eng/ir/indicators-reporting/annual-reports/" target="_blank"><span data-i18n="legacy.aiLenrMetallurgy.copy.061">Severstal reports</span></a></td></tr>
+<tr><td class="o"><span data-i18n="legacy.aiLenrMetallurgy.copy.062">Qarmet / Караганда</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.063">После смены контроля заявлялись инвестиции около $1.3B на модернизацию и safety на первом этапе.</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.064">Карагандинский меткомбинат показывает классическую проблему: гигантский актив требует не только денег, но и смены технологического мышления.</span></td><td><a class="source-link" href="https://astanatimes.com/2023/12/kazakhstan-to-invest-in-modernization-of-karagandy-metallurgical-plant/" target="_blank"><span data-i18n="legacy.aiLenrMetallurgy.copy.065">Astana Times</span></a></td></tr>
+<tr><td class="y"><span data-i18n="legacy.aiLenrMetallurgy.copy.066">ССГПО / ERG</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.067">ССГПО — крупнейший железорудный актив Казахстана с мощностью около 40 Mt iron ore/year, важный supply chain для металлургии.</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.068">Рудная база — это сила, но future value создаётся там, где руда превращается в high-value металлы, порошки, магниты, сплавы и green chains.</span></td><td><a class="source-link" href="https://www.erg.kz/files/redesign/about/contribution_first_en.pdf" target="_blank"><span data-i18n="legacy.aiLenrMetallurgy.copy.069">ERG contribution</span></a></td></tr>
+</table>
+</div>
+<div class="warn reveal d3" style="margin-top:30px">
+<div class="title"><span data-i18n="legacy.aiLenrMetallurgy.copy.070">Формулировка без юридического риска</span></div>
+<p class="text"><span data-i18n="legacy.aiLenrMetallurgy.copy.071">Мы не утверждаем, что эти компании “умирают”. Мы утверждаем, что их legacy‑модель — домна, кокс, уголь, высокие выбросы, тяжёлый CAPEX, сложная модернизация — становится менее гибкой по сравнению с AI‑электрометаллургией, green steel, high‑purity metals, rare earth processing и цифровыми мини‑заводами.</span></p>
+</div>
+</div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="market" style="background:var(--b1)">
+<div class="wide">
+<div class="label o reveal"><span data-i18n="legacy.aiLenrMetallurgy.copy.072">Market calculation</span></div>
+<h2 class="h2 reveal d1"><span data-i18n="legacy.aiLenrMetallurgy.copy.073">Рынок новой металлургии — это не один рынок. Это сталь, green steel, rare earths, электролиз, переработка и AI‑фабрики металлов.</span></h2>
+<div class="grid3" style="margin-top:44px">
+<div class="card g reveal"><div class="k"><span data-i18n="legacy.aiLenrMetallurgy.copy.074">1.884B</span></div><div class="title"><span data-i18n="legacy.aiLenrMetallurgy.copy.075">тонн стали / год</span></div><p class="small"><span data-i18n="legacy.aiLenrMetallurgy.copy.076">Мировое производство crude steel в 2024 оценивается около 1.8846 млрд тонн. Даже 1% технологического сдвига — это десятки миллионов тонн.</span></p></div>
+<div class="card a reveal d1"><div class="k a"><span data-i18n="legacy.aiLenrMetallurgy.copy.077">2.6–2.8Gt</span></div><div class="title"><span data-i18n="legacy.aiLenrMetallurgy.copy.078">CO₂ / год</span></div><p class="small"><span data-i18n="legacy.aiLenrMetallurgy.copy.079">IEA/IRENA указывают, что сталь даёт около 7% глобальных energy/process CO₂ emissions.</span></p></div>
+<div class="card o reveal d2"><div class="k o"><span data-i18n="legacy.aiLenrMetallurgy.copy.025">2×</span></div><div class="title"><span data-i18n="legacy.aiLenrMetallurgy.copy.080">rare earth demand</span></div><p class="small"><span data-i18n="legacy.aiLenrMetallurgy.copy.081">IEA NZE: спрос на rare earth elements примерно удваивается к 2040.</span></p></div>
+</div>
+<div class="tablewrap reveal d2">
+<table>
+<tr><th><span data-i18n="legacy.aiLenrMetallurgy.copy.082">Сегмент</span></th><th><span data-i18n="legacy.aiLenrMetallurgy.copy.083">База рынка</span></th><th><span data-i18n="legacy.aiLenrMetallurgy.copy.084">2030–2040 драйвер</span></th><th><span data-i18n="legacy.aiLenrMetallurgy.copy.085">Где SINERGY AI METALLURGY</span></th></tr>
+<tr><td class="g"><span data-i18n="legacy.aiLenrMetallurgy.copy.086">Сталь</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.087">1.88 млрд тонн/год crude steel</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.088">декарбонизация, EAF, DRI, green procurement, AI efficiency</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.089">цифровые двойники, оптимизация печей, AI energy, green steel scoring</span></td></tr>
+<tr><td class="a"><span data-i18n="legacy.aiLenrMetallurgy.copy.090">Green steel</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.091">растущий сегмент с большим разбросом оценок</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.092">авто, строительство, carbon border, ESG procurement</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.093">AI‑управляемый переход от домны к EAF/DRI/electro metallurgy</span></td></tr>
+<tr><td class="o"><span data-i18n="legacy.aiLenrMetallurgy.copy.094">Rare earths</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.095">примерно $4–18B по разным методологиям 2024–2025</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.096">EV, wind, defense, robotics, magnets, electronics</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.097">molten salt electrolysis, recycling, AI separation, LENR‑R&D</span></td></tr>
+<tr><td class="y"><span data-i18n="legacy.aiLenrMetallurgy.copy.098">Electrometallurgy</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.099">алюминий, медь, никель, цинк, rare earths</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.100">дешёвая энергия + чистота + автоматизация</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.101">AI‑электролизёры, salt chemistry, cathode/anode optimization</span></td></tr>
+<tr><td class="red"><span data-i18n="legacy.aiLenrMetallurgy.copy.102">LENR transmutation</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.103">пока нет промышленного рынка</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.104">если реплицируется — новый класс производства элементов</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.105">R&D‑контур: проверки, масс‑спектрометрия, ICP‑MS, isotopic fingerprint</span></td></tr>
+</table>
+</div>
+<div class="ok reveal d3" style="margin-top:30px">
+<div class="title"><span data-i18n="legacy.aiLenrMetallurgy.copy.106">Простой расчёт opportunity</span></div>
+<p class="lead"><span data-i18n="legacy.aiLenrMetallurgy.copy.107">Если AI‑металлургия снижает energy/material losses хотя бы на 1–2% в части металлургической цепочки — экономический эффект может измеряться миллиардами долларов. Если rare earth processing получает локальную цепочку магнитов, сплавов и переработки — это уже не сырьевой бизнес, а стратегический технологический слой.</span></p>
+</div>
+</div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="electro">
+<div class="wrap">
+<div class="label a reveal"><span data-i18n="legacy.aiLenrMetallurgy.copy.108">Electrometallurgy · Почему это похоже на электролиз</span></div>
+<h2 class="h2 reveal d1"><span data-i18n="legacy.aiLenrMetallurgy.copy.109">Новая металлургия по логике ближе к электролизному производству: энергия управляет переносом ионов, структурами и чистотой металла.</span></h2>
+<p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.aiLenrMetallurgy.copy.110">Алюминий уже более века производится через электролиз: Hall–Héroult растворяет alumina в molten cryolite и восстанавливает алюминий на катоде. Rare earth metals также получают через molten salt electrolysis: rare earth oxides/fluorides, расплав солей, анод/катод, контролируемая температура, ток, атмосфера и химия ячейки.</span></p>
+<div class="flow reveal d2" style="margin-top:42px">
+<div class="card"><div class="k"><span data-i18n="legacy.aiLenrMetallurgy.copy.111">ORE / OXIDE</span></div><div class="title"><span data-i18n="legacy.aiLenrMetallurgy.copy.112">Сырьё</span></div><p class="small"><span data-i18n="legacy.aiLenrMetallurgy.copy.113">оксид, соль, концентрат, recycling stream, magnet waste</span></p></div>
+<div class="arrow"><span data-i18n="legacy.aiLenrMetallurgy.copy.114">→</span></div>
+<div class="card a"><div class="k a"><span data-i18n="legacy.aiLenrMetallurgy.copy.115">ELECTROLYTE</span></div><div class="title"><span data-i18n="legacy.aiLenrMetallurgy.copy.116">Расплав / раствор</span></div><p class="small"><span data-i18n="legacy.aiLenrMetallurgy.copy.117">fluoride/chloride molten salt, температура, атмосфера, анод/катод</span></p></div>
+<div class="arrow"><span data-i18n="legacy.aiLenrMetallurgy.copy.114">→</span></div>
+<div class="card g"><div class="k"><span data-i18n="legacy.aiLenrMetallurgy.copy.118">METAL</span></div><div class="title"><span data-i18n="legacy.aiLenrMetallurgy.copy.119">Металл</span></div><p class="small"><span data-i18n="legacy.aiLenrMetallurgy.copy.120">восстановление на катоде, сплав, чистота, контроль примесей</span></p></div>
+</div>
+<div class="grid3" style="margin-top:32px">
+<div class="card g reveal"><span class="tag"><span data-i18n="legacy.aiLenrMetallurgy.copy.121">Aluminium analogy</span></span><div class="title"><span data-i18n="legacy.aiLenrMetallurgy.copy.122">Hall–Héroult</span></div><p class="text"><span data-i18n="legacy.aiLenrMetallurgy.copy.123">Промышленный алюминий — пример того, как электричество превращает оксид в металл через molten salt cell.</span></p></div>
+<div class="card a reveal d1"><span class="tag a"><span data-i18n="legacy.aiLenrMetallurgy.copy.124">Rare earth electrolysis</span></span><div class="title"><span data-i18n="legacy.aiLenrMetallurgy.copy.125">Nd, Pr, Dy, La, Ce</span></div><p class="text"><span data-i18n="legacy.aiLenrMetallurgy.copy.126">Редкоземельные металлы и сплавы производятся через fluoride/chloride molten salt electrolysis, где AI может оптимизировать ток, температуру, электрод, состав соли и feeding.</span></p></div>
+<div class="card o reveal d2"><span class="tag o"><span data-i18n="legacy.aiLenrMetallurgy.copy.127">AI layer</span></span><div class="title"><span data-i18n="legacy.aiLenrMetallurgy.copy.128">AI electrolyte brain</span></div><p class="text"><span data-i18n="legacy.aiLenrMetallurgy.copy.129">AI‑модель может управлять процессом как “автопилот”: current efficiency, recovery, corrosion, gas emissions, cathode morphology, energy per kg.</span></p></div>
+</div>
+</div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="lenr" style="background:var(--b1)">
+<div class="wide">
+<div class="label red reveal"><span data-i18n="legacy.aiLenrMetallurgy.copy.130">LENR transmutation · честный R&D-контур</span></div>
+<h2 class="h2 reveal d1"><span data-i18n="legacy.aiLenrMetallurgy.copy.131">Создание редкоземельных металлов через холодный синтез нельзя честно назвать доказанной промышленной технологией. Но реальные исследования по LENR‑трансмутации существуют.</span></h2>
+<p class="lead reveal d2" style="margin-top:24px"><span data-i18n="legacy.aiLenrMetallurgy.copy.132">Правильная подача: не “мы уже производим редкоземы из воздуха”, а “мы строим AI‑R&D‑контур для проверки низкоэнергетической трансмутации элементов”. Если эффект подтверждается воспроизводимо, это становится металлургией нового класса: не extractive metallurgy, а nuclear‑assisted element engineering.</span></p>
+<div class="matrix reveal d2" style="margin-top:44px">
+<div class="layer">
+<div class="label"><span data-i18n="legacy.aiLenrMetallurgy.copy.133">LENR hypothesis stack</span></div>
+<div class="grid4">
+<div><div class="title"><span data-i18n="legacy.aiLenrMetallurgy.copy.134">Матрица</span></div><p class="small"><span data-i18n="legacy.aiLenrMetallurgy.copy.135">Pd/CaO/Pd, Ti/Er deuterides, nano‑structured films, дефекты решётки</span></p></div>
+<div><div class="title"><span data-i18n="legacy.aiLenrMetallurgy.copy.136">Топливо</span></div><p class="small"><span data-i18n="legacy.aiLenrMetallurgy.copy.137">deuterium / hydrogen loading, permeation, plasma/electron/gamma stimuli</span></p></div>
+<div><div class="title"><span data-i18n="legacy.aiLenrMetallurgy.copy.138">Сигнал</span></div><p class="small"><span data-i18n="legacy.aiLenrMetallurgy.copy.139">isotopic anomalies, transmutation products, excess heat, neutron/gamma traces</span></p></div>
+<div><div class="title"><span data-i18n="legacy.aiLenrMetallurgy.copy.140">Проверка</span></div><p class="small"><span data-i18n="legacy.aiLenrMetallurgy.copy.141">ICP‑MS, TOF‑SIMS, XRF, gamma spectroscopy, blind controls, replication</span></p></div>
+</div>
+</div>
+<div class="layer">
+<div class="label o"><span data-i18n="legacy.aiLenrMetallurgy.copy.142">Not proof yet</span></div>
+<p class="text"><span data-i18n="legacy.aiLenrMetallurgy.copy.143">Индустриального доказательства “производства редкоземельных металлов холодным синтезом” нет. Но есть публикации и кейсы по transmutation claims — Mitsubishi Heavy Industries / Iwamura, Toyota replication reports, NASA lattice confinement fusion. Поэтому SINERGY может позиционировать это как high‑risk / high‑upside R&D, а не как готовый товар.</span></p>
+</div>
+</div>
+<div class="warn reveal d3" style="margin-top:30px">
+<div class="title"><span data-i18n="legacy.aiLenrMetallurgy.copy.144">Почему это НЕ “то же самое” физически, но похоже экономически на электролиз</span></div>
+<p class="text"><span data-i18n="legacy.aiLenrMetallurgy.copy.145">Электролиз меняет химическое состояние и восстанавливает ионы до металла. LENR‑трансмутация, если подтверждается, меняет ядро элемента — это принципиально другой физический уровень. Но для экономики производства логика похожа: есть ячейка, энергия, материал, среда, режим, контролируемый выход, анализ продукта и оптимизация процесса. Поэтому на сайте это корректно назвать “electro‑nuclear metallurgy R&D”, а не обычным электролизом.</span></p>
+</div>
+</div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="cases">
+<div class="wide">
+<div class="label y reveal"><span data-i18n="legacy.aiLenrMetallurgy.copy.146">World research cases</span></div>
+<h2 class="h2 reveal d1"><span data-i18n="legacy.aiLenrMetallurgy.copy.147">Реальные исследовательские кейсы: не маркетинг, а точки опоры для R&D‑дорожной карты.</span></h2>
+<div class="tablewrap reveal d2">
+<table>
+<tr><th><span data-i18n="legacy.aiLenrMetallurgy.copy.148">Кейс</span></th><th><span data-i18n="legacy.aiLenrMetallurgy.copy.149">Что заявлялось / исследовалось</span></th><th><span data-i18n="legacy.aiLenrMetallurgy.copy.150">Почему важно</span></th><th><span data-i18n="legacy.aiLenrMetallurgy.copy.053">Источник</span></th></tr>
+<tr><td class="g"><span data-i18n="legacy.aiLenrMetallurgy.copy.151">Mitsubishi Heavy Industries / Y. Iwamura</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.152">Transmutation in nano‑structured Pd/CaO multilayer films during D₂ permeation; reported Cs→Pr, Ba→Sm, Sr→Mo in MHI materials.</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.153">Самый сильный кейс для идеи “rare earth via transmutation”, но требует независимых современных replication standards.</span></td><td><a class="source-link" href="https://www.mhi.com/technology/review/sites/g/files/jwhtju2326/files/tr/pdf/e524/e524106.pdf" target="_blank"><span data-i18n="legacy.aiLenrMetallurgy.copy.154">MHI Review</span></a></td></tr>
+<tr><td class="a"><span data-i18n="legacy.aiLenrMetallurgy.copy.155">Toyota Central R&D / SPring‑8 confirmations</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.156">В публикациях Iwamura упоминается подтверждение Pr signals Toyota Central R&D Labs с использованием synchrotron X‑ray at SPring‑8 и TOF‑SIMS.</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.157">Показывает, что тема не ограничивалась “гаражными” опытами; участвовали корпоративные R&D и сильные измерительные инструменты.</span></td><td><a class="source-link" href="https://jcmns.org/article/72192-observation-of-low-energy-nuclear-transmutation-reactions.pdf" target="_blank"><span data-i18n="legacy.aiLenrMetallurgy.copy.158">Iwamura 2011</span></a></td></tr>
+<tr><td class="o"><span data-i18n="legacy.aiLenrMetallurgy.copy.159">NASA Glenn / Lattice Confinement Fusion</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.160">NASA описывает Lattice Confinement Fusion: deuterium confined in metal lattice, fusion reactions under specific stimuli.</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.161">NASA не доказывает промышленную редкоземельную трансмутацию, но легитимизирует research direction: nuclear reactions in metal lattices.</span></td><td><a class="source-link" href="https://www.nasa.gov/glenn/glenn-expertise-space-exploration/lattice-confinement-fusion/" target="_blank"><span data-i18n="legacy.aiLenrMetallurgy.copy.162">NASA LCF</span></a></td></tr>
+<tr><td class="y"><span data-i18n="legacy.aiLenrMetallurgy.copy.163">NASA NTRS 2024</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.164">LCF / LCF‑fast‑fission presentations and papers by NASA Glenn associated researchers.</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.165">Важно для R&D-навигации: современные NASA-linked материалы показывают, какие diagnostics и nuclear signals отслеживать.</span></td><td><a class="source-link" href="https://ntrs.nasa.gov/citations/20240015941" target="_blank"><span data-i18n="legacy.aiLenrMetallurgy.copy.166">NASA NTRS</span></a></td></tr>
+<tr><td class="red"><span data-i18n="legacy.aiLenrMetallurgy.copy.167">CMNS / LENR reviews</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.168">Обзоры фиксируют много transmutation/isotope anomaly claims, но также подчёркивают сложность репликации и отсутствие общей теории.</span></td><td><span data-i18n="legacy.aiLenrMetallurgy.copy.169">Это защищает сайт от ложного “доказано”: мы показываем, что это high‑risk frontier science.</span></td><td><a class="source-link" href="https://jcmns.org/article/72589-input-stimuli-and-output-signals-for-lenr-experiments.pdf" target="_blank"><span data-i18n="legacy.aiLenrMetallurgy.copy.170">JCMNS review</span></a></td></tr>
+</table>
+</div>
+</div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="model" style="background:var(--b1)">
+<div class="wide">
+<div class="label reveal"><span data-i18n="legacy.aiLenrMetallurgy.copy.171">SINERGY AI Metallurgy Architecture</span></div>
+<h2 class="h2 reveal d1"><span data-i18n="legacy.aiLenrMetallurgy.copy.172">Архитектура продукта: от старой руды к новой AI‑фабрике металлов.</span></h2>
+<div class="flow reveal d2" style="margin-top:42px">
+<div class="card"><div class="k"><span data-i18n="legacy.aiLenrMetallurgy.copy.173">RAW</span></div><div class="title"><span data-i18n="legacy.aiLenrMetallurgy.copy.174">Руда / лом / tailings</span></div><p class="small"><span data-i18n="legacy.aiLenrMetallurgy.copy.175">ССГПО, Qarmet, scrap, slag, magnet waste, хвосты</span></p></div>
+<div class="arrow"><span data-i18n="legacy.aiLenrMetallurgy.copy.114">→</span></div>
+<div class="card a"><div class="k a"><span data-i18n="legacy.aiLenrMetallurgy.copy.013">AI</span></div><div class="title"><span data-i18n="legacy.aiLenrMetallurgy.copy.176">Digital twin</span></div><p class="small"><span data-i18n="legacy.aiLenrMetallurgy.copy.177">chemistry, furnace, electrolyte, current, gas, slag, emissions</span></p></div>
+<div class="arrow"><span data-i18n="legacy.aiLenrMetallurgy.copy.114">→</span></div>
+<div class="card g"><div class="k"><span data-i18n="legacy.aiLenrMetallurgy.copy.118">METAL</span></div><div class="title"><span data-i18n="legacy.aiLenrMetallurgy.copy.178">High‑value metals</span></div><p class="small"><span data-i18n="legacy.aiLenrMetallurgy.copy.179">green steel, ferroalloys, powders, REE, magnets, alloys</span></p></div>
+</div>
+<div class="grid4" style="margin-top:36px">
+<div class="card g reveal"><span class="tag"><span data-i18n="legacy.aiLenrMetallurgy.copy.180">Layer 1</span></span><div class="title"><span data-i18n="legacy.aiLenrMetallurgy.copy.181">AI металлургический аудит</span></div><p class="text"><span data-i18n="legacy.aiLenrMetallurgy.copy.182">Анализ печей, энергии, шлака, газа, scrap, углерода, потерь и bottlenecks.</span></p></div>
+<div class="card a reveal d1"><span class="tag a"><span data-i18n="legacy.aiLenrMetallurgy.copy.183">Layer 2</span></span><div class="title"><span data-i18n="legacy.aiLenrMetallurgy.copy.184">Электролиз / расплавы</span></div><p class="text"><span data-i18n="legacy.aiLenrMetallurgy.copy.185">Molten salts, electrowinning, electrorefining, rare earth metal production.</span></p></div>
+<div class="card o reveal d2"><span class="tag o"><span data-i18n="legacy.aiLenrMetallurgy.copy.186">Layer 3</span></span><div class="title"><span data-i18n="legacy.aiLenrMetallurgy.copy.187">Rare earth chain</span></div><p class="text"><span data-i18n="legacy.aiLenrMetallurgy.copy.188">NdPr, Dy, Tb, magnets, recycling, separation, metal/alloy production.</span></p></div>
+<div class="card red reveal d3"><span class="tag red"><span data-i18n="legacy.aiLenrMetallurgy.copy.189">Layer 4</span></span><div class="title"><span data-i18n="legacy.aiLenrMetallurgy.copy.190">LENR R&D</span></div><p class="text"><span data-i18n="legacy.aiLenrMetallurgy.copy.191">High‑risk frontier: проверка трансмутации через строгие diagnostics и replication.</span></p></div>
+</div>
+</div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="roadmap">
+<div class="wrap">
+<div class="label o reveal"><span data-i18n="legacy.aiLenrMetallurgy.copy.011">Roadmap</span></div>
+<h2 class="h2 reveal d1"><span data-i18n="legacy.aiLenrMetallurgy.copy.192">Не “сразу завод будущего”. Сначала доказуемые модули: AI‑аудит, электролиз, rare earth recycling, затем LENR‑R&D.</span></h2>
+<div class="grid4" style="margin-top:42px">
+<div class="card reveal"><div class="k"><span data-i18n="legacy.aiLenrMetallurgy.copy.193">01</span></div><div class="title"><span data-i18n="legacy.aiLenrMetallurgy.copy.194">AI Metallurgy Audit</span></div><p class="small"><span data-i18n="legacy.aiLenrMetallurgy.copy.195">цифровой twin старого комбината: энергия, CO₂, потери, шлак, scrap, bottlenecks, modernization map</span></p></div>
+<div class="card reveal d1"><div class="k a"><span data-i18n="legacy.aiLenrMetallurgy.copy.196">02</span></div><div class="title"><span data-i18n="legacy.aiLenrMetallurgy.copy.197">Electro Lab</span></div><p class="small"><span data-i18n="legacy.aiLenrMetallurgy.copy.198">малая электрометаллургическая ячейка: molten salt, cathode/anode, current efficiency, metal purity</span></p></div>
+<div class="card reveal d2"><div class="k o"><span data-i18n="legacy.aiLenrMetallurgy.copy.199">03</span></div><div class="title"><span data-i18n="legacy.aiLenrMetallurgy.copy.200">Rare Earth Pilot</span></div><p class="small"><span data-i18n="legacy.aiLenrMetallurgy.copy.201">recycling NdFeB magnets / rare earth oxides / chloride-fluoride routes / AI separation</span></p></div>
+<div class="card red reveal d3"><div class="k red"><span data-i18n="legacy.aiLenrMetallurgy.copy.202">04</span></div><div class="title"><span data-i18n="legacy.aiLenrMetallurgy.copy.203">LENR Transmutation Lab</span></div><p class="small"><span data-i18n="legacy.aiLenrMetallurgy.copy.204">наноструктурированные films, deuterium permeation, controls, ICP-MS, TOF-SIMS, XRF, blind replication</span></p></div>
+</div>
+<div class="ok reveal d2" style="margin-top:32px">
+<div class="title"><span data-i18n="legacy.aiLenrMetallurgy.copy.205">Инвесторская логика</span></div>
+<p class="lead"><span data-i18n="legacy.aiLenrMetallurgy.copy.206">Сначала монетизируются практичные модули: AI‑аудит металлургии, энергоэффективность, электролиз, rare earth recycling и pilot cells. LENR‑трансмутация остаётся “moonshot”: если сработает — создаёт новый рынок; если нет — экосистема всё равно имеет рабочий metallurgy stack.</span></p>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="wrap foot"><div><span data-i18n="legacy.aiLenrMetallurgy.copy.207">© 2026 SINERGY AI METALLURGY · New metals economy</span></div><div><span data-i18n="legacy.aiLenrMetallurgy.copy.208">AI · Electrometallurgy · Rare Earths · Green Steel · LENR R&D</span></div></div>
+</footer>
+<script>
+const obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}});},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+
+<section class="sinergy-vision" id="sinergy-vision" aria-labelledby="sinergy-vision-title">
+  <h2 id="sinergy-vision-title"><span data-i18n="legacy.aiLenrMetallurgy.copy.209">Металлургия, где гипотезы проходят независимую проверку</span></h2>
+  <p class="sinergy-vision-intro"><span data-i18n="legacy.aiLenrMetallurgy.copy.210">Инженер может отделить практическую экономию энергии от экспериментальных эффектов и решить, что стоит испытать дальше.</span></p>
+  <div class="sinergy-story" id="sinergy-story">
+    <h3><span data-i18n="legacy.aiLenrMetallurgy.copy.211">Промышленность получает пространство для новых решений</span></h3>
+    <p><span data-i18n="legacy.aiLenrMetallurgy.copy.212">Мечта этого направления — металлургия, которая точнее использует сырьё и энергию, быстрее осваивает полезные материалы и оставляет команде больше возможностей для инженерного поиска. Производственный опыт соединяется с моделированием, а перспективная идея получает путь к испытанию на конкретном процессе.</span></p>
+    <p><span data-i18n="legacy.aiLenrMetallurgy.copy.213">Сотрудничество лаборатории и предприятия особенно ценно, когда обе стороны понимают критерии успеха. Исследователь видит реальную задачу, инженер получает воспроизводимые данные, заказчик может оценить качество материала и затраты на его выпуск.</span></p>
+    <p class="sinergy-story-invitation"><span data-i18n="legacy.aiLenrMetallurgy.copy.214">Выберите процесс, улучшение которого заметно повлияет на себестоимость или качество вашей продукции.</span></p>
+  </div>
+  <div class="sinergy-vision-grid">
+    <div><h3><span data-i18n="legacy.aiLenrMetallurgy.copy.215">Как это работает на практике</span></h3><p><span data-i18n="legacy.aiLenrMetallurgy.copy.216">Возьмите один электрометаллургический процесс и зафиксируйте исходный материальный и энергетический баланс. Эксперименты LENR оценивайте по заранее согласованному протоколу.</span></p></div>
+    <div><h3><span data-i18n="legacy.aiLenrMetallurgy.copy.217">Что проверять</span></h3><p><span data-i18n="legacy.aiLenrMetallurgy.copy.218">Сравните выход годного материала, энергозатраты и погрешность измерений. Для экспериментального эффекта запросите независимое воспроизведение.</span></p></div>
+  </div>
+  <div class="sinergy-vision-depth">
+    <div class="sinergy-vision-outcome"><h3><span data-i18n="legacy.aiLenrMetallurgy.copy.219">Как выглядит результат</span></h3><p><span data-i18n="legacy.aiLenrMetallurgy.copy.220">Производство выбирает улучшение, которое можно повторить на линии и оценить в себестоимости. Лаборатория ведёт экспериментальные гипотезы отдельным протоколом с исходными измерениями.</span></p></div>
+    <div class="sinergy-vision-detail"><h3><span data-i18n="legacy.aiLenrMetallurgy.copy.221">Что показать на примере</span></h3><p><span data-i18n="legacy.aiLenrMetallurgy.copy.222">Для плавки опишите состав сырья, границы энергобаланса, число прогонов и контроль качества продукта. Для LENR заранее задайте измерительный порог, калибровку и условия независимого повтора.</span></p></div>
+    <div class="sinergy-vision-detail"><h3><span data-i18n="legacy.aiLenrMetallurgy.copy.223">На чём держится доверие</span></h3><p><span data-i18n="legacy.aiLenrMetallurgy.copy.224">Сопоставьте выход годного металла и энергию на тонну при равном качестве. При публикации экспериментального результата приложите погрешность, исходные журналы и результаты контрольных прогонов.</span></p></div>
+  </div>
+  <a class="sinergy-vision-link" href="../electro/index.html"><span data-i18n="legacy.aiLenrMetallurgy.copy.225">Изучить энергетическую сторону</span></a>
+</section>
+<script src="../../../assets/portal-language.js" defer data-synergy-portal-language></script>
+<script src="../../../assets/portal-theme-switch.js" defer data-synergy-portal-theme-switch></script>
+</body>
+</html>

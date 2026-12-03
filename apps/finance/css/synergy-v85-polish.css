@@ -1,0 +1,110 @@
+/* SYNERGY Finance 8.5 — Light UI, coherent across modules. Presentation-only. */
+:root {--sy85-bg:#f7faf8;--sy85-paper:#fff;--sy85-text:#193326;--sy85-muted:#6d8374;--sy85-stroke:#dce9e0;--sy85-green:#16834e;--sy85-green-subtle:#edf8f1;color-scheme:light}
+html,body{max-width:100%;overflow-x:hidden;background:var(--sy85-bg)!important}
+.app-shell{max-width:100%;min-width:0}
+/* The COMPLETE Personal Capital menu belongs on the right; no duplicate NEXT application. */
+@media(min-width:761px){
+ .sidebar{left:auto!important;right:0!important;inset:0 0 0 auto!important;width:248px!important;max-height:100dvh;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;padding:18px 13px 22px!important;background:#fff!important;border-right:0!important;border-left:1px solid var(--sy85-stroke)!important}
+ .sidebar .side-brand{flex:0 0 auto;margin-bottom:14px}
+ .sidebar .side-nav{flex:0 0 auto;gap:3px}
+ .sidebar .side-nav button{min-height:41px!important;font-size:12px!important;padding:7px 10px!important;border-radius:12px!important}
+ .sidebar .side-nav.secondary{margin-top:10px!important;padding-top:10px;border-top:1px solid var(--sy85-stroke)}
+ .sidebar .sidebar-insight{margin:12px 0 5px;padding:12px}
+ .topbar{left:0!important;right:248px!important;padding-left:24px!important}
+ .main{margin-left:0!important;margin-right:248px!important;min-width:0!important;padding:100px clamp(15px,2.1vw,30px) 42px!important}
+}
+.side-nav-heading{color:#819a88;font-weight:800;font-size:9px;letter-spacing:.12em;margin:4px 12px 10px}
+@media(max-width:760px){.side-nav-heading{display:none}.main{max-width:100%;overflow-x:clip}.bottom-nav{z-index:72}}
+/* Compact, accessible light controls; no harsh black/fluorescent-green pills. */
+.btn.primary,.button.primary,.investments-v5 .inv-btn.primary,.mw-primary{background:#16834e!important;color:#fff!important;border:1px solid #16834e!important;box-shadow:0 4px 12px rgba(22,131,78,.10)!important}
+.btn.ghost,.btn:not(.primary):not(.danger),.filter-chip,.toolbar button,.search-field,.command-tabs button:not(.active),.capital-tabs button:not(.active),.capital-range-switch button:not(.active){background:#fff!important;color:#2d5940!important;border:1px solid var(--sy85-stroke)!important;box-shadow:none!important}
+button:hover{filter:brightness(.985)}
+/* Filter row and category search */
+[data-page="transactions"] .toolbar{display:flex;flex-wrap:wrap;gap:10px;padding:13px;background:#fff!important;border:1px solid var(--sy85-stroke)!important}
+[data-page="transactions"] .search-field{display:flex;align-items:center;gap:8px;flex:1 1 230px;padding:8px 12px;min-height:46px;border-radius:13px;min-width:0}
+[data-page="transactions"] .search-field span{color:#72927e!important;font-size:23px}
+[data-page="transactions"] .search-field input{flex:1;min-width:0;background:#fff!important;border:0!important;color:#1c3b2c!important;outline:none!important;box-shadow:none!important;font-size:13px}
+[data-page="transactions"] .toolbar select{max-width:100%;min-width:120px;background:#fff!important;color:#245339!important;border:1px solid var(--sy85-stroke)!important;border-radius:12px;padding:10px}
+/* Responsive core capital blocks — no horizontal overflows */
+.capital-hero,.capital-total-live,.allocation,#allocationChart,.capital-live-chart,.capital-plot-shell,.capital-svg-pane{min-width:0!important;max-width:100%!important}
+.capital-hero{grid-template-columns:minmax(0,1fr)!important;align-items:stretch!important}
+.capital-total-live{min-height:unset!important;overflow:hidden!important}
+.capital-live-chart{height:auto!important;min-height:270px!important;overflow:visible!important;margin:3px 0 8px!important}
+.capital-svg-pane{overflow:hidden!important}
+.capital-svg-pane svg{width:100%!important;max-width:100%!important;min-height:240px!important;overflow:hidden!important}
+.capital-total .capital-live-foot{flex-wrap:wrap}
+.allocation{padding:20px!important;overflow:hidden!important}
+.sy85-allocation-list{display:grid;gap:12px;min-width:0}
+.sy85-alloc-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:7px 12px;align-items:center;min-width:0;padding:6px 0}
+.sy85-alloc-row .label{min-width:0;font-size:13px;font-weight:750;color:#344c3c}
+.sy85-alloc-row .sum{font-size:13px;font-weight:850;text-align:right;color:#223b2b;max-width:100%;overflow-wrap:anywhere}
+.sy85-alloc-track{grid-column:1/-1;height:9px;border-radius:20px;background:#eef3ef;overflow:hidden}
+.sy85-alloc-track i{height:100%;min-width:0;display:block;background:#38956d;border-radius:20px}
+.sy85-alloc-row.debt .sy85-alloc-track i{background:#a7b0aa}
+.sy85-alloc-row .caption{grid-column:1/-1;font-size:10px;color:#819788}
+/* Honest current point with no fabricated history */
+.sy85-current-only{min-height:264px;display:grid;align-content:center;gap:14px}
+.sy85-current-grid{position:relative;height:175px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 42px,#e5ede7 43px,#e5ede7 44px);border-bottom:1px solid #d3e4d8}
+.sy85-current-point{position:absolute;left:50%;top:47%;width:13px;height:13px;background:#167d49;border:3px solid white;border-radius:50%;box-shadow:0 0 0 2px #167d49}
+.sy85-current-value{position:absolute;left:calc(50% + 16px);top:calc(47% - 10px);font-size:13px;font-weight:800;color:#18492d}
+.sy85-current-only p{max-width:500px;font-size:11px;line-height:1.5;color:#617f69;margin:0}
+.capital-axis-date{font-size:15px!important}
+/* MONOCHROME cash flow histogram, baseline is zero */
+.cashflow-bars{height:auto!important;min-height:180px!important;display:block!important;overflow:hidden!important;padding:4px 0!important;background:transparent!important}
+.sy85-flow-plot{position:relative;height:160px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:stretch;padding:5px 5px 0;max-width:100%}
+.sy85-flow-zero{position:absolute;left:0;right:0;top:calc(50% - 6px);border-top:1px solid #aebdb3;z-index:1}
+.sy85-flow-month{display:grid;grid-template-rows:1fr 1fr 22px;min-width:0;gap:0;position:relative}
+.sy85-flow-positive,.sy85-flow-negative{display:flex;align-items:flex-end;justify-content:center;min-height:0;padding-bottom:6px}
+.sy85-flow-negative{align-items:flex-start;padding-bottom:0;padding-top:0}
+.sy85-flow-positive i,.sy85-flow-negative i{display:block;width:min(40%,26px);background:#242a26!important;border-radius:4px 4px 0 0;min-height:2px}
+.sy85-flow-negative i{border-radius:0 0 4px 4px}
+.sy85-flow-month>span{text-align:center;font-size:10px;color:#667b6d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sy85-flow-foot{display:flex;justify-content:space-between;color:#8a9c91;font-size:9px;letter-spacing:.03em;margin-top:2px}
+/* NEXUS: light form/chat surface */
+.nexus-route,.nexus-route .nexus-layout,.nexus-route .nexus-conversation,.nexus-route .nexus-model-panel,.nexus-route .nexus-chat,.nexus-route .nexus-quick-grid button,.nexus-route .nexus-trust-strip,.ai-chat-route .ai-conversation,.ai-chat-route .ai-model-panel{color:#214331!important}
+.nexus-route [class*="panel"],.nexus-route [class*="card"],.nexus-route [class*="bubble"],.nexus-route [class*="message"],.ai-chat-route [class*="panel"]{background:#fff!important;border-color:#dcebe0!important;box-shadow:0 7px 22px rgba(12,68,37,.04)!important}
+.nexus-route button:not(.btn),.nexus-route input,.nexus-route textarea,.nexus-route select{color:#244e35!important;background:#f5faf6!important;border-color:#d7e8dc!important}
+.nexus-route p,.nexus-route small,.nexus-route .muted{color:#6b8373!important}
+/* Portfolio PRO: unify dark theme and intrusive black fields */
+.investments-v5,.investments-v4{color:#1d3c2a!important}
+.investments-v5 .inv5-hero h1,.investments-v5 .inv-card-head>b,.investments-v5 .inv-kpi b,.investments-v5 .inv-insight b,.investments-v5 .inv-best b,.investments-v5 .inv-best strong{color:#193d29!important}
+.investments-v5 .inv5-hero>div>p:last-child,.investments-v5 .inv-note,.investments-v5 .inv-inline,.investments-v5 .inv-card-head>span,.investments-v5 .inv-card-head>small,.investments-v5 .inv-kpi span,.investments-v5 .inv-kpi small{color:#718777!important}
+.investments-v5 .inv-card,.investments-v4 .inv-card{background:#fff!important;border-color:#d9e9de!important;color:#1d3c2a!important;box-shadow:0 8px 25px rgba(20,70,40,.045)!important}
+.investments-v5 .inv-card:before{display:none!important}
+.investments-v5 .inv-btn,.investments-v5 .inv-tab{color:#336748!important;background:#f3f9f5!important;border-color:#dcece0!important;box-shadow:none!important}
+.investments-v5 .inv-tab.active{background:#e2f3e8!important;color:#145b35!important;border-color:#add5b9!important}
+.investments-v5 .inv-input,.investments-v5 .inv-select,.investments-v4 .inv-input,.investments-v4 .inv-select{color:#193d29!important;background:#fff!important;border:1px solid #d2e5d8!important;color-scheme:light!important}
+.investments-v5 .inv-insight,.investments-v5 .inv-metric-grid>div,.investments-v5 .inv-result{background:#f7fbf8!important;border-color:#dbeae0!important}
+.investments-v5 .inv-table{color:#234331}.investments-v5 .inv-table th{color:#6a8471}.investments-v5 .inv-table td{border-bottom-color:#e5efe7}
+.investments-v5 .inv-badge{color:#1b7043!important;background:#e9f8ee!important}
+.investments-v5 .inv-chart svg{max-width:100%}
+/* Modal for Portfolio PRO lives directly in body; scope its theme too */
+.inv-modal .inv-modal-card{background:#fff!important;color:#1e3b28!important;border-color:#d9e8dd!important}
+.inv-modal input,.inv-modal select,.inv-modal textarea{background:#fafdfe!important;color:#244632!important;border:1px solid #d8e7dc!important}
+/* DEX and investment modules should never run beyond mobile width */
+.investments-v5,.inv5-wrap,.investments-v5 .inv-card,.nexus-route,.nexus-layout,.family-business-bridge{min-width:0;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:780px){.inv5-grid,.inv5-grid.lower{grid-template-columns:minmax(0,1fr)!important}.inv5-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:760px){.capital-live-chart{min-height:265px!important}.capital-chart-summary{grid-template-columns:repeat(3,minmax(0,1fr))}.sy85-allocation-list{gap:8px}.hero-head h1{max-width:100%;overflow-wrap:anywhere}.cashflow-bars{min-height:175px!important}}
+/* Portfolio controls on narrow screens: buttons never stack letters vertically. */
+.investments-v5 .inv5-hero-actions{display:grid!important;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,.9fr));gap:7px;width:100%;align-items:stretch}
+.investments-v5 .inv5-hero-actions .inv-select{width:100%!important;min-width:0!important;max-width:100%;font-size:12px}
+.investments-v5 .inv5-hero-actions .inv-btn{width:100%;min-width:0;min-height:44px;white-space:normal;overflow-wrap:normal!important;word-break:normal!important;hyphens:none;line-height:1.3;text-align:center;padding:9px 7px;font-size:11px}
+.investments-v5 .inv-provider-state{gap:6px;margin:12px 0}.investments-v5 .inv-provider-state>*{background:#eef6f0!important;color:#436450!important;border:1px solid #d9e8dc!important;padding:7px 10px!important;border-radius:999px!important;font-size:10px!important}
+@media(max-width:440px){.investments-v5 .inv5-hero-actions{grid-template-columns:repeat(3,minmax(0,1fr))}.investments-v5 .inv5-hero-actions .inv-select{grid-column:1/-1}.investments-v5 .inv5-hero-actions .inv-btn{font-size:10px!important;min-height:47px!important;flex:none!important}.investments-v5 .inv-provider-state>*{font-size:9px!important}}
+/* NEXUS contrast and visual hierarchy: retain sober SYNERGY light palette. */
+.nexus-route .page-head h1,.nexus-route .page-head h2{color:#153d28!important;opacity:1!important}
+.nexus-route .page-head p,.nexus-route .page-head span,.nexus-route .page-head .eyebrow{color:#4a7058!important;opacity:1!important}
+.nexus-route .nexus-quick-grid button{background:#fff!important;border:1px solid #d6e6da!important;opacity:1!important;filter:none!important;box-shadow:0 3px 10px rgba(15,65,32,.03)!important}
+.nexus-route .nexus-quick-grid button b{color:#245639!important;opacity:1!important}
+.nexus-route .nexus-quick-grid button span{color:#597a65!important;opacity:1!important}
+.nexus-route .nexus-quick-grid button i{background:#e6f5eb!important;color:#198250!important;opacity:1!important}
+.nexus-route .nexus-conversation .ai-message,.nexus-route .nexus-conversation .ai-message span,.nexus-route .nexus-conversation .ai-message p{color:#294934!important;opacity:1!important}
+.nexus-route .nexus-conversation .ai-message.assistant>span{background:#e4f3e9!important;color:#1a5d36!important}
+.nexus-route .nexus-conversation .ai-message.assistant small{color:#407652!important}
+.nexus-route .nexus-trust-strip b{color:#168046!important}
+.nexus-route .nexus-trust-strip span{color:#5d7968!important}
+.nexus-route .nexus-local-badge{background:#eaf7ee!important;border-color:#cce9d5!important}
+.nexus-route .nexus-local-badge strong{color:#147746!important}
+.nexus-route .nexus-local-badge small,.nexus-route .nexus-local-badge span{color:#5e806a!important}
+.nexus-route .nexus-training-card{background:#eef9f1!important;border-left-color:#16824b!important}
+.nexus-route .nexus-training-card small,.nexus-route .nexus-training-card strong{color:#235f3b!important}

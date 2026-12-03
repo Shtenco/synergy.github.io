@@ -1,0 +1,1928 @@
+{
+  "schema_version": "1.0.0",
+  "source": "docs/app-portfolio-100/catalog.csv",
+  "candidate_count": 100,
+  "ranking_method": "Heuristic portfolio priority; not market validation. Ties use repository name ascending.",
+  "products": [
+    {
+      "rank": 1,
+      "repo": "sinergy_super_app",
+      "slug": "sinergy-super-app",
+      "title": "SINERGY SUPER APP / MOBILE SURFACE",
+      "domain": "Платформы и сервисы",
+      "score": 75,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 3,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "Есть исходный модуль по README",
+      "github_url": "https://github.com/Shtenco/sinergy_super_app",
+      "architecture_url": "../docs/app-portfolio-100/cards/001-sinergy-super-app.md",
+      "product_id": "sinergy-super-app",
+      "product_url": "../apps/superapp/"
+    },
+    {
+      "rank": 2,
+      "repo": "synergy",
+      "slug": "synergy",
+      "title": "SYNERGY",
+      "domain": "Платформы и сервисы",
+      "score": 75,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 3,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "Есть исходный модуль по README",
+      "github_url": "https://github.com/Shtenco/synergy",
+      "architecture_url": "../docs/app-portfolio-100/cards/002-synergy.md",
+      "product_id": "synergy-master-registry",
+      "product_url": "../portal/"
+    },
+    {
+      "rank": 3,
+      "repo": "synergy_agi_olga",
+      "slug": "synergy-agi-olga",
+      "title": "SMALLWORLD / NEXUS REASONING",
+      "domain": "ИИ и рабочие пространства",
+      "score": 75,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 3,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "Есть исходный модуль по README",
+      "github_url": "https://github.com/Shtenco/synergy_agi_olga",
+      "architecture_url": "../docs/app-portfolio-100/cards/003-synergy-agi-olga.md",
+      "product_id": "smallworld-nexus",
+      "product_url": "../apps/smallworld/"
+    },
+    {
+      "rank": 4,
+      "repo": "synergy_ai_coder",
+      "slug": "synergy-ai-coder",
+      "title": "AI CODER / EVIDENCE CONTRACTS",
+      "domain": "ИИ и рабочие пространства",
+      "score": 75,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 3,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "Есть исходный модуль по README",
+      "github_url": "https://github.com/Shtenco/synergy_ai_coder",
+      "architecture_url": "../docs/app-portfolio-100/cards/004-synergy-ai-coder.md",
+      "product_id": "ai-coder",
+      "product_url": "../apps/ai-coder/"
+    },
+    {
+      "rank": 5,
+      "repo": "synergy_ai_language",
+      "slug": "synergy-ai-language",
+      "title": "AI LANGUAGE PRO / SEMANTIC DEVELOPMENT",
+      "domain": "ИИ и рабочие пространства",
+      "score": 75,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 3,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "Есть исходный модуль по README",
+      "github_url": "https://github.com/Shtenco/synergy_ai_language",
+      "architecture_url": "../docs/app-portfolio-100/cards/005-synergy-ai-language.md",
+      "product_id": "ai-language-pro",
+      "product_url": "../apps/ai-language/"
+    },
+    {
+      "rank": 6,
+      "repo": "synergy_algotrading_graph_system",
+      "slug": "synergy-algotrading-graph-system",
+      "title": "ALGORITHMIC GRAPH / SETTLEMENT AWARE ROUTING",
+      "domain": "Платформы и сервисы",
+      "score": 75,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 3,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "Исследовательская спецификация + локальный paper-router UI",
+      "github_url": "https://github.com/Shtenco/synergy_algotrading_graph_system",
+      "architecture_url": "../docs/app-portfolio-100/cards/006-synergy-algotrading-graph-system.md",
+      "product_id": "algorithmic-graph",
+      "product_url": "../apps/algorithmic-graph/"
+    },
+    {
+      "rank": 7,
+      "repo": "synergy_app",
+      "slug": "synergy-app",
+      "title": "SINERGY Finance / synergy_app",
+      "domain": "Финансы и исследования",
+      "score": 75,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 3,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "Есть исходный модуль по README",
+      "github_url": "https://github.com/Shtenco/synergy_app",
+      "architecture_url": "../docs/app-portfolio-100/cards/007-synergy-app.md",
+      "product_id": "sinergy-finance",
+      "product_url": "../apps/finance/"
+    },
+    {
+      "rank": 8,
+      "repo": "synergy_cashero",
+      "slug": "synergy-cashero",
+      "title": "CASHERO / TWO-TOKEN ECONOMY",
+      "domain": "Финансы и исследования",
+      "score": 75,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 3,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "Есть исходный модуль по README",
+      "github_url": "https://github.com/Shtenco/synergy_cashero",
+      "architecture_url": "../docs/app-portfolio-100/cards/008-synergy-cashero.md",
+      "product_id": "cashero",
+      "product_url": "../apps/cashero/"
+    },
+    {
+      "rank": 9,
+      "repo": "synergy_hierarchical_cognitive_memory_architecture",
+      "slug": "synergy-hierarchical-cognitive-memory-architecture",
+      "title": "SYNERGY Hierarchical Cognitive Memory",
+      "domain": "ИИ и рабочие пространства",
+      "score": 75,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 3,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "Есть исходный модуль по README",
+      "github_url": "https://github.com/Shtenco/synergy_hierarchical_cognitive_memory_architecture",
+      "architecture_url": "../docs/app-portfolio-100/cards/009-synergy-hierarchical-cognitive-memory-architecture.md",
+      "product_id": "cognitive-memory",
+      "product_url": "../apps/cognitive-memory/"
+    },
+    {
+      "rank": 10,
+      "repo": "synergy_lead_search_engline",
+      "slug": "synergy-lead-search-engline",
+      "title": "SYNERGY REAL ESTATE LEAD OS",
+      "domain": "Платформы и сервисы",
+      "score": 75,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 3,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "Есть исходный модуль по README",
+      "github_url": "https://github.com/Shtenco/synergy_lead_search_engline",
+      "architecture_url": "../docs/app-portfolio-100/cards/010-synergy-lead-search-engline.md",
+      "product_id": "real-estate-lead-os",
+      "product_url": "../apps/lead-radar/"
+    },
+    {
+      "rank": 11,
+      "repo": "synergy_market_graph",
+      "slug": "synergy-market-graph",
+      "title": "SYNERGY Market Graph",
+      "domain": "Финансы и исследования",
+      "score": 75,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 3,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "Есть исходный модуль по README",
+      "github_url": "https://github.com/Shtenco/synergy_market_graph",
+      "architecture_url": "../docs/app-portfolio-100/cards/011-synergy-market-graph.md"
+    },
+    {
+      "rank": 12,
+      "repo": "synergy_marketvision",
+      "slug": "synergy-marketvision",
+      "title": "SYNERGY MarketVision",
+      "domain": "Финансы и исследования",
+      "score": 75,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 3,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "Есть исходный модуль по README",
+      "github_url": "https://github.com/Shtenco/synergy_marketvision",
+      "architecture_url": "../docs/app-portfolio-100/cards/012-synergy-marketvision.md"
+    },
+    {
+      "rank": 13,
+      "repo": "synergy_relative_value",
+      "slug": "synergy-relative-value",
+      "title": "SYNERGY Relative Value",
+      "domain": "Платформы и сервисы",
+      "score": 75,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 3,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "Есть исходный модуль по README",
+      "github_url": "https://github.com/Shtenco/synergy_relative_value",
+      "architecture_url": "../docs/app-portfolio-100/cards/013-synergy-relative-value.md"
+    },
+    {
+      "rank": 14,
+      "repo": "shtencoauantai.github.io",
+      "slug": "shtencoauantai-github-io",
+      "title": "SHTENCO QUANT / INVESTOR PRESENTATION",
+      "domain": "Финансы и исследования",
+      "score": 71,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 3,
+        "ecosystem_fit": 3,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "Есть исходный модуль по README",
+      "github_url": "https://github.com/Shtenco/shtencoauantai.github.io",
+      "architecture_url": "../docs/app-portfolio-100/cards/014-shtencoauantai-github-io.md"
+    },
+    {
+      "rank": 15,
+      "repo": "synergy_adaptive_engine",
+      "slug": "synergy-adaptive-engine",
+      "title": "SYNERGY Adaptive Engine",
+      "domain": "Платформы и сервисы",
+      "score": 70,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy_adaptive_engine",
+      "architecture_url": "../docs/app-portfolio-100/cards/015-synergy-adaptive-engine.md"
+    },
+    {
+      "rank": 16,
+      "repo": "synergy_agentic_ai_economy",
+      "slug": "synergy-agentic-ai-economy",
+      "title": "SYNERGY Agentic AI Economy",
+      "domain": "Финансы и исследования",
+      "score": 70,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "Прототип / исследование",
+      "github_url": "https://github.com/Shtenco/synergy_agentic_ai_economy",
+      "architecture_url": "../docs/app-portfolio-100/cards/016-synergy-agentic-ai-economy.md"
+    },
+    {
+      "rank": 17,
+      "repo": "synergy_agi_nexus",
+      "slug": "synergy-agi-nexus",
+      "title": "AGI NEXUS",
+      "domain": "ИИ и рабочие пространства",
+      "score": 70,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy_agi_nexus",
+      "architecture_url": "../docs/app-portfolio-100/cards/017-synergy-agi-nexus.md"
+    },
+    {
+      "rank": 18,
+      "repo": "synergy_ai_economic",
+      "slug": "synergy-ai-economic",
+      "title": "🌍 Что это за система",
+      "domain": "Финансы и исследования",
+      "score": 70,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "Прототип / исследование",
+      "github_url": "https://github.com/Shtenco/synergy_ai_economic",
+      "architecture_url": "../docs/app-portfolio-100/cards/018-synergy-ai-economic.md"
+    },
+    {
+      "rank": 19,
+      "repo": "synergy_ai_workspace",
+      "slug": "synergy-ai-workspace",
+      "title": "SYNERGY AI WORKSPACE",
+      "domain": "ИИ и рабочие пространства",
+      "score": 70,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy_ai_workspace",
+      "architecture_url": "../docs/app-portfolio-100/cards/019-synergy-ai-workspace.md"
+    },
+    {
+      "rank": 20,
+      "repo": "synergy_apps",
+      "slug": "synergy-apps",
+      "title": "SYNERGY Apps",
+      "domain": "Платформы и сервисы",
+      "score": 70,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy_apps",
+      "architecture_url": "../docs/app-portfolio-100/cards/020-synergy-apps.md"
+    },
+    {
+      "rank": 21,
+      "repo": "synergy_eurasian",
+      "slug": "synergy-eurasian",
+      "title": "Synergy Eurasian",
+      "domain": "Финансы и исследования",
+      "score": 70,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "Прототип / исследование",
+      "github_url": "https://github.com/Shtenco/synergy_eurasian",
+      "architecture_url": "../docs/app-portfolio-100/cards/021-synergy-eurasian.md"
+    },
+    {
+      "rank": 22,
+      "repo": "synergy_long_term_harness",
+      "slug": "synergy-long-term-harness",
+      "title": "synergy_long_memory_harness",
+      "domain": "ИИ и рабочие пространства",
+      "score": 70,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy_long_term_harness",
+      "architecture_url": "../docs/app-portfolio-100/cards/022-synergy-long-term-harness.md"
+    },
+    {
+      "rank": 23,
+      "repo": "synergy_megaproject",
+      "slug": "synergy-megaproject",
+      "title": "Live SYNERGY ecosystem status",
+      "domain": "Платформы и сервисы",
+      "score": 70,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy_megaproject",
+      "architecture_url": "../docs/app-portfolio-100/cards/023-synergy-megaproject.md"
+    },
+    {
+      "rank": 24,
+      "repo": "synergy_meta_api",
+      "slug": "synergy-meta-api",
+      "title": "SYNERGY META-API",
+      "domain": "ИИ и рабочие пространства",
+      "score": 70,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy_meta_api",
+      "architecture_url": "../docs/app-portfolio-100/cards/024-synergy-meta-api.md"
+    },
+    {
+      "rank": 25,
+      "repo": "synergy_meta_os",
+      "slug": "synergy-meta-os",
+      "title": "SYNERGY META-OS",
+      "domain": "Платформы и сервисы",
+      "score": 70,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy_meta_os",
+      "architecture_url": "../docs/app-portfolio-100/cards/025-synergy-meta-os.md"
+    },
+    {
+      "rank": 26,
+      "repo": "synergy_net",
+      "slug": "synergy-net",
+      "title": "SYNERGYNET",
+      "domain": "Инженерные инструменты",
+      "score": 70,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy_net",
+      "architecture_url": "../docs/app-portfolio-100/cards/026-synergy-net.md"
+    },
+    {
+      "rank": 27,
+      "repo": "synergy_nexus_science_agent",
+      "slug": "synergy-nexus-science-agent",
+      "title": "NEXUS SCIENCE AGENT",
+      "domain": "ИИ и рабочие пространства",
+      "score": 70,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy_nexus_science_agent",
+      "architecture_url": "../docs/app-portfolio-100/cards/027-synergy-nexus-science-agent.md"
+    },
+    {
+      "rank": 28,
+      "repo": "synergy_project",
+      "slug": "synergy-project",
+      "title": "Live SYNERGY portfolio reconciliation",
+      "domain": "Платформы и сервисы",
+      "score": 70,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy_project",
+      "architecture_url": "../docs/app-portfolio-100/cards/028-synergy-project.md"
+    },
+    {
+      "rank": 29,
+      "repo": "synergy_riskguard",
+      "slug": "synergy-riskguard",
+      "title": "SYNERGY RiskGuard",
+      "domain": "Финансы и исследования",
+      "score": 70,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy_riskguard",
+      "architecture_url": "../docs/app-portfolio-100/cards/029-synergy-riskguard.md"
+    },
+    {
+      "rank": 30,
+      "repo": "synergy_search_engline",
+      "slug": "synergy-search-engline",
+      "title": "SYNERGY HARDNAV MULTIPLIER / TRIANGULAR NON-INFLATIONARY ECONOMY",
+      "domain": "Финансы и исследования",
+      "score": 70,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy_search_engline",
+      "architecture_url": "../docs/app-portfolio-100/cards/030-synergy-search-engline.md"
+    },
+    {
+      "rank": 31,
+      "repo": "synergy_system",
+      "slug": "synergy-system",
+      "title": "Live federation governance snapshot",
+      "domain": "Платформы и сервисы",
+      "score": 70,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy_system",
+      "architecture_url": "../docs/app-portfolio-100/cards/031-synergy-system.md"
+    },
+    {
+      "rank": 32,
+      "repo": "synergy.github.io",
+      "slug": "synergy-github-io",
+      "title": "SYNERGY AI ECOSYSTEM",
+      "domain": "Платформы и сервисы",
+      "score": 70,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy.github.io",
+      "architecture_url": "../docs/app-portfolio-100/cards/032-synergy-github-io.md"
+    },
+    {
+      "rank": 33,
+      "repo": "timeweb_synergy_binary_neural_networks",
+      "slug": "timeweb-synergy-binary-neural-networks",
+      "title": "timeweb_synergy_binary_neural_networks",
+      "domain": "Инженерные инструменты",
+      "score": 70,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "Прототип / исследование",
+      "github_url": "https://github.com/Shtenco/timeweb_synergy_binary_neural_networks",
+      "architecture_url": "../docs/app-portfolio-100/cards/033-timeweb-synergy-binary-neural-networks.md"
+    },
+    {
+      "rank": 34,
+      "repo": "timeweb_synergy_codebase_intelligence",
+      "slug": "timeweb-synergy-codebase-intelligence",
+      "title": "timeweb_synergy_codebase_intelligence",
+      "domain": "Инженерные инструменты",
+      "score": 70,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "Прототип / исследование",
+      "github_url": "https://github.com/Shtenco/timeweb_synergy_codebase_intelligence",
+      "architecture_url": "../docs/app-portfolio-100/cards/034-timeweb-synergy-codebase-intelligence.md"
+    },
+    {
+      "rank": 35,
+      "repo": "timeweb_synergy_cpu_language_model",
+      "slug": "timeweb-synergy-cpu-language-model",
+      "title": "timeweb_synergy_cpu_language_model",
+      "domain": "Инженерные инструменты",
+      "score": 70,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "Прототип / исследование",
+      "github_url": "https://github.com/Shtenco/timeweb_synergy_cpu_language_model",
+      "architecture_url": "../docs/app-portfolio-100/cards/035-timeweb-synergy-cpu-language-model.md"
+    },
+    {
+      "rank": 36,
+      "repo": "timeweb_synergy_ml_validation_lab",
+      "slug": "timeweb-synergy-ml-validation-lab",
+      "title": "timeweb_synergy_ml_validation_lab",
+      "domain": "Инженерные инструменты",
+      "score": 70,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "Прототип / исследование",
+      "github_url": "https://github.com/Shtenco/timeweb_synergy_ml_validation_lab",
+      "architecture_url": "../docs/app-portfolio-100/cards/036-timeweb-synergy-ml-validation-lab.md"
+    },
+    {
+      "rank": 37,
+      "repo": "timeweb_synergy_python_cpp_performance",
+      "slug": "timeweb-synergy-python-cpp-performance",
+      "title": "timeweb_synergy_python_cpp_performance",
+      "domain": "Инженерные инструменты",
+      "score": 70,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "Прототип / исследование",
+      "github_url": "https://github.com/Shtenco/timeweb_synergy_python_cpp_performance",
+      "architecture_url": "../docs/app-portfolio-100/cards/037-timeweb-synergy-python-cpp-performance.md"
+    },
+    {
+      "rank": 38,
+      "repo": "synergy_turbo_linux",
+      "slug": "synergy-turbo-linux",
+      "title": "TURBO Core",
+      "domain": "Инженерные инструменты",
+      "score": 69,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 3,
+        "ecosystem_fit": 4,
+        "buildability": 2,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 2: API и спрос",
+      "evidence": "Есть исходный модуль по README",
+      "github_url": "https://github.com/Shtenco/synergy_turbo_linux",
+      "architecture_url": "../docs/app-portfolio-100/cards/038-synergy-turbo-linux.md"
+    },
+    {
+      "rank": 39,
+      "repo": "synergy_ai_llm_rwkv",
+      "slug": "synergy-ai-llm-rwkv",
+      "title": "SYNERGY RWKV-7",
+      "domain": "ИИ и рабочие пространства",
+      "score": 67,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 3,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "Прототип / исследование",
+      "github_url": "https://github.com/Shtenco/synergy_ai_llm_rwkv",
+      "architecture_url": "../docs/app-portfolio-100/cards/039-synergy-ai-llm-rwkv.md"
+    },
+    {
+      "rank": 40,
+      "repo": "synergy_gllm_nexus",
+      "slug": "synergy-gllm-nexus",
+      "title": "synergy_gllm_nexus",
+      "domain": "Инженерные инструменты",
+      "score": 67,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 3,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "Прототип / исследование",
+      "github_url": "https://github.com/Shtenco/synergy_gllm_nexus",
+      "architecture_url": "../docs/app-portfolio-100/cards/040-synergy-gllm-nexus.md"
+    },
+    {
+      "rank": 41,
+      "repo": "synergy_maps",
+      "slug": "synergy-maps",
+      "title": "SYNERGY Maps",
+      "domain": "Геоданные и пространственные системы",
+      "score": 67,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 3
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy_maps",
+      "architecture_url": "../docs/app-portfolio-100/cards/041-synergy-maps.md"
+    },
+    {
+      "rank": 42,
+      "repo": "synergy_messenger",
+      "slug": "synergy-messenger",
+      "title": "SYNERGY Messenger V3",
+      "domain": "Финансы и исследования",
+      "score": 67,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 3
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy_messenger",
+      "architecture_url": "../docs/app-portfolio-100/cards/042-synergy-messenger.md"
+    },
+    {
+      "rank": 43,
+      "repo": "synergy_qr_compress",
+      "slug": "synergy-qr-compress",
+      "title": "SHTENCO QR Compress",
+      "domain": "Инженерные инструменты",
+      "score": 67,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 3,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy_qr_compress",
+      "architecture_url": "../docs/app-portfolio-100/cards/043-synergy-qr-compress.md"
+    },
+    {
+      "rank": 44,
+      "repo": "timeweb_synergy_llm_memory_lab",
+      "slug": "timeweb-synergy-llm-memory-lab",
+      "title": "timeweb_synergy_llm_memory_lab",
+      "domain": "ИИ и рабочие пространства",
+      "score": 67,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 3,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "Прототип / исследование",
+      "github_url": "https://github.com/Shtenco/timeweb_synergy_llm_memory_lab",
+      "architecture_url": "../docs/app-portfolio-100/cards/044-timeweb-synergy-llm-memory-lab.md"
+    },
+    {
+      "rank": 45,
+      "repo": "timeweb_synergy_multiagent_benchmark",
+      "slug": "timeweb-synergy-multiagent-benchmark",
+      "title": "timeweb_synergy_multiagent_benchmark",
+      "domain": "Инженерные инструменты",
+      "score": 67,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 3,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "Прототип / исследование",
+      "github_url": "https://github.com/Shtenco/timeweb_synergy_multiagent_benchmark",
+      "architecture_url": "../docs/app-portfolio-100/cards/045-timeweb-synergy-multiagent-benchmark.md"
+    },
+    {
+      "rank": 46,
+      "repo": "timeweb_synergy_rnn_transformer_benchmark",
+      "slug": "timeweb-synergy-rnn-transformer-benchmark",
+      "title": "timeweb_synergy_rnn_transformer_benchmark",
+      "domain": "Инженерные инструменты",
+      "score": 67,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 3,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "Прототип / исследование",
+      "github_url": "https://github.com/Shtenco/timeweb_synergy_rnn_transformer_benchmark",
+      "architecture_url": "../docs/app-portfolio-100/cards/046-timeweb-synergy-rnn-transformer-benchmark.md"
+    },
+    {
+      "rank": 47,
+      "repo": "3D_bars_market_structure",
+      "slug": "3d-bars-market-structure",
+      "title": "Научная задача",
+      "domain": "Финансы и исследования",
+      "score": 66,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 3,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "Прототип / исследование",
+      "github_url": "https://github.com/Shtenco/3D_bars_market_structure",
+      "architecture_url": "../docs/app-portfolio-100/cards/047-3d-bars-market-structure.md"
+    },
+    {
+      "rank": 48,
+      "repo": "global_liquidity_dataminer",
+      "slug": "global-liquidity-dataminer",
+      "title": "Назначение",
+      "domain": "Финансы и исследования",
+      "score": 66,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 3,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "Прототип / исследование",
+      "github_url": "https://github.com/Shtenco/global_liquidity_dataminer",
+      "architecture_url": "../docs/app-portfolio-100/cards/048-global-liquidity-dataminer.md"
+    },
+    {
+      "rank": 49,
+      "repo": "shtenco_micro_ai",
+      "slug": "shtenco-micro-ai",
+      "title": "Shtenco Micro AI",
+      "domain": "ИИ и рабочие пространства",
+      "score": 66,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 3,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/shtenco_micro_ai",
+      "architecture_url": "../docs/app-portfolio-100/cards/049-shtenco-micro-ai.md"
+    },
+    {
+      "rank": 50,
+      "repo": "shtenco.github.io",
+      "slug": "shtenco-github-io",
+      "title": "Продукт и его позиционирование",
+      "domain": "Финансы и исследования",
+      "score": 66,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 3,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/shtenco.github.io",
+      "architecture_url": "../docs/app-portfolio-100/cards/050-shtenco-github-io.md"
+    },
+    {
+      "rank": 51,
+      "repo": "synergistic_economics",
+      "slug": "synergistic-economics",
+      "title": "СИНЕРГЕТИЧЕСКАЯ ЭКОНОМИКА (SYNERGISTIC ECONOMICS)",
+      "domain": "Финансы и исследования",
+      "score": 66,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 3,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "Прототип / исследование",
+      "github_url": "https://github.com/Shtenco/synergistic_economics",
+      "architecture_url": "../docs/app-portfolio-100/cards/051-synergistic-economics.md"
+    },
+    {
+      "rank": 52,
+      "repo": "synergy_ai_blockchain",
+      "slug": "synergy-ai-blockchain",
+      "title": "SYNERGY AI Blockchain",
+      "domain": "Безопасность и инфраструктура",
+      "score": 66,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 3,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 1
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "Есть исходный модуль по README",
+      "github_url": "https://github.com/Shtenco/synergy_ai_blockchain",
+      "architecture_url": "../docs/app-portfolio-100/cards/052-synergy-ai-blockchain.md"
+    },
+    {
+      "rank": 53,
+      "repo": "synergy_ai_financial_system",
+      "slug": "synergy-ai-financial-system",
+      "title": "SYNERGY FINANCIAL SYSTEM / GRAPH ECONOMY",
+      "domain": "Финансы и исследования",
+      "score": 66,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 3,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 1
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "Есть исходный модуль по README",
+      "github_url": "https://github.com/Shtenco/synergy_ai_financial_system",
+      "architecture_url": "../docs/app-portfolio-100/cards/053-synergy-ai-financial-system.md"
+    },
+    {
+      "rank": 54,
+      "repo": "synergy_ai_investment_committee",
+      "slug": "synergy-ai-investment-committee",
+      "title": "SYNERGY AI Investment Committee",
+      "domain": "Финансы и исследования",
+      "score": 66,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 3,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 1
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "Есть исходный модуль по README",
+      "github_url": "https://github.com/Shtenco/synergy_ai_investment_committee",
+      "architecture_url": "../docs/app-portfolio-100/cards/054-synergy-ai-investment-committee.md"
+    },
+    {
+      "rank": 55,
+      "repo": "synergy_chain",
+      "slug": "synergy-chain",
+      "title": "SINERGYCHAIN / synergy_chain",
+      "domain": "Безопасность и инфраструктура",
+      "score": 66,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 3,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 1
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "Есть исходный модуль по README",
+      "github_url": "https://github.com/Shtenco/synergy_chain",
+      "architecture_url": "../docs/app-portfolio-100/cards/055-synergy-chain.md"
+    },
+    {
+      "rank": 56,
+      "repo": "synergy_market_maker",
+      "slug": "synergy-market-maker",
+      "title": "SYNERGY Market Maker",
+      "domain": "Финансы и исследования",
+      "score": 66,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 3,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 1
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "Есть исходный модуль по README",
+      "github_url": "https://github.com/Shtenco/synergy_market_maker",
+      "architecture_url": "../docs/app-portfolio-100/cards/056-synergy-market-maker.md"
+    },
+    {
+      "rank": 57,
+      "repo": "synergy_metachain",
+      "slug": "synergy-metachain",
+      "title": "SYNERGY MetaChain",
+      "domain": "Безопасность и инфраструктура",
+      "score": 66,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 3,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 1
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "Есть исходный модуль по README",
+      "github_url": "https://github.com/Shtenco/synergy_metachain",
+      "architecture_url": "../docs/app-portfolio-100/cards/057-synergy-metachain.md"
+    },
+    {
+      "rank": 58,
+      "repo": "synergy_midas_institutional",
+      "slug": "synergy-midas-institutional",
+      "title": "SYNERGY MIDAS Institutional",
+      "domain": "Финансы и исследования",
+      "score": 66,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 3,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 1
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "Есть исходный модуль по README",
+      "github_url": "https://github.com/Shtenco/synergy_midas_institutional",
+      "architecture_url": "../docs/app-portfolio-100/cards/058-synergy-midas-institutional.md"
+    },
+    {
+      "rank": 59,
+      "repo": "synergy_quantlab",
+      "slug": "synergy-quantlab",
+      "title": "SYNERGY QuantLab",
+      "domain": "Финансы и исследования",
+      "score": 66,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 3,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 1
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "Есть исходный модуль по README",
+      "github_url": "https://github.com/Shtenco/synergy_quantlab",
+      "architecture_url": "../docs/app-portfolio-100/cards/059-synergy-quantlab.md"
+    },
+    {
+      "rank": 60,
+      "repo": "synergychain.github.io",
+      "slug": "synergychain-github-io",
+      "title": "SINERGYCHAIN Growth OS",
+      "domain": "Безопасность и инфраструктура",
+      "score": 66,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 3,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 1
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "Есть исходный модуль по README",
+      "github_url": "https://github.com/Shtenco/synergychain.github.io",
+      "architecture_url": "../docs/app-portfolio-100/cards/060-synergychain-github-io.md"
+    },
+    {
+      "rank": 61,
+      "repo": "sinergy_app",
+      "slug": "sinergy-app",
+      "title": "SINERGY App",
+      "domain": "Платформы и сервисы",
+      "score": 65,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 1,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "Спецификация / ранняя стадия",
+      "github_url": "https://github.com/Shtenco/sinergy_app",
+      "architecture_url": "../docs/app-portfolio-100/cards/061-sinergy-app.md"
+    },
+    {
+      "rank": 62,
+      "repo": "synergy_agi_autopilot",
+      "slug": "synergy-agi-autopilot",
+      "title": "SYNERGY AGI Autopilot",
+      "domain": "ИИ и рабочие пространства",
+      "score": 65,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 1,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "Спецификация / ранняя стадия",
+      "github_url": "https://github.com/Shtenco/synergy_agi_autopilot",
+      "architecture_url": "../docs/app-portfolio-100/cards/062-synergy-agi-autopilot.md"
+    },
+    {
+      "rank": 63,
+      "repo": "synergy_ai_company",
+      "slug": "synergy-ai-company",
+      "title": "SYNERGY AI Company",
+      "domain": "ИИ и рабочие пространства",
+      "score": 65,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 1,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "Спецификация / ранняя стадия",
+      "github_url": "https://github.com/Shtenco/synergy_ai_company",
+      "architecture_url": "../docs/app-portfolio-100/cards/063-synergy-ai-company.md"
+    },
+    {
+      "rank": 64,
+      "repo": "synergy_app_family",
+      "slug": "synergy-app-family",
+      "title": "‍‍‍ SYNERGY App Family",
+      "domain": "Платформы и сервисы",
+      "score": 65,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 1,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "Спецификация / ранняя стадия",
+      "github_url": "https://github.com/Shtenco/synergy_app_family",
+      "architecture_url": "../docs/app-portfolio-100/cards/064-synergy-app-family.md"
+    },
+    {
+      "rank": 65,
+      "repo": "synergy_complex_matrix_multiplication",
+      "slug": "synergy-complex-matrix-multiplication",
+      "title": "SYNERGY Complex Matrix Multiplication",
+      "domain": "Инженерные инструменты",
+      "score": 64,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 2,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "Прототип / исследование",
+      "github_url": "https://github.com/Shtenco/synergy_complex_matrix_multiplication",
+      "architecture_url": "../docs/app-portfolio-100/cards/065-synergy-complex-matrix-multiplication.md"
+    },
+    {
+      "rank": 66,
+      "repo": "synergy_metaverse",
+      "slug": "synergy-metaverse",
+      "title": "SYNERGY Metaverse",
+      "domain": "Геоданные и пространственные системы",
+      "score": 64,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 3,
+        "risk_manageability": 3
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy_metaverse",
+      "architecture_url": "../docs/app-portfolio-100/cards/066-synergy-metaverse.md"
+    },
+    {
+      "rank": 67,
+      "repo": "synergy_motherboard_xpu_xml",
+      "slug": "synergy-motherboard-xpu-xml",
+      "title": "SHTENCO Motherboard XPU / EML - **Value State**",
+      "domain": "Инженерные инструменты",
+      "score": 64,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 2,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy_motherboard_xpu_xml",
+      "architecture_url": "../docs/app-portfolio-100/cards/067-synergy-motherboard-xpu-xml.md"
+    },
+    {
+      "rank": 68,
+      "repo": "synegy_ai_compress",
+      "slug": "synegy-ai-compress",
+      "title": "Архивный реестр",
+      "domain": "Инженерные инструменты",
+      "score": 63,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 3,
+        "buildability": 3,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synegy_ai_compress",
+      "architecture_url": "../docs/app-portfolio-100/cards/068-synegy-ai-compress.md"
+    },
+    {
+      "rank": 69,
+      "repo": "synergy_ai_trade_terminal",
+      "slug": "synergy-ai-trade-terminal",
+      "title": "CASSANDRA / RESEARCH OPERATIONS",
+      "domain": "Финансы и исследования",
+      "score": 63,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 3,
+        "ecosystem_fit": 4,
+        "buildability": 3,
+        "risk_manageability": 1
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "Есть исходный модуль по README",
+      "github_url": "https://github.com/Shtenco/synergy_ai_trade_terminal",
+      "architecture_url": "../docs/app-portfolio-100/cards/069-synergy-ai-trade-terminal.md"
+    },
+    {
+      "rank": 70,
+      "repo": "synergy_trademux",
+      "slug": "synergy-trademux",
+      "title": "SYNERGY TradeMux",
+      "domain": "Финансы и исследования",
+      "score": 63,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 3,
+        "ecosystem_fit": 4,
+        "buildability": 3,
+        "risk_manageability": 1
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "Есть исходный модуль по README",
+      "github_url": "https://github.com/Shtenco/synergy_trademux",
+      "architecture_url": "../docs/app-portfolio-100/cards/070-synergy-trademux.md"
+    },
+    {
+      "rank": 71,
+      "repo": "midas_lite",
+      "slug": "midas-lite",
+      "title": "MIDAS Lite",
+      "domain": "Финансы и исследования",
+      "score": 62,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 3,
+        "ecosystem_fit": 3,
+        "buildability": 4,
+        "risk_manageability": 1
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "Есть исходный модуль по README",
+      "github_url": "https://github.com/Shtenco/midas_lite",
+      "architecture_url": "../docs/app-portfolio-100/cards/071-midas-lite.md"
+    },
+    {
+      "rank": 72,
+      "repo": "synergy_gguf_compress",
+      "slug": "synergy-gguf-compress",
+      "title": "SYNERGY GGUF Compress",
+      "domain": "Инженерные инструменты",
+      "score": 62,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 1,
+        "ecosystem_fit": 4,
+        "buildability": 3,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "Спецификация / ранняя стадия",
+      "github_url": "https://github.com/Shtenco/synergy_gguf_compress",
+      "architecture_url": "../docs/app-portfolio-100/cards/072-synergy-gguf-compress.md"
+    },
+    {
+      "rank": 73,
+      "repo": "synergy_matrix_sota",
+      "slug": "synergy-matrix-sota",
+      "title": "SYNERGY Matrix SOTA",
+      "domain": "Инженерные инструменты",
+      "score": 62,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 1,
+        "ecosystem_fit": 4,
+        "buildability": 3,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "Спецификация / ранняя стадия",
+      "github_url": "https://github.com/Shtenco/synergy_matrix_sota",
+      "architecture_url": "../docs/app-portfolio-100/cards/073-synergy-matrix-sota.md"
+    },
+    {
+      "rank": 74,
+      "repo": "synergy_shhts",
+      "slug": "synergy-shhts",
+      "title": "SYNERGY SHHTS",
+      "domain": "Безопасность и инфраструктура",
+      "score": 62,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 1,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 3
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "Спецификация / ранняя стадия",
+      "github_url": "https://github.com/Shtenco/synergy_shhts",
+      "architecture_url": "../docs/app-portfolio-100/cards/074-synergy-shhts.md"
+    },
+    {
+      "rank": 75,
+      "repo": "synergy_shttps",
+      "slug": "synergy-shttps",
+      "title": "SYNERGY SHTTPS",
+      "domain": "Безопасность и инфраструктура",
+      "score": 62,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 1,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 3
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "Спецификация / ранняя стадия",
+      "github_url": "https://github.com/Shtenco/synergy_shttps",
+      "architecture_url": "../docs/app-portfolio-100/cards/075-synergy-shttps.md"
+    },
+    {
+      "rank": 76,
+      "repo": "synergy_blochain_budget",
+      "slug": "synergy-blochain-budget",
+      "title": "SINERGY Blockchain Budget · V0.3 Traceability Engine",
+      "domain": "Финансы и исследования",
+      "score": 61,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 1
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy_blochain_budget",
+      "architecture_url": "../docs/app-portfolio-100/cards/076-synergy-blochain-budget.md"
+    },
+    {
+      "rank": 77,
+      "repo": "synergy_crypto_pump",
+      "slug": "synergy-crypto-pump",
+      "title": "CRYPTO PUMP V2",
+      "domain": "Финансы и исследования",
+      "score": 61,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 1
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy_crypto_pump",
+      "architecture_url": "../docs/app-portfolio-100/cards/077-synergy-crypto-pump.md"
+    },
+    {
+      "rank": 78,
+      "repo": "synergy_financial_os",
+      "slug": "synergy-financial-os",
+      "title": "SYNERGY Financial OS",
+      "domain": "Финансы и исследования",
+      "score": 61,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 1
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy_financial_os",
+      "architecture_url": "../docs/app-portfolio-100/cards/078-synergy-financial-os.md"
+    },
+    {
+      "rank": 79,
+      "repo": "synergy_graph_print_money",
+      "slug": "synergy-graph-print-money",
+      "title": "SYNERGY Graph Print Money",
+      "domain": "Финансы и исследования",
+      "score": 61,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 1
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "Прототип / исследование",
+      "github_url": "https://github.com/Shtenco/synergy_graph_print_money",
+      "architecture_url": "../docs/app-portfolio-100/cards/079-synergy-graph-print-money.md"
+    },
+    {
+      "rank": 80,
+      "repo": "synergy_midas_ai",
+      "slug": "synergy-midas-ai",
+      "title": "MIDAS AI",
+      "domain": "Финансы и исследования",
+      "score": 61,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 1
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy_midas_ai",
+      "architecture_url": "../docs/app-portfolio-100/cards/080-synergy-midas-ai.md"
+    },
+    {
+      "rank": 81,
+      "repo": "synergy_midas_ai_trading_system",
+      "slug": "synergy-midas-ai-trading-system",
+      "title": "Научная и продуктовая задача",
+      "domain": "Финансы и исследования",
+      "score": 61,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 1
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "Прототип / исследование",
+      "github_url": "https://github.com/Shtenco/synergy_midas_ai_trading_system",
+      "architecture_url": "../docs/app-portfolio-100/cards/081-synergy-midas-ai-trading-system.md"
+    },
+    {
+      "rank": 82,
+      "repo": "synergy_pay_system",
+      "slug": "synergy-pay-system",
+      "title": "SYNERGIA Pay System",
+      "domain": "Финансы и исследования",
+      "score": 61,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 1
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy_pay_system",
+      "architecture_url": "../docs/app-portfolio-100/cards/082-synergy-pay-system.md"
+    },
+    {
+      "rank": 83,
+      "repo": "synergy_triangle_money_system",
+      "slug": "synergy-triangle-money-system",
+      "title": "SYNERGY Recursive Collateral Money System",
+      "domain": "Финансы и исследования",
+      "score": 61,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 1
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy_triangle_money_system",
+      "architecture_url": "../docs/app-portfolio-100/cards/083-synergy-triangle-money-system.md"
+    },
+    {
+      "rank": 84,
+      "repo": "synergy_usds",
+      "slug": "synergy-usds",
+      "title": "USDS: экономическая модель Base fork",
+      "domain": "Финансы и исследования",
+      "score": 61,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 1
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy_usds",
+      "architecture_url": "../docs/app-portfolio-100/cards/084-synergy-usds.md"
+    },
+    {
+      "rank": 85,
+      "repo": "dlp_solver",
+      "slug": "dlp-solver",
+      "title": "REVERSE-EXP",
+      "domain": "Инженерные инструменты",
+      "score": 60,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 3,
+        "buildability": 2,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/dlp_solver",
+      "architecture_url": "../docs/app-portfolio-100/cards/085-dlp-solver.md"
+    },
+    {
+      "rank": 86,
+      "repo": "synergy_computing_topology",
+      "slug": "synergy-computing-topology",
+      "title": "Synergy Computing Topology",
+      "domain": "Наука и исследования",
+      "score": 60,
+      "score_components": {
+        "value": 2,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy_computing_topology",
+      "architecture_url": "../docs/app-portfolio-100/cards/086-synergy-computing-topology.md"
+    },
+    {
+      "rank": 87,
+      "repo": "synergy_epstein_network",
+      "slug": "synergy-epstein-network",
+      "title": "Epstein Network",
+      "domain": "Наука и исследования",
+      "score": 60,
+      "score_components": {
+        "value": 2,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy_epstein_network",
+      "architecture_url": "../docs/app-portfolio-100/cards/087-synergy-epstein-network.md"
+    },
+    {
+      "rank": 88,
+      "repo": "synergy_agi_trader",
+      "slug": "synergy-agi-trader",
+      "title": "SHTENCO Synergy AGI Trader",
+      "domain": "Финансы и исследования",
+      "score": 58,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 3,
+        "risk_manageability": 1
+      },
+      "wave": "Волна 3: исследовательский MVP",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy_agi_trader",
+      "architecture_url": "../docs/app-portfolio-100/cards/088-synergy-agi-trader.md"
+    },
+    {
+      "rank": 89,
+      "repo": "print_money_synergychain",
+      "slug": "print-money-synergychain",
+      "title": "Print Money SYNERGYCHAIN",
+      "domain": "Финансы и исследования",
+      "score": 56,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 1,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 1
+      },
+      "wave": "Волна 4: ожидание evidence",
+      "evidence": "Спецификация / ранняя стадия",
+      "github_url": "https://github.com/Shtenco/print_money_synergychain",
+      "architecture_url": "../docs/app-portfolio-100/cards/089-print-money-synergychain.md"
+    },
+    {
+      "rank": 90,
+      "repo": "shtenco_multi_threaded_trading_robot_with_machine_learning_python",
+      "slug": "shtenco-multi-threaded-trading-robot-with-machine-learning-python",
+      "title": "Инженерная задача",
+      "domain": "Наука и исследования",
+      "score": 56,
+      "score_components": {
+        "value": 2,
+        "source_readiness": 2,
+        "ecosystem_fit": 3,
+        "buildability": 4,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 4: ожидание evidence",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/shtenco_multi_threaded_trading_robot_with_machine_learning_python",
+      "architecture_url": "../docs/app-portfolio-100/cards/090-shtenco-multi-threaded-trading-robot-with-machine-learning-python.md"
+    },
+    {
+      "rank": 91,
+      "repo": "synergy_chain_print_money",
+      "slug": "synergy-chain-print-money",
+      "title": "SYNERGY Chain Print Money",
+      "domain": "Финансы и исследования",
+      "score": 56,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 1,
+        "ecosystem_fit": 4,
+        "buildability": 4,
+        "risk_manageability": 1
+      },
+      "wave": "Волна 4: ожидание evidence",
+      "evidence": "Спецификация / ранняя стадия",
+      "github_url": "https://github.com/Shtenco/synergy_chain_print_money",
+      "architecture_url": "../docs/app-portfolio-100/cards/091-synergy-chain-print-money.md"
+    },
+    {
+      "rank": 92,
+      "repo": "synergy_2chain_qe",
+      "slug": "synergy-2chain-qe",
+      "title": "Perpetual Arbitrage Engine - Base Mainnet Fork",
+      "domain": "Финансы и исследования",
+      "score": 55,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 2,
+        "risk_manageability": 1
+      },
+      "wave": "Волна 4: ожидание evidence",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy_2chain_qe",
+      "architecture_url": "../docs/app-portfolio-100/cards/092-synergy-2chain-qe.md"
+    },
+    {
+      "rank": 93,
+      "repo": "synergy_binary_quantum_theory",
+      "slug": "synergy-binary-quantum-theory",
+      "title": "Как два маленьких ответа начали строить Вселенную",
+      "domain": "Финансы и исследования",
+      "score": 55,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 2,
+        "risk_manageability": 1
+      },
+      "wave": "Волна 4: ожидание evidence",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy_binary_quantum_theory",
+      "architecture_url": "../docs/app-portfolio-100/cards/093-synergy-binary-quantum-theory.md"
+    },
+    {
+      "rank": 94,
+      "repo": "computer_vision_trading_metatrader_5",
+      "slug": "computer-vision-trading-metatrader-5",
+      "title": "Исследовательская задача",
+      "domain": "Финансы и исследования",
+      "score": 54,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 3,
+        "buildability": 3,
+        "risk_manageability": 1
+      },
+      "wave": "Волна 4: ожидание evidence",
+      "evidence": "Прототип / исследование",
+      "github_url": "https://github.com/Shtenco/computer_vision_trading_metatrader_5",
+      "architecture_url": "../docs/app-portfolio-100/cards/094-computer-vision-trading-metatrader-5.md"
+    },
+    {
+      "rank": 95,
+      "repo": "cross_forex_arbitrage_trading_metatrader_5",
+      "slug": "cross-forex-arbitrage-trading-metatrader-5",
+      "title": "Постановка и инженерная ценность",
+      "domain": "Финансы и исследования",
+      "score": 54,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 3,
+        "buildability": 3,
+        "risk_manageability": 1
+      },
+      "wave": "Волна 4: ожидание evidence",
+      "evidence": "Прототип / исследование",
+      "github_url": "https://github.com/Shtenco/cross_forex_arbitrage_trading_metatrader_5",
+      "architecture_url": "../docs/app-portfolio-100/cards/095-cross-forex-arbitrage-trading-metatrader-5.md"
+    },
+    {
+      "rank": 96,
+      "repo": "quantum-trading_metatrader5",
+      "slug": "quantum-trading-metatrader5",
+      "title": "Исследовательская задача",
+      "domain": "Финансы и исследования",
+      "score": 54,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 3,
+        "buildability": 3,
+        "risk_manageability": 1
+      },
+      "wave": "Волна 4: ожидание evidence",
+      "evidence": "Прототип / исследование",
+      "github_url": "https://github.com/Shtenco/quantum-trading_metatrader5",
+      "architecture_url": "../docs/app-portfolio-100/cards/096-quantum-trading-metatrader5.md"
+    },
+    {
+      "rank": 97,
+      "repo": "swap_arbitrage_metatrader_5",
+      "slug": "swap-arbitrage-metatrader-5",
+      "title": "Исследовательская постановка",
+      "domain": "Финансы и исследования",
+      "score": 54,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 2,
+        "ecosystem_fit": 3,
+        "buildability": 3,
+        "risk_manageability": 1
+      },
+      "wave": "Волна 4: ожидание evidence",
+      "evidence": "Прототип / исследование",
+      "github_url": "https://github.com/Shtenco/swap_arbitrage_metatrader_5",
+      "architecture_url": "../docs/app-portfolio-100/cards/097-swap-arbitrage-metatrader-5.md"
+    },
+    {
+      "rank": 98,
+      "repo": "synergy_cold_nuclear",
+      "slug": "synergy-cold-nuclear",
+      "title": "COLD NUCLEAR",
+      "domain": "Наука и исследования",
+      "score": 54,
+      "score_components": {
+        "value": 2,
+        "source_readiness": 2,
+        "ecosystem_fit": 4,
+        "buildability": 2,
+        "risk_manageability": 4
+      },
+      "wave": "Волна 4: ожидание evidence",
+      "evidence": "README-основание; сборка отдельно не проверена",
+      "github_url": "https://github.com/Shtenco/synergy_cold_nuclear",
+      "architecture_url": "../docs/app-portfolio-100/cards/098-synergy-cold-nuclear.md"
+    },
+    {
+      "rank": 99,
+      "repo": "synergy_post_quantum_radio",
+      "slug": "synergy-post-quantum-radio",
+      "title": "SYNERGY Post-Quantum Radio",
+      "domain": "Финансы и исследования",
+      "score": 50,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 1,
+        "ecosystem_fit": 4,
+        "buildability": 2,
+        "risk_manageability": 1
+      },
+      "wave": "Волна 4: ожидание evidence",
+      "evidence": "Спецификация / ранняя стадия",
+      "github_url": "https://github.com/Shtenco/synergy_post_quantum_radio",
+      "architecture_url": "../docs/app-portfolio-100/cards/099-synergy-post-quantum-radio.md"
+    },
+    {
+      "rank": 100,
+      "repo": "synergy_qe",
+      "slug": "synergy-qe",
+      "title": "SYNERGY QE",
+      "domain": "Финансы и исследования",
+      "score": 50,
+      "score_components": {
+        "value": 4,
+        "source_readiness": 1,
+        "ecosystem_fit": 4,
+        "buildability": 2,
+        "risk_manageability": 1
+      },
+      "wave": "Волна 4: ожидание evidence",
+      "evidence": "Спецификация / ранняя стадия",
+      "github_url": "https://github.com/Shtenco/synergy_qe",
+      "architecture_url": "../docs/app-portfolio-100/cards/100-synergy-qe.md"
+    }
+  ]
+}

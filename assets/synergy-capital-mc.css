@@ -43,3 +43,55 @@
 @media(max-width:1100px){.home-v2 .mc-results-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.home-v2 .mc-config{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:680px){.home-v2 .mc-config{grid-template-columns:repeat(2,minmax(0,1fr))}.home-v2 .mc-results-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-v2 .mc-stat strong{font-size:16px}.home-v2 .mc-chart-card{padding:12px}.home-v2 .mc-custom-fields{grid-template-columns:1fr}.home-v2 .mc-chart-card h4{font-size:15px}}
 @media(max-width:390px){.home-v2 .mc-config{grid-template-columns:1fr}.home-v2 .mc-results-grid{grid-template-columns:1fr}}
+
+/* --- Тёмная тема Capital Lab: всё рисуется на семантических токенах -------- */
+html[data-portal-theme="dark"] .home-v2 .mc-lab{
+  border-color:var(--sc-border)!important;
+  background:var(--sc-surface)!important;
+  box-shadow:var(--sc-shadow-card)!important;
+}
+html[data-portal-theme="dark"] .home-v2 .mc-head p,
+html[data-portal-theme="dark"] .home-v2 .mc-config label,
+html[data-portal-theme="dark"] .home-v2 .mc-note,
+html[data-portal-theme="dark"] .home-v2 .mc-legend{color:var(--sc-muted)!important}
+html[data-portal-theme="dark"] .home-v2 .mc-status{
+  background:var(--sc-accent-soft)!important;color:var(--sc-accent-strong)!important;
+  border:1px solid var(--sc-border);
+}
+html[data-portal-theme="dark"] .home-v2 .mc-status.mc-error{
+  background:var(--sc-danger-soft)!important;color:var(--sc-danger)!important;
+}
+html[data-portal-theme="dark"] .home-v2 .mc-checkbox{
+  background:var(--sc-raised)!important;
+}
+html[data-portal-theme="dark"] .home-v2 .mc-checkbox input{accent-color:var(--sc-accent)!important}
+html[data-portal-theme="dark"] .home-v2 .mc-config input,
+html[data-portal-theme="dark"] .home-v2 .mc-config select,
+html[data-portal-theme="dark"] .home-v2 .mc-controls select{
+  border-color:var(--sc-border)!important;background:var(--sc-raised)!important;color:var(--sc-text)!important;
+}
+html[data-portal-theme="dark"] .home-v2 .mc-stat{
+  background:var(--sc-feature)!important;color:var(--sc-on-feature)!important;
+}
+html[data-portal-theme="dark"] .home-v2 .mc-stat:nth-child(2){background:var(--sc-feature-raised)!important}
+html[data-portal-theme="dark"] .home-v2 .mc-stat small{color:var(--sc-feature-muted)!important}
+html[data-portal-theme="dark"] .home-v2 .mc-chart-card{border-color:var(--sc-border)!important}
+html[data-portal-theme="dark"] .home-v2 .mc-chart-card h4{color:var(--sc-text)!important}
+html[data-portal-theme="dark"] .home-v2 .mc-figure{
+  background:linear-gradient(160deg,color-mix(in srgb,var(--sc-accent-soft) 45%,var(--sc-surface)),var(--sc-surface))!important;
+  border-radius:12px;
+}
+html[data-portal-theme="dark"] .home-v2 .mc-legend span:before{background:var(--sc-accent-strong)!important}
+html[data-portal-theme="dark"] .home-v2 .mc-legend span:nth-child(2):before{
+  background:color-mix(in srgb,var(--sc-accent) 45%,transparent)!important;
+}
+html[data-portal-theme="dark"] .home-v2 .mc-table th,
+html[data-portal-theme="dark"] .home-v2 .mc-table td{border-bottom-color:var(--sc-border)!important}
+html[data-portal-theme="dark"] .home-v2 .mc-table th{
+  color:var(--sc-muted)!important;background:var(--sc-raised)!important;
+}
+html[data-portal-theme="dark"] .home-v2 .mc-table td{color:var(--sc-text)!important}
+html[data-portal-theme="dark"] .home-v2 .mc-table tr.mc-selected td{background:var(--sc-accent-soft)!important}
+html[data-portal-theme="dark"] .home-v2 .mc-foot{
+  background:var(--sc-raised)!important;color:var(--sc-muted)!important;
+}

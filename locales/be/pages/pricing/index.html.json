@@ -1,0 +1,23 @@
+{
+  "pricing.meta.title": "ТАРЫФЫ І ВОПЦЫІ — SYNERGY AI BLOCKCHAIN",
+  "pricing.meta.description": "Тарыфы і месячныя цэны на прадукты SYNERGY AI BLOCKCHAIN.",
+  "pricing.nav.catalog": "КАТАЛОГ",
+  "pricing.nav.workspace": "ПРАЦОЎНАЯ ПРАСТОРА",
+  "pricing.hero.eyebrow": "ТАРЫФЫ І ВОПЦЫІ",
+  "pricing.hero.title": "Выберыце патрэбныя",
+  "pricing.hero.emphasis": "інструменты.",
+  "pricing.hero.description": "На кожны прадукт афармляецца асобная падпіска. Цана пазначана за адзін уліковы запіс карыстальніка ў месяц; умовы для каманд адрозніваюцца і ўзгадняюцца асобна.",
+  "pricing.state.heading": "ЦЭНЫ НА ПАДПІСКІ",
+  "pricing.state.description": "Зараз аплаціць падпіску на сайце нельга. Цэны прыведзены для планавання; доступ да прадуктаў залежыць ад правоў вашага ўліковага запісу.",
+  "pricing.limits.heading": "Ліміты AI паводле плана",
+  "pricing.limits.description": "Ліміт улічвае тэкст у запытах і адказах AI для аднаго ўліковага запісу. Доўгія паведамленні расходуюць яго хутчэй.",
+  "pricing.loading.catalog": "Загружаем каталог тарыфаў…",
+  "pricing.loading.limits": "Загружаем ліміты…",
+  "pricing.included.heading": "Інструменты ў складзе працоўных прадуктаў",
+  "pricing.included.description": "Гэтыя раздзелы не прадаюцца як асобная падпіска і адкрываюцца разам з адпаведным прадуктам.",
+  "pricing.access.heading": "Доступ да прадуктаў",
+  "pricing.access.description": "Ліміты ўлічваюцца для ўліковага запісу. Доступ да асобных кабінетаў прызначаецца ў профілі; аформіць і аплаціць падпіску на сайце пакуль нельга.",
+  "pricing.access.catalog": "Вярнуцца ў каталог ↗",
+  "pricing.footer.home": "Галоўная",
+  "pricing.footer.catalog": "Каталог прадуктаў"
+}

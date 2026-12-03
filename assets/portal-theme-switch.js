@@ -15,7 +15,7 @@
   const legacyStyle = new URL('legacy-redesign.css?v=20261123-ribbons', scriptUrl);
   const root = document.documentElement;
   const isLegacyRoute = root.dataset.portalSurface === 'legacy'
-    || window.location.pathname.includes('/themes/legacy-dark/');
+    || window.location.pathname.includes('/synergy.github.io/themes/legacy-dark/');
   root.dataset.portalSurface = isLegacyRoute ? 'legacy' : 'modern';
   const validTheme = (value) => value === 'light' || value === 'dark';
 

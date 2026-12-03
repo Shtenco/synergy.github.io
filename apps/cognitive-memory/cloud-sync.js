@@ -74,7 +74,7 @@
 
   function fromBase64Url(value, expectedBytes, maximumBytes = expectedBytes) {
     if (typeof value !== 'string' || !/^[A-Za-z0-9_-]+$/.test(value)) throw new Error('Неверный формат зашифрованной копии.');
-    const binary = atob(value.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - value.length % 4) % 4));
+    const binary = atob(value.replace(/-/g, '+').replace(/_/g, '/synergy.github.io/') + '='.repeat((4 - value.length % 4) % 4));
     if (binary.length < expectedBytes || binary.length > maximumBytes) throw new Error('Размер зашифрованной копии неверен.');
     return Uint8Array.from(binary, (char) => char.charCodeAt(0));
   }

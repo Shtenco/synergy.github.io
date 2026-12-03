@@ -2,7 +2,8 @@
 try { localStorage.removeItem('olga_token'); } catch (_) {}
 const $ = (s, root=document) => root.querySelector(s);
 const $$ = (s, root=document) => [...root.querySelectorAll(s)];
-const API_BASE = location.pathname.startsWith('/ai') ? '/synergy.github.io/ai/api' : '/api';
+const tr = (key, params={}) => window.SynergyPortalLanguage?.t(key, params) || key;
+const API_BASE = location.pathname.startsWith('/synergy.github.io/ai') ? '/synergy.github.io/ai/api' : '/api';
 const uid = () => crypto.randomUUID();
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = {
@@ -11,10 +12,10 @@ const store = {
 };
 
 const modeCopy = {
-  single:['Одна модель','Один агент отвечает напрямую. Быстро и экономно.'],
-  chain:['Последовательная цепочка','От 2 до 5 агентов по очереди улучшают результат предыдущего.'],
-  consensus:['Коллективный консенсус','От 2 до 5 независимых экспертов работают параллельно, председатель синтезирует ответ.'],
-  department:['AI-отдел','Главный агент ставит задачи 1–4 подчинённым и принимает итоговую работу.']
+  single:['ai.index.runtime.mode.single.title','ai.index.runtime.mode.single.desc'],
+  chain:['ai.index.runtime.mode.chain.title','ai.index.runtime.mode.chain.desc'],
+  consensus:['ai.index.runtime.mode.consensus.title','ai.index.runtime.mode.consensus.desc'],
+  department:['ai.index.runtime.mode.department.title','ai.index.runtime.mode.department.desc']
 };
 const defaultModel = () => ({id:uid(),name:'OLGA Lead',provider:'custom',apiStyle:'chat',baseUrl:'',apiKey:'',model:'',systemPrompt:'Ты — OLGA, сильный практический AI-ассистент экосистемы SINERGY.',temperature:.7,contextWindow:128000,maxOutput:4096,enabled:true});
 let providers=[];
@@ -48,7 +49,7 @@ async function loadProviders(){
 function renderModes(){
   $$('#modeSwitch button').forEach(b=>b.classList.toggle('active',b.dataset.mode===settings.mode));
   const count=settings.models.filter(m=>m.enabled!==false).length;
-  $('#activeLabel').textContent=`${modeCopy[settings.mode][0]} · ${count} ${count===1?'агент':'агента'}`;
+  $('#activeLabel').textContent=tr('ai.index.runtime.agentCount',{mode:tr(modeCopy[settings.mode][0]),count});
 }
 
 function renderChatList(){
@@ -63,7 +64,7 @@ function renderMessages(){
   $('#messages').scrollTop=$('#messages').scrollHeight;
 }
 
-function welcomeMarkup(){return `<div class="welcome" id="welcome"><div class="orb"><span>O</span></div><p class="eyebrow">AGI OLGA · MULTI-AGENT INTELLIGENCE</p><h1>ОДИН ЗАПРОС.<br><em>КОЛЛЕКТИВНЫЙ РАЗУМ.</em></h1><p class="lead">Подключите модели разных провайдеров и соберите собственную команду AI — от последовательной цепочки до полноценного отдела.</p><div class="suggestions"><button data-prompt="Разработай стратегию запуска нового AI-продукта на российском рынке"><b>Стратегия запуска</b><span>исследование → план → критика</span></button><button data-prompt="Проведи коллективный аудит этой идеи, найди риски и предложи улучшенную версию"><b>Экспертный консенсус</b><span>несколько независимых мнений</span></button><button data-prompt="Организуй AI-отдел для решения задачи: "><b>Собрать AI-отдел</b><span>руководитель + специалисты</span></button></div></div>`}
+function welcomeMarkup(){return `<div class="welcome" id="welcome"><div class="orb"><span>O</span></div><p class="eyebrow">ИИ ОЛЬГА · КОМАНДА МОДЕЛЕЙ</p><h1>ОДИН ЗАПРОС.<br><em>КОМАНДА МОДЕЛЕЙ.</em></h1><p class="lead">Подключите модели разных провайдеров и соберите собственную команду ИИ — от последовательной цепочки до полноценного отдела.</p><div class="suggestions"><button data-prompt="Разработай стратегию запуска нового продукта ИИ на российском рынке"><b>Стратегия запуска</b><span>исследование → план → критика</span></button><button data-prompt="Проведи коллективный аудит этой идеи, найди риски и предложи улучшенную версию"><b>Экспертный консенсус</b><span>несколько независимых мнений</span></button><button data-prompt="Организуй AI-отдел для решения задачи: "><b>Собрать команду ИИ</b><span>руководитель + специалисты</span></button></div></div>`}
 function bindSuggestions(){$$('.suggestions button').forEach(b=>b.onclick=()=>{$('#prompt').value=b.dataset.prompt;resizePrompt();$('#prompt').focus()})}
 
 function newChat(){
@@ -75,12 +76,12 @@ function renderContext(stats=currentChat()?.context){
   const limit=stats?.limit||Number(settings.models[0]?.contextWindow||128000),working=stats?.workingTokens||estimateLocal(currentChat()?.messages||[]),pct=Math.min(100,Math.round(working/limit*100));
   $('#contextValue').textContent=`${compact(working)} / ${compact(limit)}`;$('#contextProgress').style.width=pct+'%';
   $('#contextProgress').style.background=pct>=80?'#e8bb42':'var(--g)';
-  $('#archiveValue').textContent=`LZMA-9 архив · ${compact(stats?.archivedTokens||working)} токенов · ${formatBytes(stats?.archiveBytes||0)}`;
-  $('#compressionValue').textContent=`${stats?.compressions||0} циклов сжатия`;
+  $('#archiveValue').textContent=tr('ai.index.runtime.archive',{count:compact(stats?.archivedTokens||working),size:formatBytes(stats?.archiveBytes||0)});
+  $('#compressionValue').textContent=tr('ai.index.runtime.compressions',{count:stats?.compressions||0});
 }
 function estimateLocal(v){return Math.max(0,Math.ceil(JSON.stringify(v).length/3.7))}
-function compact(n){return Intl.NumberFormat('ru',{notation:n>=10000?'compact':'standard',maximumFractionDigits:1}).format(n||0).toUpperCase()}
-function formatBytes(n){if(!n)return '0 Б';return n>1048576?(n/1048576).toFixed(1)+' МБ':Math.ceil(n/1024)+' КБ'}
+function compact(n){return Intl.NumberFormat(window.SynergyPortalLanguage?.locale?.()||'ru',{notation:n>=10000?'compact':'standard',maximumFractionDigits:1}).format(n||0).toUpperCase()}
+function formatBytes(n){const lang=window.SynergyPortalLanguage?.locale?.()||'ru';if(!n)return `0 ${lang==='en'?'B':lang==='uz'?'B':lang==='tg'?'Б':'Б'}`;return n>1048576?(n/1048576).toFixed(1)+(lang==='en'?' MB':' МБ'):Math.ceil(n/1024)+(lang==='en'?' KB':' КБ')}
 
 function renderFiles(){
   $('#files').innerHTML=pendingFiles.map((f,i)=>`<span class="file-chip">${f.type.startsWith('image/')?'🖼':'📄'} ${esc(f.name)} · ${formatBytes(f.size)} <button data-i="${i}">×</button></span>`).join('');
@@ -114,7 +115,7 @@ function modelCard(model,index){
 }
 
 function renderSettings(){
-  $('#modeInfo').innerHTML=`<b>${modeCopy[settings.mode][0]}</b><br>${modeCopy[settings.mode][1]}`;
+  $('#modeInfo').innerHTML=`<b>${esc(tr(modeCopy[settings.mode][0]))}</b><br>${esc(tr(modeCopy[settings.mode][1]))}`;
   $('#modelList').innerHTML=settings.models.map(modelCard).join('');
   $('#addModel').classList.toggle('hidden',settings.models.length>=5);
   $$('.model-card').forEach((card,index)=>{
@@ -156,10 +157,10 @@ function renderTrace(){
 
 function updateUser(next){
   if(next)user=next;
-  if(!user){$('#userName').textContent='Гость';$('#userStatus').textContent='Войти в OLGA';return}
+  if(!user){$('#userName').textContent=tr('ai.index.runtime.guest');$('#userStatus').textContent=tr('ai.index.text.011');$('#trialDays').textContent=tr('ai.index.runtime.trialDays',{count:7});$('#trialUsage').textContent=tr('ai.index.runtime.trialUsage',{used:0,limit:100});return}
   $('#userName').textContent=user.name;const end=new Date(user.paidUntil||user.trialUntil);const days=Math.max(0,Math.ceil((end-Date.now())/86400000));
-  $('#userStatus').textContent=user.status==='trial'?`Trial · ${days} дн.`:'Подписка активна';$('#trialDays').textContent=`${days} дн.`;
-  const limit=user.messagesLimit||Math.max(100,user.messagesUsed),windowText=user.windowLimit?` · ${user.windowUsed}/${user.windowLimit} за ${user.windowHours} ч`:'';$('#trialUsage').textContent=(user.messagesLimit?`${user.messagesUsed} / ${limit} сообщений`:`${user.messagesUsed} сообщений`)+windowText;
+  $('#userStatus').textContent=user.status==='trial'?tr('ai.index.runtime.trialStatus',{count:days}):tr('ai.index.runtime.subscription');$('#trialDays').textContent=tr('ai.index.runtime.trialDays',{count:days});
+  const limit=user.messagesLimit||Math.max(100,user.messagesUsed),usage=user.messagesLimit?tr('ai.index.runtime.trialUsage',{used:user.messagesUsed,limit}):tr('ai.index.runtime.trialUsageNoLimit',{used:user.messagesUsed}),windowText=user.windowLimit?tr('ai.index.runtime.trialWindow',{used:user.windowUsed,limit:user.windowLimit,hours:user.windowHours}):'';$('#trialUsage').textContent=usage+windowText;
   $('#trialProgress').style.width=Math.min(100,user.messagesUsed/limit*100)+'%';
 }
 
@@ -169,24 +170,24 @@ async function loadMe(){
 }
 async function authSubmit(form,path){
   $('#authError').textContent='';const data=Object.fromEntries(new FormData(form));
-  try{const result=await api(path,{method:'POST',body:JSON.stringify(data)});sessionStorage.setItem('olga_token',result.token);updateUser(result.user);closeModal('authModal');toast('AGI OLGA активирована. Добро пожаловать!');if($('#prompt').value.trim())sendMessage()}
+  try{const result=await api(path,{method:'POST',body:JSON.stringify(data)});sessionStorage.setItem('olga_token',result.token);updateUser(result.user);closeModal('authModal');toast('ИИ Ольга готова к работе. Добро пожаловать!');if($('#prompt').value.trim())sendMessage()}
   catch(err){$('#authError').textContent=err.message}
 }
 
 function resizePrompt(){const el=$('#prompt');el.style.height='auto';el.style.height=Math.min(170,el.scrollHeight)+'px'}
 function renderAll(){renderModes();renderChatList();renderMessages();renderFiles();renderContext()}
 
-// --- SINERGY BUS: обмен событиями с AI CFO и AI SMM (см. shared/bus.js) ---
+// --- SINERGY BUS: обмен событиями с ИИ Финансист и ИИ СММ (см. shared/bus.js) ---
 let busEvents=[];
 async function loadBus(){
   try{busEvents=(await api('/api/bus/feed?to=olga')).events||[]}catch{busEvents=[]}
-  $('#busLabel').textContent=`SINERGY BUS · ${busEvents.filter(e=>e.status==='new').length}`;
+  $('#busLabel').textContent=tr('ai.index.runtime.bus',{count:busEvents.filter(e=>e.status==='new').length});
   renderBus();
 }
 function renderBus(){
-  $('#busList').innerHTML=busEvents.length?busEvents.map(e=>`<article class="trace-card"><header><span class="model-number">${e.from==='cfo'?'₸':'S'}</span><b>${esc(e.from.toUpperCase())} → ${esc(e.to)}</b> · ${esc(new Date(e.ts).toLocaleString('ru'))}</header>${e.title?`<small>${esc(e.title)}</small>`:''}<p>${esc(e.body)}</p><div class="bus-actions"><button data-use="${e.id}">Обсудить с OLGA</button>${e.to==='smm'?`<button data-smm="${e.id}">Отправить в SMM</button>`:''}</div></article>`).join(''):'<p class="empty">Здесь появятся финансовые инсайты от AI CFO и задачи для AI SMM.</p>';
-  $$('#busList [data-use]').forEach(b=>b.onclick=()=>{const ev=busEvents.find(x=>x.id===b.dataset.use);if(!ev)return;newChat();$('#prompt').value=`Контекст от AI CFO:\n\n${ev.title}\n${ev.body}\n\nПроанализируй и предложи конкретные следующие шаги.`;resizePrompt();$('#busDrawer').classList.remove('open');api('/api/bus/ack',{method:'POST',body:JSON.stringify({id:ev.id,status:'seen'})}).catch(()=>{});sendMessage()});
-  $$('#busList [data-smm]').forEach(b=>b.onclick=async()=>{const ev=busEvents.find(x=>x.id===b.dataset.smm);if(!ev)return;try{await api('/api/bus/publish',{method:'POST',body:JSON.stringify({from:'olga',to:'smm',type:'content_task',title:`Контент-идея из инсайта AI CFO: ${ev.title}`,body:ev.body,meta:{sourceEvent:ev.id}})});toast('Задача отправлена в AI SMM');await api('/api/bus/ack',{method:'POST',body:JSON.stringify({id:ev.id,status:'done'})});loadBus()}catch(err){toast(err.message,true)}});
+  $('#busList').innerHTML=busEvents.length?busEvents.map(e=>`<article class="trace-card"><header><span class="model-number">${e.from==='cfo'?'₸':'S'}</span><b>${esc(e.from.toUpperCase())} → ${esc(e.to)}</b> · ${esc(new Date(e.ts).toLocaleString('ru'))}</header>${e.title?`<small>${esc(e.title)}</small>`:''}<p>${esc(e.body)}</p><div class="bus-actions"><button data-use="${e.id}">Обсудить с OLGA</button>${e.to==='smm'?`<button data-smm="${e.id}">Отправить в SMM</button>`:''}</div></article>`).join(''):'<p class="empty">Здесь появятся финансовые инсайты от ИИ Финансист и задачи для ИИ СММ.</p>';
+  $$('#busList [data-use]').forEach(b=>b.onclick=()=>{const ev=busEvents.find(x=>x.id===b.dataset.use);if(!ev)return;newChat();$('#prompt').value=`Контекст от ИИ Финансист:\n\n${ev.title}\n${ev.body}\n\nПроанализируй и предложи конкретные следующие шаги.`;resizePrompt();$('#busDrawer').classList.remove('open');api('/api/bus/ack',{method:'POST',body:JSON.stringify({id:ev.id,status:'seen'})}).catch(()=>{});sendMessage()});
+  $$('#busList [data-smm]').forEach(b=>b.onclick=async()=>{const ev=busEvents.find(x=>x.id===b.dataset.smm);if(!ev)return;try{await api('/api/bus/publish',{method:'POST',body:JSON.stringify({from:'olga',to:'smm',type:'content_task',title:`Контент-идея из инсайта ИИ Финансист: ${ev.title}`,body:ev.body,meta:{sourceEvent:ev.id}})});toast('Задача отправлена в ИИ СММ');await api('/api/bus/ack',{method:'POST',body:JSON.stringify({id:ev.id,status:'done'})});loadBus()}catch(err){toast(err.message,true)}});
 }
 function applyPrefill(){
   const params=new URLSearchParams(location.search);
@@ -218,5 +219,8 @@ async function init(){
   $$('.auth-tabs button').forEach(b=>b.onclick=()=>{$$('.auth-tabs button').forEach(x=>x.classList.toggle('active',x===b));$('#registerForm').hidden=b.dataset.auth!=='register';$('#loginForm').hidden=b.dataset.auth!=='login'});
   $('#registerForm').onsubmit=e=>{e.preventDefault();authSubmit(e.currentTarget,'/api/register')};$('#loginForm').onsubmit=e=>{e.preventDefault();authSubmit(e.currentTarget,'/api/login')};
   bindSuggestions();
+  const refreshRuntimeCopy=()=>{renderModes();renderContext();updateUser(user);$('#busLabel').textContent=tr('ai.index.runtime.bus',{count:busEvents.filter(e=>e.status==='new').length});if($('#settingsModal').classList.contains('open'))renderSettings()};
+  window.addEventListener('synergy:localechange',refreshRuntimeCopy);
+  window.SynergyPortalLanguage?.ready?.().then(refreshRuntimeCopy);
 }
 init();

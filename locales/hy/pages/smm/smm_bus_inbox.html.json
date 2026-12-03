@@ -1,0 +1,19 @@
+{
+  "smm.busInbox.meta.title": "SYNERGY BUS · Մուտքայիններ ԱԲ SMM-ի համար",
+  "smm.busInbox.meta.description": "ԱԲ Ֆինանսիստից և ԱԲ Օլգայից ստացված մուտքային առաջադրանքները հավաքվում են մեկ ցուցակում։",
+  "smm.busInbox.copy.001": "SYNERGY BUS → ԱԲ SMM",
+  "smm.busInbox.copy.002": "ԱԲ Ֆինանսիստից ԱԲ Օլգայի միջոցով ուղարկված բովանդակության առաջադրանքներ։ Գրառումները հրապարակվում են առանձին․ այս էջը գաղափարները հավաքում է մեկ տեղում։",
+  "smm.busInbox.placeholder.secret": "SINERGY BUS մուտքի գաղտնի բանալի",
+  "smm.busInbox.aria.secret": "SINERGY BUS մուտքի գաղտնի բանալի",
+  "smm.busInbox.copy.003": "Թարմացնել",
+  "smm.busInbox.copy.004": "Մուտքագրեք գաղտնի բանալին և սեղմեք «Թարմացնել»։",
+  "smm.busInbox.runtime.state.genericError": "Սխալ",
+  "smm.busInbox.runtime.state.httpError": "HTTP {status}",
+  "smm.busInbox.runtime.state.loading": "Բեռնվում է…",
+  "smm.busInbox.runtime.state.empty": "ԱԲ Ֆինանսիստից / ԱԲ Օլգայից դեռ առաջադրանքներ չկան։",
+  "smm.busInbox.runtime.action.copy": "Պատճենել տեքստը",
+  "smm.busInbox.runtime.action.markDone": "Նշել որպես կատարված",
+  "smm.busInbox.runtime.state.done": "Կատարված է",
+  "smm.busInbox.runtime.state.pending": "Սպասում է մշակման",
+  "smm.busInbox.runtime.state.new": "Նոր առաջադրանք"
+}

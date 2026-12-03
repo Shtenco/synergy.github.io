@@ -1,0 +1,19 @@
+{
+  "smm.busInbox.meta.title": "SYNERGY BUS · AI SMM kiruvchi topshiriqlari",
+  "smm.busInbox.meta.description": "AI Moliyachi va AI Olga’dan kelgan kiruvchi topshiriqlar bitta ro‘yxatda jamlangan.",
+  "smm.busInbox.copy.001": "SYNERGY BUS → AI SMM",
+  "smm.busInbox.copy.002": "AI Moliyachidan AI Olga orqali yuborilgan kontent vazifalari. Postlar alohida joylanadi; bu sahifa g‘oyalarni bir joyga jamlaydi.",
+  "smm.busInbox.placeholder.secret": "SINERGY BUS kirish siri",
+  "smm.busInbox.aria.secret": "SINERGY BUS kirish siri",
+  "smm.busInbox.copy.003": "Yangilash",
+  "smm.busInbox.copy.004": "Kirish sirini kiriting va “Yangilash” tugmasini bosing.",
+  "smm.busInbox.runtime.state.genericError": "Xato",
+  "smm.busInbox.runtime.state.httpError": "HTTP {status}",
+  "smm.busInbox.runtime.state.loading": "Yuklanmoqda…",
+  "smm.busInbox.runtime.state.empty": "Hozircha AI Moliyachi / AI Olga’dan vazifalar yo‘q.",
+  "smm.busInbox.runtime.action.copy": "Matnni nusxalash",
+  "smm.busInbox.runtime.action.markDone": "Bajarildi deb belgilash",
+  "smm.busInbox.runtime.state.done": "Bajarildi",
+  "smm.busInbox.runtime.state.pending": "Ko‘rib chiqilmoqda",
+  "smm.busInbox.runtime.state.new": "Yangi vazifa"
+}

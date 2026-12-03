@@ -1,4 +1,5 @@
-/* SYNERGY SMM console 3.0 — navigation only.
+Promise.resolve(window.SynergyPortalLanguage?.ready()).then(()=>{
+/* ИИ СММ Синергия console 3.0 — navigation only.
    The original 144 form handlers remain untouched in the preserved inline engine. */
 (() => {
   "use strict";
@@ -32,7 +33,7 @@
   document.addEventListener("keydown",e=>{
     if(e.key==="Escape"){closeMenu();hideResults()}
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();globalSearch.focus();globalSearch.select()}
-    if(e.key==="/"&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName)){e.preventDefault();globalSearch.focus()}
+    if(e.key==="/synergy.github.io/"&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName)){e.preventDefault();globalSearch.focus()}
   });
   function activate(group,{focus=false,scroll=false}={}){
     if(!viewMap.has(group))return false;
@@ -103,7 +104,7 @@
     resultWrap.replaceChildren();
     resultWrap.hidden=false;
     const hint=document.createElement("p");hint.className="search-caption";
-    hint.textContent=matches.length?"Найденные инструменты":"Ничего не найдено";
+    hint.textContent=matches.length?window.SmmCabinetT("smm.cabinet.runtime.v3.foundTools","Matching tools"):window.SmmCabinetT("smm.cabinet.runtime.v3.noTools","No tools found");
     resultWrap.append(hint);firstSearchResult=null;
     for(const a of matches){
       const id=a.getAttribute("href").slice(1);
@@ -131,3 +132,5 @@
   // Tiny diagnostics, no false API-connected indicator.
   document.documentElement.dataset.consoleReady="true";
 })();
+
+});

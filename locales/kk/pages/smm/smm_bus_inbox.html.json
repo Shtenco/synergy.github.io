@@ -1,0 +1,19 @@
+{
+  "smm.busInbox.meta.title": "SYNERGY BUS · ИИ СММ кіріс тапсырмалары",
+  "smm.busInbox.meta.description": "ИИ Қаржыгер мен ИИ Ольгадан келген кіріс тапсырмалары бір тізімге жиналады.",
+  "smm.busInbox.copy.001": "SYNERGY BUS → ИИ СММ",
+  "smm.busInbox.copy.002": "ИИ Қаржыгерден ИИ Ольга арқылы жіберілген контент тапсырмалары. Жазбалар бөлек жарияланады; бұл бет идеяларды бір жерге жинайды.",
+  "smm.busInbox.placeholder.secret": "SINERGY BUS қолжетімділік құпиясы",
+  "smm.busInbox.aria.secret": "SINERGY BUS қолжетімділік құпиясы",
+  "smm.busInbox.copy.003": "Жаңарту",
+  "smm.busInbox.copy.004": "Қолжетімділік құпиясын енгізіп, «Жаңарту» түймесін басыңыз.",
+  "smm.busInbox.runtime.state.genericError": "Қате",
+  "smm.busInbox.runtime.state.httpError": "HTTP {status}",
+  "smm.busInbox.runtime.state.loading": "Жүктелуде…",
+  "smm.busInbox.runtime.state.empty": "Әзірге ИИ Қаржыгер / ИИ Ольгадан тапсырма жоқ.",
+  "smm.busInbox.runtime.action.copy": "Мәтінді көшіру",
+  "smm.busInbox.runtime.action.markDone": "Орындалды деп белгілеу",
+  "smm.busInbox.runtime.state.done": "Орындалды",
+  "smm.busInbox.runtime.state.pending": "Өңделуді күтуде",
+  "smm.busInbox.runtime.state.new": "Жаңа тапсырма"
+}

@@ -42,14 +42,14 @@
         const loginNav = document.getElementById('crm-login-nav');
         if (loginNav) {
           loginNav.textContent = 'Войти заново';
-          loginNav.href = '/auth/?mode=login&next=%2Fworkspace%2F%23workbench';
+          loginNav.href = '/synergy.github.io/auth/?mode=login&next=%2Fworkspace%2F%23workbench';
         }
-        container.innerHTML = `<div class="syn-crm-wrap"><h3>Аккаунт уже авторизован</h3><p>Сессия сайта активна, но CRM пока не приняла её. Нажмите «Повторить загрузку»; если не поможет — войдите заново.</p><button class="btn" id="crmRetryLoad" type="button">Повторить загрузку CRM</button> <a href="/auth/?mode=login&next=%2Fworkspace%2F%23workbench">Войти заново →</a><small style="display:block;margin-top:8px">Код: ${escapeHtml(error.message)}</small></div>`;
+        container.innerHTML = `<div class="syn-crm-wrap"><h3>Аккаунт уже авторизован</h3><p>Сессия сайта активна, но CRM пока не приняла её. Нажмите «Повторить загрузку»; если не поможет — войдите заново.</p><button class="btn" id="crmRetryLoad" type="button">Повторить загрузку CRM</button> <a href="/synergy.github.io/auth/?mode=login&next=%2Fworkspace%2F%23workbench">Войти заново →</a><small style="display:block;margin-top:8px">Код: ${escapeHtml(error.message)}</small></div>`;
         const retry = container.querySelector('#crmRetryLoad');
         if (retry) retry.addEventListener('click', () => renderCRM(container));
         return;
       }
-      container.innerHTML = `<div class="syn-crm-wrap"><h3>CRM доступна после входа</h3><p>Войдите в аккаунт SYNERGY, чтобы открыть сохранённые карточки. <a href="/auth/?next=%2Fworkspace%2F%23workbench">Войти в аккаунт →</a></p><small>${escapeHtml(error.message)}</small></div>`;
+      container.innerHTML = `<div class="syn-crm-wrap"><h3>CRM доступна после входа</h3><p>Войдите в аккаунт SYNERGY, чтобы открыть сохранённые карточки. <a href="/synergy.github.io/auth/?next=%2Fworkspace%2F%23workbench">Войти в аккаунт →</a></p><small>${escapeHtml(error.message)}</small></div>`;
       return;
     }
 
@@ -214,7 +214,7 @@
         if (lead) {
           const previous = lead.stage;
           lead.stage = sel.value;
-          crmRequest('/' + encodeURIComponent(id), { method: 'PATCH', body: JSON.stringify({ stage: lead.stage }) })
+          crmRequest('/synergy.github.io/' + encodeURIComponent(id), { method: 'PATCH', body: JSON.stringify({ stage: lead.stage }) })
             .then(() => renderTable())
             .catch(() => { lead.stage = previous; sel.value = previous; alert('Не удалось сохранить стадию в базе сайта.'); });
         }

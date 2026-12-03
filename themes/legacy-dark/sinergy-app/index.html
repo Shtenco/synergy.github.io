@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><span data-i18n="legacy.sinergy-app.copy.001">SINERGY SUPERAPP — AI-пульт для денег, бизнеса и связи</span></title>
+<meta name="description" content="SINERGY SuperApp — AI-суперприложение СИНЕРГИИ для денег, бизнеса, продаж, AI CFO, мессенджера, DAO, MetaPay, MIDAS и MetaBroker. MVP в разработке." data-i18n-content="legacy.sinergy-app.attr.002">
+<meta name="theme-color" content="#00e664">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+:root{
+  --g:#00e664;
+  --g2:#00c250;
+  --cyan:#44d7ff;
+  --violet:#b37cff;
+  --amber:#ffbd45;
+  --red:#ff5d6c;
+  --bg:#000;
+  --b1:#060606;
+  --b2:#101010;
+  --b3:#171717;
+  --w:#fff;
+  --w2:rgba(255,255,255,.84);
+  --w3:rgba(255,255,255,.56);
+  --w4:rgba(255,255,255,.28);
+  --line:rgba(255,255,255,.08);
+  --lineg:rgba(0,230,100,.22);
+  --panel:rgba(255,255,255,.055);
+  --green:rgba(0,230,100,.1);
+  --font:'Manrope',Arial,sans-serif;
+  --head:'Unbounded',Arial,sans-serif;
+  --mono:'JetBrains Mono',Consolas,monospace;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font);
+  background:#000;
+  color:#fff;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-4;
+  background:
+    radial-gradient(ellipse at 14% 4%,rgba(0,230,100,.16),transparent 35%),
+    radial-gradient(ellipse at 92% 76%,rgba(68,215,255,.13),transparent 34%),
+    radial-gradient(ellipse at 46% 18%,rgba(179,124,255,.08),transparent 28%),
+    linear-gradient(180deg,#000,#070707 48%,#000);
+}
+body:after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-3;
+  background-image:
+    linear-gradient(rgba(0,230,100,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,230,100,.026) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(ellipse 75% 65% at 50% 38%,black 22%,transparent 84%);
+  pointer-events:none;
+}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 34px}
+.wide{max-width:1500px;margin:0 auto;padding:0 34px}
+.sec{padding:105px 0}
+.nav{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(0,0,0,.94);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(24px);
+}
+.nav-in{
+  height:70px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  max-width:1500px;
+  margin:0 auto;
+  padding:0 28px;
+}
+.logo{
+  font-family:var(--head);
+  font-size:20px;
+  font-weight:800;
+  letter-spacing:1px;
+  color:var(--g);
+  margin-right:auto;
+  white-space:nowrap;
+}
+.logo span{color:#fff}
+.links{display:flex;align-items:center;gap:5px}
+.links a{
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--w3);
+  padding:9px 10px;
+  border-radius:9px;
+  text-transform:uppercase;
+}
+.links a:hover{background:var(--green);color:var(--g)}
+.apk-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px 16px;
+  border-radius:11px;
+  background:var(--g);
+  color:#000;
+  font-weight:800;
+  box-shadow:0 12px 40px rgba(0,230,100,.22);
+  white-space:nowrap;
+}
+.apk-btn:hover{background:#fff}
+.ticker{
+  overflow:hidden;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background:#060606;
+  padding:14px 0;
+}
+.ticker-track{
+  width:max-content;
+  display:flex;
+  gap:70px;
+  animation:ticker 34s linear infinite;
+}
+.ticker span{
+  font-family:var(--head);
+  font-size:19px;
+  letter-spacing:1px;
+  color:var(--w4);
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.ticker b{color:var(--g);margin-right:8px}
+@keyframes ticker{to{transform:translateX(-50%)}}
+
+.hero{
+  min-height:calc(100vh - 70px);
+  display:flex;
+  align-items:center;
+  padding:86px 0 70px;
+  position:relative;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:52px;
+  align-items:center;
+}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--g);
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  font-weight:700;
+  margin-bottom:18px;
+}
+h1{
+  font-family:var(--head);
+  font-size:clamp(46px,7.5vw,104px);
+  line-height:.94;
+  letter-spacing:-3px;
+  text-transform:uppercase;
+}
+h1 em,h2 em{color:var(--g);font-style:normal}
+h2{
+  font-family:var(--head);
+  font-size:clamp(30px,4.6vw,58px);
+  line-height:1.06;
+  letter-spacing:-2px;
+  margin-bottom:22px;
+}
+h3{
+  font-size:22px;
+  line-height:1.25;
+  font-weight:800;
+  margin:10px 0;
+}
+.lead{
+  margin-top:26px;
+  max-width:830px;
+  font-size:20px;
+  line-height:1.78;
+  color:var(--w2);
+  font-weight:400;
+}
+.text{font-size:15px;line-height:1.75;color:var(--w3)}
+.small{font-size:12px;line-height:1.6;color:var(--w3)}
+.notice{
+  margin-top:26px;
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  padding:17px 18px;
+  border-radius:18px;
+  background:linear-gradient(135deg,rgba(255,189,69,.12),rgba(255,93,108,.06));
+  border:1px solid rgba(255,189,69,.25);
+  color:var(--w2);
+}
+.notice b{color:var(--amber)}
+.btns{display:flex;gap:13px;flex-wrap:wrap;margin-top:34px}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px 24px;
+  border-radius:13px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.045);
+  font-weight:800;
+  transition:.24s;
+}
+.btn.primary{
+  background:var(--g);
+  border-color:var(--g);
+  color:#000;
+}
+.btn:hover{transform:translateY(-2px);border-color:var(--lineg);color:var(--g)}
+.btn.primary:hover{background:#fff;color:#000;box-shadow:0 18px 60px rgba(0,230,100,.25)}
+
+.phone{
+  position:relative;
+  background:linear-gradient(145deg,#111,#000);
+  border:1px solid var(--lineg);
+  border-radius:36px;
+  padding:14px;
+  max-width:460px;
+  margin-left:auto;
+  box-shadow:0 0 90px rgba(0,230,100,.12),0 42px 120px rgba(0,0,0,.75);
+}
+.phone-screen{
+  border-radius:28px;
+  background:#050505;
+  border:1px solid var(--line);
+  overflow:hidden;
+  padding:16px;
+  min-height:620px;
+  position:relative;
+}
+.phone-top{
+  height:36px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  color:var(--w3);
+  font-family:var(--mono);
+  font-size:10px;
+  margin-bottom:16px;
+}
+.pill{
+  font-family:var(--mono);
+  font-size:9px;
+  color:var(--g);
+  background:var(--green);
+  border:1px solid var(--lineg);
+  padding:5px 10px;
+  border-radius:999px;
+}
+.phone-card,.phone-tile{
+  background:#101010;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:16px;
+  margin-bottom:12px;
+}
+.phone-card.g{
+  background:linear-gradient(135deg,rgba(0,230,100,.16),rgba(68,215,255,.06));
+  border-color:var(--lineg);
+}
+.phone-val{
+  font-family:var(--head);
+  font-size:38px;
+  color:var(--g);
+  line-height:1;
+  margin:7px 0;
+}
+.phone-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.phone-nav{
+  position:absolute;
+  left:16px;
+  right:16px;
+  bottom:16px;
+  height:58px;
+  border-radius:22px;
+  background:rgba(0,0,0,.84);
+  border:1px solid var(--line);
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  color:var(--w3);
+  backdrop-filter:blur(16px);
+}
+
+.grid{display:grid;gap:20px}
+.cols4{grid-template-columns:repeat(4,1fr)}
+.cols3{grid-template-columns:repeat(3,1fr)}
+.card{
+  background:linear-gradient(135deg,rgba(255,255,255,.055),rgba(255,255,255,.025));
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:28px;
+  position:relative;
+  overflow:hidden;
+  transition:.25s;
+}
+.card:before{
+  content:"";
+  position:absolute;
+  right:-90px;
+  bottom:-110px;
+  width:240px;
+  height:240px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(0,230,100,.13),transparent 70%);
+}
+.card:hover{
+  transform:translateY(-5px);
+  border-color:var(--lineg);
+  background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(0,230,100,.045));
+}
+.tag{
+  display:inline-flex;
+  padding:6px 11px;
+  border-radius:999px;
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--g);
+  background:var(--green);
+  border:1px solid var(--lineg);
+  text-transform:uppercase;
+  letter-spacing:1.4px;
+  margin-bottom:12px;
+}
+.kpi{
+  font-family:var(--head);
+  font-size:40px;
+  color:var(--g);
+  line-height:1;
+  letter-spacing:-1px;
+  margin:12px 0 8px;
+}
+.kpi.cyan{color:var(--cyan)}
+.kpi.gold{color:var(--amber)}
+.kpi.violet{color:var(--violet)}
+.flow{
+  display:grid;
+  grid-template-columns:1fr 42px 1fr 42px 1fr 42px 1fr;
+  gap:12px;
+  align-items:center;
+  margin-top:34px;
+}
+.flowbox{
+  text-align:center;
+  padding:22px;
+  background:#101010;
+  border:1px solid var(--line);
+  border-radius:18px;
+}
+.arr{
+  font-family:var(--head);
+  font-size:34px;
+  color:var(--g);
+  text-align:center;
+}
+.footer{
+  border-top:1px solid var(--line);
+  padding:62px 0;
+  background:#000;
+}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+.foot-logo{
+  font-family:var(--head);
+  color:var(--g);
+  font-size:28px;
+  letter-spacing:1px;
+  margin-bottom:13px;
+}
+.reveal{opacity:0;transform:translateY(22px);transition:.65s ease}
+.reveal.in{opacity:1;transform:none}
+.scan{
+  position:fixed;
+  left:0;
+  right:0;
+  top:0;
+  height:1px;
+  z-index:0;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(0,230,100,.22),transparent);
+  animation:scan 7s linear infinite;
+}
+@keyframes scan{to{top:100vh}}
+
+@media(max-width:1080px){
+  .links{display:none}
+  .hero-grid{grid-template-columns:1fr}
+  .phone{margin:40px auto 0}
+  .cols4{grid-template-columns:repeat(2,1fr)}
+  .flow{grid-template-columns:1fr}
+  .arr{transform:rotate(90deg)}
+}
+@media(max-width:760px){
+  .wrap,.wide{padding:0 20px}
+  .sec{padding:76px 0}
+  .nav-in{padding:0 18px}
+  .logo{font-size:16px}
+  h1{font-size:44px}
+  .lead{font-size:17px}
+  .cols4,.cols3,.foot-grid{grid-template-columns:1fr}
+  .phone-screen{min-height:560px}
+  .apk-btn{padding:10px 12px;font-size:12px}
+}
+</style>
+<link rel="stylesheet" href="../assets/vision.css">
+<script data-synergy-portal-theme-preflight>(function(){var r=document.documentElement,p=location.pathname.indexOf("/synergy.github.io/themes/legacy-dark/")!==-1,t="";r.dataset.portalSurface=p?"legacy":"modern";try{t=localStorage.getItem("synergy.portal.theme")||""}catch(e){}r.dataset.portalTheme=(t==="light"||t==="dark")?t:"light";r.style.colorScheme=r.dataset.portalTheme;})();</script>
+<link rel="stylesheet" href="../../../assets/portal-theme-system.css" data-synergy-portal-theme-system>
+<link rel="stylesheet" href="../../../assets/portal-theme-switch.css" data-synergy-portal-theme-controls>
+</head>
+<body id="top">
+<div class="scan"></div>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top"><span data-i18n="legacy.sinergy-app.copy.003">SINERGY </span><span><span data-i18n="legacy.sinergy-app.copy.004">SUPERAPP</span></span></a>
+    <div class="links">
+      <a href="#top"><span data-i18n="legacy.sinergy-app.copy.005">Главная</span></a>
+      <a href="#features"><span data-i18n="legacy.sinergy-app.copy.006">Функции</span></a>
+      <a href="#ai-cfo"><span data-i18n="legacy.sinergy-app.copy.007">AI CFO</span></a>
+      <a href="#business"><span data-i18n="legacy.sinergy-app.copy.008">Бизнес</span></a>
+      <a href="#messenger"><span data-i18n="legacy.sinergy-app.copy.009">Messenger</span></a>
+      <a href="#dao"><span data-i18n="legacy.sinergy-app.copy.010">dao/SYNA</span></a>
+      <a href="#roadmap"><span data-i18n="legacy.sinergy-app.copy.011">Roadmap</span></a>
+      <a href="#download"><span data-i18n="legacy.sinergy-app.copy.012">Скачать</span></a>
+    </div>
+    <a class="apk-btn" href="downloads/synergychain.apk" download="synergychain.apk"><span data-i18n="legacy.sinergy-app.copy.013">Android APK</span></a>
+  </div>
+</nav>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span><b>◆</b><span data-i18n="legacy.sinergy-app.copy.014">AI CFO</span></span><span><b>◆</b><span data-i18n="legacy.sinergy-app.copy.015">AI SALES</span></span><span><b>◆</b><span data-i18n="legacy.sinergy-app.copy.016">METAPAY</span></span><span><b>◆</b><span data-i18n="legacy.sinergy-app.copy.017">MIDAS</span></span><span><b>◆</b><span data-i18n="legacy.sinergy-app.copy.018">DAO / SYNA</span></span><span><b>◆</b><span data-i18n="legacy.sinergy-app.copy.019">SUPERAPP</span></span>
+    <span><b>◆</b><span data-i18n="legacy.sinergy-app.copy.020">AI CFO</span></span><span><b>◆</b><span data-i18n="legacy.sinergy-app.copy.021">AI SALES</span></span><span><b>◆</b><span data-i18n="legacy.sinergy-app.copy.022">METAPAY</span></span><span><b>◆</b><span data-i18n="legacy.sinergy-app.copy.023">MIDAS</span></span><span><b>◆</b><span data-i18n="legacy.sinergy-app.copy.024">DAO / SYNA</span></span><span><b>◆</b><span data-i18n="legacy.sinergy-app.copy.025">SUPERAPP</span></span>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wide hero-grid">
+    <div class="reveal">
+      <div class="eyebrow"><span data-i18n="legacy.sinergy-app.copy.026">AI SuperApp · Android · MVP in development</span></div>
+      <h1><span data-i18n="legacy.sinergy-app.copy.027">Ваш </span><em><span data-i18n="legacy.sinergy-app.copy.028">AI-пульт</span></em><br><span data-i18n="legacy.sinergy-app.copy.029">для денег, бизнеса и связи</span></h1><a class="sinergy-vision-jump" href="#sinergy-story"><span data-i18n="legacy.sinergy-app.copy.030">Возможности и путь участия</span></a>
+      <p class="lead"><span data-i18n="legacy.sinergy-app.copy.031">SINERGY SuperApp — это приложение, где мы объединяем AI CFO, AI Sales, AI SMM, MetaPay, мессенджер, DAO, SYNA, MIDAS и MetaBroker в один понятный центр управления ростом.</span></p>
+      <div class="notice"><b><span data-i18n="legacy.sinergy-app.copy.032">Честно:</span></b><span><span data-i18n="legacy.sinergy-app.copy.033">приложение находится в разработке. Часть модулей уже собрана как прототип, часть функций пока демонстрационная и будет включаться по roadmap.</span></span></div>
+      <div class="btns">
+        <a class="btn primary" href="downloads/synergychain.apk" download="synergychain.apk"><span data-i18n="legacy.sinergy-app.copy.034">Скачать / запросить APK</span></a>
+        <a class="btn" href="#features"><span data-i18n="legacy.sinergy-app.copy.035">Смотреть функции</span></a>
+      </div>
+    </div>
+
+    <div class="phone reveal">
+      <div class="phone-screen">
+        <div class="phone-top"><span><span data-i18n="legacy.sinergy-app.copy.036">SINERGY OS</span></span><span class="pill"><span data-i18n="legacy.sinergy-app.copy.037">LIVE PROTOTYPE</span></span></div>
+        <div class="phone-card g">
+          <div class="small"><span data-i18n="legacy.sinergy-app.copy.038">AI Money Radar</span></div>
+          <div class="phone-val"><span data-i18n="legacy.sinergy-app.copy.039">₽211K</span></div>
+          <p class="small"><span data-i18n="legacy.sinergy-app.copy.040">AI CFO нашёл потенциальную экономию по выпискам</span></p>
+        </div>
+        <div class="phone-grid">
+          <div class="phone-tile"><b><span data-i18n="legacy.sinergy-app.copy.041">💳 MetaPay</span></b><p class="small"><span data-i18n="legacy.sinergy-app.copy.042">кошелёк · NFC</span></p></div>
+          <div class="phone-tile"><b><span data-i18n="legacy.sinergy-app.copy.043">🧠 AI CFO</span></b><p class="small"><span data-i18n="legacy.sinergy-app.copy.044">выписки · прибыль</span></p></div>
+          <div class="phone-tile"><b><span data-i18n="legacy.sinergy-app.copy.045">💬 Messenger</span></b><p class="small"><span data-i18n="legacy.sinergy-app.copy.046">защищённые чаты</span></p></div>
+          <div class="phone-tile"><b><span data-i18n="legacy.sinergy-app.copy.047">📈 MIDAS</span></b><p class="small"><span data-i18n="legacy.sinergy-app.copy.048">AI finance</span></p></div>
+        </div>
+        <div class="phone-card">
+          <div class="small"><span data-i18n="legacy.sinergy-app.copy.049">AI Sales</span></div>
+          <div class="phone-val" style="color:#fff">37</div>
+          <p class="small"><span data-i18n="legacy.sinergy-app.copy.050">лидов ждут дожима сегодня</span></p>
+        </div>
+        <div class="phone-nav"><span>⌂</span><span>$</span><span><span data-i18n="legacy.sinergy-app.copy.051">AI</span></span><span><span data-i18n="legacy.sinergy-app.copy.052">DAO</span></span><span>☰</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="features">
+  <div class="wide">
+    <div class="eyebrow reveal"><span data-i18n="legacy.sinergy-app.copy.053">Что решаем</span></div>
+    <h2 class="reveal"><span data-i18n="legacy.sinergy-app.copy.054">Мы убираем хаос: деньги отдельно, клиенты отдельно, чаты отдельно, бизнес отдельно.</span></h2>
+    <div class="grid cols4">
+      <div class="card reveal"><div class="tag"><span data-i18n="legacy.sinergy-app.copy.055">Для бизнеса</span></div><div class="kpi"><span data-i18n="legacy.sinergy-app.copy.056">AI OS</span></div><h3><span data-i18n="legacy.sinergy-app.copy.057">Продажи и клиенты</span></h3><p class="text"><span data-i18n="legacy.sinergy-app.copy.058">AI SMM приводит внимание, AI Sales дожимает лидов, AI CFO показывает прибыль.</span></p></div>
+      <div class="card reveal"><div class="tag"><span data-i18n="legacy.sinergy-app.copy.059">Для денег</span></div><div class="kpi cyan"><span data-i18n="legacy.sinergy-app.copy.060">Pay</span></div><h3><span data-i18n="legacy.sinergy-app.copy.061">MetaPay и кошелёк</span></h3><p class="text"><span data-i18n="legacy.sinergy-app.copy.062">Единый контур для платежей, переводов, подписок, treasury и будущего crypto/ЦФА слоя.</span></p></div>
+      <div class="card reveal"><div class="tag"><span data-i18n="legacy.sinergy-app.copy.063">Для связи</span></div><div class="kpi violet"><span data-i18n="legacy.sinergy-app.copy.064">Chat</span></div><h3><span data-i18n="legacy.sinergy-app.copy.065">Messenger</span></h3><p class="text"><span data-i18n="legacy.sinergy-app.copy.066">Мессенджер как рабочий интерфейс: чат, сделки, счета, AI-агенты и DAO-команды.</span></p></div>
+      <div class="card reveal"><div class="tag"><span data-i18n="legacy.sinergy-app.copy.067">Для капитала</span></div><div class="kpi gold"><span data-i18n="legacy.sinergy-app.copy.068">MIDAS</span></div><h3><span data-i18n="legacy.sinergy-app.copy.069">AI Finance</span></h3><p class="text"><span data-i18n="legacy.sinergy-app.copy.070">Сигналы, портфель, MetaBroker, риск и финансовая аналитика — в отдельном контуре.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ai-cfo">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span data-i18n="legacy.sinergy-app.copy.071">AI CFO</span></div>
+    <h2 class="reveal"><span data-i18n="legacy.sinergy-app.copy.072">Банковская выписка превращается в карту денег.</span></h2>
+    <p class="lead reveal"><span data-i18n="legacy.sinergy-app.copy.073">AI CFO анализирует выписки бизнеса, ИП, самозанятых, фрилансеров и обычных работников: доходы, расходы, подписки, утечки, cash gap, прибыль и план улучшений.</span></p>
+    <div class="grid cols3" style="margin-top:30px">
+      <div class="card reveal"><div class="tag"><span data-i18n="legacy.sinergy-app.copy.074">PDF / XLS / CSV</span></div><div class="kpi"><span data-i18n="legacy.sinergy-app.copy.075">Upload</span></div><p class="text"><span data-i18n="legacy.sinergy-app.copy.076">Загрузка банковских выписок и транзакций.</span></p></div>
+      <div class="card reveal"><div class="tag"><span data-i18n="legacy.sinergy-app.copy.077">AI анализ</span></div><div class="kpi cyan"><span data-i18n="legacy.sinergy-app.copy.078">Radar</span></div><p class="text"><span data-i18n="legacy.sinergy-app.copy.079">Категории, повторы, странные списания, cashflow.</span></p></div>
+      <div class="card reveal"><div class="tag"><span data-i18n="legacy.sinergy-app.copy.080">Рекомендации</span></div><div class="kpi gold"><span data-i18n="legacy.sinergy-app.copy.081">Plan</span></div><p class="text"><span data-i18n="legacy.sinergy-app.copy.082">Где сократить расходы, где поднять цену, где усилить продажи.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="business">
+  <div class="wide">
+    <div class="eyebrow reveal"><span data-i18n="legacy.sinergy-app.copy.083">AI Business OS</span></div>
+    <h2 class="reveal"><span data-i18n="legacy.sinergy-app.copy.084">Система роста: внимание → продажи → прибыль.</span></h2>
+    <div class="flow reveal">
+      <div class="flowbox"><b><span data-i18n="legacy.sinergy-app.copy.085">AI SMM</span></b><p class="small"><span data-i18n="legacy.sinergy-app.copy.086">приводит внимание</span></p></div>
+      <div class="arr">→</div>
+      <div class="flowbox"><b><span data-i18n="legacy.sinergy-app.copy.087">AI Sales</span></b><p class="small"><span data-i18n="legacy.sinergy-app.copy.088">превращает лиды в деньги</span></p></div>
+      <div class="arr">→</div>
+      <div class="flowbox"><b><span data-i18n="legacy.sinergy-app.copy.089">AI CFO</span></b><p class="small"><span data-i18n="legacy.sinergy-app.copy.090">видит прибыль и утечки</span></p></div>
+      <div class="arr">→</div>
+      <div class="flowbox"><b><span data-i18n="legacy.sinergy-app.copy.091">dao/SYNA</span></b><p class="small"><span data-i18n="legacy.sinergy-app.copy.092">удерживает экосистему</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="messenger">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span data-i18n="legacy.sinergy-app.copy.093">Messenger</span></div>
+    <h2 class="reveal"><span data-i18n="legacy.sinergy-app.copy.094">Чат, который не просто пишет — он делает действия.</span></h2>
+    <p class="lead reveal"><span data-i18n="legacy.sinergy-app.copy.095">Внутри мессенджера AI может создать счёт, записать лида в CRM, запустить оплату, собрать DAO-голосование или выдать CFO-отчёт.</span></p>
+  </div>
+</section>
+
+<section class="sec" id="dao">
+  <div class="wide">
+    <div class="eyebrow reveal"><span data-i18n="legacy.sinergy-app.copy.096">DAO / SYNA</span></div>
+    <h2 class="reveal"><span data-i18n="legacy.sinergy-app.copy.097">Из пользователя — в участника экосистемы.</span></h2>
+    <div class="grid cols3">
+      <div class="card reveal"><div class="kpi"><span data-i18n="legacy.sinergy-app.copy.098">SYNA</span></div><p class="text"><span data-i18n="legacy.sinergy-app.copy.099">Utility, access, rewards, membership.</span></p></div>
+      <div class="card reveal"><div class="kpi cyan"><span data-i18n="legacy.sinergy-app.copy.100">DAO</span></div><p class="text"><span data-i18n="legacy.sinergy-app.copy.101">Ячейки, голосования, задачи, community.</span></p></div>
+      <div class="card reveal"><div class="kpi gold"><span data-i18n="legacy.sinergy-app.copy.102">Treasury</span></div><p class="text"><span data-i18n="legacy.sinergy-app.copy.103">Резервы, фонды, отчёты, рост экосистемы.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="roadmap">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span data-i18n="legacy.sinergy-app.copy.104">Roadmap</span></div>
+    <h2 class="reveal"><span data-i18n="legacy.sinergy-app.copy.105">Проект развивается честно: prototype → beta → production.</span></h2>
+    <div class="grid cols3">
+      <div class="card reveal"><div class="tag">01</div><h3><span data-i18n="legacy.sinergy-app.copy.106">Prototype</span></h3><p class="text"><span data-i18n="legacy.sinergy-app.copy.107">UI, Messenger, MVP-контур, демонстрация модулей.</span></p></div>
+      <div class="card reveal"><div class="tag">02</div><h3><span data-i18n="legacy.sinergy-app.copy.108">AI CFO MVP</span></h3><p class="text"><span data-i18n="legacy.sinergy-app.copy.109">CSV/XLS/PDF выписки, отчёт, категории, рекомендации.</span></p></div>
+      <div class="card reveal"><div class="tag">03</div><h3><span data-i18n="legacy.sinergy-app.copy.110">Business OS</span></h3><p class="text"><span data-i18n="legacy.sinergy-app.copy.111">AI SMM + AI Sales + CRM + воронки.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="download">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span data-i18n="legacy.sinergy-app.copy.112">Android APK</span></div>
+    <h2 class="reveal"><span data-i18n="legacy.sinergy-app.copy.113">Скачать или запросить доступ к тестовой сборке.</span></h2>
+    <p class="lead reveal"><span data-i18n="legacy.sinergy-app.copy.114">Кнопка скачивает файл </span><b><span data-i18n="legacy.sinergy-app.copy.115">synergychain.apk</span></b>.</p>
+    <div class="btns reveal">
+      <a class="btn primary" href="downloads/synergychain.apk" download="synergychain.apk"><span data-i18n="legacy.sinergy-app.copy.116">Скачать Android APK</span></a>
+      <a class="btn" href="mailto:koshtenco@gmail.com"><span data-i18n="legacy.sinergy-app.copy.117">Запросить доступ</span></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wide foot-grid">
+    <div><div class="foot-logo"><span data-i18n="legacy.sinergy-app.copy.118">SINERGY SUPERAPP</span></div><p class="text"><span data-i18n="legacy.sinergy-app.copy.119">AI-суперприложение СИНЕРГИИ для денег, бизнеса, продаж, мессенджера, DAO, MetaPay, MIDAS и AI CFO. Проект находится в разработке: часть функций работает как прототип, часть — в roadmap.</span></p></div>
+    <div><div class="tag"><span data-i18n="legacy.sinergy-app.copy.120">Контакт</span></div><p class="text"><span data-i18n="legacy.sinergy-app.copy.121">Евгений Коштенко</span><br><span data-i18n="legacy.sinergy-app.copy.122">@Shtenco</span><br><span data-i18n="legacy.sinergy-app.copy.123">koshtenco@gmail.com</span></p></div>
+    <div><div class="tag"><span data-i18n="legacy.sinergy-app.copy.124">Важно</span></div><p class="text"><span data-i18n="legacy.sinergy-app.copy.125">Материалы сайта не являются финансовой рекомендацией. Функции инвестиционного, крипто- и ЦФА-контуров требуют юридической проверки перед запуском.</span></p></div>
+  </div>
+</footer>
+
+<script>
+const obs=new IntersectionObserver((entries)=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+
+<section class="sinergy-vision" id="sinergy-vision" aria-labelledby="sinergy-vision-title">
+  <h2 id="sinergy-vision-title"><span data-i18n="legacy.sinergy-app.copy.126">Повседневные задачи в одном понятном интерфейсе</span></h2>
+  <p class="sinergy-vision-intro"><span data-i18n="legacy.sinergy-app.copy.127">Человек переходит от сообщения к действию, оплате или задаче и видит, что уже сделано и где требуется подтверждение.</span></p>
+  <div class="sinergy-story" id="sinergy-story">
+    <h3><span data-i18n="legacy.sinergy-app.copy.128">Повседневные действия складываются в понятную историю</span></h3>
+    <p><span data-i18n="legacy.sinergy-app.copy.129">Человек может обсудить задачу, подтвердить действие и увидеть результат в привычной среде. Ему понятно, где находится заказ, что ожидается от него и как обратиться за помощью. При этом каждая новая функция должна делать привычный путь легче.</span></p>
+    <p><span data-i18n="legacy.sinergy-app.copy.130">Идеальный SuperApp объединяет опыт вокруг действий пользователя. Сообщение связано с задачей, задача — с исполнением, платёж — с понятным обязательством между сторонами.</span></p>
+    <p class="sinergy-story-invitation"><span data-i18n="legacy.sinergy-app.copy.131">Выберите одну повседневную задачу и проследите её от разговора до завершения.</span></p>
+  </div>
+  <div class="sinergy-vision-grid">
+    <div><h3><span data-i18n="legacy.sinergy-app.copy.132">Как это работает на практике</span></h3><p><span data-i18n="legacy.sinergy-app.copy.133">Пройдите маршрут по одному заказу от обсуждения условий до задачи и подтверждения оплаты. Проверьте, что участники видят нужный им статус.</span></p></div>
+    <div><h3><span data-i18n="legacy.sinergy-app.copy.134">Что проверять</span></h3><p><span data-i18n="legacy.sinergy-app.copy.135">Оцените число шагов, понятность разрешений и наличие истории по каждому действию.</span></p></div>
+  </div>
+  <div class="sinergy-vision-depth">
+    <div class="sinergy-vision-outcome"><h3><span data-i18n="legacy.sinergy-app.copy.136">Как выглядит результат</span></h3><p><span data-i18n="legacy.sinergy-app.copy.137">Покупатель обсуждает заказ, подтверждает действие и видит итоговый статус из одного интерфейса. Если что-то задержалось, он понимает, куда обратиться и какие данные уже передал.</span></p></div>
+    <div class="sinergy-vision-detail"><h3><span data-i18n="legacy.sinergy-app.copy.138">Что показать на примере</span></h3><p><span data-i18n="legacy.sinergy-app.copy.139">Пройдите один заказ в ролях клиента и продавца. Проверьте подтверждение перед оплатой, уведомление после неё, передачу задачи и отмену при недоступном товаре.</span></p></div>
+    <div class="sinergy-vision-detail"><h3><span data-i18n="legacy.sinergy-app.copy.140">На чём держится доверие</span></h3><p><span data-i18n="legacy.sinergy-app.copy.141">Измерьте число переходов и количество ручных подтверждений. После завершения проверьте, что у каждой роли есть история, достаточная для разрешения спора.</span></p></div>
+  </div>
+  <a class="sinergy-vision-link" href="../metapay/index.html"><span data-i18n="legacy.sinergy-app.copy.142">Посмотреть маршрут платежа</span></a>
+</section>
+<script src="../../../assets/portal-theme-switch.js" defer data-synergy-portal-theme-switch></script>
+</body>
+</html>

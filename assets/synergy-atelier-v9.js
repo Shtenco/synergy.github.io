@@ -2,14 +2,14 @@
 (()=>{'use strict';
 if(document.getElementById('synv9-bar'))return;
 const services=[
- ['ПОРТАЛ','/synergy.github.io/portal/','Все сервисы и задачи','СИСТЕМА'],['ГЛАВНАЯ','/','Оригинальная страница SINERGYCHAIN','СИСТЕМА'],['NEXUS','/synergy.github.io/nexus/','Репозитории, AI и облако','ИНФРАСТРУКТУРА'],
+ ['ПОРТАЛ','/synergy.github.io/portal/','Все сервисы и задачи','СИСТЕМА'],['ГЛАВНАЯ','/synergy.github.io/','Оригинальная страница SINERGYCHAIN','СИСТЕМА'],['NEXUS','/synergy.github.io/nexus/','Репозитории, AI и облако','ИНФРАСТРУКТУРА'],
  ['AI SMM','/synergy.github.io/smm/ai-studio.html','Контент, Gemini, конкуренты','SMM'],['LEAD RADAR','/synergy.github.io/smm/lead-radar.html','Поиск и оценка лидов','SMM'],['PARSING LAB','/synergy.github.io/smm/parsing.html','Аудитории и разрешённые источники','SMM'],['ENGAGEMENT','/synergy.github.io/smm/engagement.html','Черновики, подтверждение, коммуникации','SMM'],['PYTHON JOBS','/synergy.github.io/smm/jobs.html','Фоновые задачи','SMM'],['SMM HUB','/synergy.github.io/smm/workspaces.html','Выбор рабочего кабинета','SMM'],['SMM PRO LEGACY','/synergy.github.io/smm/cabinet.html','Историческая панель','SMM'],
  ['RISKGUARD','/synergy.github.io/riskguard/','Риск трейдера','ФИНАНСЫ'],['RISK DESK','/synergy.github.io/riskguard/institutional/','Институциональные лимиты','ФИНАНСЫ'],['INVESTOR FOLIO','/synergy.github.io/investor-folio/','Портфели, аллокации, бэктест','ФИНАНСЫ'],['BROKER MESH','/synergy.github.io/broker-mesh/','Подключения брокеров','ФИНАНСЫ'],['AI CFO','/synergy.github.io/cfo/','Бюджет и финансовая аналитика','ФИНАНСЫ'],['INVESTOR','/synergy.github.io/investor/','Инвесторский портал','ФИНАНСЫ'],
- ['AI OLGA','/synergy.github.io/ai/','Чат-ассистент','AI'],['AI VIDEO','/synergy.github.io/video/','Видео и рендер','AI'],['AI ADVERT','/synergy.github.io/advert/','Рекламные кампании','AI'],['AI MARKET','/synergy.github.io/market/','Товарная аналитика','AI'],['AI ARCHIVER','/archiver.html','Архивация файлов','AI'],['BUSINESS OS','/mvp.html','Бизнес-система','AI']
+ ['AI OLGA','/synergy.github.io/ai/','Чат-ассистент','AI'],['AI VIDEO','/synergy.github.io/video/','Видео и рендер','AI'],['AI ADVERT','/synergy.github.io/advert/','Рекламные кампании','AI'],['AI MARKET','/synergy.github.io/market/','Товарная аналитика','AI'],['AI ARCHIVER','/synergy.github.io/archiver.html','Архивация файлов','AI'],['BUSINESS OS','/synergy.github.io/mvp.html','Бизнес-система','AI']
 ];
 function node(tag,cls,content){let e=document.createElement(tag);if(cls)e.className=cls;if(content!=null)e.textContent=content;return e}
-const path=location.pathname;const canon=p=>p==='/'?'/':p.endsWith('/')?p:p.endsWith('.html')?p:p+'/';
-const match=services.find(s=>path===s[1]||(s[1].endsWith('/')&&s[1]!=='/'&&path===s[1]+'index.html'));
+const path=location.pathname;const canon=p=>p==='/synergy.github.io/'?'/synergy.github.io/':p.endsWith('/synergy.github.io/')?p:p.endsWith('.html')?p:p+'/synergy.github.io/';
+const match=services.find(s=>path===s[1]||(s[1].endsWith('/synergy.github.io/')&&s[1]!=='/synergy.github.io/'&&path===s[1]+'index.html'));
 const group=match?.[3]||(/\/smm\//.test(path)?'SMM':/\/riskguard\//.test(path)?'ФИНАНСЫ':'ЭКОСИСТЕМА');
 const here=match?.[0]||document.title.split(/[·|/]/).slice(-1)[0].trim().slice(0,34)||'КАБИНЕТ';
 const skip=node('a','synv9-skip','Перейти к основному содержимому');skip.href='#synv9-content';
