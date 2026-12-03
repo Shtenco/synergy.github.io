@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""SYNERGY design migration regression tests.
+"""SYNERGY route contracts for the current production interfaces.
 
-Scope deliberately limited to completed flagship redesigns. Every migrated page
-must have exactly its own native stylesheet and retain its control contracts.
-This does not claim E2E/browser or backend success.
+Checks route-specific controls and native assets without asserting legacy UI
+contracts that were replaced by the current production pages. This does not
+claim E2E or backend success.
 """
 from html.parser import HTMLParser
 from pathlib import Path
@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MIGRATED = {
     "smm/index.html": ("smm-2026.css", None, ["top","pain","product","platforms","funnel","analytics","roles","pricing","contact"]),
     "ai/index.html": ("olga-2026.css", "app.js", ["newChat","chatList","messages","welcome","fileInput","prompt","send","settingsModal","authModal","registerForm","loginForm","traceDrawer","busDrawer"]),
-    "cfo/index.html": ("cfo-2026.css", "app.js", ["stepUpload","stepReview","stepDashboard","stepAi","stepAdvanced","cfo-login-form"]),
+    "cfo/index.html": ("cfo-v3.css", "cfo-v3.js", ["sidebar","chatList","threadWrap","thread","documentBar","quickPrompts","composer","fileInput","prompt","sendBtn"]),
     "riskguard/index.html": ("riskguard-2026.css", "riskguard.js", ["data-pill","source-label","quorum-label","m-equity","m-exposure","equity","compute","risk-budget","trade-notional"]),
     "video/index.html": ("video-2026.css", "app.js", ["sidebar","shade","projectCount","projectGrid","createProject","saveDraft","stageList","sceneGrid","providerGrid"]),
     "advert/index.html": ("advert-2026.css", "app.js", ["mobileMenu","dataset","upload","audiences","plan","optimize","result"]),
@@ -24,7 +24,7 @@ MIGRATED = {
     "investor/index.html": ("investor-2026.css", "app.js", ["menu","connect","headPrice","priceUsd","liquidity","volume","portfolioEmpty","toast"]),
     "mvp.html": ("synergy-ecosystem-26.css", None, ["top","system","pain","offer","modules","affiliate","money","roadmap","investors","contact"]),
     "nexus/index.html": ("synergy-ecosystem-26.css", "nexus.js", ["app","live-status","overview","ai-state","cloud-state","modules","modules-list","operations","auth-state","login-form","login-pass","logout","repo-list","chat-form","chat-input","load-cloud","architecture"]),
-    "archiver.html": ("synergy-ecosystem-26.css", "archiver-status-26.js", ["matrix","stat-files","stat-ratio","stat-saved","zone-compress","file-compress","btn-compress","progress-compress","logs-compress","zone-decompress","file-decompress","btn-decompress","progress-decompress","logs-decompress"]),
+    "archiver.html": ("synergy-ecosystem-26.css", "archiver-local.js", ["matrix","stat-files","stat-ratio","stat-saved","workspace","work-compress","zone-compress","file-compress","btn-compress","progress-compress","logs-compress","work-decompress","zone-decompress","file-decompress","btn-decompress","progress-decompress","logs-decompress"]),
     "ecosystem/architecture.html": ("synergy-ecosystem-26.css", None, ["layers","groups","security"]),
     "smm/workspaces.html": ("smm26-workspace.css", "mission-v93.js", ["s93-title","s93-refresh","s93-gateway","s93-operator","s93-team","s93-catalog","s93-last"]),
     "smm/studio.html": ("smm26-workspace.css", "studio.js", ["app","nav","menu-btn","crumb","auth-state","auth-form","view-welcome","view-leads","leads-form","view-queries","view-catalog","toast"]),
@@ -45,8 +45,8 @@ MIGRATED = {
     "smm/tiktok.html": ("smm26-platform.css", None, ["tiktok-about","resultBox","copyResultBtn"]),
     "smm/signal.html": ("smm26-platform.css", None, ["signal-about","resultBox","copyResultBtn"]),
     "smm/zen.html": ("smm26-platform.css", None, ["zen-check","resultBox","copyResultBtn"]),
-    "avito/index.html": ("synergy-platform-26.css", "synergy-product-workflow.js", ["task-search","task-filter","task-results","task-detail","capabilities","workflow","workbench","links"]),
-    "meta-api/index.html": ("synergy-platform-26.css", "synergy-product-workflow.js", ["task-search","task-filter","task-results","task-detail","capabilities","workflow","workbench","links"]),
+    "avito/index.html": ("synergy-platform-26.css", "chat.js", ["syn-conversion-product","capabilities","workflow","avito-thread-list","avito-messages","avito-chat-form","avito-chat-input","task-results","task-detail","workbench","links"]),
+    "meta-api/index.html": ("pricing.css", None, ["integrations-title","workbench"]),
     "workspace/index.html": ("synergy-platform-26.css", "synergy-product-workflow.js", ["task-search","task-filter","task-results","task-detail","capabilities","workflow","workbench","links"]),
     "smm/cabinet.html": ("smm-cabinet-simple.css", "smm-cabinet-simple.js", ["navUserBlock","sideNav","sideSearch","dashboard","loginForm","ai-chat","aiChatInput","aiChatSend"]),
 }
@@ -61,6 +61,9 @@ class Parse(HTMLParser):
         if tag == 'script' and data.get('src'): self.scripts.append(data['src'])
         if tag == 'link' and data.get('rel') == 'stylesheet': self.styles.append(data.get('href',''))
 
+def asset_path(url):
+    return url.split('#', 1)[0].split('?', 1)[0]
+
 def check():
     errors=[]
     for file, (css, js, ids) in MIGRATED.items():
@@ -74,14 +77,14 @@ def check():
             if identifier not in p.ids: errors.append(f'{file}: missing required #{identifier}')
         if not any(s.split('?')[0].endswith('/'+css) or s.split('?')[0] == css for s in p.styles):
             errors.append(f'{file}: missing native stylesheet {css}')
-        if js and not any(x == js or x.endswith('/'+js) for x in p.scripts):
+        if js and not any(asset_path(x) == js or asset_path(x).endswith('/'+js) for x in p.scripts):
             errors.append(f'{file}: missing original {js}')
         for stylesheet in p.styles:
             if 'synergy-premium' in stylesheet or 'synergy-atelier' in stylesheet or 'synergy-stability' in stylesheet:
                 errors.append(f'{file}: obsolete cascade {stylesheet}')
         if not any(((ROOT/file).parent / x.split('?')[0]).is_file() for x in p.styles if x.split('?')[0].endswith('/'+css) or x.split('?')[0] == css):
             errors.append(f'{file}: required CSS file absent')
-        if js and not any(((ROOT/file).parent / x).is_file() for x in p.scripts if x == js or x.endswith('/'+js)):
+        if js and not any(((ROOT/file).parent / asset_path(x)).is_file() for x in p.scripts if asset_path(x) == js or asset_path(x).endswith('/'+js)):
             errors.append(f'{file}: original JS file absent')
         logo = '../assets/synergy-logo.webp'
         if not any(x in page.read_text(encoding='utf-8') for x in ('../assets/synergy-logo.webp','assets/synergy-logo.webp')):

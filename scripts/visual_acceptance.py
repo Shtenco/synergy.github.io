@@ -56,7 +56,7 @@ with sync_playwright() as p:
             })""")
             # Conversion journey smoke checks: content, interactive persona switching and FAQ.
             if route in ("index.html", "smm/index.html", "avito/index.html",
-                         "workspace/index.html", "cfo/index.html", "riskguard/index.html",
+                         "workspace/index.html", "riskguard/index.html",
                          "investor-folio/index.html"):
                 journey=page.locator("#syn-conversion-home, #syn-conversion-product")
                 if journey.count()!=1:
@@ -76,9 +76,8 @@ with sync_playwright() as p:
                             errors.append("missing associative cross-sell paths")
                         if page.locator("#syn-conversion-product details").count()!=4:
                             errors.append("missing FAQ objections")
-            if route in ("smm/index.html","avito/index.html","workspace/index.html",
-                         "cfo/index.html","riskguard/index.html","investor-folio/index.html",
-                         "meta-api/index.html"):
+            if route in ("smm/index.html","workspace/index.html",
+                         "riskguard/index.html","investor-folio/index.html"):
                 wizard=page.locator("#syn-onboarding")
                 if wizard.count()!=1 or page.locator("#syn-onboarding .sy-progress").count()!=1:
                     errors.append("onboarding wizard missing")
@@ -90,6 +89,18 @@ with sync_playwright() as p:
                         errors.append("local onboarding result missing")
                     if wizard.locator(".sy-cross a").count()!=3:
                         errors.append("onboarding cross-sell links missing")
+            if route=="cfo/index.html":
+                for selector in ("#threadWrap","#thread","#documentBar","#quickPrompts","#composer","#fileInput","#prompt"):
+                    if page.locator(selector).count()!=1:
+                        errors.append(f"CFO V3 control missing: {selector}")
+            if route=="avito/index.html":
+                for selector in ("#avito-chat-form","#avito-chat-input","#avito-messages","#task-results","#task-detail"):
+                    if page.locator(selector).count()!=1:
+                        errors.append(f"Avito chat control missing: {selector}")
+            if route=="meta-api/index.html":
+                for selector in ("#integrations-title","#workbench"):
+                    if page.locator(selector).count()!=1:
+                        errors.append(f"Meta API page section missing: {selector}")
             slug=route.replace("/","_").replace(".html","")
             page.screenshot(path=str(OUT/f"{slug}-{mode}.png"),full_page=True,timeout=20000,animations="disabled")
             issues=[]
