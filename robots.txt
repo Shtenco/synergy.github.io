@@ -4,3 +4,4 @@ Disallow: /deploy/releases/
 Disallow: /themes/legacy-dark/
 
 Sitemap: https://sinergychain.asia/sitemap.xml
+Sitemap: https://sinergychain.asia/blog/sitemap.xml
