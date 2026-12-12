@@ -7,10 +7,10 @@ window.SYNERGY_CENTER_CONFIG = Object.freeze({
   // Fill from the verified production identity provider when its public SPA client exists.
   // The API independently requires the configured exact chief-admin subject and system_admin role.
   oidc: Object.freeze({
-    issuer: "",
-    clientId: "",
+    issuer: "https://sinergychain.asia/centerid",
+    clientId: "synergy-center-ui",
     redirectUri: "https://sinergychain.asia/command-center/",
-    scope: "openid profile center:admin",
+    scope: "openid profile groups",
     // Optional override if the provider's discovery document is hosted at a nonstandard URL.
     discoveryUrl: "",
   }),

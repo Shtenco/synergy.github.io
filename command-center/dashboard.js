@@ -210,7 +210,11 @@
     const state = result?.status || "unavailable";
     $("repo-status").textContent = result?._error ? `API не ответил (${result._error})` : (({ connected: "GitHub API подключён", unconfigured: "Read token не настроен", unauthorized: "Токен отклонён или не имеет scope", rate_limited: "Достигнут лимит GitHub API", partial: "Частичный результат · лимит страниц", unavailable: "GitHub API временно недоступен", misconfigured: "Конфигурация токена некорректна" })[state] || state);
     $("repo-coverage").textContent = result?._error ? "Покрытие не удалось проверить." : (count == null ? `${repoRows.length} репозиториев получено; общий охват не подтверждён.` : `По токену видно ${count} репозиториев. Это не утверждение о всех репозиториях организации.`);
-    $("repo-badge").textContent = state.toUpperCase();
+    if (state === "snapshot") {
+      $("repo-status").textContent = "Снимок GitHub от " + result.snapshot_date;
+      $("repo-coverage").textContent = "В списке " + repoRows.length + " репозиториев. Автообновление GitHub отключено.";
+    }
+    $("repo-badge").textContent = state === "snapshot" ? "СНИМОК" : state.toUpperCase();
     renderRepoRows();
   }
   function renderRepoRows() {
