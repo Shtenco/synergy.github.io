@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru" data-syn-app="command-center">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f6faf6">
+  <meta name="description" content="Панель наблюдения SYNERGY: подтверждённые источники, GitHub-инвентарь, MCP и очередь утверждаемых операций.">
+  <title>Командный центр — SYNERGY</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="stylesheet" href="../assets/portal-theme-system.css" data-synergy-portal-theme-system>
+  <link rel="stylesheet" href="../assets/portal-theme-switch.css" data-synergy-portal-theme-controls>
+  <link rel="stylesheet" href="./dashboard.css">
+  <script src="./config.js"></script>
+  <script src="./dashboard.js" defer></script>
+  <link rel="canonical" href="https://sinergychain.asia/command-center/">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand-lockup" href="../index.html" aria-label="SYNERGY — главная">
+        <img class="brand-image" src="../assets/synergy-logo.webp" alt="" width="40" height="40">
+        <span class="synergy-brand-lockup"><span class="synergy-brand-primary">SYNERGY</span><span class="synergy-brand-subtitle">COMMAND CENTER</span></span>
+      </a>
+      <p class="sidebar-caption">НАВИГАЦИЯ</p>
+      <nav class="side-nav" aria-label="Разделы командного центра">
+        <a class="active" href="#overview"><span class="nav-icon">◈</span>Обзор</a>
+        <a href="#inventory"><span class="nav-icon">▦</span>Системы и GitHub</a>
+        <a href="#alerts"><span class="nav-icon">◇</span>Оповещения</a>
+        <a href="#approvals"><span class="nav-icon">✓</span>Утверждения</a>
+        <a href="#integrations"><span class="nav-icon">↔</span>MCP и интеграции</a>
+        <a href="#evidence"><span class="nav-icon">⌁</span>Данные и аудит</a>
+      </nav>
+      <div class="sidebar-note"><span class="mode-dot"></span><div><strong>Наблюдатель</strong><small>Изменения требуют отдельного подтверждения администратора</small></div></div>
+      <a class="back-link" href="../portal/">← Портал SYNERGY</a>
+      <div class="sidebar-foot">Доступ проверяет сервер по точному OIDC subject и роли system_admin.</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs"><a href="../portal/">SYNERGY</a><span>/</span><strong>Командный центр</strong></div>
+        <div class="topbar-right"><span class="mode-pill"><span class="mode-dot"></span>НАБЛЮДАТЕЛЬ · УТВЕРЖДЕНИЕ</span><span id="connection-status" class="connection-status" role="status" aria-live="polite">Не подключено</span></div>
+      </header>
+
+      <section id="overview" class="page-heading">
+        <div><p class="eyebrow">СИСТЕМНАЯ ОБЗОРНАЯ ПАНЕЛЬ</p><h1>Командный центр</h1><p class="page-subtitle">Сводка по проверяемым источникам SYNERGY. Неизвестные и устаревшие данные не выдаются за исправные.</p></div>
+        <div class="heading-date"><span class="heading-date-dot"></span><span id="last-refresh">Коллектор ещё не подключён</span></div>
+      </section>
+
+      <section class="connect-panel" aria-labelledby="identity-title">
+        <div class="connect-copy"><div class="connect-icon" aria-hidden="true">⌑</div><div><p class="eyebrow">ЗАЩИЩЁННЫЙ ДОСТУП</p><h2 id="identity-title">Вход главного администратора</h2><p>Авторизация OIDC Authorization Code + PKCE. API проверяет подпись, issuer, audience, срок действия, роль и точный subject на сервере.</p></div></div>
+        <div class="connect-controls"><span class="detail-label" id="oidc-config-status">Проверка конфигурации SSO…</span><div class="connect-row"><button id="connect" class="button button-primary" type="button">Войти через SSO</button><button id="disconnect" class="button button-quiet" type="button" disabled>Завершить сеанс центра</button></div><small class="connect-hint">Access token остаётся только в памяти вкладки. Секреты и токены в конфиге сайта не хранятся.</small></div>
+      </section>
+
+      <section id="snapshot-status" class="snapshot-status" aria-live="polite"><span class="status-symbol" aria-hidden="true">i</span><div><strong>Ожидается вход администратора</strong><span>Источники и действия API закрыты до настройки проверенного OIDC-контура.</span></div></section>
+
+      <section class="overview-grid" aria-label="Сводка">
+        <article class="metric-card metric-primary"><div class="metric-label"><span class="metric-icon">▦</span>Объекты в снимке</div><p id="asset-count" class="number">—</p><div id="asset-breakdown" class="breakdown"><span>Нет данных</span></div></article>
+        <article class="metric-card"><div class="metric-label"><span class="metric-icon">⌘</span>Репозитории GitHub</div><p id="repo-count" class="number">—</p><p id="repo-status" class="muted">Доступ не проверен</p></article>
+        <article class="metric-card"><div class="metric-label"><span class="metric-icon">◇</span>Открытые оповещения</div><p id="alert-total" class="number">—</p><p id="evidence-count" class="muted">Источники не проверены</p></article>
+      </section>
+
+      <section id="inventory" class="content-card">
+        <div class="section-heading"><div><p class="eyebrow">КАТАЛОГ ИСТОЧНИКОВ</p><h2>Системы, приложения и репозитории</h2><p class="section-subtitle">Свежесть, проверка и источник отображаются отдельно.</p></div><input id="search" type="search" placeholder="Фильтр по названию, типу или статусу" aria-label="Фильтр систем"></div>
+        <div class="table-wrap"><table><thead><tr><th>Объект</th><th>Тип</th><th>Состояние</th><th>Проверка</th><th>Время</th><th>Источник / ревизия</th></tr></thead><tbody id="assets"><tr><td colspan="6" class="muted">Требуется авторизация администратора.</td></tr></tbody></table></div>
+        <div class="subsection-heading"><div><p class="eyebrow">ДОСТУПНЫЙ ИНВЕНТАРЬ</p><h3>GitHub-репозитории</h3><p id="repo-coverage" class="section-subtitle">Покрытие не проверено.</p></div><span id="repo-badge" class="count-pill">—</span></div>
+        <div class="table-wrap"><table><thead><tr><th>Репозиторий</th><th>Видимость</th><th>Основная ветка</th><th>Обновлён</th></tr></thead><tbody id="repositories"><tr><td colspan="4" class="muted">Нет подключения.</td></tr></tbody></table></div>
+      </section>
+
+      <section id="alerts" class="content-card">
+        <div class="section-heading"><div><p class="eyebrow">ТРЕБУЕТ ВНИМАНИЯ</p><h2>Оповещения</h2><p class="section-subtitle">Локальное подтверждение добавляет actor/time в журнал и не меняет исходную систему.</p></div><span id="alert-count" class="count-pill">—</span></div>
+        <p id="ack-status" class="action-status" role="status" aria-live="polite"></p>
+        <div class="table-wrap"><table><thead><tr><th>Важность</th><th>Событие</th><th>Объект</th><th>Первый сигнал</th><th>Локальная запись</th><th>Действие</th></tr></thead><tbody id="alerts"><tr><td colspan="6" class="muted">Нет подключённых данных.</td></tr></tbody></table></div>
+        <div id="ack-pending" class="approval-list"></div>
+      </section>
+
+      <section id="approvals" class="content-card">
+        <div class="section-heading"><div><p class="eyebrow">ЛОКАЛЬНЫЙ ЖУРНАЛ</p><h2>Подтверждения оповещений</h2><p class="section-subtitle">В MVP подтверждение только добавляет локальную запись actor/time; оно не меняет сервис, репозиторий или исходное оповещение.</p></div><button id="refresh-ack-audit" class="button button-quiet" type="button">Обновить журнал</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Время</th><th>Оповещение</th><th>Администратор</th><th>Основание</th></tr></thead><tbody id="ack-audit"><tr><td colspan="4" class="muted">Журнал ещё не загружен.</td></tr></tbody></table></div>
+      </section>
+
+      <section id="integrations" class="content-card integration-card">
+        <div class="section-heading"><div><p class="eyebrow">ПОДКЛЮЧЕНИЯ И АДАПТЕРЫ</p><h2>GitHub · сайт · Oracle · OpenAI · плагины</h2><p class="section-subtitle">Подключённым считается только адаптер с проверяемым runtime-сигналом.</p></div><span class="readonly-pill">СОСТОЯНИЯ ПО ДОКАЗАТЕЛЬСТВАМ</span></div>
+        <div id="integration-grid" class="integration-grid"><p class="muted">Каталог интеграций появится после входа.</p></div>
+        <div class="subsection-heading"><div><p class="eyebrow">OPENAI CONNECTOR</p><h3>Постоянный MCP endpoint</h3><p class="section-subtitle">Streamable HTTP, OIDC resource metadata, инструменты наблюдения и предложения локального подтверждения. Сам MCP не подтверждает действия.</p></div></div>
+        <div class="integration-grid">
+          <div class="integration-detail"><span class="detail-label">MCP endpoint</span><code id="mcp-endpoint">/mcp</code><button id="copy-mcp" class="copy-button" type="button">Скопировать адрес</button><small id="mcp-copy-status" role="status" aria-live="polite"></small></div>
+          <div class="integration-detail"><span class="detail-label">Resource metadata</span><code id="mcp-metadata">/.well-known/oauth-protected-resource/mcp</code><small id="mcp-runtime-status">Наличие кода сервера не подтверждает его публикацию или доступность.</small></div>
+        </div>
+      </section>
+
+      <section id="evidence" class="content-card">
+        <div class="section-heading"><div><p class="eyebrow">КАРТА ДОКАЗАТЕЛЬСТВ</p><h2>Зависимости и метрики</h2><p class="section-subtitle">Источники и время проверки показаны для каждой записи.</p></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Источник</th><th>Связь</th><th>Цель</th><th>Уровень</th><th>Проверено</th><th>Основание</th></tr></thead><tbody id="edges"><tr><td colspan="6" class="muted">Нет данных.</td></tr></tbody></table></div>
+        <div class="subsection-heading"><div><p class="eyebrow">СВОДНЫЕ ПОКАЗАТЕЛИ</p><h3>Метрики</h3></div><span id="snapshot-age" class="count-pill">—</span></div>
+        <p id="snapshot-time" class="section-subtitle">Снимок не загружен.</p>
+        <p id="verification-breakdown" class="muted"></p>
+        <div class="table-wrap"><table><thead><tr><th>Метрика</th><th>Значение</th><th>Единица</th><th>Проверка</th><th>Время</th><th>Источник</th></tr></thead><tbody id="metrics"><tr><td colspan="6" class="muted">Нет данных.</td></tr></tbody></table></div>
+      </section>
+      <footer class="page-footer"><span>SYNERGY COMMAND CENTER · MVP</span><span>Наблюдение · ограниченные адаптеры · отдельное утверждение · append-only audit</span></footer>
+    </main>
+  </div>
+  <script src="../assets/portal-theme-switch.js" defer data-synergy-portal-theme-switch></script>
+</body>
+</html>
