@@ -257,6 +257,7 @@ def article_html(topic: tuple, locale: str, shell: str, topic_index: int) -> str
         shell, n = re.subn(pattern, replacement, shell, count=1, flags=re.S)
         if n != 1:
             raise ValueError(f"could not replace {pattern} for {locale}/{slug}")
+    shell = re.sub(r'<meta name="keywords" content="[^"]*">\s*', "", shell, count=1)
     main = f'<main id="main" class="sl-wrap sl-article">\n<nav class="sl-crumbs"><a href="{ORIGIN}/">SYNERGY</a> / <a href="{ORIGIN}/{"" if locale == "ru" else "en/"}blog/">{"Все статьи блога" if locale == "ru" else "All articles"}</a> / {esc(title)}</nav>\n'
     cat = ("Практика автоматизации бизнеса" if locale == "ru" else "Business automation practice")
     eyebrow = f"БЛОГ SYNERGY · {cat}" if locale == "ru" else f"SYNERGY BLOG · {cat}"
@@ -280,15 +281,19 @@ def article_html(topic: tuple, locale: str, shell: str, topic_index: int) -> str
     m = re.search(r'<script type="application/ld\+json">(.*?)</script>', shell, re.S)
     if not m:
         raise ValueError(f"JSON-LD missing in shell for {locale}/{slug}")
-    ld = json.loads(m.group(1))
-    ld["headline"] = title
-    ld["description"] = desc
-    ld["mainEntityOfPage"] = url
-    ld["inLanguage"] = locale
-    if "datePublished" in ld:
-        ld["datePublished"] = "2026-12-12"
-    if "dateModified" in ld:
-        ld["dateModified"] = "2026-12-12"
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": title,
+        "description": desc,
+        "inLanguage": locale,
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12",
+        "articleSection": cat,
+        "mainEntityOfPage": {"@type": "WebPage", "@id": url},
+        "author": {"@type": "Organization", "name": "SYNERGY", "url": f"{ORIGIN}/"},
+        "publisher": {"@type": "Organization", "name": "SYNERGY", "url": f"{ORIGIN}/"},
+    }
     shell = shell[:m.start(1)] + json.dumps(ld, ensure_ascii=False) + shell[m.end(1):]
     plain = re.sub(r"<[^>]+>", " ", main)
     visible = len(re.sub(r"\s+", "", html.unescape(plain)))

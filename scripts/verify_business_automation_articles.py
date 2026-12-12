@@ -73,12 +73,18 @@ def main() -> int:
             else:
                 try:
                     data = json.loads(schema.group(1))
-                    if data.get("headline") != title or data.get("inLanguage") != locale:
+                    if (data.get("@type") != "Article" or data.get("headline") != title
+                            or data.get("inLanguage") != locale or data.get("description") != topic[3 if locale == "ru" else 4]
+                            or data.get("datePublished") != "2026-12-12"):
                         errors.append(f"JSON-LD mismatch: {rel}")
+                    if "@graph" in data or "FAQPage" in json.dumps(data, ensure_ascii=False):
+                        errors.append(f"stale template schema remains: {rel}")
                 except json.JSONDecodeError:
                     errors.append(f"invalid JSON-LD: {rel}")
             if "/api/" in text:
                 errors.append(f"unexpected backend API dependency: {rel}")
+            if '<meta name="keywords"' in text:
+                errors.append(f"inherited keyword metadata remains: {rel}")
             if url not in sitemap_urls:
                 errors.append(f"missing sitemap route: {rel}")
             else:
