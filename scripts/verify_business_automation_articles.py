@@ -38,6 +38,11 @@ def main() -> int:
     errors: list[str] = []
     if len(TOPICS) != 40 or len({item[0] for item in TOPICS}) != 40:
         errors.append(f"topic set is not 40 unique slugs: {len(TOPICS)}")
+    for locale, title_index, desc_index in (("ru", 1, 3), ("en", 2, 4)):
+        if len({item[title_index] for item in TOPICS}) != 40:
+            errors.append(f"{locale} article titles are not unique")
+        if len({item[desc_index] for item in TOPICS}) != 40:
+            errors.append(f"{locale} article descriptions are not unique")
     sitemap_ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9", "xhtml": "http://www.w3.org/1999/xhtml"}
     sitemap = ET.parse(ROOT / "blog/sitemap.xml").getroot()
     sitemap_urls = {node.find("sm:loc", sitemap_ns).text: node for node in sitemap.findall("sm:url", sitemap_ns)}
@@ -85,6 +90,14 @@ def main() -> int:
                 errors.append(f"unexpected backend API dependency: {rel}")
             if '<meta name="keywords"' in text:
                 errors.append(f"inherited keyword metadata remains: {rel}")
+            if any(phrase in text for phrase in (
+                "контрольная граница — Риск", "A key control for this workflow is The risk",
+                "Полезная отправная точка для этой темы", "A useful starting measure is",
+            )):
+                errors.append(f"templated editorial wording remains: {rel}")
+            flow = re.search(r'<ol class="sl-steps">(.*?)</ol>', text, re.S)
+            if not flow or flow.group(1).count("<li>") != 4:
+                errors.append(f"missing topic-specific four-step map: {rel}")
             if url not in sitemap_urls:
                 errors.append(f"missing sitemap route: {rel}")
             else:
